@@ -1,3 +1,4 @@
+import ast
 import json
 import os
 import shutil
@@ -43,6 +44,47 @@ def test_generation_is_deterministic() -> None:
     schema = load_schema(ROOT)
 
     assert compile_outputs(schema, ROOT) == compile_outputs(schema, ROOT)
+
+
+def test_nested_content_models_generate_shallow_typed_constants() -> None:
+    outputs = compile_outputs(load_schema(ROOT), ROOT)
+    page_source = outputs["src/cdxml_om/_generated/_metadata/objects/page.py"]
+    module = ast.parse(page_source)
+    constant_values = {
+        id(statement.value)
+        for statement in module.body
+        if isinstance(statement, ast.AnnAssign)
+        and isinstance(statement.target, ast.Name)
+        and statement.target.id.startswith("_CONTENT_MODEL_")
+        and isinstance(statement.value, ast.Call)
+        and isinstance(statement.value.func, ast.Name)
+        and statement.value.func.id == "ContentModel"
+    }
+    content_model_calls = [
+        node
+        for node in ast.walk(module)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "ContentModel"
+    ]
+
+    assert len(constant_values) > 50
+    assert len(content_model_calls) == len(constant_values)
+    assert all(id(call) in constant_values for call in content_model_calls)
+    metadata_entry = next(
+        statement.value
+        for statement in module.body
+        if isinstance(statement, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "OBJECT_METADATA_ENTRY"
+            for target in statement.targets
+        )
+    )
+    assert isinstance(metadata_entry, ast.Call)
+    root_model = next(
+        keyword.value for keyword in metadata_entry.keywords if keyword.arg == "content_model"
+    )
+    assert isinstance(root_model, ast.Name)
 
 
 def test_metadata_modules_are_named_by_schema_specs() -> None:
@@ -155,6 +197,10 @@ def test_generated_metadata_is_valid_and_shared_properties_have_one_definition()
     assert PROPERTY_METADATA["bond.end"].reference_target == "node"
     assert PROPERTY_METADATA["dtd.crossingbond.bond_id"].reference_target == "bond"
     assert PROPERTY_METADATA["dtd.crossingbond.inner_atom_id"].reference_target == "node"
+    assert PROPERTY_METADATA["dtd.b.bond_circular_ordering"].reference_target == "bond"
+    assert PROPERTY_METADATA["dtd.b.bond_circular_ordering"].reference_null_sentinel == 0
+    assert PROPERTY_METADATA["dtd.represent.attribute_id"].codec == "represent_attribute"
+    assert PROPERTY_METADATA["dtd.t.line_height"].codec == "line_height"
     assert DATATYPE_METADATA["object_id"].maximum == 2**32 - 1
     assert all(
         prop.codec == "object_id_list" for prop in PROPERTY_METADATA.values() if prop.reference_many

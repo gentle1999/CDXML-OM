@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+from base64 import urlsafe_b64encode
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -18,16 +19,6 @@ REQUIRED_SDIST_ROOT_FILES = (
     "LICENSE",
     "README.md",
     "pyproject.toml",
-    "schema/schema.lock.json",
-    "tools/__init__.py",
-)
-SDIST_SOURCE_DIRS = (
-    "src/cdxml_om",
-    "tools/schema_compiler",
-    "tools/schema_importer",
-    "schema/canonical",
-    "schema/overrides",
-    "schema/sources",
 )
 
 
@@ -51,6 +42,7 @@ def _filename_version(name: str, fallback: str) -> str:
 def _create_wheel(
     path: Path,
     version: str,
+    project: Path,
     payload: bytes,
     *,
     metadata_version: str | None = None,
@@ -64,15 +56,36 @@ def _create_wheel(
         "Requires-Dist: lxml\n\n"
     )
     with ZipFile(path, "w", compression=ZIP_DEFLATED) as wheel:
-        wheel.writestr("cdxml_om/py.typed", "")
-        wheel.writestr("cdxml_om/release-fixture.bin", payload)
-        wheel.writestr(f"cdxml_om-{version}.dist-info/METADATA", metadata)
+        files = {
+            source.relative_to(project / "src").as_posix(): source.read_bytes()
+            for source in sorted((project / "src/cdxml_om").rglob("*"))
+            if source.is_file()
+        }
+        dist_info = f"cdxml_om-{version}.dist-info"
+        files[f"{dist_info}/METADATA"] = metadata.encode("utf-8")
+        files[f"{dist_info}/WHEEL"] = (
+            b"Wheel-Version: 1.0\n"
+            b"Generator: cdxml-om test fixture\n"
+            b"Root-Is-Purelib: true\n"
+            b"Tag: py3-none-any\n\n"
+        )
+        record_lines = [
+            f"{name},sha256={urlsafe_b64encode(hashlib.sha256(data).digest()).decode().rstrip('=')}"
+            f",{len(data)}"
+            for name, data in sorted(files.items())
+        ]
+        record_path = f"{dist_info}/RECORD"
+        record_lines.append(f"{record_path},,")
+        files[record_path] = ("\n".join(record_lines) + "\n").encode("utf-8")
+        for name, data in files.items():
+            wheel.writestr(name, data)
+        # Distinguish fake asset payloads without introducing non-runtime files.
+        wheel.comment = payload
 
 
 def _sdist_source_files(project: Path) -> list[Path]:
     files = [project / name for name in REQUIRED_SDIST_ROOT_FILES]
-    for directory in SDIST_SOURCE_DIRS:
-        files.extend(path for path in (project / directory).rglob("*") if path.is_file())
+    files.extend(path for path in (project / "src/cdxml_om").rglob("*") if path.is_file())
     return sorted(set(files), key=lambda path: path.relative_to(project).as_posix())
 
 
@@ -80,7 +93,6 @@ def _create_sdist(
     path: Path,
     version: str,
     project: Path,
-    payload: bytes,
     *,
     metadata_version: str | None = None,
     metadata_name: str = "cdxml-om",
@@ -100,19 +112,13 @@ def _create_sdist(
             file_metadata = tarfile.TarInfo(f"{root_name}/{relative}")
             file_metadata.size = source_path.stat().st_size
             archive.addfile(file_metadata, BytesIO(source_path.read_bytes()))
-        fixture_metadata = tarfile.TarInfo(f"{root_name}/release-fixture.bin")
-        fixture_metadata.size = len(payload)
-        archive.addfile(fixture_metadata, BytesIO(payload))
 
 
 def _prepare_sdist_tree(project: Path, source_version: str) -> None:
-    (project / "schema").mkdir()
     (project / "src/cdxml_om").mkdir(parents=True)
     (project / "LICENSE").write_text("fixture license\n", encoding="utf-8")
     (project / "README.md").write_text("fixture readme\n", encoding="utf-8")
     (project / "pyproject.toml").write_text("[project]\nname='cdxml-om'\n", encoding="utf-8")
-    (project / "schema/schema.lock.json").write_text("{}\n", encoding="utf-8")
-    (project / "tools/__init__.py").write_text('"""Test tools package."""\n', encoding="utf-8")
     (project / "src/cdxml_om/_version.py").write_text(
         f"__version__ = {source_version!r}\n", encoding="utf-8"
     )
@@ -120,16 +126,6 @@ def _prepare_sdist_tree(project: Path, source_version: str) -> None:
         'raise RuntimeError("release helper imported the runtime package")\n', encoding="utf-8"
     )
     (project / "src/cdxml_om/py.typed").write_text("", encoding="utf-8")
-    for relative in (
-        "tools/schema_compiler/fixture.py",
-        "tools/schema_importer/fixture.py",
-        "schema/canonical/fixture.json",
-        "schema/overrides/fixture.yaml",
-        "schema/sources/fixture.json",
-    ):
-        path = project / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("fixture\n", encoding="utf-8")
 
 
 def _write_asset(
@@ -150,6 +146,7 @@ def _write_asset(
         _create_wheel(
             path,
             version,
+            project,
             payload,
             metadata_version=metadata_version,
             metadata_name=metadata_name,
@@ -159,7 +156,6 @@ def _write_asset(
             path,
             version,
             project,
-            payload,
             metadata_version=metadata_version,
             metadata_name=metadata_name,
         )

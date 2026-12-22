@@ -32,6 +32,11 @@ wrapper，不是第 54 个 DTD 模型。`CDXMLDocument` 是手写文档 facade�
 
 ## DTD 元素模型
 
+规范 schema 保留固定 DTD 中全部 53 个元素的完整递归内容模型，包括序列、选择和出现次数运算符。
+`document.validate()` 会对已知直接子标签和重要文本检查完整顺序、选择及内容接受情况。类型化 `.create()` 会在不重写文本
+或移动既有节点的前提下，将建模子元素插入到可表示的合法位置；父树不完整时仍可继续编辑。未知扩展标签、命名空间、注释和处理指令
+会保留，并在内容匹配中忽略。这是由来源驱动的结构检查，不代表完整 XML DTD 验证或 ChemDraw 应用接受。
+
 每行列出区分大小写的 XML 标签、公开模型类和往返测试特性 ID；链接指向测试源码。
 52 个非根元素使用 `test_element_create_remove_round_trip[feature-element:<tag>]`，
 `CDXML` 根单独使用 `test_root_creation_mutation_round_trip[feature-element:CDXML]`。
@@ -210,21 +215,24 @@ DTD 属性分开计数。测试目录为 [`sdk_extension_cases.json`](../../test
 - **类型化值和修改：** 生成字段覆盖有来源依据的字符串、布尔、数值、枚举、点坐标、
   边界框、列表和引用。专用 XML codec 支持点数组、列表值、键级标志以及依赖上下文的
   `ObjectTag.Value`。读取是惰性的，不会重写未修改值的原始词法形式。
-- **子元素集合：** DTD 声明的父子路径可通过父对象集合类型化创建/移除。修改保留 wrapper
-  身份，不级联删除对象，也不改写引用。树可以暂时违反子元素最小数量；`validate()` 会
-  报告问题，调用方可随后修复。
-- **ID 与引用：** 文档级 ID 会在当前可观察 ID 范围内避免冲突。Font ID 属于各自的
-  FontTable；Color 行和 TextRun 没有对象 ID。`Bond.begin` 和 `Bond.end` 是类型化 `Node`
-  引用。`ReactionStep.reactants`、`.products`、`.arrows` 是面向任意已建模文档对象的引用
-  数组，不固定绑定某种化学角色；悬空或歧义引用会被报告，不会猜测目标。
+- **子元素集合：** DTD 声明的父子路径可通过父对象集合类型化创建/移除。若保留文本允许，
+  创建会按 DTD 内容模型选择合法位置，不移动不透明节点。修改保留 wrapper 身份，不会
+  级联删除对象或改写引用。树可以暂时违反子元素最小数量；`validate()` 会报告问题，调用方可随后修复。
+- **ID 与引用：** 文档级 ID 使用索引查找，重复 ID 仍会产生歧义。普通字段赋值不能修改
+  文档级 ID；`document.rename_id()` 默认原子更新已知入向引用。`document.delete()` 会拒绝
+  删除仍被子树外引用指向的对象。Font ID 属于各自的 FontTable；Color 行和 TextRun 没有对象 ID。
+  `Bond.begin` 和 `Bond.end` 是类型化 `Node` 引用。`ReactionStep.reactants`、`.products`、
+  `.arrows` 是面向任意已建模文档对象的引用数组，不固定绑定某种化学角色；悬空或歧义引用
+  会被报告，不会猜测目标。
 - **富文本和光谱文本：** 当 `TextRun` 含子节点时，拒绝修改 `.content`，以保护不透明的
   混合内容。`Spectrum.data` 是原始直接 PCDATA（元素自己的 `.text` 加直接子节点的
   tails），不是解析后的数值光谱数组。`Text.plain_text` 便利地拼接后代文本片段内容。
 - **Font 与 Color 表：** 文档 helper 可读取/创建可选根表，表内集合提供 `Font` 和
-  `Color` 行。Font ID 属于 FontTable；Color 行没有 ID。其他元素中的 font/color 索引不会
-  解析为 `Font`/`Color` wrapper，也不会自动重映射。
+  `Color` 行。Font ID 属于 FontTable；Color 行没有 ID。解析后的资源属性将 font/color
+  索引链接到作用域内的资源行或内建颜色值，同时保留原始数值字段。
 - **验证：** `document.validate()` 返回结构化诊断，覆盖支持的必需字段、类型化值/引用、
-  ID 作用域、已知父子路径和子元素数量；它不会拒绝解析，也不会修改 XML 树。
+  ID 作用域、已知父子路径、子元素数量，以及已知直接子元素和重要文本的完整内容模型匹配；
+  它不会拒绝解析，也不会修改 XML 树。
 
 `CDATA` 映射为 `str` 表示原始 XML 词法值可作为文本读取；它不承诺化学解释、单位、应用
 默认值或二进制 CDX 编码。仅在固定 DTD 和审查过的来源证据建立 XML 约定时才使用更丰富的
@@ -232,14 +240,13 @@ DTD 属性分开计数。测试目录为 [`sdk_extension_cases.json`](../../test
 
 ## 明确边界
 
-- 覆盖结果限定于固定 DTD、审查过的 SDK XML 扩展和已测试 API 操作，不证明符合每一种
-  DTD 序列/选择文法，也不覆盖每个 CDXML 修订版或厂商扩展。
+- 覆盖结果限定于固定 DTD、审查过的 SDK XML 扩展和已测试 API 操作，不证明兼容所有
+  ChemDraw 生成文档、CDXML 修订版或厂商扩展，也不声称对不透明扩展和源语法执行完整 XML DTD 验证。
 - `validate()` 不检查化学正确性；除有文档记录的类型化 XML 约定外，不推断键、结构、反应
   或光谱含义。
 - Spectrum PCDATA 保留为词法文本；不声称已知数值样本的分隔符或编码。
 - 未知 XML 会被保留，但不会提升为类型化模型。特别是，未声明的 `bracket` 不会产生模型类。
-- 不提供二进制 CDX 读写、自动级联引用更新、font/color 索引自动解析/重映射或 ChemDraw
-  应用验证。
+- 不提供二进制 CDX 读写、自动级联引用更新或 ChemDraw 应用验证。
 - 输出保留 XML 结构，但不保证逐字节或全部词法格式与输入一致。
 
 ## 重新生成特性证据

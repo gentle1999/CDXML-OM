@@ -42,7 +42,10 @@ from ._metadata.types import (
     ProvenanceMetadata as ProvenanceMetadata,
 )
 from ._metadata.types import (
+    ResourceReferenceMetadata as ResourceReferenceMetadata,
+)
+from ._metadata.types import (
     Scalar as Scalar,
 )
 
-SCHEMA_HASH: Final[str] = "3b17db2f8ef73e0e96eaa4fc576115d891d8683e07052b16b170b1cde5e8d2e3"
+SCHEMA_HASH: Final[str] = "71cc42a9d3637b39cd7d12a1110b78138440394c6573b7ddce07d24cf9951f5d"

@@ -35,6 +35,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -42,6 +43,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_491a81fb90a0e6edd6d9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcspot.show_rf": PropertyMetadata(
             owners=("tlc_spot",),
@@ -57,6 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -64,6 +67,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_9f65b395878dfb0a6e76,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcspot.tail_value": PropertyMetadata(
             owners=("tlc_spot",),
@@ -79,6 +83,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -86,6 +91,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_e55eee85cf786039c8ca,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

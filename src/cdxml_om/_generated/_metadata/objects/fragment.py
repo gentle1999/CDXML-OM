@@ -5,9 +5,138 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_277dbc58a2c33497dc11
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="n",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="b",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="t",
+    children=(),
+)
+_CONTENT_MODEL_0003: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="graphic",
+    children=(),
+)
+_CONTENT_MODEL_0004: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="curve",
+    children=(),
+)
+_CONTENT_MODEL_0005: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="objecttag",
+    children=(),
+)
+_CONTENT_MODEL_0006: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="annotation",
+    children=(),
+)
+_CONTENT_MODEL_0007: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="regnum",
+    children=(),
+)
+_CONTENT_MODEL_0008: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="coloredmoleculararea",
+    children=(),
+)
+_CONTENT_MODEL_0009: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0007,
+        _CONTENT_MODEL_0008,
+    ),
+)
+_CONTENT_MODEL_0010: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0006,
+        _CONTENT_MODEL_0009,
+    ),
+)
+_CONTENT_MODEL_0011: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0005,
+        _CONTENT_MODEL_0010,
+    ),
+)
+_CONTENT_MODEL_0012: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0004,
+        _CONTENT_MODEL_0011,
+    ),
+)
+_CONTENT_MODEL_0013: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0003,
+        _CONTENT_MODEL_0012,
+    ),
+)
+_CONTENT_MODEL_0014: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0002,
+        _CONTENT_MODEL_0013,
+    ),
+)
+_CONTENT_MODEL_0015: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0001,
+        _CONTENT_MODEL_0014,
+    ),
+)
+_CONTENT_MODEL_0016: ContentModel = ContentModel(
+    kind="or",
+    occurrence="mult",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0015,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="Fragment",
@@ -51,7 +180,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         ),
         ChildMetadata(
             object_type="object_tag",
-            collection_name="objecttags",
+            collection_name="object_tags",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -63,13 +192,13 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         ),
         ChildMetadata(
             object_type="registry_number",
-            collection_name="regnums",
+            collection_name="registry_numbers",
             min_occurs=0,
             max_occurs=None,
         ),
         ChildMetadata(
             object_type="colored_molecular_area",
-            collection_name="coloredmolecularareas",
+            collection_name="colored_molecular_areas",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -88,5 +217,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "geometry.bounding_box": PROPERTY_METADATA["geometry.bounding_box"],
         }
     ),
+    content_model=_CONTENT_MODEL_0016,
     provenance=(P_277dbc58a2c33497dc11,),
 )

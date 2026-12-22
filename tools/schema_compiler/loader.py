@@ -11,12 +11,14 @@ import yaml
 from tools.schema_compiler.errors import SchemaError, SchemaIssue
 from tools.schema_compiler.ir import (
     ChildSpec,
+    ContentModelSpec,
     DatatypeSpec,
     EnumSpec,
     EnumValueSpec,
     ObjectSpec,
     PropertySpec,
     ReferenceSpec,
+    ResourceReferenceSpec,
     Scalar,
     Schema,
     SchemaException,
@@ -27,6 +29,8 @@ from tools.schema_compiler.sources import SOURCES
 YamlMapping = dict[str, object]
 T = TypeVar("T")
 _EMPTY_LIST: list[object] = []
+_MAX_CONTENT_MODEL_DEPTH = 64
+_MAX_CONTENT_MODEL_NODES = 8192
 
 
 def _issue(code: str, message: str, location: str) -> SchemaError:
@@ -171,6 +175,55 @@ def _records(item: YamlMapping, key: str, location: str) -> tuple[YamlMapping, .
     return tuple(result)
 
 
+def _content_model(
+    value: object,
+    location: str,
+    *,
+    depth: int = 0,
+    node_count: list[int] | None = None,
+) -> ContentModelSpec:
+    """Load a bounded recursive source model without trusting YAML nesting."""
+    if depth > _MAX_CONTENT_MODEL_DEPTH:
+        raise _issue(
+            "CONTENT_MODEL_DEPTH",
+            f"content model exceeds the {_MAX_CONTENT_MODEL_DEPTH}-level limit",
+            location,
+        )
+    counts = [0] if node_count is None else node_count
+    counts[0] += 1
+    if counts[0] > _MAX_CONTENT_MODEL_NODES:
+        raise _issue(
+            "CONTENT_MODEL_SIZE",
+            f"content model exceeds the {_MAX_CONTENT_MODEL_NODES}-node limit",
+            location,
+        )
+    item = _mapping(value, location)
+    extra = set(item) - {"kind", "occurrence", "name", "children"}
+    if extra:
+        raise _issue("CONTENT_MODEL_FIELD", f"unexpected fields: {sorted(extra)!r}", location)
+    kind = _required(item, "kind", str, location)
+    occurrence = _required(item, "occurrence", str, location) if "occurrence" in item else "once"
+    raw_name = item.get("name")
+    if raw_name is not None and not isinstance(raw_name, str):
+        raise _issue("CONTENT_MODEL_FIELD", "'name' must be text or null", location)
+    children: list[ContentModelSpec] = []
+    for index, child in enumerate(_list(item.get("children", _EMPTY_LIST), location)):
+        children.append(
+            _content_model(
+                child,
+                f"{location}.children[{index}]",
+                depth=depth + 1,
+                node_count=counts,
+            )
+        )
+    return ContentModelSpec(
+        kind=kind,
+        occurrence=occurrence,
+        name=raw_name,
+        children=tuple(children),
+    )
+
+
 def _read_version(files: tuple[tuple[str, YamlMapping], ...]) -> int:
     versions = {_required(content, "version", int, f"{name}.yaml") for name, content in files}
     if len(versions) != 1:
@@ -232,6 +285,11 @@ def load_schema(root: Path) -> Schema:
                 properties=_string_list(item.get("properties", _EMPTY_LIST), "properties", loc),
                 status=_required(item, "status", str, loc),
                 provenance=_refs(item.get("provenance", _EMPTY_LIST), f"{loc}.provenance"),
+                content_model=(
+                    _content_model(item["content_model"], f"{loc}.content_model")
+                    if item.get("content_model") is not None
+                    else None
+                ),
             )
         )
 
@@ -253,6 +311,34 @@ def load_schema(root: Path) -> Schema:
             reference = ReferenceSpec(
                 target_type=_required({"target_type": raw_reference}, "target_type", str, loc),
                 many=_boolean(item.get("reference_many", False), "reference_many", loc),
+                null_sentinel=_optional_integer(
+                    item.get("reference_null_sentinel"), "reference_null_sentinel", loc
+                ),
+            )
+        elif item.get("reference_null_sentinel") is not None:
+            raise _issue(
+                "SCHEMA_FIELD",
+                "'reference_null_sentinel' requires a reference declaration",
+                loc,
+            )
+
+        raw_resource_reference = item.get("resource_reference")
+        resource_reference: ResourceReferenceSpec | None = None
+        if raw_resource_reference is not None:
+            resource_loc = f"{loc}.resource_reference"
+            resource_item = _mapping(raw_resource_reference, resource_loc)
+            resource_reference = ResourceReferenceSpec(
+                field_name=_required(resource_item, "field_name", str, resource_loc),
+                target=_required(resource_item, "target", str, resource_loc),
+                scope=_required(resource_item, "scope", str, resource_loc),
+                selector=_required(resource_item, "selector", str, resource_loc),
+                index_offset=_integer(
+                    resource_item.get("index_offset", 0), "index_offset", resource_loc
+                ),
+                provenance=_refs(
+                    resource_item.get("provenance", _EMPTY_LIST),
+                    f"{resource_loc}.provenance",
+                ),
             )
 
         raw_codec = item.get("codec")
@@ -282,6 +368,7 @@ def load_schema(root: Path) -> Schema:
                 if "cardinality" in item
                 else "one",
                 reference=reference,
+                resource_reference=resource_reference,
                 enum=raw_enum,
                 status=_required(item, "status", str, loc),
                 provenance=_refs(item.get("provenance", _EMPTY_LIST), f"{loc}.provenance"),

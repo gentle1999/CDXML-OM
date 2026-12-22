@@ -9,6 +9,12 @@ from typing import Final
 
 SOURCE_URIS: Final[Mapping[str, str]] = MappingProxyType(
     {
+        "chemdraw25_mol_salt": (
+            "urn:sha256:f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9"
+        ),
+        "chemdraw25_mol_zwitterion": (
+            "urn:sha256:ba1cb40ba75f5a1e9d7328564de4183b9d8904b9be5f705484a950d65d60cebf"
+        ),
         "revvity_dtd": "https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd",
         "sdk_arrow": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Arrow.htm",
         "sdk_atom_charge": ("https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/Atom_Charge.htm"),
@@ -20,11 +26,17 @@ SOURCE_URIS: Final[Mapping[str, str]] = MappingProxyType(
             "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/Bond_Display.htm"
         ),
         "sdk_bond_order": ("https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/Bond_Order.htm"),
+        "sdk_caption_line_height_property": (
+            "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/CaptionLineHeight.htm"
+        ),
         "sdk_caption_style_size": (
             "https://web.archive.org/web/20190326232725id_/ht"
             "tp://www.cambridgesoft.com:80/services/documenta"
             "tion/sdk/chemdraw/cdx/properties/CaptionStyleSiz"
             "e.htm"
+        ),
+        "sdk_cdxml_represents_property": (
+            "https://chemapps.stolaf.edu/iupac/cdx/sdk/DataType/CDXRepresentsProperty.htm"
         ),
         "sdk_color": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Color.htm",
         "sdk_coordinates": (
@@ -73,11 +85,17 @@ SOURCE_URIS: Final[Mapping[str, str]] = MappingProxyType(
             "ts.htm"
         ),
         "sdk_intro": "https://iupac.github.io/IUPAC-FAIRSpec/cdx_sdk/IntroCDXML.htm",
+        "sdk_label_line_height_property": (
+            "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/LabelLineHeight.htm"
+        ),
         "sdk_label_style_size": (
             "https://web.archive.org/web/20190326232657id_/ht"
             "tp://www.cambridgesoft.com:80/services/documenta"
             "tion/sdk/chemdraw/cdx/properties/LabelStyleSize."
             "htm"
+        ),
+        "sdk_line_height_property": (
+            "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/LineHeight.htm"
         ),
         "sdk_node": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Node.htm",
         "sdk_node_element": (

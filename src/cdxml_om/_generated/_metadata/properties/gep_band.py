@@ -29,10 +29,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_544d4dae60d21a9c7ab8,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.gepband.show_value": PropertyMetadata(
             owners=("gep_band",),
@@ -48,10 +50,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_597e5f12d4d41dbdefc9,),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

@@ -1,0 +1,988 @@
+{
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "atom-query",
+      "file": "tests/fixtures/corpus/atom-query.cdxml",
+      "sha256": "714a012f09e77f7d9adafe90450829e327ddff35ccecc1464eed813eea021f47",
+      "application": "ChemDraw",
+      "application_version": "6.0.1",
+      "platform": null,
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "molecule",
+        "query-atom",
+        "rich-text",
+        "font-table",
+        "color-table"
+      ],
+      "feature_evidence": {},
+      "provenance": {
+        "origin": "upstream-repository",
+        "repository": "RDKit",
+        "revision": "185ec927ab6f1dfe66401644552286dff41fa359",
+        "path": "rdkit/Chem/test_data/atom-query.cdxml",
+        "url": "https://raw.githubusercontent.com/rdkit/rdkit/185ec927ab6f1dfe66401644552286dff41fa359/rdkit/Chem/test_data/atom-query.cdxml",
+        "retrieved_on": "2026-10-05",
+        "confidence": "pinned-source-copy"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "BSD-3-Clause",
+        "notice_file": "tests/fixtures/corpus/RDKit-LICENSE.txt",
+        "basis": "Fixture is an unchanged RDKit repository file; retain the included source-project license notice."
+      }
+    },
+    {
+      "id": "mol1",
+      "file": "tests/fixtures/corpus/mol1.cdxml",
+      "sha256": "064b031c9e25bc05fa3f021a7a2d48a1cf596ae6ff55cfa67a21d237f5604817",
+      "application": "ChemDraw",
+      "application_version": "6.0.1",
+      "platform": null,
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "molecule",
+        "formal-charge",
+        "implicit-hydrogen",
+        "rich-text",
+        "graphic",
+        "font-table",
+        "color-table"
+      ],
+      "feature_evidence": {},
+      "provenance": {
+        "origin": "upstream-repository",
+        "repository": "RDKit",
+        "revision": "d1985caaa79f6f5d803966a5f4bed69e0c6ef2bc",
+        "path": "Code/GraphMol/FileParsers/mol1.cdxml",
+        "url": "https://raw.githubusercontent.com/rdkit/rdkit/d1985caaa79f6f5d803966a5f4bed69e0c6ef2bc/Code/GraphMol/FileParsers/mol1.cdxml",
+        "retrieved_on": "2026-10-05",
+        "confidence": "pinned-source-copy"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "BSD-3-Clause",
+        "notice_file": "tests/fixtures/corpus/RDKit-LICENSE.txt",
+        "basis": "Fixture is an unchanged RDKit repository file; retain the included source-project license notice."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-basic-branched",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-basic-branched.cdxml",
+      "sha256": "093ce1dfdbb20cef939b6606b87ed038db54a12f2ca98278fab78be0ba726ea1",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule"
+      ],
+      "feature_evidence": {},
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-basic-linear",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-basic-linear.cdxml",
+      "sha256": "68050e86dcc835afbf81630e33188cf89601ac66b42bc61adb53a17c3efc7568",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "1",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-formal-charge-zwitterion.cdxml",
+      "sha256": "ba1cb40ba75f5a1e9d7328564de4183b9d8904b9be5f705484a950d65d60cebf",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "double-bond-order-attribute",
+        "font-table",
+        "formal-charge",
+        "graphic",
+        "molecule",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "double-bond-order-attribute": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Bond Order=2 attribute is present in the source XML."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "3",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-hydrogen-modes.cdxml",
+      "sha256": "c84a71ec761885f50dff5a15f11a490e3e30d9cf50e626b05765ed1b3ea0622a",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "explicit-hydrogen-element",
+        "font-table",
+        "molecule",
+        "multiple-top-level-fragments",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "explicit-hydrogen-element": [
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          }
+        ],
+        "multiple-top-level-fragments": [
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14632",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          },
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "39",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-isotope-13c",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-isotope-13c.cdxml",
+      "sha256": "87bef14904be23e3b6916c2ffaf3b651d73f66024ab13784ef013de914d4a213",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "isotope-label",
+        "molecule",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "isotope-label": [
+          {
+            "tag": "n",
+            "attribute": "Isotope",
+            "value": "13",
+            "description": "Atom isotope attribute recorded in the source XML."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "2",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-nickname-ethyl.cdxml",
+      "sha256": "cbdfcd8cc0aaaacecd4b1aee464855e0acb702e2ed7757b78604609d02671387",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "double-bond-order-attribute",
+        "font-table",
+        "molecule",
+        "multiple-top-level-fragments",
+        "nickname-node",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "double-bond-order-attribute": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Bond Order=2 attribute is present in the source XML."
+          },
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Bond Order=2 attribute is present in the source XML."
+          }
+        ],
+        "multiple-top-level-fragments": [
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14630",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          },
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14640",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          }
+        ],
+        "nickname-node": [
+          {
+            "tag": "n",
+            "attribute": "NodeType",
+            "value": "Nickname",
+            "description": "NodeType value marks a nickname node in source XML."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-organic-multi-fragment",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-organic-multi-fragment.cdxml",
+      "sha256": "506b8a3cd5ea76f42391452ea78bd68efa471bdeb655f2ae6e325e5049ffe65d",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "double-bond-order-attribute",
+        "font-table",
+        "molecule",
+        "multiple-top-level-fragments"
+      ],
+      "feature_evidence": {
+        "double-bond-order-attribute": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Bond Order=2 attribute is present in the source XML."
+          },
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Bond Order=2 attribute is present in the source XML."
+          },
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Bond Order=2 attribute is present in the source XML."
+          }
+        ],
+        "multiple-top-level-fragments": [
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14632",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          },
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14650",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          },
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14674",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-query-atom-element-list",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-query-atom-element-list.cdxml",
+      "sha256": "095a70a9b83b3ac13c611bef5e40b9f6e290a878a542d62477c64b61dcb18a9c",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "query-atom",
+        "rich-text"
+      ],
+      "feature_evidence": {},
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-query-atom-wildcard.cdxml",
+      "sha256": "bd362eca34c9f1d6f181dc184c6354f2983b2b5cc92e4c7065078a2b4ceda199",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "generic-nickname",
+        "molecule",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "generic-nickname": [
+          {
+            "tag": "n",
+            "attribute": "GenericNickname",
+            "value": "X",
+            "description": "Literal GenericNickname value stored on this source node."
+          },
+          {
+            "tag": "n",
+            "attribute": "GenericNickname",
+            "value": "M",
+            "description": "Literal GenericNickname value stored on this source node."
+          },
+          {
+            "tag": "n",
+            "attribute": "GenericNickname",
+            "value": "CYC",
+            "description": "Literal GenericNickname value stored on this source node."
+          },
+          {
+            "tag": "n",
+            "attribute": "GenericNickname",
+            "value": "A",
+            "description": "Literal GenericNickname value stored on this source node."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-radical-methyl",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-radical-methyl.cdxml",
+      "sha256": "c82b8ef602feaa226e2babab4b48203fb1a471a7813a357be69640f839576573",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "explicit-hydrogen-element",
+        "font-table",
+        "molecule",
+        "num-hydrogens-attribute",
+        "radical-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "explicit-hydrogen-element": [
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          },
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "1",
+            "description": "Atom has Element=1 in the source XML."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ],
+        "radical-attribute": [
+          {
+            "tag": "n",
+            "attribute": "Radical",
+            "value": "Doublet",
+            "description": "Radical property recorded on the atom in source XML."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-mol-salt-multi-fragment",
+      "file": "tests/fixtures/chemdraw/manual/molecules/mol-salt-multi-fragment.cdxml",
+      "sha256": "f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "not-verified",
+        "evidence_ids": []
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "formal-charge",
+        "graphic",
+        "molecule",
+        "multiple-top-level-fragments",
+        "num-hydrogens-attribute",
+        "rich-text"
+      ],
+      "feature_evidence": {
+        "multiple-top-level-fragments": [
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14631",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          },
+          {
+            "tag": "fragment",
+            "attribute": "id",
+            "value": "14635",
+            "description": "Direct child fragment of a page; nested fragments are excluded from this count."
+          }
+        ],
+        "num-hydrogens-attribute": [
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          },
+          {
+            "tag": "n",
+            "attribute": "NumHydrogens",
+            "value": "0",
+            "description": "NumHydrogens attribute is present; this records the raw field only."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "contributor (name not provided)",
+        "exported_on": null,
+        "acquired_on": "2026-10-06",
+        "source_description": "Contributor reports creating and saving this CDXML in ChemDraw on Windows; the original save date was not provided.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    }
+  ]
+}

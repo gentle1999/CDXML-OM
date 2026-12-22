@@ -630,6 +630,17 @@ properties:
     locator: s font CDATA formatting attribute, a FontTable-local ID
   - source: sdk_page_s
     locator: table[1]/row[5]
+  resource_reference:
+    field_name: font_resource
+    target: font
+    scope: font_table
+    selector: local_id
+    index_offset: 0
+    provenance:
+    - source: sdk_page_fonttable
+      locator: "Description: other objects use a FontTable entry's ID"
+    - source: sdk_page_font
+      locator: font id is a table-local identifier
 - id: text_run.size
   owner: text_run
   name: size
@@ -738,6 +749,17 @@ properties:
     locator: <!ATTLIST bioshape color>
   - source: revvity_dtd
     locator: <!ATTLIST rlogic color>
+  resource_reference:
+    field_name: color_resource
+    target: color
+    scope: color_table
+    selector: position
+    index_offset: 2
+    provenance:
+    - source: sdk_page_colortable
+      locator: color indexes 0-1 are reserved; rows begin at index 2
+    - source: sdk_page_s
+      locator: style color is a two-based index into the object's color table
   cdx_id: 769
   cdx_constant: kCDXProp_ForegroundColor
   owners:
@@ -1801,7 +1823,8 @@ properties:
 - id: dtd.CDXML.label_line_height
   name: label_line_height
   xml_name: LabelLineHeight
-  datatype: integer
+  datatype: line_height
+  codec: line_height
   status: known
   provenance:
   - source: revvity_dtd
@@ -1886,6 +1909,17 @@ properties:
     locator: 'table[2]/row[20]: LabelFont / kCDXProp_LabelStyleFont / 0x081A (INT16)'
   - source: revvity_dtd
     locator: Pinned DTD has no declared constraint@LabelFont attribute pair
+  resource_reference:
+    field_name: label_font_resource
+    target: font
+    scope: font_table
+    selector: local_id
+    index_offset: 0
+    provenance:
+    - source: sdk_page_fonttable
+      locator: "Description: other objects use a FontTable entry's ID"
+    - source: sdk_page_n
+      locator: LabelFont is the default font family for atom labels
   cdx_id: 2074
   cdx_constant: kCDXProp_LabelStyleFont
   owners:
@@ -1986,6 +2020,17 @@ properties:
     locator: 'table[2]/row[29]: LabelColor / kCDXProp_LabelStyleColor / 0x0820 (INT16)'
   - source: revvity_dtd
     locator: Pinned DTD has no declared constraint@LabelColor attribute pair
+  resource_reference:
+    field_name: label_color_resource
+    target: color
+    scope: color_table
+    selector: position
+    index_offset: 2
+    provenance:
+    - source: sdk_page_colortable
+      locator: color indexes 0-1 are reserved; rows begin at index 2
+    - source: sdk_page_t
+      locator: LabelColor is the default color for atom labels
   cdx_id: 2080
   cdx_constant: kCDXProp_LabelStyleColor
   owners:
@@ -2163,7 +2208,7 @@ properties:
   cdx_constant: kCDXProp_Comment
 - id: dtd.CDXML.chem_propt_psa
   owner: cdxml_root
-  name: chem_propt_psa
+  name: chem_prop_t_psa
   xml_name: ChemProptPSA
   datatype: string
   status: known
@@ -2393,7 +2438,8 @@ properties:
 - id: dtd.CDXML.caption_line_height
   name: caption_line_height
   xml_name: CaptionLineHeight
-  datatype: integer
+  datatype: line_height
+  codec: line_height
   status: known
   provenance:
   - source: revvity_dtd
@@ -2456,6 +2502,17 @@ properties:
     locator: table[2]/row[44]
   - source: revvity_dtd
     locator: <!ATTLIST arrow CaptionFont>
+  resource_reference:
+    field_name: caption_font_resource
+    target: font
+    scope: font_table
+    selector: local_id
+    index_offset: 0
+    provenance:
+    - source: sdk_page_fonttable
+      locator: "Description: other objects use a FontTable entry's ID"
+    - source: sdk_page_t
+      locator: CaptionFont is the default font family for captions
   cdx_id: 2075
   cdx_constant: kCDXProp_CaptionStyleFont
   owners:
@@ -2504,6 +2561,17 @@ properties:
     locator: <!ATTLIST t CaptionColor>
   - source: sdk_page_t
     locator: table[2]/row[83]
+  resource_reference:
+    field_name: caption_color_resource
+    target: color
+    scope: color_table
+    selector: position
+    index_offset: 2
+    provenance:
+    - source: sdk_page_colortable
+      locator: color indexes 0-1 are reserved; rows begin at index 2
+    - source: sdk_page_t
+      locator: CaptionColor is the default color for captions
   cdx_id: 2081
   cdx_constant: kCDXProp_CaptionStyleColor
   owners:
@@ -2681,6 +2749,17 @@ properties:
     locator: 'table[2]/row[29]: bgcolor / kCDXProp_BackgroundColor / 0x0302 (INT16)'
   - source: revvity_dtd
     locator: Pinned DTD has no declared tlcplate@bgcolor attribute pair
+  resource_reference:
+    field_name: bgcolor_resource
+    target: color
+    scope: color_table
+    selector: position
+    index_offset: 2
+    provenance:
+    - source: sdk_page_colortable
+      locator: color indexes 0-1 are reserved; rows begin at index 2
+    - source: sdk_page_page
+      locator: BackgroundColor is a two-based index into the object's color table
   cdx_id: 770
   cdx_constant: kCDXProp_BackgroundColor
   owners:
@@ -3306,7 +3385,8 @@ properties:
 - id: dtd.t.line_height
   name: line_height
   xml_name: LineHeight
-  datatype: integer
+  datatype: line_height
+  codec: line_height
   status: known
   provenance:
   - source: revvity_dtd
@@ -3958,7 +4038,7 @@ properties:
   enum: bond_display
 - id: dtd.b.crossing_bondss
   owner: bond
-  name: crossing_bondss
+  name: crossing_bonds_text
   xml_name: CrossingBondss
   datatype: string
   status: known
@@ -4021,8 +4101,9 @@ properties:
     locator: table[2]/row[56]
   cdx_id: 1547
   cdx_constant: kCDXProp_Bond_BondOrdering
-  reference: '*'
+  reference: bond
   reference_many: true
+  reference_null_sentinel: 0
   cardinality: many
   codec: object_id_list
 - id: dtd.b.begin_external_num
@@ -4497,7 +4578,7 @@ properties:
     locator: <!ATTLIST curve CurveSpacing> and <!ATTLIST curve Closed>
 - id: dtd.curve.curve_points3_d
   owner: curve
-  name: curve_points3_d
+  name: curve_points_3d
   xml_name: CurvePoints3D
   datatype: curve_points_3d
   status: known
@@ -5261,13 +5342,16 @@ properties:
   owner: represent
   name: attribute_id
   xml_name: attribute
-  datatype: integer
+  datatype: represent_attribute
+  codec: represent_attribute
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST represent attribute>
   - source: sdk_page_represent
     locator: table[1]/row[5]
+  - source: sdk_cdxml_represents_property
+    locator: XML representation example for CDXRepresentsProperty
   required: true
 - id: dtd.represent.object_reference
   owner: represent
@@ -6045,7 +6129,7 @@ properties:
   - plasmid_region
 - id: dtd.bracketedgroup.bracketed_object_i_ds
   owner: bracketed_group
-  name: bracketed_object_i_ds
+  name: bracketed_object_ids
   xml_name: BracketedObjectIDs
   datatype: object_id
   status: known
@@ -6300,7 +6384,7 @@ properties:
     locator: <!ATTLIST bioshape MembraneElementSize>
 - id: dtd.bioshape.immunoglobin_width
   owner: bio_shape
-  name: immunoglobin_width
+  name: immunoglobulin_width
   xml_name: ImmunoglobinWidth
   datatype: string
   status: known
@@ -6309,7 +6393,7 @@ properties:
     locator: <!ATTLIST bioshape ImmunoglobinWidth>
 - id: dtd.bioshape.immunoglobin_height
   owner: bio_shape
-  name: immunoglobin_height
+  name: immunoglobulin_height
   xml_name: ImmunoglobinHeight
   datatype: string
   status: known

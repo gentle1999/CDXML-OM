@@ -27,6 +27,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="*",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -34,6 +35,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_8fe87b73fa990c29bc23,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

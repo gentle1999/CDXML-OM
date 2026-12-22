@@ -37,6 +37,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -44,6 +45,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_eaab2545c8d0bcd187e5,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.templategrid.num_columns": PropertyMetadata(
             owners=("template_grid",),
@@ -59,6 +61,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -66,6 +69,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4bd28e0d3deb38873451,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.templategrid.num_rows": PropertyMetadata(
             owners=("template_grid",),
@@ -81,6 +85,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -88,6 +93,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_881579fde7e8fdfa0e9b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.templategrid.pane_height": PropertyMetadata(
             owners=("template_grid",),
@@ -103,6 +109,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -110,6 +117,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4057d17482a5ac57007b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

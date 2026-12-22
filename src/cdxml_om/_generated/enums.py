@@ -496,7 +496,7 @@ class BioShapeType(StrEnum):
     G_PROTEIN_ALPHA = "GProteinAlpha"
     G_PROTEIN_BETA = "GProteinBeta"
     G_PROTEIN_GAMMA = "GProteinGamma"
-    IMMUNOGLOBIN = "Immunoglobin"
+    IMMUNOGLOBULIN = "Immunoglobin"
     ION_CHANNEL = "IonChannel"
     ENDOPLASMIC_RETICULUM = "EndoplasmicReticulum"
     GOLGI = "Golgi"

@@ -1,12 +1,12 @@
 {
   "generator_version": "0.2.0",
   "input_hashes": {
-    "schema/canonical/datatypes.yaml": "6fb2af1d77d1de8f90abc2f82516fa1fb671bcc9183f79db65700d529e59ac18",
-    "schema/canonical/enums.yaml": "f54852153b8404a4ead26413360805bb66df492c1b37632102ee84c57175defd",
-    "schema/canonical/objects.yaml": "821ef3892e554d2373c6ef3358b8b1b4901a9f3a287ff763f3b8c6a7cdcac4ee",
-    "schema/canonical/properties.yaml": "e6063921f02d1802f83a1c0c38ab73da195a3356e61fed79050519bdb2c0a5a1"
+    "schema/canonical/datatypes.yaml": "afeda0b66c8eb4630a25584665c5b644436f004792e7a5ae20f1d3d47829fc5e",
+    "schema/canonical/enums.yaml": "e5c5f8f8993036429dc0863950e6d63e2ade66b359287de3284b470c7037f9eb",
+    "schema/canonical/objects.yaml": "7638cbb2b092b1b2b2012609cb48cec2f280e6b807d413596e65cd3e84bd136e",
+    "schema/canonical/properties.yaml": "2b84155ca1b09a596d49850a152f6350000d21541d26766b6e000c47dde75725"
   },
-  "schema_hash": "3b17db2f8ef73e0e96eaa4fc576115d891d8683e07052b16b170b1cde5e8d2e3",
+  "schema_hash": "71cc42a9d3637b39cd7d12a1110b78138440394c6573b7ddce07d24cf9951f5d",
   "schema_version": 1,
   "source_hashes": {
     "schema/sources/revvity-CDXML.dtd": "5311978e514ffe154108540c3634c314dc66031a4f3c877a681fc6dca8e128c2",

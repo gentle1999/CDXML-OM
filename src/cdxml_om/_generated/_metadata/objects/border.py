@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_e02d77c862fa2d837afc
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="empty",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="Border",
@@ -30,5 +39,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "text_run.color": PROPERTY_METADATA["text_run.color"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_e02d77c862fa2d837afc,),
 )

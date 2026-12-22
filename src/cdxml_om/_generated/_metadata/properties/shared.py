@@ -590,7 +590,10 @@ from ..provenance.sdk_page_chemicalproperty import (
     P_a56eb214bf699897f650,
     P_c8d109d1ba6c0811a14b,
 )
-from ..provenance.sdk_page_colortable import P_e97ec19f642054c559ed
+from ..provenance.sdk_page_colortable import (
+    P_95dd86782fb9b30ef29c,
+    P_e97ec19f642054c559ed,
+)
 from ..provenance.sdk_page_constraint import (
     P_3fc6eed89036c5077fe9,
     P_26d07ea7f4fc35a37e20,
@@ -627,7 +630,10 @@ from ..provenance.sdk_page_embeddedobject import (
     P_f7dd3c34eb8219da2640,
     P_f8bed2a82eb1c9b09f84,
 )
-from ..provenance.sdk_page_fonttable import P_ccf5f204ce83f5e711ca
+from ..provenance.sdk_page_fonttable import (
+    P_ccf5f204ce83f5e711ca,
+    P_cdc18328615c265d88d1,
+)
 from ..provenance.sdk_page_fragment import (
     P_891bd94d6aa87d85d0e4,
     P_e51a281257056d0e1f75,
@@ -681,6 +687,7 @@ from ..provenance.sdk_page_n import (
     P_6f45dea79f8b92a1201d,
     P_6fb9d2a9b8fda9860311,
     P_9a094b05935ad00fac27,
+    P_30db64d35e35f44933b6,
     P_182b3608ca959faf28af,
     P_211f5f1a8605d1cd45fb,
     P_8023d54c8dc9ca1f4140,
@@ -707,10 +714,14 @@ from ..provenance.sdk_page_page import (
     P_1f9f49aaf7344b535ea5,
     P_31a0f06f1f9558530796,
     P_35fc6dafff86962d3b9f,
+    P_635a9ad64608a3a30d5e,
     P_b3b48e92e7b0e40bc953,
     P_e89b28b87deb6d97b31f,
 )
-from ..provenance.sdk_page_s import P_28533add8a1d784630fd
+from ..provenance.sdk_page_s import (
+    P_3d073d6abd4825e13218,
+    P_28533add8a1d784630fd,
+)
 from ..provenance.sdk_page_scheme import P_996b8fb25d9f8e976b41
 from ..provenance.sdk_page_spectrum import (
     P_0b9353f818e28854bb5c,
@@ -742,7 +753,10 @@ from ..provenance.sdk_page_t import (
     P_5e5270014fb93b96980c,
     P_7a0d1f98686310a5e648,
     P_8ebc7835132af3b2bc85,
+    P_47b3a73dd83a1d91408a,
+    P_91cc1b8e17ef9f4e49dd,
     P_3094a00b847d1c1d7c93,
+    P_3170bdd74d77e6cadea7,
     P_6391cdd387f72dd661c6,
     P_6482a05611b66bb26f4d,
     P_99969725e12493411816,
@@ -801,7 +815,7 @@ from ..provenance.sdk_page_tlcspot import (
     P_f93ee2a96b6ff1d2c102,
 )
 from ..provenance.sdk_rotation_angle import P_d281933dea36d58bfe2e
-from ..types import PropertyMetadata
+from ..types import PropertyMetadata, ResourceReferenceMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
     {
@@ -819,6 +833,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrowhead_side.ee4d6e99",
             status="known",
             provenance=(
@@ -826,6 +841,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_86de6b3fce92c1ec8d00,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "arrow.arrowhead_tail": PropertyMetadata(
             owners=("arrow", "plasmid_region"),
@@ -841,6 +857,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrowhead_side.ee4d6e99",
             status="known",
             provenance=(
@@ -848,6 +865,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_ca8cf396a5eb40c548b8,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "arrow.arrowhead_type": PropertyMetadata(
             owners=("arrow", "plasmid_region"),
@@ -863,6 +881,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrowhead_type.7f4897fa",
             status="known",
             provenance=(
@@ -870,6 +889,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_da799bad38908fc21729,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "arrow.fill_type": PropertyMetadata(
             owners=("arrow", "bio_shape", "curve", "plasmid_region"),
@@ -885,6 +905,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.fill_type.b141cafb",
             status="known",
             provenance=(
@@ -895,6 +916,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_41c0fa044121cd2ca02b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "arrow.head_3d": PropertyMetadata(
             owners=("arrow", "graphic", "plasmid_region"),
@@ -910,6 +932,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -920,6 +943,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1cc43edade5076a73445,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "arrow.head_size": PropertyMetadata(
             owners=("arrow", "curve", "graphic", "plasmid_region"),
@@ -935,6 +959,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -948,6 +973,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_8b71f4736859fc474875,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "arrow.tail_3d": PropertyMetadata(
             owners=("arrow", "graphic", "plasmid_region"),
@@ -963,6 +989,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -974,6 +1001,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1cc43edade5076a73445,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "common.id": PropertyMetadata(
             owners=(
@@ -1032,6 +1060,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1109,6 +1138,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_29ee42e10517a7b99537,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "common.visible": PropertyMetadata(
             owners=(
@@ -1146,6 +1176,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1182,6 +1213,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_2e2f9cbcf2e0e022799f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.alpha": PropertyMetadata(
             owners=(
@@ -1222,6 +1254,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1251,6 +1284,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_d2b21089a2cb2ffa031e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.bgalpha": PropertyMetadata(
             owners=("cdxml_root", "page"),
@@ -1266,6 +1300,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1273,6 +1308,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_e407f86a6cfe28e5679e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.bgcolor": PropertyMetadata(
             owners=(
@@ -1301,6 +1337,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1328,6 +1365,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6b85d69726e81564dea4,
             ),
             xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="bgcolor_resource",
+                target="color",
+                scope="color_table",
+                selector="position",
+                index_offset=2,
+                provenance=(
+                    P_95dd86782fb9b30ef29c,
+                    P_635a9ad64608a3a30d5e,
+                ),
+            ),
         ),
         "dtd.CDXML.bold_width": PropertyMetadata(
             owners=(
@@ -1356,6 +1404,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1379,6 +1428,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_140f6a853b7546dc8b22,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.bond_length": PropertyMetadata(
             owners=("bond", "cdxml_root", "constraint", "geometry"),
@@ -1394,6 +1444,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1407,6 +1458,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_e46671bb0bc61b69905b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.bond_spacing": PropertyMetadata(
             owners=("bond", "cdxml_root"),
@@ -1422,6 +1474,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1431,6 +1484,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7a2e0d24ee0c88e3bf70,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.bond_spacing_abs": PropertyMetadata(
             owners=("bond", "cdxml_root"),
@@ -1446,6 +1500,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1454,6 +1509,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_57a4a03958a470d498ef,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.caption_color": PropertyMetadata(
             owners=("cdxml_root", "text"),
@@ -1469,6 +1525,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1478,6 +1535,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_b3384fd64c7d348bb807,
             ),
             xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="caption_color_resource",
+                target="color",
+                scope="color_table",
+                selector="position",
+                index_offset=2,
+                provenance=(
+                    P_95dd86782fb9b30ef29c,
+                    P_47b3a73dd83a1d91408a,
+                ),
+            ),
         ),
         "dtd.CDXML.caption_face": PropertyMetadata(
             owners=("arrow", "cdxml_root", "graphic", "text"),
@@ -1493,6 +1561,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1505,6 +1574,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_9033c91849dc8d3d71c9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.caption_font": PropertyMetadata(
             owners=("arrow", "cdxml_root", "graphic", "text"),
@@ -1520,6 +1590,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1532,6 +1603,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_96ba04f6982cb52649b8,
             ),
             xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="caption_font_resource",
+                target="font",
+                scope="font_table",
+                selector="local_id",
+                index_offset=0,
+                provenance=(
+                    P_cdc18328615c265d88d1,
+                    P_3170bdd74d77e6cadea7,
+                ),
+            ),
         ),
         "dtd.CDXML.caption_justification": PropertyMetadata(
             owners=("cdxml_root", "marker", "plasmid_marker", "text"),
@@ -1547,6 +1629,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.caption_justification.a0380828",
             status="known",
             provenance=(
@@ -1558,6 +1641,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_76b3e6b5fd97ea9fd497,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.caption_line_height": PropertyMetadata(
             owners=("cdxml_root", "text"),
@@ -1566,13 +1650,14 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=1799,
             cdx_constant="kCDXProp_CaptionLineHeight",
-            datatype="integer",
-            codec="integer",
+            datatype="line_height",
+            codec="line_height",
             required=False,
             default=None,
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1582,6 +1667,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_021eba38ee805a12e0ee,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.caption_size": PropertyMetadata(
             owners=("arrow", "cdxml_root", "graphic", "text"),
@@ -1597,6 +1683,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1611,6 +1698,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_611884da97ae9d87f32a,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.hash_spacing": PropertyMetadata(
             owners=(
@@ -1636,6 +1724,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1653,6 +1742,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_f41d2796825c32502418,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.hide_implicit_hydrogens": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -1668,6 +1758,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1675,6 +1766,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_34c8bbc452fffd2d9a47,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.interpret_chemically": PropertyMetadata(
             owners=("cdxml_root", "text"),
@@ -1690,6 +1782,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1699,6 +1792,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3094a00b847d1c1d7c93,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.label_color": PropertyMetadata(
             owners=("cdxml_root", "constraint", "geometry", "text"),
@@ -1714,6 +1808,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1727,6 +1822,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_94a754273447e7d9a529,
             ),
             xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="label_color_resource",
+                target="color",
+                scope="color_table",
+                selector="position",
+                index_offset=2,
+                provenance=(
+                    P_95dd86782fb9b30ef29c,
+                    P_91cc1b8e17ef9f4e49dd,
+                ),
+            ),
         ),
         "dtd.CDXML.label_face": PropertyMetadata(
             owners=(
@@ -1755,6 +1861,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1781,6 +1888,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7d35e51a2dd1fe700f84,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.label_font": PropertyMetadata(
             owners=(
@@ -1809,6 +1917,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1835,6 +1944,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_19a52566759b7359a67b,
             ),
             xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="label_font_resource",
+                target="font",
+                scope="font_table",
+                selector="local_id",
+                index_offset=0,
+                provenance=(
+                    P_cdc18328615c265d88d1,
+                    P_30db64d35e35f44933b6,
+                ),
+            ),
         ),
         "dtd.CDXML.label_justification": PropertyMetadata(
             owners=("cdxml_root", "text"),
@@ -1850,6 +1970,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.label_justification.aa6f97a8",
             status="known",
             provenance=(
@@ -1859,6 +1980,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c424e4e932886101df5e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.label_line_height": PropertyMetadata(
             owners=("cdxml_root", "text"),
@@ -1867,13 +1989,14 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=1798,
             cdx_constant="kCDXProp_LabelLineHeight",
-            datatype="integer",
-            codec="integer",
+            datatype="line_height",
+            codec="line_height",
             required=False,
             default=None,
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1883,6 +2006,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5e5270014fb93b96980c,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.label_size": PropertyMetadata(
             owners=(
@@ -1911,6 +2035,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -1939,6 +2064,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_a20c04563949210ab2ee,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.line_width": PropertyMetadata(
             owners=(
@@ -1971,6 +2097,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2002,6 +2129,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_15e77dc27f10705c5798,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.margin_width": PropertyMetadata(
             owners=(
@@ -2026,6 +2154,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2043,6 +2172,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_450957f9f875b41f14b7,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.name": PropertyMetadata(
             owners=("cdxml_root", "chemical_property", "constraint", "geometry"),
@@ -2058,6 +2188,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2071,6 +2202,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_445345478f807bfe52c9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_atom_enhanced_stereo": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -2086,6 +2218,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2094,6 +2227,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_8681d377fddb53cc5a0b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_atom_number": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -2109,6 +2243,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2118,6 +2253,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5e2d35c04683491c17c9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_atom_query": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -2133,6 +2269,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2142,6 +2279,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_182b3608ca959faf28af,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_atom_stereo": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -2157,6 +2295,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2166,6 +2305,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_2f6ed02303da342bb349,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_bond_query": PropertyMetadata(
             owners=("bond", "cdxml_root"),
@@ -2181,6 +2321,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2190,6 +2331,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_80937361baf8b917f83f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_bond_rxn": PropertyMetadata(
             owners=("bond", "cdxml_root"),
@@ -2205,6 +2347,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2214,6 +2357,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6a9b89705c9a523da6e3,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_bond_stereo": PropertyMetadata(
             owners=("bond", "cdxml_root"),
@@ -2229,6 +2373,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2238,6 +2383,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6b8bfb808a1aa1b1509e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_non_terminal_carbon_labels": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -2253,6 +2399,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2260,6 +2407,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_b59be551fe47e4e254fb,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.CDXML.show_terminal_carbon_labels": PropertyMetadata(
             owners=("cdxml_root", "node"),
@@ -2275,6 +2423,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2282,6 +2431,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4c09ca9e45533ffbb990,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.arrow.arrow_shaft_spacing": PropertyMetadata(
             owners=("arrow", "plasmid_region"),
@@ -2297,6 +2447,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2304,6 +2455,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c29572e9cdeb55966d94,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.arrow.arrowhead_center_size": PropertyMetadata(
             owners=("arrow", "plasmid_region"),
@@ -2319,6 +2471,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2326,6 +2479,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_ed844191dd115919458d,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.arrow.major_axis_end3_d": PropertyMetadata(
             owners=("arrow", "bio_shape", "graphic", "plasmid_region"),
@@ -2341,6 +2495,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2352,6 +2507,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c7f32f0bc5f1828ef4c3,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.arrow.minor_axis_end3_d": PropertyMetadata(
             owners=("arrow", "bio_shape", "graphic", "plasmid_region"),
@@ -2367,6 +2523,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2378,6 +2535,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_566af4ab14183465d0ec,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.colortable.xml_id": PropertyMetadata(
             owners=("color_table", "font_table"),
@@ -2393,6 +2551,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2402,6 +2561,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_ccf5f204ce83f5e711ca,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.curve.curve_type": PropertyMetadata(
             owners=("curve", "gep_band", "tlc_spot"),
@@ -2417,6 +2577,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2427,6 +2588,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1ad983e0f071e73b274c,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.geometry.basis_objects": PropertyMetadata(
             owners=("chemical_property", "colored_molecular_area", "constraint", "geometry"),
@@ -2442,6 +2604,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2454,6 +2617,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_91a7d30f65df8f8bc70f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.gepplate.label_text": PropertyMetadata(
             owners=("gep_lane", "gep_plate"),
@@ -2469,6 +2633,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2476,6 +2641,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_f5c0cfc37bf0757384be,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.angular_size": PropertyMetadata(
             owners=("arrow", "graphic", "plasmid_region"),
@@ -2491,6 +2657,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2500,6 +2667,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6fc40402c657e20b42fe,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.bracket_usage": PropertyMetadata(
             owners=("bracketed_group", "graphic"),
@@ -2515,6 +2683,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.bracket_usage.df42ccc5",
             status="known",
             provenance=(
@@ -2524,6 +2693,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_319e2067e90f6ce3e4e0,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.fade_percent": PropertyMetadata(
             owners=("arrow", "bio_shape", "curve", "graphic", "plasmid_region"),
@@ -2539,6 +2709,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2549,6 +2720,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_dc9386e1de593f52f91f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.line_type": PropertyMetadata(
             owners=("arrow", "bio_shape", "border", "curve", "graphic", "plasmid_region"),
@@ -2564,6 +2736,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.line_type.79d84f4b",
             status="known",
             provenance=(
@@ -2577,6 +2750,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_12a94331712f0c263f85,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.polymer_flip_type": PropertyMetadata(
             owners=("bracketed_group", "graphic"),
@@ -2592,6 +2766,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.polymer_flip_type.7cf04eb5",
             status="known",
             provenance=(
@@ -2601,6 +2776,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_33be9e3c1b633d2b903a,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.polymer_repeat_pattern": PropertyMetadata(
             owners=("bracketed_group", "graphic"),
@@ -2616,6 +2792,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.polymer_repeat_pattern.a2cadba9",
             status="known",
             provenance=(
@@ -2625,6 +2802,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c5c17237d86ea4165b08,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.marker.marker_angle": PropertyMetadata(
             owners=("marker", "plasmid_marker"),
@@ -2640,6 +2818,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2647,6 +2826,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_dfc324a9263011c7f44b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.marker.marker_offset": PropertyMetadata(
             owners=("marker", "plasmid_marker"),
@@ -2662,6 +2842,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2669,6 +2850,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4132c7eabe29ae8a76cd,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.n.xyz": PropertyMetadata(
             owners=("bio_shape", "node"),
@@ -2684,6 +2866,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2692,6 +2875,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_676288c94a536e8c69f9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.display_name": PropertyMetadata(
             owners=("marker", "object_tag", "plasmid_marker"),
@@ -2707,6 +2891,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2715,6 +2900,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_027f9b02e41b8dc9caa2,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.name": PropertyMetadata(
             owners=("marker", "object_tag", "plasmid_marker"),
@@ -2730,6 +2916,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2740,6 +2927,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1d2b8ef14a692539e6d7,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.persistent": PropertyMetadata(
             owners=("marker", "object_tag", "plasmid_marker"),
@@ -2755,6 +2943,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2764,6 +2953,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_bfd4bb9aedf7b8536704,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.positioning_angle": PropertyMetadata(
             owners=("chemical_property", "object_tag"),
@@ -2779,6 +2969,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2788,6 +2979,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_a56eb214bf699897f650,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.positioning_offset": PropertyMetadata(
             owners=("chemical_property", "object_tag"),
@@ -2803,6 +2995,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2812,6 +3005,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c8d109d1ba6c0811a14b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.positioning_type": PropertyMetadata(
             owners=("chemical_property", "object_tag"),
@@ -2827,6 +3021,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.positioning_type.e8ee9663",
             status="known",
             provenance=(
@@ -2836,6 +3031,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_775afb7bb88303f1b8dc,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.tag_type": PropertyMetadata(
             owners=("marker", "object_tag", "plasmid_marker"),
@@ -2851,6 +3047,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.tag_type.e6aee297",
             status="known",
             provenance=(
@@ -2860,6 +3057,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_ffcdf2b902e1b2df498c,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.objecttag.value": PropertyMetadata(
             owners=("marker", "object_tag", "plasmid_marker"),
@@ -2875,6 +3073,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2885,6 +3084,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_0f25659732139f616fa7,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.height": PropertyMetadata(
             owners=("gep_band", "page", "tlc_spot"),
@@ -2900,6 +3100,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2910,6 +3111,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_85ac743ebd92d565cd79,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.page_definition": PropertyMetadata(
             owners=("page", "splitter"),
@@ -2925,6 +3127,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.page_definition.5d48b9f1",
             status="known",
             provenance=(
@@ -2934,6 +3137,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_19370335172668162aec,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.width": PropertyMetadata(
             owners=("gep_band", "page", "sg_component", "tlc_spot"),
@@ -2949,6 +3153,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -2960,6 +3165,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5ebab126668cafade604,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.z": PropertyMetadata(
             owners=(
@@ -3001,6 +3207,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3041,6 +3248,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_cdfba04488ea1b95e3bc,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.plasmidregion.arrowhead_width": PropertyMetadata(
             owners=("arrow", "plasmid_region"),
@@ -3056,6 +3264,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3065,6 +3274,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_03247e8d1e2dd6501b3f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.plasmidregion.center3_d": PropertyMetadata(
             owners=("arrow", "graphic", "plasmid_region"),
@@ -3080,6 +3290,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3090,6 +3301,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4ff03c0fcb06a75e7414,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.t.line_height": PropertyMetadata(
             owners=("rlogic", "text"),
@@ -3098,13 +3310,14 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=1794,
             cdx_constant="kCDXProp_LineHeight",
-            datatype="integer",
-            codec="integer",
+            datatype="line_height",
+            codec="line_height",
             required=False,
             default=None,
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3113,6 +3326,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_371188d48870a14273e0,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.t.rotation_angle": PropertyMetadata(
             owners=("embedded_object", "text"),
@@ -3128,6 +3342,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3138,6 +3353,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1dedf459d66c2bf20a70,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.t.superseded_by": PropertyMetadata(
             owners=(
@@ -3171,6 +3387,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="*",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3194,6 +3411,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_db39e06b8e31eb44933e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.t.warning": PropertyMetadata(
             owners=("alt_group", "arrow", "bond", "curve", "graphic", "node", "spectrum", "text"),
@@ -3209,6 +3427,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3229,6 +3448,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_f7d2bacf18324a26ad9a,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.bottom_left": PropertyMetadata(
             owners=("gep_plate", "tlc_plate"),
@@ -3244,6 +3464,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3252,6 +3473,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1d510ef85a2c6e8e9390,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.bottom_right": PropertyMetadata(
             owners=("gep_plate", "tlc_plate"),
@@ -3267,6 +3489,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3275,6 +3498,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_af1885472e51327fbd7b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.show_borders": PropertyMetadata(
             owners=("gep_plate", "tlc_plate"),
@@ -3290,6 +3514,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3298,6 +3523,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c40a2522ac7c3fd1dc49,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.top_left": PropertyMetadata(
             owners=("gep_plate", "tlc_plate"),
@@ -3313,6 +3539,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3321,6 +3548,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_eb3cf48208910a81ce6a,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.top_right": PropertyMetadata(
             owners=("gep_plate", "tlc_plate"),
@@ -3336,6 +3564,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3344,6 +3573,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_335ac3a0e3dcdb653002,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.transparent": PropertyMetadata(
             owners=("gep_plate", "tlc_plate"),
@@ -3359,6 +3589,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3366,6 +3597,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_9491ac715fe3c1cc964d,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "geometry.bounding_box": PropertyMetadata(
             owners=(
@@ -3403,6 +3635,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3439,6 +3672,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_901ddec41d71e3b45ea6,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "node.position": PropertyMetadata(
             owners=(
@@ -3462,6 +3696,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3477,6 +3712,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_30de9637a23bb2aeb875,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "text.ignore_warnings": PropertyMetadata(
             owners=("alt_group", "arrow", "bond", "curve", "graphic", "node", "spectrum", "text"),
@@ -3492,6 +3728,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3512,6 +3749,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_950d5c8577d9be7fc2d9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "text_run.color": PropertyMetadata(
             owners=(
@@ -3555,6 +3793,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -3600,6 +3839,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_b18f7b93895c74a30c7d,
             ),
             xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="color_resource",
+                target="color",
+                scope="color_table",
+                selector="position",
+                index_offset=2,
+                provenance=(
+                    P_95dd86782fb9b30ef29c,
+                    P_3d073d6abd4825e13218,
+                ),
+            ),
         ),
     }
 )

@@ -37,20 +37,44 @@ IDs/types and XML lexical behavior are kept distinct. Facts that the archived
 source does not settle remain explicitly unresolved; neither catalog is a
 ChemDraw runtime verification.
 
-The schema lock records the SHA-256 of the vendored DTD. SDK HTML is not
-redistributed; evidence JSON records source hashes and provenance only.
-Explicit acquisition is provided by `tools/spec_evidence/acquire.py`; it does
-not run at package runtime. Use the exact pinned URLs in an existing evidence
-catalog with `--pins` to verify byte-for-byte source identity. Acquisition
-without pins is a source refresh, not a deterministic re-download.
+The schema lock records the SHA-256 of the checked-in DTD. SDK HTML is not
+redistributed; evidence JSON records source hashes and provenance only. The
+wheel and sdist build allowlists exclude the DTD bytes and all source catalogs.
+The generated Python package does not read the DTD at runtime. Schema checks,
+coverage reports, and schema regeneration in a full checkout still require the
+exact pinned file.
+
+If the checkout copy is absent, acquisition is an explicit developer action.
+Download to a temporary path, verify the pinned digest, then copy it into the
+checkout for local schema work:
+
+```sh
+set -eu
+curl --fail --location --output /tmp/revvity-CDXML.dtd \
+  https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd
+printf '%s  %s\n' \
+  '5311978e514ffe154108540c3634c314dc66031a4f3c877a681fc6dca8e128c2' \
+  /tmp/revvity-CDXML.dtd | sha256sum --check --strict
+install -m 0644 /tmp/revvity-CDXML.dtd schema/sources/revvity-CDXML.dtd
+```
+
+The SDK evidence acquisition remains separate: `tools/spec_evidence/acquire.py`
+does not fetch the DTD and never runs at package runtime. Use the exact pinned
+URLs in an existing evidence catalog with `--pins` to verify byte-for-byte SDK
+source identity. Acquisition without pins is a source refresh, not a
+deterministic re-download.
 
 ## Licensing and redistribution notes
 
 The repository's MIT license applies to project-authored software and
 documentation; it does not by itself relicense external specifications or
-fixtures. The vendored DTD and source evidence retain their origin and
+fixtures. The checked-in DTD and source evidence retain their origin and
 provenance; the DTD header does not state a license grant. The upstream corpus
 fixture license is preserved at
 [`tests/fixtures/corpus/RDKit-LICENSE.txt`](../../tests/fixtures/corpus/RDKit-LICENSE.txt).
-Review the applicable rights before public redistribution of bundled source
-artifacts. These notes preserve provenance and do not make a legal conclusion.
+The current source evidence does not establish permission to redistribute the
+DTD. Excluding it from wheel and sdist artifacts limits those package contents,
+but does not resolve its presence in the public source repository or generated
+repository archives. Treat redistribution rights for that source copy as an
+external release blocker until reviewed. These notes preserve provenance and
+do not make a legal conclusion.

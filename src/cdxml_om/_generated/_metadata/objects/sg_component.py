@@ -5,9 +5,33 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_68d1adea6d9e590a6e68
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="objecttag",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="sgdatum",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="or",
+    occurrence="mult",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0001,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="SGComponent",
@@ -21,13 +45,13 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     children=(
         ChildMetadata(
             object_type="object_tag",
-            collection_name="objecttags",
+            collection_name="object_tags",
             min_occurs=0,
             max_occurs=None,
         ),
         ChildMetadata(
             object_type="sg_datum",
-            collection_name="sgdatums",
+            collection_name="sg_data",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -48,5 +72,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             ],
         }
     ),
+    content_model=_CONTENT_MODEL_0002,
     provenance=(P_68d1adea6d9e590a6e68,),
 )

@@ -37,6 +37,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="*",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -44,6 +45,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1c001f3047230cb97452,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.chemicalproperty.chemical_property_is_active": PropertyMetadata(
             owners=("chemical_property",),
@@ -59,6 +61,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -66,6 +69,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_df02b4a7a137dd774ddd,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.chemicalproperty.chemical_property_type": PropertyMetadata(
             owners=("chemical_property",),
@@ -81,6 +85,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -88,6 +93,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_783a310b77b6d03cd350,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.chemicalproperty.chemically_significant": PropertyMetadata(
             owners=("chemical_property",),
@@ -103,10 +109,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_ccc819cdca1c3043ddff,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.chemicalproperty.external_bonds": PropertyMetadata(
             owners=("chemical_property",),
@@ -122,10 +130,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_623eec0f24b4fd627440,),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

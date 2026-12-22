@@ -7,6 +7,9 @@
 `+local` 等本地版本后缀会被拒绝。开发版、alpha、beta 和 release candidate 等 PEP 440
 预发布版本会被接受，并在 GitHub Release 中标为预发布。
 
+包内容 allowlist 和供应商来源审查记录在[发布产物审计](../release-audit.md)中。wheel 和
+sdist 不包含 DTD。GitHub 源码归档仍需外部确认其再分发权利。
+
 ## 一次性发布配置
 
 首次发布前，必须在 PyPI 配置 Trusted Publishing。为 `cdxml-om` 注册待定或现有发布者：
@@ -26,12 +29,15 @@
 可信审核者批准。添加适用于 `v*` 的标签规则集，限制发布维护者以外的人员创建、更新或删除标签。
 工作流还会检查标签指向的提交已经包含在默认分支历史中。
 
+为默认分支启用保护：要求通过 pull request 合并，并要求 Python 3.11、3.12、3.13 和 3.14 的 CI 检查
+全部成功；禁止强制推送和删除分支。此类仓库设置需要维护者在 GitHub 中配置，仓库工作流不会修改这些设置。
+
 ## 工作流步骤
 
-1. 无发布权限的构建 job 安装锁定的开发环境，运行 Ruff、Pyright、mypy、pytest、schema 检查与
-   重建，以及包验证。
+1. 无发布权限的构建 job 安装锁定的开发环境，运行 Ruff、Pyright、mypy、pytest、教程 notebook 执行、
+   corpus manifest/evidence 验证、schema 检查与重建，以及包验证。
 2. 它运行固定来源特性用例，生成与当前 JUnit 结果绑定的证据，并将报告作为单独的质量产物上传。
-3. 构建唯一一对 wheel 和 source distribution，在隔离运行时环境中对这些确切文件执行 smoke test，
+3. 构建唯一一对 wheel 和 source distribution，分别在独立隔离运行时环境中安装这两个确切文件，
    校验标签和元数据版本，并在 `packages/` 目录之外生成 `SHA256SUMS`。
 4. 唯一的 `release-dist` 产物包含这些相同的包文件字节和校验清单。PyPI job 下载并校验该产物，
    通过 OIDC Trusted Publishing 仅发布 `packages/` 中的文件。它只有 `id-token: write` 权限，不会

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "ChemDraw 25.5.0.5789": [
+      "v25-5-0-5789-windows-mol-basic-branched",
+      "v25-5-0-5789-windows-mol-basic-linear",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-isotope-13c",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-organic-multi-fragment",
+      "v25-5-0-5789-windows-mol-query-atom-element-list",
+      "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "v25-5-0-5789-windows-mol-radical-methyl",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "ChemDraw 6.0.1": [
+      "atom-query",
+      "mol1"
+    ]
+  }
+}

@@ -110,14 +110,22 @@ from cdxml_om.core.errors import (
     CodecError,
     IDAllocationError,
     MutationError,
+    ObjectDeletionError,
     ParseError,
     ReferenceResolutionError,
+    ResourceResolutionError,
 )
 from cdxml_om.core.geometry import BoundingBox, Point2D, Point3D
 from cdxml_om.core.models import CDXMLElement, UnknownElement
 from cdxml_om.core.registry import MODEL_REGISTRY, ModelRegistry, ObjectReference, ObjectRegistry
-from cdxml_om.core.values import ElementList, GenericList
-from cdxml_om.validation import ValidationIssue, ValidationReport
+from cdxml_om.core.resources import BuiltinColor
+from cdxml_om.core.values import ElementList, GenericList, LineHeight, RepresentAttribute
+from cdxml_om.validation import (
+    ValidationCategory,
+    ValidationIssue,
+    ValidationReport,
+    ValidationSeverity,
+)
 
 __all__ = [
     "__version__",
@@ -129,6 +137,7 @@ __all__ = [
     "ArrowType",
     "ArrowheadSide",
     "ArrowheadType",
+    "BuiltinColor",
     "BondStereochemistry",
     "BioShape",
     "BioShapeType",
@@ -181,6 +190,7 @@ __all__ = [
     "LabelDisplay",
     "LabelJustification",
     "LineType",
+    "LineHeight",
     "MODEL_REGISTRY",
     "Marker",
     "ModelRegistry",
@@ -191,6 +201,7 @@ __all__ = [
     "NodeType",
     "NoGo",
     "ObjectTag",
+    "ObjectDeletionError",
     "ObjectRegistry",
     "ObjectReference",
     "OrbitalType",
@@ -210,7 +221,9 @@ __all__ = [
     "ReactionStep",
     "RegistryNumber",
     "Represent",
+    "RepresentAttribute",
     "ReferenceResolutionError",
+    "ResourceResolutionError",
     "RingBondCount",
     "RLogic",
     "RLogicItem",
@@ -242,4 +255,6 @@ __all__ = [
     "UnknownElement",
     "ValidationIssue",
     "ValidationReport",
+    "ValidationCategory",
+    "ValidationSeverity",
 ]

@@ -29,10 +29,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_f2f27f2aa9796719e97d,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.plasmidmap.ring_radius": PropertyMetadata(
             owners=("plasmid_map",),
@@ -48,10 +50,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_e51381d743814a98fe38,),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

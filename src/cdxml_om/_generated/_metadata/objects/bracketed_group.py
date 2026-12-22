@@ -5,9 +5,33 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_78aabad302bb065d18a6
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="plus",
+    name="bracketattachment",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="mult",
+    name="bracketedgroup",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="seq",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0001,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="BracketedGroup",
@@ -21,13 +45,13 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     children=(
         ChildMetadata(
             object_type="bracket_attachment",
-            collection_name="bracketattachments",
+            collection_name="bracket_attachments",
             min_occurs=1,
             max_occurs=None,
         ),
         ChildMetadata(
             object_type="bracketed_group",
-            collection_name="bracketedgroups",
+            collection_name="bracketed_groups",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -50,5 +74,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.graphic.bracket_usage": PROPERTY_METADATA["dtd.graphic.bracket_usage"],
         }
     ),
+    content_model=_CONTENT_MODEL_0002,
     provenance=(P_78aabad302bb065d18a6,),
 )

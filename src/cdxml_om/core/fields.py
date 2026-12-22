@@ -50,6 +50,26 @@ class RefListField(Field[tuple[T, ...]], Generic[T]):
         super().__init__(property_id)
 
 
+class ResourceRefField(Field[T], Generic[T]):
+    """Typed descriptor resolving a scalar resource link in its own scope."""
+
+    @overload
+    def __get__(self, instance: None, owner: type[CDXMLElement] | None = None) -> Self: ...
+
+    @overload
+    def __get__(self, instance: CDXMLElement, owner: type[CDXMLElement] | None = None) -> T: ...
+
+    def __get__(
+        self, instance: CDXMLElement | None, owner: type[CDXMLElement] | None = None
+    ) -> T | ResourceRefField[T]:
+        if instance is None:
+            return self
+        return instance.__cdxml_read_resource_field__(self)
+
+    def __set__(self, instance: CDXMLElement, value: T) -> None:
+        instance.__cdxml_write_resource_field__(self, value)
+
+
 class ElementCollection(Generic[T]):
     """Typed live child collection with explicit create and remove operations."""
 
@@ -101,4 +121,11 @@ class ChildCollection(Generic[T]):
         return instance.__cdxml_read_collection__(self)
 
 
-__all__ = ["ChildCollection", "ElementCollection", "Field", "RefField", "RefListField"]
+__all__ = [
+    "ChildCollection",
+    "ElementCollection",
+    "Field",
+    "RefField",
+    "RefListField",
+    "ResourceRefField",
+]

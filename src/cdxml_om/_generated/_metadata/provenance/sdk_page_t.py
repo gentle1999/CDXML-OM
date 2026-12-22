@@ -42,6 +42,10 @@ P_3094a00b847d1c1d7c93 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_t"],
     locator="table[2]/row[50]",
 )
+P_3170bdd74d77e6cadea7 = ProvenanceMetadata(
+    uri=SOURCE_URIS["sdk_page_t"],
+    locator="CaptionFont is the default font family for captions",
+)
 P_44e32e50ce7f08b4db3c = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_t"],
     locator="table[2]/row[41]",
@@ -49,6 +53,10 @@ P_44e32e50ce7f08b4db3c = ProvenanceMetadata(
 P_44e7a80582322448e480 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_t"],
     locator="table[2]/row[29]",
+)
+P_47b3a73dd83a1d91408a = ProvenanceMetadata(
+    uri=SOURCE_URIS["sdk_page_t"],
+    locator="CaptionColor is the default color for captions",
 )
 P_5e5270014fb93b96980c = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_t"],
@@ -69,6 +77,10 @@ P_7a0d1f98686310a5e648 = ProvenanceMetadata(
 P_8ebc7835132af3b2bc85 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_t"],
     locator="table[2]/row[8]",
+)
+P_91cc1b8e17ef9f4e49dd = ProvenanceMetadata(
+    uri=SOURCE_URIS["sdk_page_t"],
+    locator="LabelColor is the default color for atom labels",
 )
 P_99969725e12493411816 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_t"],

@@ -33,6 +33,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -40,6 +41,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_9b7e5371502a7f3204a5,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.regnum.registry_number": PropertyMetadata(
             owners=("registry_number",),
@@ -55,6 +57,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -62,6 +65,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3142e8a865aba91a538a,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

@@ -30,10 +30,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_1ae12c2e8e2113117c7c,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.sgcomponent.component_is_reactant": PropertyMetadata(
             owners=("sg_component",),
@@ -49,10 +51,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_5512c082a3c2529475eb,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.sgcomponent.component_reference_id": PropertyMetadata(
             owners=("sg_component",),
@@ -68,10 +72,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_24fdf1c75c445a2fa685,),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

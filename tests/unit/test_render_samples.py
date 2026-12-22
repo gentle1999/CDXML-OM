@@ -240,7 +240,7 @@ def test_visual_sample_scenes_have_bounded_layout_and_valid_typed_content(
     assert all(node.element_list is None for node in reaction.find(Node))
     assert all(node.generic_list is None for node in reaction.find(Node))
     assert len(reaction.find(ReactionScheme)) == 1
-    step = reaction_page.schemes[0].steps[0]
+    step = reaction_page.reaction_schemes[0].reaction_steps[0]
     assert step.reactants == (reaction_page.fragments[0],)
     assert step.products == (reaction_page.fragments[1],)
     assert step.arrows == (reaction_page.arrows[0],)
@@ -281,7 +281,7 @@ def test_codec_probes_are_isolated_and_spectrum_pair_differs_only_by_target_fiel
         Point2D(320.18, 264.04),
         Point2D(329.52, 265.9),
     )
-    assert curves[0].curve_points3_d is None
+    assert curves[0].curve_points_3d is None
     assert "CurvePoints3D" not in curves[0].raw_attributes
     assert curves[0].bounding_box == BoundingBox(250.0, 250.0, 329.52, 306.14)
     assert curves[0].closed is False
@@ -292,7 +292,7 @@ def test_codec_probes_are_isolated_and_spectrum_pair_differs_only_by_target_fiel
     reloaded_document = CDXMLDocument.from_string(curve_document.to_string())
     reloaded_curve = reloaded_document.find(Curve)[0]
     assert reloaded_curve.curve_points == curves[0].curve_points
-    assert reloaded_curve.curve_points3_d is None
+    assert reloaded_curve.curve_points_3d is None
     assert "CurvePoints3D" not in reloaded_curve.raw_attributes
     assert reloaded_curve.bounding_box == curves[0].bounding_box
     assert reloaded_curve.closed is False

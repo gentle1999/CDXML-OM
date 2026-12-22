@@ -25,7 +25,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
     {
         "dtd.bracketedgroup.bracketed_object_i_ds": PropertyMetadata(
             owners=("bracketed_group",),
-            name="bracketed_object_i_ds",
+            name="bracketed_object_ids",
             xml_name="BracketedObjectIDs",
             storage="attribute",
             cdx_id=2599,
@@ -37,6 +37,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -44,6 +45,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5adadf6580671e58ff3c,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.bracketedgroup.component_order": PropertyMetadata(
             owners=("bracketed_group",),
@@ -59,6 +61,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -66,6 +69,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_87e9a50d278962079dec,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.bracketedgroup.repeat_count": PropertyMetadata(
             owners=("bracketed_group",),
@@ -81,6 +85,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -88,6 +93,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_f1fde384686371fddf9e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.bracketedgroup.sru_label": PropertyMetadata(
             owners=("bracketed_group",),
@@ -103,6 +109,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -110,6 +117,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7181200b7682edef9009,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

@@ -35,6 +35,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -42,6 +43,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_631b83e755661f26bdda,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.altgroup.text_frame": PropertyMetadata(
             owners=("alt_group",),
@@ -57,6 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -64,6 +67,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_970b519c6a6b54af4a29,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.altgroup.valence": PropertyMetadata(
             owners=("alt_group",),
@@ -79,6 +83,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -86,6 +91,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_249d6d6cc59fc49329b5,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

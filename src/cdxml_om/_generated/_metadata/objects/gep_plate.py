@@ -5,9 +5,33 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_b1a202edcef3c07fb3ab
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="annotation",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="geplane",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="or",
+    occurrence="mult",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0001,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="GEPPlate",
@@ -27,7 +51,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         ),
         ChildMetadata(
             object_type="gep_lane",
-            collection_name="geplanes",
+            collection_name="gep_lanes",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -63,5 +87,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.CDXML.alpha": PROPERTY_METADATA["dtd.CDXML.alpha"],
         }
     ),
+    content_model=_CONTENT_MODEL_0002,
     provenance=(P_b1a202edcef3c07fb3ab,),
 )

@@ -66,6 +66,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="node",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -74,6 +75,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_86085748829606a7fbbe,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "bond.display": PropertyMetadata(
             owners=("bond",),
@@ -89,6 +91,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="bond_display",
             status="known",
             provenance=(
@@ -97,6 +100,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_d1f25042c1d8b077fa3f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "bond.end": PropertyMetadata(
             owners=("bond",),
@@ -112,6 +116,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="node",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -120,6 +125,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_b43973d3b3b05462e5db,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "bond.order": PropertyMetadata(
             owners=("bond",),
@@ -135,6 +141,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="bond_order",
             status="known",
             provenance=(
@@ -144,6 +151,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_43024b55a2d302cc7386,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.begin_attach": PropertyMetadata(
             owners=("bond",),
@@ -159,6 +167,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -166,6 +175,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_ac6a612ef707fe455ecb,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.begin_external_num": PropertyMetadata(
             owners=("bond",),
@@ -181,10 +191,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_357e8144328f9c160e0a,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.bond_circular_ordering": PropertyMetadata(
             owners=("bond",),
@@ -198,8 +210,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             required=False,
             default=None,
             cardinality="many",
-            reference_target="*",
+            reference_target="bond",
             reference_many=True,
+            reference_null_sentinel=0,
             enum=None,
             status="known",
             provenance=(
@@ -207,6 +220,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_18e10b765cf3ca6060b3,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.bs": PropertyMetadata(
             owners=("bond",),
@@ -222,6 +236,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.bs.c9410bb4",
             status="known",
             provenance=(
@@ -229,6 +244,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_2e18ca92b1d310a2918d,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.connectivity": PropertyMetadata(
             owners=("bond",),
@@ -244,10 +260,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.connectivity.086332b0",
             status="known",
             provenance=(P_9f12b389e171b47da98b,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.crossing_bonds": PropertyMetadata(
             owners=("bond",),
@@ -263,6 +281,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -270,10 +289,11 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_0a235fde206caeee74f4,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.crossing_bondss": PropertyMetadata(
             owners=("bond",),
-            name="crossing_bondss",
+            name="crossing_bonds_text",
             xml_name="CrossingBondss",
             storage="attribute",
             cdx_id=None,
@@ -285,10 +305,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_f26c2aa84b1bf51cc7f0,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.display2": PropertyMetadata(
             owners=("bond",),
@@ -304,6 +326,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="bond_display",
             status="known",
             provenance=(
@@ -311,6 +334,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3d08b97937bcec9512d3,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.double_position": PropertyMetadata(
             owners=("bond",),
@@ -326,6 +350,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.double_position.94c4e4b1",
             status="known",
             provenance=(
@@ -333,6 +358,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7ef83e63e5ac7d5f2c63,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.end_attach": PropertyMetadata(
             owners=("bond",),
@@ -348,6 +374,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -355,6 +382,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_430a84d8994ae9ce6f3f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.end_external_num": PropertyMetadata(
             owners=("bond",),
@@ -370,10 +398,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_7905629c91a7f5aa16f0,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.rxn_participation": PropertyMetadata(
             owners=("bond",),
@@ -389,6 +419,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.rxn_participation.71b2b5ce",
             status="known",
             provenance=(
@@ -396,6 +427,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_0a1df81d2115172b0071,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.b.topology": PropertyMetadata(
             owners=("bond",),
@@ -411,6 +443,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.topology.62163c3d",
             status="known",
             provenance=(
@@ -418,6 +451,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_e56396bbe3c10900c893,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

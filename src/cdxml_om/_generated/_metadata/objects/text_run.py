@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_74ead76ebaf5d7c26110
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="pcdata",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="TextRun",
@@ -29,5 +38,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "text_run.content": PROPERTY_METADATA["text_run.content"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_74ead76ebaf5d7c26110,),
 )

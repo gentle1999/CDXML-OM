@@ -35,6 +35,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.geometric_feature.4250a286",
             status="known",
             provenance=(
@@ -42,6 +43,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_22bc9bccdda33c3eeecd,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.geometry.relation_value": PropertyMetadata(
             owners=("geometry",),
@@ -57,6 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -64,6 +67,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_97a39ace4d07b8a558d5,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "sdk.geometry.point_is_directed": PropertyMetadata(
             owners=("geometry",),
@@ -79,6 +83,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -86,6 +91,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6084a2921c686c634b1b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

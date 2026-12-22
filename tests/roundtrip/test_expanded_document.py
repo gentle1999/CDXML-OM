@@ -26,14 +26,14 @@ from cdxml_om import (
 
 _EXPANDED_SOURCE = """<?xml version="1.0" encoding="UTF-8"?>
 <CDXML xmlns:v="urn:vendor" VendorRoot="preserve-root">
-  <fonttable VendorTable="font-table">
-    <font id="1" name="Aster Sans" charset="204"/>
-    <font id="2" name="Aster Symbol" charset="2"/>
-  </fonttable>
   <colortable VendorTable="color-table">
     <color r="0" g="0.25" b="1"/>
     <color r="1" g="0" b="0.5"/>
   </colortable>
+  <fonttable VendorTable="font-table">
+    <font id="1" name="Aster Sans" charset="204"/>
+    <font id="2" name="Aster Symbol" charset="2"/>
+  </fonttable>
   <page id="10">
     <group id="20" VendorGroup="keep-group">
       <t id="30" p="001.0 02.0" VendorText="keep-text">
@@ -73,7 +73,7 @@ def _assert_roundtrip_reaction_references(document: CDXMLDocument) -> None:
     assert arrow is not None
     assert scheme is not None
     assert step is not None
-    assert scheme.steps[0] is step
+    assert scheme.reaction_steps[0] is step
     assert step.reactants == (fragment, group)
     assert step.products == (fragment,)
     assert step.arrows == (graphic, arrow)
@@ -277,7 +277,6 @@ def test_dangling_ref_lists_are_reported_and_source_ids_remain_preserved() -> No
     assert step.raw_reference_ids("reactants") == (999, 70)
     with pytest.raises(ReferenceResolutionError):
         _ = step.reactants
-
     assert any(issue.code == "dangling-reference" for issue in document.validate().errors)
     serialized = document.to_string()
     assert 'ReactionStepReactants="999 70"' in serialized
@@ -330,3 +329,34 @@ def test_tables_runs_and_resources_create_without_global_object_ids() -> None:
     assert reparsed.font_table.fonts[0].name == "New Serif"
     assert reparsed.color_table is not None
     assert reparsed.color_table.colors[0].g == pytest.approx(0.5)
+
+
+def test_invalid_resource_table_order_is_preserved_and_reported_read_only() -> None:
+    source_document = CDXMLDocument.from_string(_EXPANDED_SOURCE)
+    font_table = source_document.font_table
+    color_table = source_document.color_table
+    assert font_table is not None
+    assert color_table is not None
+
+    root = source_document.root.raw_element
+    root.remove(font_table.raw_element)
+    root.insert(root.index(color_table.raw_element), font_table.raw_element)
+    source_document.reindex()
+    invalid_source = source_document.to_string()
+    assert invalid_source.index("<fonttable") < invalid_source.index("<colortable")
+
+    document = CDXMLDocument.from_string(invalid_source)
+    before_validation = document.to_string()
+    report = document.validate()
+
+    assert any(
+        issue.code == "invalid-child-order" and issue.element is document.root
+        for issue in report.errors
+    )
+    assert document.to_string() == before_validation
+    assert document.font_table is not None
+    assert document.color_table is not None
+    assert document.font_table.fonts[0].name == "Aster Sans"
+    assert document.color_table.colors[0].g == pytest.approx(0.25)
+    assert document.get(Node, 1) is not None
+    _assert_roundtrip_reaction_references(document)

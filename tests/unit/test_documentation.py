@@ -33,6 +33,15 @@ PAGE_PAIRS = (
     ("docs/specification-baseline.md", "docs/zh-CN/specification-baseline.md"),
     ("docs/feature-support.md", "docs/zh-CN/feature-support.md"),
     ("docs/feature-tests.md", "docs/zh-CN/feature-tests.md"),
+    ("docs/api-naming.md", "docs/zh-CN/api-naming.md"),
+    ("docs/performance.md", "docs/zh-CN/performance.md"),
+    ("docs/chemdraw-corpus.md", "docs/zh-CN/chemdraw-corpus.md"),
+    ("docs/xml-fidelity.md", "docs/zh-CN/xml-fidelity.md"),
+    ("docs/schema-maintenance.md", "docs/zh-CN/schema-maintenance.md"),
+    ("docs/release-audit.md", "docs/zh-CN/release-audit.md"),
+    ("docs/user-guide.md", "docs/zh-CN/user-guide.md"),
+    ("docs/developer-guide.md", "docs/zh-CN/developer-guide.md"),
+    ("docs/rdkit-differential.md", "docs/zh-CN/rdkit-differential.md"),
     (
         "docs/adr/0001-conservative-reference-and-content-boundaries.md",
         "docs/zh-CN/adr/0001-conservative-reference-and-content-boundaries.md",
@@ -704,6 +713,73 @@ def test_readme_graph_roundtrip_example_executes_in_temporary_directory(
     assert bond.begin is fragment.nodes[0]
     assert bond.end is fragment.nodes[1]
     assert bond.begin is not bond.end
+
+
+@pytest.mark.parametrize("relative", ("docs/user-guide.md", "docs/zh-CN/user-guide.md"))
+def test_user_guide_validation_example_executes_with_current_issue_fields(
+    relative: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    markdown = (ROOT / relative).read_text(encoding="utf-8")
+    examples = [
+        code
+        for language, code in _fenced_blocks(markdown)
+        if language == "python"
+        and "report = document.validate()" in code
+        and "issue.element.xml_tag" in code
+    ]
+    assert len(examples) == 1, f"{relative} needs one executable validation example"
+
+    namespace: dict[str, object] = {}
+    exec(compile(examples[0], relative + " validation example", "exec"), namespace)
+
+    from cdxml_om import ValidationReport
+
+    report = namespace["report"]
+    assert isinstance(report, ValidationReport)
+    assert len(report.errors) == 1
+    assert report.errors[0].code == "invalid-value"
+    assert report.errors[0].category == "schema"
+    assert report.errors[0].severity == "error"
+    assert report.errors[0].element is not None
+    assert report.errors[0].element.xml_tag == "n"
+    assert "invalid-value" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("relative", ("docs/user-guide.md", "docs/zh-CN/user-guide.md"))
+def test_user_guide_resource_example_executes_for_both_language_pages(relative: str) -> None:
+    markdown = (ROOT / relative).read_text(encoding="utf-8")
+    examples = [
+        code
+        for language, code in _fenced_blocks(markdown)
+        if language == "python"
+        and "get_or_create_font" in code
+        and "get_or_create_color" in code
+        and "font_resource" in code
+        and "color_resource" in code
+    ]
+    assert len(examples) == 1, f"{relative} needs one executable font/color example"
+
+    namespace: dict[str, object] = {}
+    exec(compile(examples[0], relative + " font/color example", "exec"), namespace)
+
+    from cdxml_om import BuiltinColor, CDXMLDocument, Color, Font, TextRun
+
+    document = namespace["document"]
+    font = namespace["font"]
+    color = namespace["color"]
+    white = namespace["white"]
+    assert isinstance(document, CDXMLDocument)
+    assert isinstance(font, Font)
+    assert isinstance(color, Color)
+    assert white is BuiltinColor.WHITE
+    assert document.color_table is not None
+    assert len(document.fonts) == 1
+    assert len(document.colors) == 3
+    run = document.texts[0].runs[0]
+    assert isinstance(run, TextRun)
+    assert run.font_resource is font
+    assert run.color_resource is color
+    assert run.font_id == font.id
 
 
 def test_markdown_link_parser_ignores_fences_and_handles_fragment_and_title() -> None:

@@ -3,6 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal, TypeAlias
+
+RepresentAttribute: TypeAlias = str | int
+"""A CDXML property name or numeric legacy value for ``represent@attribute``."""
+
+LineHeight: TypeAlias = int | Literal["auto"]
+"""An integer line height or ChemDraw's literal automatic-height token."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,4 +28,4 @@ class GenericList:
     negated: bool = False
 
 
-__all__ = ["ElementList", "GenericList"]
+__all__ = ["ElementList", "GenericList", "LineHeight", "RepresentAttribute"]

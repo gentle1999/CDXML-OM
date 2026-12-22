@@ -41,6 +41,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -50,6 +51,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_873ad68633af49e6eed8,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "font.id": PropertyMetadata(
             owners=("font",),
@@ -65,6 +67,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -73,6 +76,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c441b6a4ea0bd6427d23,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "font.name": PropertyMetadata(
             owners=("font",),
@@ -88,6 +92,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -96,6 +101,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_286011700606a39a91d8,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

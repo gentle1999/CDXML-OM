@@ -58,6 +58,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -65,6 +66,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_19f1022cfc840d3d7d70,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.compressed_enhanced_metafile": PropertyMetadata(
             owners=("embedded_object",),
@@ -80,10 +82,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_ebcaacb8084f82406541,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.compressed_ole_object": PropertyMetadata(
             owners=("embedded_object",),
@@ -99,10 +103,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_a50b6aa94cf7337dc9f5,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.compressed_windows_metafile": PropertyMetadata(
             owners=("embedded_object",),
@@ -118,10 +124,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_3c8281778c1b34810c64,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.edition": PropertyMetadata(
             owners=("embedded_object",),
@@ -137,6 +145,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -144,6 +153,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1eed889be3368249b063,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.edition_alias": PropertyMetadata(
             owners=("embedded_object",),
@@ -159,6 +169,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -166,6 +177,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c56fb127ad5aa7c44867,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.enhanced_metafile": PropertyMetadata(
             owners=("embedded_object",),
@@ -181,6 +193,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -188,6 +201,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7ad1c66137b72a09d176,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.gif": PropertyMetadata(
             owners=("embedded_object",),
@@ -203,6 +217,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -210,6 +225,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5cecb5083fdba24bbe06,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.jpeg": PropertyMetadata(
             owners=("embedded_object",),
@@ -225,6 +241,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -232,6 +249,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_97d0739d4c49d49aa7ac,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.mac_pict": PropertyMetadata(
             owners=("embedded_object",),
@@ -247,6 +265,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -254,6 +273,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_29d872c246b1f7485f61,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.ole_object": PropertyMetadata(
             owners=("embedded_object",),
@@ -269,6 +289,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -276,6 +297,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c618997f98277a7c8270,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.pdf": PropertyMetadata(
             owners=("embedded_object",),
@@ -291,10 +313,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_ffda8423666b79e192cd,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.png": PropertyMetadata(
             owners=("embedded_object",),
@@ -310,6 +334,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -317,6 +342,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_70981d6085bbdbee1dcd,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.tiff": PropertyMetadata(
             owners=("embedded_object",),
@@ -332,6 +358,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -339,6 +366,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_b2e3f5d252958b520443,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.uncompressed_enhanced_metafile_size": PropertyMetadata(
             owners=("embedded_object",),
@@ -354,10 +382,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_db0297928a27ed5e4235,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.uncompressed_ole_object_size": PropertyMetadata(
             owners=("embedded_object",),
@@ -373,10 +403,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_7be239911b5be0501046,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.uncompressed_windows_metafile_size": PropertyMetadata(
             owners=("embedded_object",),
@@ -392,10 +424,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_2f3a5a10df59aa6d08f9,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.embeddedobject.windows_metafile": PropertyMetadata(
             owners=("embedded_object",),
@@ -411,6 +445,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -418,6 +453,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_ab3f7b98b9f80fd59c2b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

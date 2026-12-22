@@ -21,6 +21,7 @@ CDXML-OM 是用于读取、编辑、验证和写出 ChemDraw CDXML 文档的类�
 - 保留完整 `lxml` 树，包括未知标签、属性及顺序；每个底层 XML 元素对应稳定的
   Python wrapper 身份。
 - 安全解析本地 XML，不联网，也不加载外部实体。
+- 保留递归 DTD 内容规则；验证会检查已知子元素顺序和选择，类型化创建会在可能时插入到合法位置。
 - 特性测试覆盖类型化读取、写入、修改及序列化/重新加载。ChemDraw 应用验证是
   独立声明；目前没有独立可复核的应用验证产物，以下用户报告不计作验证。
 
@@ -80,10 +81,17 @@ assert reloaded_bond.end is reloaded_fragment.nodes[1]
 assert reloaded.validate().is_valid
 ```
 
-验证器报告已知的 schema 约束，不负责化学正确性，也不等同于完整 DTD 文法验证。
-移除对象不会级联删除或改写它的引用。精确支持范围见
+字体和颜色链接提供解析属性，同时保留原始数值字段：`run.font_id` 仍是表内局部 ID，
+`run.font_resource` 返回对应的 `Font` 行。`run.color_resource` 返回 `Color` 行，或者表示
+保留/默认颜色的 `BuiltinColor` 值。`document.get_or_create_font(...)` 和
+`document.get_or_create_color(...)` 复用属性完全匹配的普通行，并保留厂商扩展内容。
+
+验证器会检查已知 schema 约束和已建模的直接 DTD 内容，不负责化学正确性，也不等同于完整 XML DTD 验证。
+未知扩展仍作为不透明内容保留，并从内容匹配中忽略。移除对象不会级联删除或改写它的引用。精确支持范围见
 [特性支持说明](docs/zh-CN/feature-support.md)。此代码用于演示对象 API，不是页面排版或 ChemDraw 渲染模板；
-独立的视觉检查候选见[人工样例](examples/render_samples/README.zh-CN.md)。
+独立的视觉检查候选见[人工样例](examples/render_samples/README.zh-CN.md)。可用
+`document.references_to(node)` 查找指向对象的已建模字段。通过 `raw_element` 修改树结构、ID
+或引用后，应在索引查找或引用解析前调用 `document.reindex()`。
 
 ## 交互式 notebook
 
@@ -116,3 +124,5 @@ uv run --no-sync python -m tools.run_notebooks --check
 
 文档导航见[文档目录](docs/zh-CN/index.md)。项目采用
 [MIT License](LICENSE)。
+
+[公共 API 命名指南](docs/zh-CN/api-naming.md)列出了生成集合和字段名称，以及 V0.2 命名调整。

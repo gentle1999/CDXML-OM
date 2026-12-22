@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import cast
 
 from tools.schema_compiler.ir import (
+    ContentModelSpec,
     EnumSpec,
     ObjectSpec,
     PropertySpec,
@@ -63,6 +64,8 @@ def _property_python_type(prop: PropertySpec, schema: Schema) -> str:
             )
         )
         if prop.reference.many:
+            if prop.reference.null_sentinel is not None:
+                value = f"{value} | None"
             value = f"tuple[{value}, ...]"
     elif prop.enum is not None:
         value = next(item.python_name for item in schema.enums if item.id == prop.enum)
@@ -127,8 +130,16 @@ def _models(schema: Schema) -> str:
         "",
         "from typing import ClassVar",
         "",
-        "from cdxml_om.core.fields import ChildCollection, Field, RefField, RefListField",
+        "from cdxml_om.core.fields import (",
+        "    ChildCollection, Field, RefField, RefListField, ResourceRefField,",
+        ")",
     ]
+    has_color_resources = any(
+        prop.resource_reference is not None and prop.resource_reference.target == "color"
+        for prop in schema.properties
+    )
+    if has_color_resources:
+        lines.append("from cdxml_om.core.resources import BuiltinColor")
     used_datatypes = {prop.datatype for prop in schema.properties}
     datatypes = {item.id: item for item in schema.datatypes}
     geometry_types = sorted(
@@ -146,8 +157,8 @@ def _models(schema: Schema) -> str:
         {
             datatype.python_type
             for datatype_id in used_datatypes
-            if (datatype := datatypes[datatype_id]).kind == "structured"
-            and datatype.python_type in {"ElementList", "GenericList"}
+            if (datatype := datatypes[datatype_id]).python_type
+            in {"ElementList", "GenericList", "LineHeight", "RepresentAttribute"}
         }
     )
     lines.extend(["from cdxml_om.core.models import CDXMLElement"])
@@ -199,6 +210,8 @@ def _models(schema: Schema) -> str:
                         if item.id == prop.reference.target_type
                     )
                 )
+                if prop.reference.null_sentinel is not None:
+                    descriptor_type = f"{descriptor_type} | None"
             lines.extend(
                 [
                     f"    {prop.name}: {descriptor}[{descriptor_type}] = {descriptor}(",
@@ -206,6 +219,19 @@ def _models(schema: Schema) -> str:
                     "    )",
                 ]
             )
+            resource_reference = prop.resource_reference
+            if resource_reference is not None:
+                resource_type = object_names[resource_reference.target]
+                if resource_reference.target == "color":
+                    resource_type = f"{resource_type} | BuiltinColor"
+                lines.extend(
+                    [
+                        f"    {resource_reference.field_name}: ResourceRefField["
+                        f"{resource_type} | None] = ResourceRefField(",
+                        f"        property_id={json.dumps(prop.id)}",
+                        "    )",
+                    ]
+                )
         for child in obj.children:
             target_name = object_names[child.object_type]
             lines.extend(
@@ -303,6 +329,42 @@ def _literal(value: object) -> str:
     raise TypeError(f"unsupported Python literal value: {type(value).__name__}")
 
 
+def _content_model_constants(model: ContentModelSpec) -> tuple[list[str], str]:
+    """Render a recursive content model as typed postorder module constants.
+
+    Keeping each constructor expression shallow avoids costly type-checker
+    inference on the deeply nested choice trees found in real DTDs. Child
+    constants are emitted before parents, so runtime objects still form the
+    exact immutable source tree.
+    """
+    lines: list[str] = []
+    counter = 0
+
+    def emit(node: ContentModelSpec) -> str:
+        nonlocal counter
+        children = tuple(emit(child) for child in node.children)
+        constant_name = f"_CONTENT_MODEL_{counter:04d}"
+        counter += 1
+        node_lines = [
+            f"{constant_name}: ContentModel = ContentModel(",
+            f"    kind={_literal(node.kind)},",
+            f"    occurrence={_literal(node.occurrence)},",
+            f"    name={_literal(node.name)},",
+        ]
+        if children:
+            node_lines.append("    children=(")
+            node_lines.extend(f"        {child}," for child in children)
+            node_lines.append("    ),")
+        else:
+            node_lines.append("    children=(),")
+        node_lines.append(")")
+        lines.extend(node_lines)
+        return constant_name
+
+    root_name = emit(model)
+    return lines, root_name
+
+
 def _module_component(value: str) -> str:
     """Normalize a schema name for a semantic generated-module filename."""
     snake = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", value)
@@ -324,6 +386,8 @@ def _metadata_type_module() -> str:
         "from collections.abc import Mapping",
         "from dataclasses import dataclass",
         "from typing import TypeAlias",
+        "",
+        "from cdxml_om.core.content_model import ContentModel",
         "",
         "Scalar: TypeAlias = str | int | float | bool | None",
         "",
@@ -365,6 +429,15 @@ def _metadata_type_module() -> str:
         "    provenance: tuple[ProvenanceMetadata, ...]",
         "",
         "@dataclass(frozen=True, slots=True)",
+        "class ResourceReferenceMetadata:",
+        "    field_name: str",
+        "    target: str",
+        "    scope: str",
+        "    selector: str",
+        "    index_offset: int",
+        "    provenance: tuple[ProvenanceMetadata, ...]",
+        "",
+        "@dataclass(frozen=True, slots=True)",
         "class PropertyMetadata:",
         "    owners: tuple[str, ...]",
         "    name: str",
@@ -379,10 +452,12 @@ def _metadata_type_module() -> str:
         "    cardinality: str",
         "    reference_target: str | None",
         "    reference_many: bool",
+        "    reference_null_sentinel: int | None",
         "    enum: str | None",
         "    status: str",
         "    provenance: tuple[ProvenanceMetadata, ...]",
         "    xml_aliases: tuple[str, ...] = ()",
+        "    resource_reference: ResourceReferenceMetadata | None = None",
         "",
         "@dataclass(frozen=True, slots=True)",
         "class ObjectMetadata:",
@@ -397,6 +472,7 @@ def _metadata_type_module() -> str:
         "    provenance: tuple[ProvenanceMetadata, ...]",
         "    children: tuple[ChildMetadata, ...]",
         "    properties: Mapping[str, PropertyMetadata]",
+        "    content_model: ContentModel | None = None",
         "",
     ]
     return "\n".join(lines)
@@ -410,6 +486,8 @@ def _schema_metadata_refs(schema: Schema) -> tuple[SourceRef, ...]:
         refs.update(enum.provenance)
     for prop in schema.properties:
         refs.update(prop.provenance)
+        if prop.resource_reference is not None:
+            refs.update(prop.resource_reference.provenance)
     for obj in schema.objects:
         refs.update(obj.provenance)
     return tuple(
@@ -711,11 +789,22 @@ def _metadata_property_outputs(
             "from typing import Final",
             "",
         ]
-        references = tuple(ref for prop in properties for ref in prop.provenance)
+        references = tuple(
+            ref
+            for prop in properties
+            for ref in (
+                prop.provenance
+                + (
+                    prop.resource_reference.provenance
+                    if prop.resource_reference is not None
+                    else ()
+                )
+            )
+        )
         lines.extend(_provenance_import_lines(references, symbols, nested=True))
         lines.extend(
             [
-                "from ..types import PropertyMetadata",
+                "from ..types import PropertyMetadata, ResourceReferenceMetadata",
                 "",
                 "PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = "
                 "MappingProxyType(",
@@ -725,6 +814,9 @@ def _metadata_property_outputs(
         for prop in properties:
             reference_target = prop.reference.target_type if prop.reference is not None else None
             reference_many = prop.reference.many if prop.reference is not None else False
+            reference_null_sentinel = (
+                prop.reference.null_sentinel if prop.reference is not None else None
+            )
             datatype = next(item for item in schema.datatypes if item.id == prop.datatype)
             lines.extend(
                 [
@@ -742,17 +834,31 @@ def _metadata_property_outputs(
                     f"            cardinality={_literal(prop.cardinality)},",
                     f"            reference_target={_literal(reference_target)},",
                     f"            reference_many={_literal(reference_many)},",
+                    f"            reference_null_sentinel={_literal(reference_null_sentinel)},",
                     f"            enum={_literal(prop.enum)},",
                     f"            status={_literal(prop.status)},",
                 ]
             )
             _emit_provenance_refs(lines, prop.provenance, symbols, 12)
-            lines.extend(
-                [
-                    f"            xml_aliases={_literal(prop.xml_aliases)},",
-                    "        ),",
-                ]
-            )
+            lines.append(f"            xml_aliases={_literal(prop.xml_aliases)},")
+            resource_reference = prop.resource_reference
+            if resource_reference is None:
+                lines.append("            resource_reference=None,")
+            else:
+                lines.extend(
+                    [
+                        "            resource_reference=ResourceReferenceMetadata(",
+                        f"                field_name={_literal(resource_reference.field_name)},",
+                        f"                target={_literal(resource_reference.target)},",
+                        f"                scope={_literal(resource_reference.scope)},",
+                        f"                selector={_literal(resource_reference.selector)},",
+                        "                index_offset="
+                        f"{_literal(resource_reference.index_offset)},",
+                    ]
+                )
+                _emit_provenance_refs(lines, resource_reference.provenance, symbols, 16)
+                lines.append("            ),")
+            lines.append("        ),")
         lines.extend(["    }", ")", ""])
         outputs[f"src/cdxml_om/_generated/_metadata/properties/{module}.py"] = "\n".join(lines)
 
@@ -802,6 +908,10 @@ def _metadata_object_outputs(
                 f"object specs {previous.id!r} and {obj.id!r} normalize to module {module!r}"
             )
         modules[module] = obj
+        content_model_lines: list[str] = []
+        content_model_name: str | None = None
+        if obj.content_model is not None:
+            content_model_lines, content_model_name = _content_model_constants(obj.content_model)
         lines = [
             NOTICE.rstrip("\n"),
             f'"""Metadata for the {obj.python_name} ObjectSpec."""',
@@ -810,6 +920,9 @@ def _metadata_object_outputs(
             "from types import MappingProxyType",
             "",
         ]
+        if obj.content_model is not None:
+            lines.append("from cdxml_om.core.content_model import ContentModel")
+            lines.append("")
         lines.extend(_provenance_import_lines(obj.provenance, symbols, nested=True))
         metadata_types = "ChildMetadata, ObjectMetadata" if obj.children else "ObjectMetadata"
         lines.extend(
@@ -817,6 +930,13 @@ def _metadata_object_outputs(
                 "from ..properties import PROPERTY_METADATA",
                 f"from ..types import {metadata_types}",
                 "",
+            ]
+        )
+        lines.extend(content_model_lines)
+        if content_model_lines:
+            lines.append("")
+        lines.extend(
+            [
                 "OBJECT_METADATA_ENTRY = ObjectMetadata(",
                 f"    python_name={_literal(obj.python_name)},",
                 f"    xml_tag={_literal(obj.xml_tag)},",
@@ -851,6 +971,9 @@ def _metadata_object_outputs(
             key = _literal(property_id)
             lines.append(f"            {key}: PROPERTY_METADATA[{key}],")
         lines.extend(["        }", "    ),"])
+        if obj.content_model is not None:
+            assert content_model_name is not None
+            lines.append(f"    content_model={content_model_name},")
         _emit_provenance_refs(lines, obj.provenance, symbols, 4)
         lines.extend([")", ""])
         outputs[f"src/cdxml_om/_generated/_metadata/objects/{module}.py"] = "\n".join(lines)
@@ -929,6 +1052,7 @@ def _semantic_metadata_outputs(schema: Schema, current_hash: str) -> dict[str, s
         "    ObjectMetadata as ObjectMetadata,",
         "    PropertyMetadata as PropertyMetadata,",
         "    ProvenanceMetadata as ProvenanceMetadata,",
+        "    ResourceReferenceMetadata as ResourceReferenceMetadata,",
         "    Scalar as Scalar,",
         ")",
         "",

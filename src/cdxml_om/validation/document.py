@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal, cast
+from typing import TYPE_CHECKING, cast
 
 from lxml import etree
 
@@ -10,14 +10,36 @@ from cdxml_om._generated.schema_metadata import OBJECT_METADATA, PROPERTY_METADA
 from cdxml_om._generated.schema_registry import OBJECT_BY_XML_TAG
 from cdxml_om.core.attributes import read_property_attribute
 from cdxml_om.core.codecs import decode_property_value
-from cdxml_om.core.errors import CodecError
+from cdxml_om.core.content import classify_content_model_failure, content_tokens
+from cdxml_om.core.errors import CodecError, ResourceResolutionError
 from cdxml_om.core.models import CDXMLElement
-from cdxml_om.validation import ValidationIssue, ValidationReport
+from cdxml_om.validation import (
+    ValidationCategory,
+    ValidationIssue,
+    ValidationReport,
+    ValidationSeverity,
+)
 
 if TYPE_CHECKING:
     from cdxml_om.core.document import CDXMLDocument
 
 _SPEC_ID_BY_XML_TAG = {metadata.xml_tag: spec_id for spec_id, metadata in OBJECT_METADATA.items()}
+_CATEGORY_BY_CODE: dict[str, ValidationCategory] = {
+    "unvalidated-parent": "structure",
+    "invalid-parent": "structure",
+    "child-cardinality": "structure",
+    "invalid-child-order": "structure",
+    "invalid-child-choice": "structure",
+    "invalid-content-model": "structure",
+    "duplicate-id": "references",
+    "duplicate-local-id": "resources",
+    "dangling-reference": "references",
+    "ambiguous-reference": "references",
+    "wrong-reference-target": "references",
+    "dangling-resource-reference": "resources",
+    "ambiguous-resource-reference": "resources",
+    "invalid-resource-reference": "resources",
+}
 
 
 def validate_document(document: CDXMLDocument) -> ValidationReport:
@@ -33,9 +55,19 @@ def validate_document(document: CDXMLDocument) -> ValidationReport:
         element: etree.Element,
         property_id: str | None = None,
         *,
-        severity: Literal["error", "warning"] = "error",
+        severity: ValidationSeverity = "error",
+        category: ValidationCategory | None = None,
     ) -> None:
-        issues.append(ValidationIssue(code, message, wrap(element), property_id, severity))
+        issues.append(
+            ValidationIssue(
+                code,
+                message,
+                wrap(element),
+                property_id,
+                severity,
+                category if category is not None else _CATEGORY_BY_CODE.get(code, "schema"),
+            )
+        )
 
     for element in tree.iter():
         if not isinstance(element.tag, str):
@@ -119,6 +151,16 @@ def validate_document(document: CDXMLDocument) -> ValidationReport:
                     element,
                 )
 
+        if metadata.content_model is not None:
+            content = content_tokens(element, metadata.content_model)
+            if not metadata.content_model.accepts(content.tokens):
+                code = classify_content_model_failure(metadata.content_model, content.tokens)
+                add(
+                    code,
+                    f"{metadata.python_name} direct content does not match its DTD content model",
+                    element,
+                )
+
     ids_by_value: dict[int, list[tuple[etree.Element, CDXMLElement]]] = {}
     local_ids_by_scope: dict[tuple[etree.Element, int], list[tuple[etree.Element, str]]] = {}
     for element, wrapper, object_spec_id in known_nodes:
@@ -171,11 +213,21 @@ def validate_document(document: CDXMLDocument) -> ValidationReport:
                     f"local ID {local_id} occurs {len(matching_local_ids)} times in {scope_name!r}",
                     element,
                     property_id,
+                    category="resources",
                 )
 
     for element, _, object_spec_id in known_nodes:
         metadata = OBJECT_METADATA[object_spec_id]
         for property_id, prop in metadata.properties.items():
+            if prop.resource_reference is not None:
+                try:
+                    document.read_resource_field(element, property_id)
+                except ResourceResolutionError as exc:
+                    code = {
+                        "ambiguous": "ambiguous-resource-reference",
+                        "invalid": "invalid-resource-reference",
+                    }.get(exc.reason, "dangling-resource-reference")
+                    add(code, str(exc), element, property_id, category="resources")
             if prop.reference_target is None:
                 continue
             try:
@@ -199,6 +251,8 @@ def validate_document(document: CDXMLDocument) -> ValidationReport:
             )
             for target_id in values:
                 if not isinstance(target_id, int) or isinstance(target_id, bool):
+                    continue
+                if target_id == prop.reference_null_sentinel:
                     continue
                 target_matches = ids_by_value.get(target_id, [])
                 if not target_matches:

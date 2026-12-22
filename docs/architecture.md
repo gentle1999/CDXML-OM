@@ -24,23 +24,43 @@ The generated `CDXMLRoot` is distinct from the handwritten `CDXMLDocument`
 facade. Wrapper identity is cached by the original lxml element. Object-ID
 lookup is restricted to document-scoped modeled objects; local resource IDs,
 the root, and undeclared element IDs are not assumed to share that namespace.
+At load and explicit reindex, the registry builds a document-scoped ID map, a
+separate duplicate-ID map, and a reverse index from target IDs to source
+reference properties. `document.get(id)` and `document.references_to(obj)` use
+these indexes; typed ID/reference edits and typed child attachment/removal
+update them incrementally. Duplicate IDs remain ambiguous rather than selecting
+one element.
 
 Typed setters and live parent-scoped child collections encode and modify
-generated known properties. Creation validates all values and same-document
-reference wrappers before appending; removal preserves following mixed-content
+generated known properties. Canonical objects retain the recursive DTD content
+tree (sequence, choice, and occurrence operators) alongside the flattened
+collection metadata. Validation matches direct source-known child elements and
+significant PCDATA against that tree. Typed creation chooses a legal insertion
+gap before changing the DOM or reserving an ID; opaque extensions are retained
+and never reordered to make a match. Removal preserves following mixed-content
 text and does not cascade references. Document-scoped IDs are allocated
 monotonically. Typed allocation reserves existing opaque `id` attributes and
-parseable raw reference IDs observed on the live tree for the document
-lifetime; arbitrary raw edits bypass allocator history, though each allocation
-rescans current IDs to prevent collisions. Font IDs have an independent
+parseable raw reference IDs observed at load or reindex for the document
+lifetime; typed allocations reserve new IDs without rescanning the tree. Raw
+changes to tree structure, document IDs, or reference attributes require
+`document.reindex()` before indexed lookup or reference resolution. Reindexing
+preserves IDs already observed by the allocator. Font IDs have an independent
 table-local allocator; color rows and rich-text runs have no object ID.
-Renaming an ID does not rewrite references. `validate()` reports known schema
-violations without rejecting load or altering the tree, including child
-cardinality, and does not infer illegal parent routes through an unmodeled
-envelope. Documents remain editable when temporarily invalid. Validation does
-not claim complete DTD content-model enforcement or chemical validity. Core
-dependencies are intentionally limited to `lxml`; RDKit is not a core
-dependency.
+Document-scoped IDs are read-only through normal field assignment;
+`document.rename_id()` validates the new ID and atomically updates known
+indexed inbound references by default. Its explicit
+`update_references=False` option leaves those references unchanged.
+`document.delete()` refuses deletion when an indexed reference from outside
+the removed subtree targets the object. Lower-level collection removal remains
+available without reference checks. `validate()` reports known schema
+violations without rejecting load or altering the tree, including complete DTD
+content-model mismatches for known direct children, child cardinality, and
+illegal parent routes. Undeclared extension elements, namespaces, comments, and
+processing instructions remain opaque and are excluded from DTD matching;
+significant direct text participates as `#PCDATA`. Documents remain editable
+when temporarily invalid. Validation does not claim complete XML DTD
+validation or chemical validity. Core dependencies are intentionally limited
+to `lxml`; RDKit is not a core dependency.
 
 Generated metadata is maintained as ordinary static Python in the repository
 under `cdxml_om._generated._metadata/`, organized by named objects, enums,

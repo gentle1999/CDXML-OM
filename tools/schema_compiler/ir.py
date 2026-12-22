@@ -19,6 +19,19 @@ class SourceRef:
 class ReferenceSpec:
     target_type: str
     many: bool = False
+    null_sentinel: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ResourceReferenceSpec:
+    """A scalar link into a separately scoped resource table."""
+
+    field_name: str
+    target: str
+    scope: str
+    selector: str
+    index_offset: int
+    provenance: tuple[SourceRef, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +40,16 @@ class ChildSpec:
     collection_name: str
     min_occurs: int = 0
     max_occurs: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ContentModelSpec:
+    """One recursive node in a source DTD content model."""
+
+    kind: str
+    occurrence: str = "once"
+    name: str | None = None
+    children: tuple[ContentModelSpec, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,6 +97,7 @@ class PropertySpec:
     default: Scalar
     cardinality: str
     reference: ReferenceSpec | None
+    resource_reference: ResourceReferenceSpec | None
     enum: str | None
     status: str
     provenance: tuple[SourceRef, ...]
@@ -94,6 +118,7 @@ class ObjectSpec:
     properties: tuple[str, ...]
     status: str
     provenance: tuple[SourceRef, ...]
+    content_model: ContentModelSpec | None = None
 
 
 @dataclass(frozen=True, slots=True)

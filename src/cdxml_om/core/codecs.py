@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import Enum
@@ -26,8 +27,19 @@ from cdxml_om.core.irregular_codecs import (
     GenericListCodec,
     UInt16ListCodec,
 )
+from cdxml_om.core.values import LineHeight, RepresentAttribute
 
 T = TypeVar("T")
+_XML_NAME_START = (
+    r":A-Z_a-z"
+    r"\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02ff"
+    r"\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f"
+    r"\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd"
+    r"\U00010000-\U000effff"
+)
+_XML_PROPERTY_NAME = re.compile(
+    rf"[{_XML_NAME_START}][{_XML_NAME_START}\-.0-9\u00b7\u0300-\u036f\u203f-\u2040]*"
+)
 
 
 class Codec(Protocol[T]):
@@ -114,6 +126,54 @@ class _IntegerCodec(Codec[int]):
             raise _format_error(property_id, prop, "expected int")
         _check_bounds(property_id, prop, value)
         return str(value)
+
+
+class _LineHeightCodec(Codec[LineHeight]):
+    """Keep ChemDraw's explicit automatic-height token lexical."""
+
+    _integer = _IntegerCodec()
+
+    def parse_xml(self, raw_value: str, property_id: str, prop: PropertyMetadata) -> LineHeight:
+        if raw_value == "auto":
+            return "auto"
+        return self._integer.parse_xml(raw_value, property_id, prop)
+
+    def format_xml(self, value: object, property_id: str, prop: PropertyMetadata) -> str:
+        if value == "auto":
+            return "auto"
+        return self._integer.format_xml(value, property_id, prop)
+
+
+class _RepresentAttributeCodec(Codec[RepresentAttribute]):
+    """Decode numeric legacy values while retaining symbolic XML names verbatim."""
+
+    _integer = _IntegerCodec()
+
+    def parse_xml(
+        self, raw_value: str, property_id: str, prop: PropertyMetadata
+    ) -> RepresentAttribute:
+        try:
+            int(raw_value)
+        except ValueError:
+            if _XML_PROPERTY_NAME.fullmatch(raw_value) is not None:
+                return raw_value
+            raise _error(
+                property_id,
+                raw_value,
+                prop,
+                "expected an integer legacy property code or XML property name",
+            ) from None
+        else:
+            return self._integer.parse_xml(raw_value, property_id, prop)
+
+    def format_xml(self, value: object, property_id: str, prop: PropertyMetadata) -> str:
+        if isinstance(value, str):
+            if _XML_PROPERTY_NAME.fullmatch(value) is not None:
+                return value
+            raise _format_error(property_id, prop, "expected a non-empty XML property name")
+        if isinstance(value, int) and not isinstance(value, bool):
+            return self._integer.format_xml(value, property_id, prop)
+        raise _format_error(property_id, prop, "expected a CDXML property name or integer")
 
 
 class _FloatCodec(Codec[float]):
@@ -415,6 +475,8 @@ _CODECS: Mapping[str, Codec[object]] = MappingProxyType(
     {
         "string": cast(Codec[object], _StringCodec()),
         "integer": cast(Codec[object], _IntegerCodec()),
+        "line_height": cast(Codec[object], _LineHeightCodec()),
+        "represent_attribute": cast(Codec[object], _RepresentAttributeCodec()),
         "object_id": cast(Codec[object], _IntegerCodec()),
         "float": cast(Codec[object], _FloatCodec()),
         "bool": cast(Codec[object], _BooleanCodec()),

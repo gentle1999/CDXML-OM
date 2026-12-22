@@ -16,6 +16,9 @@ jobs:
   build:
     name: Verify and build release artifacts
     runs-on: ubuntu-latest
+    env:
+      UV_HTTP_RETRIES: "5"
+      UV_HTTP_TIMEOUT: "60"
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.release.outputs.version }}
@@ -62,11 +65,18 @@ jobs:
       - name: Test suite
         run: uv run --no-sync pytest
 
+      - name: Execute and check tutorial notebooks
+        run: uv run --no-sync python -m tools.run_notebooks --check
+
       - name: Check and rebuild schema
         run: |
           uv run --no-sync python -m tools.schema_compiler check
           uv run --no-sync python -m tools.schema_compiler build
           git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard -- src/cdxml_om/_generated)"
+
+      - name: Validate ChemDraw corpus manifest and evidence
+        run: uv run --no-sync python -m tools.chemdraw_corpus validate
 
       - name: Capture source-bound feature evidence
         id: feature-evidence

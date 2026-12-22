@@ -7,6 +7,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TypeAlias
 
+from cdxml_om.core.content_model import ContentModel
+
 Scalar: TypeAlias = str | int | float | bool | None
 
 
@@ -53,6 +55,16 @@ class EnumMetadata:
 
 
 @dataclass(frozen=True, slots=True)
+class ResourceReferenceMetadata:
+    field_name: str
+    target: str
+    scope: str
+    selector: str
+    index_offset: int
+    provenance: tuple[ProvenanceMetadata, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class PropertyMetadata:
     owners: tuple[str, ...]
     name: str
@@ -67,10 +79,12 @@ class PropertyMetadata:
     cardinality: str
     reference_target: str | None
     reference_many: bool
+    reference_null_sentinel: int | None
     enum: str | None
     status: str
     provenance: tuple[ProvenanceMetadata, ...]
     xml_aliases: tuple[str, ...] = ()
+    resource_reference: ResourceReferenceMetadata | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,3 +100,4 @@ class ObjectMetadata:
     provenance: tuple[ProvenanceMetadata, ...]
     children: tuple[ChildMetadata, ...]
     properties: Mapping[str, PropertyMetadata]
+    content_model: ContentModel | None = None

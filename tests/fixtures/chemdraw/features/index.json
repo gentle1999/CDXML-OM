@@ -1,0 +1,117 @@
+{
+  "features": {
+    "color-table": [
+      "atom-query",
+      "mol1",
+      "v25-5-0-5789-windows-mol-basic-branched",
+      "v25-5-0-5789-windows-mol-basic-linear",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-isotope-13c",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-organic-multi-fragment",
+      "v25-5-0-5789-windows-mol-query-atom-element-list",
+      "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "v25-5-0-5789-windows-mol-radical-methyl",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "double-bond-order-attribute": [
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-organic-multi-fragment"
+    ],
+    "explicit-hydrogen-element": [
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-radical-methyl"
+    ],
+    "font-table": [
+      "atom-query",
+      "mol1",
+      "v25-5-0-5789-windows-mol-basic-branched",
+      "v25-5-0-5789-windows-mol-basic-linear",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-isotope-13c",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-organic-multi-fragment",
+      "v25-5-0-5789-windows-mol-query-atom-element-list",
+      "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "v25-5-0-5789-windows-mol-radical-methyl",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "formal-charge": [
+      "mol1",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "generic-nickname": [
+      "v25-5-0-5789-windows-mol-query-atom-wildcard"
+    ],
+    "graphic": [
+      "mol1",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "implicit-hydrogen": [
+      "mol1"
+    ],
+    "isotope-label": [
+      "v25-5-0-5789-windows-mol-isotope-13c"
+    ],
+    "molecule": [
+      "atom-query",
+      "mol1",
+      "v25-5-0-5789-windows-mol-basic-branched",
+      "v25-5-0-5789-windows-mol-basic-linear",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-isotope-13c",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-organic-multi-fragment",
+      "v25-5-0-5789-windows-mol-query-atom-element-list",
+      "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "v25-5-0-5789-windows-mol-radical-methyl",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "multiple-top-level-fragments": [
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-organic-multi-fragment",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "nickname-node": [
+      "v25-5-0-5789-windows-mol-nickname-ethyl"
+    ],
+    "num-hydrogens-attribute": [
+      "v25-5-0-5789-windows-mol-basic-linear",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-isotope-13c",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "v25-5-0-5789-windows-mol-radical-methyl",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ],
+    "query-atom": [
+      "atom-query",
+      "v25-5-0-5789-windows-mol-query-atom-element-list"
+    ],
+    "radical-attribute": [
+      "v25-5-0-5789-windows-mol-radical-methyl"
+    ],
+    "rich-text": [
+      "atom-query",
+      "mol1",
+      "v25-5-0-5789-windows-mol-basic-linear",
+      "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+      "v25-5-0-5789-windows-mol-hydrogen-modes",
+      "v25-5-0-5789-windows-mol-isotope-13c",
+      "v25-5-0-5789-windows-mol-nickname-ethyl",
+      "v25-5-0-5789-windows-mol-query-atom-element-list",
+      "v25-5-0-5789-windows-mol-query-atom-wildcard",
+      "v25-5-0-5789-windows-mol-radical-methyl",
+      "v25-5-0-5789-windows-mol-salt-multi-fragment"
+    ]
+  },
+  "schema_version": 1
+}
