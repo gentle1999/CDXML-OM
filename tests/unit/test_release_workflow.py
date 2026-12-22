@@ -107,7 +107,10 @@ def test_build_job_runs_all_quality_and_package_gates_against_its_built_artifact
         "pyright",
         "mypy",
         "pytest",
+        "tools.run_notebooks --check",
+        "tools.chemdraw_corpus validate",
         "schema_compiler check",
+        "schema_compiler build",
         "tools/check_package.py",
     ):
         assert required in command_text
@@ -129,6 +132,33 @@ def test_build_job_runs_all_quality_and_package_gates_against_its_built_artifact
         if isinstance(step.get("run"), str) and "python -m tools.release" in step["run"]
     )
     assert _mapping(release_step["env"]).get("RELEASE_TAG") == "${{ github.ref_name }}"
+
+
+def test_ci_matrix_runs_required_checks_on_supported_python_versions() -> None:
+    ci_path = ROOT / ".github" / "workflows" / "ci.yml"
+    workflow: object = yaml.load(ci_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    ci = _mapping(workflow)
+    jobs = _mapping(ci["jobs"])
+    checks = _mapping(jobs["checks"])
+    strategy = _mapping(checks["strategy"])
+    matrix = _mapping(strategy["matrix"])
+    assert _list(matrix["python-version"]) == ["3.11", "3.12", "3.13", "3.14"]
+
+    command_text = "\n".join(_run_scripts(checks)).lower()
+    for required in (
+        "ruff check",
+        "ruff format --check",
+        "pyright",
+        "mypy",
+        "pytest",
+        "tools.run_notebooks --check",
+        "tools.chemdraw_corpus validate",
+        "schema_compiler check",
+        "schema_compiler build",
+        "git diff --exit-code",
+        "tools/check_package.py",
+    ):
+        assert required in command_text
 
 
 def test_privileged_jobs_only_receive_scoped_permissions_after_upstream_success() -> None:

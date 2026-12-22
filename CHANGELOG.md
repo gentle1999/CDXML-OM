@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+### M1 · Migration from the prototype at `5c6671d`
+
+- **Breaking API changes.** Update 30 collection names, six fields and
+  `BioShapeType.IMMUNOGLOBIN` using the [migration table](docs/api-naming.md)
+  or [中文迁移表](docs/zh-CN/api-naming.md). XML spellings are unchanged.
+  The document-wide `document.schemes` alias remains available.
+- Replace direct document ID assignment with `document.rename_id(obj, new_id)`.
+  Use `document.delete(obj)` for reference checks and `document.reindex()`
+  after raw XML edits to structure, IDs or references.
+- Handle `"auto"` line heights, symbolic `Represent.attribute_id` values and
+  nullable `Bond` slots in `Bond.bond_circular_ordering`. Numeric line heights
+  and legacy integer property codes remain supported.
+- Child insertion and validation use all 53 recursive content models.
+  Check known child order, alternatives and significant text. Validation issues
+  now include categories and support informational findings.
+- Added 62 resolved font and color properties alongside the numeric fields,
+  resource helpers, persistent ID and inbound reference indexes, and a
+  [13-file corpus](docs/chemdraw-corpus.md) with structural round-trip tests.
+- Locked dependencies to public PyPI with the same versions and file hashes.
+  CI and release builds check the corpus and tutorial outputs. Distribution
+  archives exclude the DTD, fixtures and development tools.
+
+### Initial prototype
+
 - Established a pinned-source static model for all 53 declarations, 762 DTD
   owner/attribute pairs, two PCDATA features, and a separately measured set of
   23 SDK extension pairs. Source-bound feature evidence covers typed reads,

@@ -85,6 +85,12 @@ uv run --no-sync python -m tools.schema_compiler build
 uv run --no-sync python -m tools.schema_compiler check
 ```
 
+The project uses public PyPI as its default uv index. When updating the
+lockfile, review package versions, hashes and download hosts. If a local
+mirror changes the recorded sources, run `uv lock --no-config` from the
+project root and check the diff before committing. Use `uv sync --locked`
+for reproducible installs.
+
 Review changes to canonical YAML, the lock, and generated files together. Run
 the schema/API diff against a baseline before a release:
 

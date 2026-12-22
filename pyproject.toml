@@ -48,6 +48,9 @@ notebooks = [
 [tool.hatch.build.targets.wheel]
 packages = ["src/cdxml_om"]
 
+[tool.hatch.build.targets.sdist]
+only-include = ["LICENSE", "README.md", "pyproject.toml", "src/cdxml_om"]
+
 [tool.hatch.version]
 path = "src/cdxml_om/_version.py"
 
@@ -56,6 +59,11 @@ cache-keys = [
   { file = "pyproject.toml" },
   { file = "src/cdxml_om/_version.py" },
 ]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
 
 [tool.hatch.build.targets.wheel.force-include]
 "src/cdxml_om/py.typed" = "cdxml_om/py.typed"

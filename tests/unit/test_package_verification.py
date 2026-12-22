@@ -12,6 +12,7 @@ from tools.check_package import (
     PackageCheckError,
     read_source_version,
     required_sdist_files,
+    required_wheel_package_files,
     verify_mandatory_requirements,
     verify_sdist,
     verify_wheel,
@@ -42,9 +43,30 @@ def test_isolated_runtime_smoke_covers_full_generated_feature_surface() -> None:
         'charset == "iso-8859-1"',
         "ElementList((9, 17), negated=True)",
         'GenericList(("R", "X"), negated=True)',
-        "curve.curve_points3_d",
+        "curve.curve_points_3d",
         "TagType.DOUBLE",
         "spectrum.data",
+        "document.references_to(node)",
+        "document.rename_id(node, 13)",
+        "document.rename_id(node, 4)",
+        "document.delete(created_node)",
+        "ObjectDeletionError as error",
+        "run.font_resource",
+        "run.color_resource",
+        'document.get_or_create_font("Smoke Font")',
+        "document.get_or_create_color(0.25, 0.5, 0.75)",
+        "ordered_document.create_font_table()",
+        "ordered_document.create_color_table()",
+        '"invalid-child-choice"',
+        "application_compatibility_document.validate().is_valid",
+        'attribute="Charge"',
+        "zero_slot_bonds[1:3] == (None, None)",
+        'ordered_bond.raw_reference_ids("dtd.b.bond_circular_ordering") == (11, 0, 0, 12)',
+        'compatibility_text.line_height == "auto"',
+        'compatibility_text.label_line_height == "auto"',
+        'compatibility_text.caption_line_height == "auto"',
+        'charge_represent.attribute_id == "Charge"',
+        "numeric_represent.attribute_id == 100",
         'cdxml_om.__version__ == distribution("cdxml-om").version',
     ):
         assert feature in IMPORT_CHECK
@@ -173,7 +195,7 @@ def test_rejects_unexpected_mandatory_dependencies(requirements: list[str]) -> N
         verify_mandatory_requirements(requirements)
 
 
-def test_sdist_must_include_runtime_typing_schema_and_compiler_files(tmp_path: Path) -> None:
+def test_sdist_must_include_runtime_package_files(tmp_path: Path) -> None:
     archive_path = tmp_path / "cdxml-om.tar.gz"
     with tarfile.open(archive_path, mode="w:gz") as archive:
         names = required_sdist_files() | {"PKG-INFO"}
@@ -202,6 +224,28 @@ def test_sdist_rejects_missing_essential_files(tmp_path: Path) -> None:
         verify_sdist(archive_path)
 
 
+def test_sdist_rejects_unexpected_development_assets(tmp_path: Path) -> None:
+    archive_path = tmp_path / "cdxml-om.tar.gz"
+    with tarfile.open(archive_path, mode="w:gz") as archive:
+        names = required_sdist_files() | {"PKG-INFO", "tests/fixtures/corpus/sample.cdxml"}
+        for name in names:
+            member = tarfile.TarInfo(f"cdxml-om-0.1.0.dev0/{name}")
+            if name == "PKG-INFO":
+                contents = b"Metadata-Version: 2.1\nName: cdxml-om\nVersion: 0.1.0.dev0\n"
+            elif name == "src/cdxml_om/_version.py":
+                contents = b'__version__ = "0.1.0.dev0"\n'
+            else:
+                contents = b"x"
+            member.size = len(contents)
+            archive.addfile(member, BytesIO(contents))
+
+    with pytest.raises(
+        PackageCheckError,
+        match="outside the runtime allowlist.*tests/fixtures/corpus/sample.cdxml",
+    ):
+        verify_sdist(archive_path)
+
+
 def test_required_sdist_files_ignores_bytecode_caches(tmp_path: Path) -> None:
     source = tmp_path / "src/cdxml_om/core.py"
     source.parent.mkdir(parents=True)
@@ -224,5 +268,48 @@ def test_required_sdist_files_ignores_bytecode_caches(tmp_path: Path) -> None:
 def test_sdist_requires_offline_schema_importer_sources() -> None:
     required = required_sdist_files()
 
-    assert "tools/schema_importer/__main__.py" in required
-    assert "tools/schema_importer/diff.py" in required
+    assert "src/cdxml_om/core/document.py" in required
+    assert "schema/sources/revvity-CDXML.dtd" not in required
+    assert "tools/schema_importer/__main__.py" not in required
+    assert "tests/fixtures/corpus/RDKit-LICENSE.txt" not in required
+    assert not any(
+        path.startswith(("tests/", "examples/", "tools/", "schema/")) for path in required
+    )
+
+
+def test_sdist_allowlist_excludes_vendor_specification_and_development_files() -> None:
+    required = required_sdist_files()
+
+    assert required == frozenset(
+        {"LICENSE", "README.md", "pyproject.toml"}
+        | {path for path in required if path.startswith("src/cdxml_om/")}
+    )
+    assert not any(path.endswith((".ipynb", ".dtd")) for path in required)
+
+
+def test_wheel_allowlist_contains_only_runtime_package_sources() -> None:
+    required = required_wheel_package_files()
+
+    assert "cdxml_om/py.typed" in required
+    assert "cdxml_om/core/document.py" in required
+    assert all(path.startswith("cdxml_om/") for path in required)
+    assert not any(path.endswith((".ipynb", ".dtd")) for path in required)
+
+
+def test_wheel_rejects_development_assets(tmp_path: Path) -> None:
+    wheel_path = tmp_path / "cdxml_om-0.1.0.dev0-py3-none-any.whl"
+    dist_info = "cdxml_om-0.1.0.dev0.dist-info"
+    metadata = (
+        "Metadata-Version: 2.1\nName: cdxml-om\nVersion: 0.1.0.dev0\nRequires-Dist: lxml>=5.0\n"
+    )
+    with ZipFile(wheel_path, "w") as wheel:
+        for name in required_wheel_package_files():
+            wheel.writestr(name, b"runtime source")
+        wheel.writestr(f"{dist_info}/METADATA", metadata)
+        wheel.writestr(f"{dist_info}/WHEEL", b"Wheel-Version: 1.0\n")
+        wheel.writestr(f"{dist_info}/RECORD", b"")
+        wheel.writestr(f"{dist_info}/licenses/LICENSE", b"license")
+        wheel.writestr("tests/test_unwanted.py", b"must not ship")
+
+    with pytest.raises(PackageCheckError, match="unexpected wheel files.*tests/test_unwanted.py"):
+        verify_wheel(wheel_path)

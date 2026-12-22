@@ -1,9 +1,26 @@
 from __future__ import annotations
 
 import subprocess
+import tomllib
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_locked_dependencies_use_public_pypi_artifacts() -> None:
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    for package in lock["package"]:
+        if "registry" not in package["source"]:
+            continue
+        assert package["source"]["registry"] == "https://pypi.org/simple", package["name"]
+        artifacts = list(package.get("wheels", []))
+        if "sdist" in package:
+            artifacts.append(package["sdist"])
+        for artifact in artifacts:
+            url = urlsplit(artifact["url"])
+            assert (url.scheme, url.netloc) == ("https", "files.pythonhosted.org"), package["name"]
+            assert artifact["hash"].startswith("sha256:")
 
 
 def _attributes(*paths: str) -> dict[tuple[str, str], str]:

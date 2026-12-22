@@ -60,6 +60,10 @@ uv run --no-sync python -m tools.schema_compiler build
 uv run --no-sync python -m tools.schema_compiler check
 ```
 
+项目使用公开 PyPI 作为 uv 的默认索引。更新锁文件时，检查版本、哈希和下载域名。
+若本地镜像改变了锁文件中的来源，在仓库根目录运行 `uv lock --no-config`，提交前再核对差异。
+需要复现已锁定的环境时使用 `uv sync --locked`。
+
 同时审阅规范 YAML、lock 和生成文件。发布前使用基线运行 Schema/API 差异工具：
 
 ```sh
