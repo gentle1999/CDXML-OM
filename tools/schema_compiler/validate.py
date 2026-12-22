@@ -9,7 +9,7 @@ from collections.abc import Hashable
 from typing import TypeVar
 
 from tools.schema_compiler.errors import SchemaIssue
-from tools.schema_compiler.ir import Scalar, Schema
+from tools.schema_compiler.ir import ContentModelSpec, Scalar, Schema
 
 VALID_STATUSES = frozenset(
     {
@@ -34,6 +34,9 @@ EXCEPTION_RULES = frozenset(
     }
 )
 XML_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
+CONTENT_MODEL_KINDS = frozenset({"element", "seq", "or", "pcdata", "empty", "any"})
+CONTENT_MODEL_OCCURRENCES = frozenset({"once", "opt", "mult", "plus"})
+MAX_CONTENT_MODEL_DEPTH = 64
 RESERVED_MODEL_NAMES = frozenset(
     {
         "_document",
@@ -51,6 +54,8 @@ RESERVED_MODEL_NAMES = frozenset(
         "__cdxml_read_field__",
         "__cdxml_write_field__",
         "__cdxml_read_collection__",
+        "__cdxml_read_resource_field__",
+        "__cdxml_write_resource_field__",
         "document",
         "parent",
         "to_element",
@@ -71,6 +76,8 @@ RESERVED_GENERATED_TYPE_NAMES = frozenset(
         "Field",
         "RefField",
         "RefListField",
+        "ResourceRefField",
+        "BuiltinColor",
         "ChildCollection",
         "CDXMLElement",
         "CDXMLDocument",
@@ -90,6 +97,7 @@ RESERVED_GENERATED_TYPE_NAMES = frozenset(
         "EnumValueMetadata",
         "EnumMetadata",
         "PropertyMetadata",
+        "ResourceReferenceMetadata",
         "ObjectMetadata",
         "MODEL_REGISTRY",
         "OBJECT_BY_XML_TAG",
@@ -173,6 +181,88 @@ def validate_schema(schema: Schema) -> tuple[SchemaIssue, ...]:
     datatype_by_id = {item.id: item for item in schema.datatypes}
     enum_by_id = {item.id: item for item in schema.enums}
 
+    def validate_content_model(
+        node: object,
+        location: str,
+        *,
+        depth: int = 0,
+    ) -> tuple[set[str], bool]:
+        if depth > MAX_CONTENT_MODEL_DEPTH:
+            add(
+                "CONTENT_MODEL_DEPTH",
+                f"content model exceeds the {MAX_CONTENT_MODEL_DEPTH}-level limit",
+                location,
+            )
+            return set(), False
+        if not isinstance(node, ContentModelSpec):
+            add("INVALID_CONTENT_MODEL_NODE", "expected a ContentModelSpec node", location)
+            return set(), False
+        valid = True
+        if node.kind not in CONTENT_MODEL_KINDS:
+            add("INVALID_CONTENT_MODEL_KIND", f"unsupported kind {node.kind!r}", location)
+            valid = False
+        if node.occurrence not in CONTENT_MODEL_OCCURRENCES:
+            add(
+                "INVALID_CONTENT_MODEL_OCCURRENCE",
+                f"unsupported occurrence {node.occurrence!r}",
+                location,
+            )
+            valid = False
+
+        names: set[str] = set()
+        child_valid = True
+        for index, child in enumerate(node.children):
+            child_names, current_valid = validate_content_model(
+                child,
+                f"{location}.children[{index}]",
+                depth=depth + 1,
+            )
+            names.update(child_names)
+            child_valid = child_valid and current_valid
+        valid = valid and child_valid
+
+        if node.kind == "element":
+            if not isinstance(node.name, str) or not XML_NAME.fullmatch(node.name):
+                add(
+                    "INVALID_CONTENT_MODEL_ELEMENT",
+                    "element nodes require a valid XML name",
+                    location,
+                )
+                valid = False
+            else:
+                names.add(node.name)
+            if node.children:
+                add(
+                    "INVALID_CONTENT_MODEL_SHAPE",
+                    "element nodes cannot have children",
+                    location,
+                )
+                valid = False
+        elif node.kind in {"seq", "or"}:
+            if node.name is not None or len(node.children) < 2:
+                add(
+                    "INVALID_CONTENT_MODEL_SHAPE",
+                    f"{node.kind} nodes require at least two unnamed children",
+                    location,
+                )
+                valid = False
+        elif node.kind in {"pcdata", "empty", "any"}:
+            if node.name is not None or node.children:
+                add(
+                    "INVALID_CONTENT_MODEL_SHAPE",
+                    f"{node.kind} nodes cannot have a name or children",
+                    location,
+                )
+                valid = False
+        elif node.name is not None:
+            add(
+                "INVALID_CONTENT_MODEL_SHAPE",
+                f"{node.kind} nodes cannot have a name",
+                location,
+            )
+            valid = False
+        return names, valid
+
     unique(
         [(item.id, f"object:{item.id}") for item in schema.objects],
         "DUPLICATE_OBJECT_ID",
@@ -235,6 +325,26 @@ def validate_schema(schema: Schema) -> tuple[SchemaIssue, ...]:
     object_numeric: list[tuple[int, str]] = []
     for obj in schema.objects:
         location = f"object:{obj.id}"
+        if obj.content_model is not None:
+            content_names, content_model_valid = validate_content_model(
+                obj.content_model,
+                f"{location}.content_model",
+            )
+
+            def contains_any(node: object) -> bool:
+                return isinstance(node, ContentModelSpec) and (
+                    node.kind == "any" or any(contains_any(child) for child in node.children)
+                )
+
+            if content_model_valid and not contains_any(obj.content_model):
+                for child in obj.children:
+                    target = object_by_id.get(child.object_type)
+                    if target is not None and target.xml_tag not in content_names:
+                        add(
+                            "CHILD_MISSING_FROM_CONTENT_MODEL",
+                            f"typed child {target.xml_tag!r} is absent from the DTD content model",
+                            location,
+                        )
         if obj.status not in VALID_STATUSES:
             add("INVALID_STATUS", f"invalid status {obj.status!r}", location)
         if obj.id_scope not in {"document", "local", "none"}:
@@ -368,6 +478,8 @@ def validate_schema(schema: Schema) -> tuple[SchemaIssue, ...]:
                 xml_properties.append(((owner, prop.xml_name), location))
                 xml_properties.extend(((owner, alias), location) for alias in prop.xml_aliases)
             python_properties.append(((owner, prop.name), location))
+            if prop.resource_reference is not None:
+                python_properties.append(((owner, prop.resource_reference.field_name), location))
 
         if not prop.name.isidentifier() or keyword.iskeyword(prop.name):
             add("INVALID_PROPERTY_NAME", f"invalid Python field name {prop.name!r}", location)
@@ -457,8 +569,138 @@ def validate_schema(schema: Schema) -> tuple[SchemaIssue, ...]:
                     )
             if prop.cardinality == "one" and prop.reference.many:
                 add("REFERENCE_CARDINALITY", "single reference cannot set reference.many", location)
+            if prop.reference.null_sentinel is not None:
+                if not prop.reference.many:
+                    add(
+                        "REFERENCE_NULL_SENTINEL_CARDINALITY",
+                        "a null sentinel is only valid for a many-valued reference",
+                        location,
+                    )
+                sentinel = prop.reference.null_sentinel
+                if type(sentinel) is not int:
+                    add(
+                        "REFERENCE_NULL_SENTINEL_TYPE",
+                        "reference null sentinel must be an integer",
+                        location,
+                    )
+                if prop.datatype != "object_id":
+                    add(
+                        "REFERENCE_NULL_SENTINEL_DATATYPE",
+                        "a reference null sentinel requires the object_id datatype",
+                        location,
+                    )
+                datatype = datatype_by_id.get(prop.datatype)
+                if datatype is not None and type(sentinel) is int:
+                    if (datatype.minimum is not None and sentinel < datatype.minimum) or (
+                        datatype.maximum is not None and sentinel > datatype.maximum
+                    ):
+                        add(
+                            "REFERENCE_NULL_SENTINEL_RANGE",
+                            "reference null sentinel is outside the object ID datatype range",
+                            location,
+                        )
         elif prop.cardinality == "many":
             add("UNSUPPORTED_MANY_PROPERTY", "many-valued properties must be references", location)
+
+        resource_reference = prop.resource_reference
+        if resource_reference is not None:
+            resource_location = f"{location}.resource_reference"
+            if prop.reference is not None:
+                add(
+                    "RESOURCE_REFERENCE_CONFLICT",
+                    "a property cannot be both an object reference and a resource reference",
+                    resource_location,
+                )
+            if prop.storage != "attribute" or prop.cardinality != "one":
+                add(
+                    "RESOURCE_REFERENCE_SHAPE",
+                    "resource references must be scalar XML attributes",
+                    resource_location,
+                )
+            if prop.datatype not in {"integer", "local_id"}:
+                add(
+                    "RESOURCE_REFERENCE_DATATYPE",
+                    "resource references require an integer or local_id datatype",
+                    resource_location,
+                )
+            if not resource_reference.field_name.isidentifier() or keyword.iskeyword(
+                resource_reference.field_name
+            ):
+                add(
+                    "INVALID_RESOURCE_FIELD_NAME",
+                    f"invalid Python resource field name {resource_reference.field_name!r}",
+                    resource_location,
+                )
+            if (
+                resource_reference.field_name in RESERVED_MODEL_NAMES
+                or resource_reference.field_name in RESERVED_GENERATED_TYPE_NAMES
+            ):
+                add(
+                    "RESERVED_RESOURCE_FIELD_NAME",
+                    f"resource field name {resource_reference.field_name!r} is reserved",
+                    resource_location,
+                )
+            if not resource_reference.provenance:
+                add(
+                    "MISSING_RESOURCE_REFERENCE_PROVENANCE",
+                    "resource reference semantics require provenance",
+                    resource_location,
+                )
+            target = object_by_id.get(resource_reference.target)
+            scope = object_by_id.get(resource_reference.scope)
+            if target is None:
+                add(
+                    "UNRESOLVED_RESOURCE_TARGET",
+                    f"unresolved resource target {resource_reference.target!r}",
+                    resource_location,
+                )
+            if scope is None:
+                add(
+                    "UNRESOLVED_RESOURCE_SCOPE",
+                    f"unresolved resource scope {resource_reference.scope!r}",
+                    resource_location,
+                )
+            elif target is not None and not any(
+                child.object_type == resource_reference.target for child in scope.children
+            ):
+                add(
+                    "RESOURCE_SCOPE_TARGET_MISMATCH",
+                    f"scope {resource_reference.scope!r} does not contain "
+                    f"{resource_reference.target!r}",
+                    resource_location,
+                )
+            if resource_reference.selector not in {"local_id", "position"}:
+                add(
+                    "INVALID_RESOURCE_SELECTOR",
+                    f"invalid selector {resource_reference.selector!r}",
+                    resource_location,
+                )
+            if resource_reference.index_offset < 0:
+                add(
+                    "INVALID_RESOURCE_INDEX_OFFSET",
+                    "resource index offset must be non-negative",
+                    resource_location,
+                )
+            if resource_reference.selector == "local_id":
+                if target is not None and target.id_scope != "local":
+                    add(
+                        "RESOURCE_LOCAL_ID_SCOPE",
+                        "local_id resource selectors require a local-ID target",
+                        resource_location,
+                    )
+                if resource_reference.index_offset != 0:
+                    add(
+                        "RESOURCE_LOCAL_ID_OFFSET",
+                        "local-ID resource selectors must use index_offset 0",
+                        resource_location,
+                    )
+            elif resource_reference.selector == "position" and target is not None:
+                if target.id_scope != "none":
+                    add(
+                        "RESOURCE_POSITION_ID_SCOPE",
+                        "position resource selectors require an unscoped target",
+                        resource_location,
+                    )
 
         if prop.default is not None:
             if prop.enum is not None and prop.enum in enum_by_id:
@@ -559,6 +801,15 @@ def validate_schema(schema: Schema) -> tuple[SchemaIssue, ...]:
             for property_id in obj.properties
             if property_id in property_by_id
         }
+        resource_field_names: list[str] = []
+        for property_id in obj.properties:
+            property_spec = property_by_id.get(property_id)
+            if property_spec is None:
+                continue
+            resource_reference = property_spec.resource_reference
+            if resource_reference is not None:
+                resource_field_names.append(resource_reference.field_name)
+        property_names.update(resource_field_names)
         for child in obj.children:
             if child.collection_name in property_names:
                 add(

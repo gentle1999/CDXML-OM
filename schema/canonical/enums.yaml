@@ -1244,7 +1244,7 @@ enums:
     xml_value: GProteinBeta
   - name: G_PROTEIN_GAMMA
     xml_value: GProteinGamma
-  - name: IMMUNOGLOBIN
+  - name: IMMUNOGLOBULIN
     xml_value: Immunoglobin
   - name: ION_CHANNEL
     xml_value: IonChannel

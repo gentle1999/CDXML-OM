@@ -52,6 +52,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -59,6 +60,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_94ea208a1554499fc9ff,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.step.reaction_step_atom_map_auto": PropertyMetadata(
             owners=("reaction_step",),
@@ -74,6 +76,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -81,6 +84,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_720ca4271639a8b6be86,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.step.reaction_step_atom_map_manual": PropertyMetadata(
             owners=("reaction_step",),
@@ -96,6 +100,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -103,6 +108,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_e3ddd204d837bd441252,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.step.reaction_step_objects_above_arrow": PropertyMetadata(
             owners=("reaction_step",),
@@ -118,6 +124,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -125,6 +132,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_a3624f5e84c96aa2170c,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.step.reaction_step_objects_below_arrow": PropertyMetadata(
             owners=("reaction_step",),
@@ -140,6 +148,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -147,6 +156,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_e76136dbcc7e5e09f630,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.step.reaction_step_plusses": PropertyMetadata(
             owners=("reaction_step",),
@@ -162,6 +172,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -169,6 +180,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_0d44e5e6f54bc328f93f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "reaction_step.arrows": PropertyMetadata(
             owners=("reaction_step",),
@@ -184,6 +196,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -192,6 +205,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c3c67771239f0d0d6099,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "reaction_step.products": PropertyMetadata(
             owners=("reaction_step",),
@@ -207,6 +221,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -215,6 +230,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4f97057078107ac11ab4,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "reaction_step.reactants": PropertyMetadata(
             owners=("reaction_step",),
@@ -230,6 +246,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -238,6 +255,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_017dd0105e30727f1029,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

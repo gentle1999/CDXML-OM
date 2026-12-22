@@ -5,9 +5,48 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_cc83d6956b10d5f525a9
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="annotation",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="embeddedobject",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="marker",
+    children=(),
+)
+_CONTENT_MODEL_0003: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0001,
+        _CONTENT_MODEL_0002,
+    ),
+)
+_CONTENT_MODEL_0004: ContentModel = ContentModel(
+    kind="or",
+    occurrence="mult",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0003,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="GEPBand",
@@ -27,7 +66,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         ),
         ChildMetadata(
             object_type="embedded_object",
-            collection_name="embeddedobjects",
+            collection_name="embedded_objects",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -52,5 +91,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.gepband.band_value": PROPERTY_METADATA["dtd.gepband.band_value"],
         }
     ),
+    content_model=_CONTENT_MODEL_0004,
     provenance=(P_cc83d6956b10d5f525a9,),
 )

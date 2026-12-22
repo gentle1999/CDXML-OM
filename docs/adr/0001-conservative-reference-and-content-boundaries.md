@@ -19,9 +19,11 @@ from an XML attribute name or a likely chemistry convention.
    `document` participate in document lookup and reference resolution. Font
    IDs are local to their FontTable; TextRun and Color have no object ID. An
    unknown tag's `id` attribute is never assumed to be a document object ID.
-   Typed allocation reserves opaque IDs observed during the document lifetime;
-   live-tree rescans avoid current collisions after raw edits, but raw IDs
-   introduced and removed between scans are outside mutation history.
+   Typed allocation reserves opaque IDs observed during the document lifetime.
+   ID and reverse-reference lookup use document-scoped indexes; raw structural,
+   ID, or reference edits require an explicit `document.reindex()`. IDs
+   observed and removed between reindexes remain in the allocator's history,
+   but transient raw values that were never indexed cannot be remembered.
 2. **ReactionStep object arrays resolve conservatively.** `reactants`,
    `products`, and `arrows` expose tuples of generic `CDXMLElement` wrappers,
    not chemically narrowed model types. This preserves valid variation such
@@ -33,21 +35,36 @@ from an XML attribute name or a likely chemistry convention.
    only when the run has no child nodes; otherwise a structured mutation error
    is raised. This avoids silently deleting elements, comments, or other
    retained content nested in a run.
-4. **Font and color resource links are not inferred.** Font IDs are allocated
-   and validated within their own FontTable, but TextRun font indices are not
-   resolved to Font wrappers. Color rows do not have object IDs, and color
-   indices are not resolved. Automatic resource insertion, deduplication, and
-   index remapping are deferred until evidence and a preservation-safe API are
-   available.
+4. **Resource links use explicit scope-specific metadata.** Font IDs resolve
+   only within the unique root FontTable. Color indexes 0 and 1 are immutable
+   built-in black and white values; indexes from 2 address rows in the unique
+   root ColorTable. Without a table, indexes 2 and 3 resolve to the sourced
+   default white and black values. The raw numeric attributes remain available
+   beside generated resolved-resource properties, and missing or ambiguous
+   links raise `ResourceResolutionError`. Resource helpers deduplicate only
+   exact plain rows; unknown attributes or nested content keep rows distinct.
+   Creating the first ColorTable inserts white and black at indexes 2 and 3
+   before a custom color so existing default-index links retain their meaning.
+5. **Safe document identity operations are explicit.** Document-object IDs
+   cannot be assigned through normal fields. `document.rename_id()` validates
+   and atomically updates known inbound references by default;
+   `update_references=False` is an explicit low-level option. Safe
+   `document.delete()` refuses externally referenced targets. Collection
+   removal remains an unchecked escape hatch.
+6. **DTD content models govern validation and typed insertion.** The canonical
+   schema retains the complete recursive source model alongside flattened
+   collection metadata. Validation matches known direct children and
+   significant text without repairing XML; typed creation selects a
+   representable legal gap and preserves opaque nodes in place.
 
 ## Consequences
 
-The parser and serializer can preserve unrecognized IDs, references, and
-mixed content without claiming semantics they do not have. Callers can inspect
-raw reference IDs and the retained XML when typed resolution is unavailable.
-The corresponding tradeoff is that font/color links and chemically specific
-reaction validation require application-level interpretation outside this
-runtime. Serialization preserves XML structure, not original source bytes.
+The parser and serializer preserve raw IDs, resource indexes, and mixed content
+alongside these scoped views. Object references and resource links remain
+separate relationships with separate duplicate and ambiguity rules. Chemical
+reaction validation still requires application-level interpretation outside
+this runtime. Serialization preserves XML structure, not original source
+bytes.
 
 See [compatibility notes](../compatibility.md), [coverage](../coverage.md),
 and the [offline schema ingestion guide](../ingestion.md).

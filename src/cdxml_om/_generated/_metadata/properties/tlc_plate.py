@@ -38,6 +38,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -45,6 +46,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_100b4ee09f11cbc0e760,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.show_origin": PropertyMetadata(
             owners=("tlc_plate",),
@@ -60,6 +62,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -67,6 +70,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_96fc5ce1d9b54a2e9a39,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.show_side_ticks": PropertyMetadata(
             owners=("tlc_plate",),
@@ -82,10 +86,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_ea42b21c0bdae0b0c6df,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.show_solvent_front": PropertyMetadata(
             owners=("tlc_plate",),
@@ -101,6 +107,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -108,6 +115,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_756d80cf8ce60dc010a2,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.tlcplate.solvent_front_fraction": PropertyMetadata(
             owners=("tlc_plate",),
@@ -123,6 +131,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -130,6 +139,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_01db9f3edc6052e39991,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

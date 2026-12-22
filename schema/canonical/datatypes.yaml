@@ -18,6 +18,30 @@ datatypes:
     provenance:
       - source: sdk_intro
         locator: "CDXML properties are quoted text values"
+  - id: line_height
+    python_type: LineHeight
+    kind: integer
+    codec: line_height
+    status: known
+    provenance:
+      - source: sdk_line_height_property
+        locator: "LineHeight property page: numeric screen-unit values; automatic height is numeric 1 in the SDK representation"
+      - source: sdk_label_line_height_property
+        locator: "LabelLineHeight property page: numeric screen-unit values; automatic height is numeric 1 in the SDK representation"
+      - source: sdk_caption_line_height_property
+        locator: "CaptionLineHeight property page: numeric screen-unit values; automatic height is numeric 1 in the SDK representation"
+      - source: chemdraw25_mol_salt
+        locator: "tests/fixtures/chemdraw/manual/molecules/mol-salt-multi-fragment.cdxml, SHA-256 f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9: CDXML LabelLineHeight and text LineHeight use the literal token 'auto'"
+  - id: represent_attribute
+    python_type: RepresentAttribute
+    kind: integer
+    codec: represent_attribute
+    status: known
+    provenance:
+      - source: sdk_cdxml_represents_property
+        locator: "CDXRepresentsProperty page documents an XML property name for represent@attribute and gives Charge as its example; numeric binary details are not used as XML lexical semantics"
+      - source: chemdraw25_mol_zwitterion
+        locator: "tests/fixtures/chemdraw/manual/molecules/mol-formal-charge-zwitterion.cdxml, SHA-256 ba1cb40ba75f5a1e9d7328564de4183b9d8904b9be5f705484a950d65d60cebf: represent@attribute='Charge'"
   - id: local_id
     python_type: int
     kind: integer

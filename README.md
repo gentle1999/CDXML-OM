@@ -24,6 +24,8 @@ separately measured set of SDK-documented XML extensions.
 - Retains the complete `lxml` tree, including unknown tags, attributes, and
   ordering; wrapper identity is stable for each underlying element.
 - Secure local XML parsing without network access or external-entity loading.
+- Retains recursive DTD content rules; validation checks known child order and
+  choices, and typed child creation inserts at a legal position when possible.
 - Source-bound feature tests exercise typed reads, writes, mutations, and
   serialize/reload behavior. No independent ChemDraw verification artifact
   has been captured; user-reported application observations below are not
@@ -94,12 +96,23 @@ assert reloaded_bond.end is reloaded_fragment.nodes[1]
 assert reloaded.validate().is_valid
 ```
 
-Validation reports known schema constraints; it is not chemical validation or
-complete DTD grammar validation. Removing an object does not cascade or rewrite
+Font and color resource links have resolved siblings while preserving their raw
+numeric fields: `run.font_id` remains the table-local ID, while
+`run.font_resource` returns its `Font` row. `run.color_resource` resolves to a
+`Color` row or a `BuiltinColor` value for the reserved/default colors.
+`document.get_or_create_font(...)` and `document.get_or_create_color(...)`
+reuse exact plain rows and preserve vendor-specific content.
+
+Validation checks known schema constraints and modeled direct DTD content; it
+is not chemical validation or complete XML DTD validation. Unknown extensions
+remain opaque and are ignored by content matching. Removing an object does not cascade or rewrite
 its references. See the [feature-support guide](docs/feature-support.md) for
 the exact mapped elements and boundaries. This code illustrates the object API,
 not page layout or ChemDraw rendering; see the [manual samples](examples/render_samples/README.md)
-for separate visual inspection candidates.
+for separate visual inspection candidates. Use `document.references_to(node)`
+to find modeled fields that point to an object. Structural, ID, or reference
+changes made through `raw_element` require `document.reindex()` before indexed
+ID lookup or reference resolution.
 
 ## Interactive notebooks
 
@@ -134,3 +147,6 @@ uv run --no-sync python -m tools.run_notebooks --check
 
 Project documentation is indexed at [docs](docs/index.md). The package is
 licensed under the [MIT License](LICENSE).
+
+The [public API naming guide](docs/api-naming.md) lists generated collection
+and field names, including the V0.2 naming changes.

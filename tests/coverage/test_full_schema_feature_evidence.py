@@ -46,6 +46,7 @@ from cdxml_om import (
     Justification,
     LabelJustification,
     LineType,
+    MutationError,
     Node,
     NodeGeometry,
     NodeStereochemistry,
@@ -75,7 +76,11 @@ from cdxml_om import (
     UnknownElement,
     UnsaturatedBonds,
 )
-from cdxml_om._generated.schema_metadata import DATATYPE_METADATA, ENUM_METADATA, OBJECT_METADATA
+from cdxml_om._generated.schema_metadata import (
+    DATATYPE_METADATA,
+    ENUM_METADATA,
+    OBJECT_METADATA,
+)
 from cdxml_om._generated.schema_registry import OBJECT_BY_XML_TAG
 
 TEST_DIR = Path(__file__).resolve().parent
@@ -150,7 +155,55 @@ SDK_BINARY_TYPE_XML_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
         "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/DataType/CDXFontTable.htm",
         "source_locator": 'CDXML example <font id="3" charset="iso-8859-1" name="Arial"/>',
         "provenance_locator": "CDXFontTable datatype page: CDXML charset values are encoding names",
-    }
+    },
+    ("t", "LineHeight"): {
+        "sdk_type": "UINT16",
+        "xml_python_type": "LineHeight",
+        "source_uri": "https://web.archive.org/web/20100503174358id_/http://www.cambridgesoft.com/services/documentation/sdk/chemdraw/cdx/Text.htm",
+        "source_locator": "table[2]/row[32]",
+        "provenance_locator": "table[2]/row[32]",
+        "expected_case_types": "int",
+    },
+    ("t", "LabelLineHeight"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "LineHeight",
+        "source_uri": "https://web.archive.org/web/20100503174358id_/http://www.cambridgesoft.com/services/documentation/sdk/chemdraw/cdx/Text.htm",
+        "source_locator": "table[2]/row[44]",
+        "provenance_locator": "table[2]/row[44]",
+        "expected_case_types": "int",
+    },
+    ("t", "CaptionLineHeight"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "LineHeight",
+        "source_uri": "https://web.archive.org/web/20100503174358id_/http://www.cambridgesoft.com/services/documentation/sdk/chemdraw/cdx/Text.htm",
+        "source_locator": "table[2]/row[47]",
+        "provenance_locator": "table[2]/row[47]",
+        "expected_case_types": "int",
+    },
+    ("CDXML", "LabelLineHeight"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "LineHeight",
+        "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Document.htm",
+        "source_locator": "table[2]/row[53]",
+        "provenance_locator": "table[2]/row[53]",
+        "expected_case_types": "int",
+    },
+    ("CDXML", "CaptionLineHeight"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "LineHeight",
+        "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Document.htm",
+        "source_locator": "table[2]/row[56]",
+        "provenance_locator": "table[2]/row[56]",
+        "expected_case_types": "int",
+    },
+    ("represent", "attribute"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "RepresentAttribute",
+        "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/DataType/CDXRepresentsProperty.htm",
+        "source_locator": "XML representation example for CDXRepresentsProperty",
+        "provenance_locator": "XML representation example for CDXRepresentsProperty",
+        "expected_case_types": "int",
+    },
 }
 SDK_BINARY_XML_FAMILY_OVERRIDES: dict[str, dict[str, object]] = {
     "LabelSize": {
@@ -587,6 +640,48 @@ def _make_case_xml(case: dict[str, object]) -> str:
     etree.SubElement(color_table, "color", r="0.25", g="0.5", b="0.75")
     font_table = etree.SubElement(root, "fonttable")
     etree.SubElement(font_table, "font", id="1", name="Base Font")
+    owner_metadata = next(
+        metadata for metadata in OBJECT_METADATA.values() if metadata.xml_tag == case["owner_tag"]
+    )
+    property_metadata = next(
+        (prop for prop in owner_metadata.properties.values() if prop.name == case["field_name"]),
+        None,
+    )
+    resource_reference = (
+        property_metadata.resource_reference if property_metadata is not None else None
+    )
+    if resource_reference is not None:
+        resource_values = {
+            int(cast(str, case[key]))
+            for key in ("source_xml", "mutation_xml")
+            if cast(str, case[key]).isdigit()
+        }
+        if resource_reference.selector == "local_id":
+            existing_font_ids = {1}
+            for local_id in sorted(resource_values - existing_font_ids):
+                etree.SubElement(
+                    font_table,
+                    "font",
+                    id=str(local_id),
+                    name=f"Feature Font {local_id}",
+                )
+        elif resource_reference.selector == "position":
+            maximum_position = max(
+                (value - resource_reference.index_offset for value in resource_values),
+                default=-1,
+            )
+            next_position = 1
+            while len(color_table) <= maximum_position:
+                red = next_position / 1000
+                green = (next_position + 100) / 1000
+                etree.SubElement(
+                    color_table,
+                    "color",
+                    r=f"{red:.3f}",
+                    g=f"{green:.3f}",
+                    b="0.75",
+                )
+                next_position += 1
     page = etree.SubElement(root, "page", id="1")
 
     def ensure_node(object_id: int) -> etree._Element:
@@ -757,7 +852,19 @@ def test_mapped_pair_parse_read_mutate_serialize_reload(case: dict[str, object])
     _assert_typed_value(getattr(target, field_name), source_expected)
 
     mutation_expected = _expected_value(cast(dict[str, object], case["mutation"]), document)
-    setattr(target, field_name, mutation_expected)
+    if field_name == "id":
+        target_metadata = next(
+            metadata for metadata in OBJECT_METADATA.values() if metadata.xml_tag == target.xml_tag
+        )
+        if target_metadata.id_scope == "document":
+            with pytest.raises(MutationError, match="use document.rename_id"):
+                setattr(target, field_name, mutation_expected)
+            assert isinstance(mutation_expected, int) and not isinstance(mutation_expected, bool)
+            document.rename_id(target, mutation_expected)
+        else:
+            setattr(target, field_name, mutation_expected)
+    else:
+        setattr(target, field_name, mutation_expected)
     assert target.raw_attributes[xml_attribute] == case["mutation_xml"]
 
     serialized = document.to_string()
@@ -864,7 +971,7 @@ def test_character_data_parse_read_mutate_serialize_reload(
         assert target_children_before == []
     else:
         assert target_children_before == ["objecttag", "annotation"]
-        assert target.objecttags[0].name == "peak-label"
+        assert target.object_tags[0].name == "peak-label"
         assert target.annotations[0].xml_tag == "annotation"
 
         # The `data` value is the whole direct-PCDATA projection: an unrelated
@@ -882,7 +989,7 @@ def test_character_data_parse_read_mutate_serialize_reload(
         assert target.data == case["expected"]
         assert target.raw_element[0].tail == "300 400 "
         assert target.raw_element[-1].tail == "500 600"
-        assert target.objecttags[0].name == "peak-label"
+        assert target.object_tags[0].name == "peak-label"
         assert "preserve spectrum child-order comment" in unrelated_xml
 
     setattr(target, content_field, cast(str, case["mutation"]))
@@ -916,7 +1023,7 @@ def test_character_data_parse_read_mutate_serialize_reload(
         assert [
             child.tag for child in restored_target.raw_element if isinstance(child.tag, str)
         ] == ["objecttag", "annotation"]
-        assert restored_target.objecttags[0].name == "peak-label"
+        assert restored_target.object_tags[0].name == "peak-label"
         assert restored_target.annotations[0].xml_tag == "annotation"
         assert "preserve spectrum child-order comment" in serialized
         assert restored_target.raw_element[0].tail in {None, ""}
@@ -1259,7 +1366,9 @@ def test_sdk_numeric_types_are_not_silently_generated_as_strings() -> None:
                 assert datatype.python_type == override["xml_python_type"], pair
                 case = _case_for_pair(*pair)
                 expected = cast(dict[str, object], case["expected"])
-                assert expected["type"] == override["xml_python_type"], pair
+                assert expected["type"] == override.get(
+                    "expected_case_types", override["xml_python_type"]
+                ), pair
                 source_uri = override["source_uri"]
                 source_locator = override.get("provenance_locator", override["source_locator"])
                 assert any(

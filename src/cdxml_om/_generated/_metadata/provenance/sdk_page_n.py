@@ -38,6 +38,10 @@ P_2f6ed02303da342bb349 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_n"],
     locator="table[2]/row[116]",
 )
+P_30db64d35e35f44933b6 = ProvenanceMetadata(
+    uri=SOURCE_URIS["sdk_page_n"],
+    locator="LabelFont is the default font family for atom labels",
+)
 P_3a136500ad335da6bf61 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_n"],
     locator="table[2]/row[101]",

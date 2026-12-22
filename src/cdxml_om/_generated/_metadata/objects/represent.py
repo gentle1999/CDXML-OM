@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_4826a9cfcb494405b861
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="empty",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="Represent",
@@ -25,5 +34,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.represent.object_reference": PROPERTY_METADATA["dtd.represent.object_reference"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_4826a9cfcb494405b861,),
 )

@@ -51,6 +51,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -58,6 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_9d997af9e9df55bc43c8,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.drawing_space": PropertyMetadata(
             owners=("page",),
@@ -73,6 +75,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.drawing_space.46069ac7",
             status="known",
             provenance=(
@@ -80,6 +83,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_141f3631aaacfd5ffd2d,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.footer": PropertyMetadata(
             owners=("page",),
@@ -95,6 +99,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -102,6 +107,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7a9279e40384cf618b29,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.footer_position": PropertyMetadata(
             owners=("page",),
@@ -117,6 +123,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -124,6 +131,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_cde2a9fe0afb438d204b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.header": PropertyMetadata(
             owners=("page",),
@@ -139,6 +147,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -146,6 +155,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_a8cf9dfdc71fc513cc7e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.header_position": PropertyMetadata(
             owners=("page",),
@@ -161,6 +171,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -168,6 +179,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_51c4e53de2cfa8942acc,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.height_pages": PropertyMetadata(
             owners=("page",),
@@ -183,6 +195,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -190,6 +203,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3d9cfde636d52d50f818,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.page_overlap": PropertyMetadata(
             owners=("page",),
@@ -205,6 +219,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -212,6 +227,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3962cc35d1d03b56feac,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.print_trim_marks": PropertyMetadata(
             owners=("page",),
@@ -227,6 +243,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -234,6 +251,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1175581c49cb1caf3d97,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.splitter_positions": PropertyMetadata(
             owners=("page",),
@@ -249,6 +267,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="many",
             reference_target="*",
             reference_many=True,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -256,6 +275,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_21f433d09997b43185b6,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.page.width_pages": PropertyMetadata(
             owners=("page",),
@@ -271,6 +291,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -278,6 +299,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4d65ae681644666b024c,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

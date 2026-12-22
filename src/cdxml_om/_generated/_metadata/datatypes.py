@@ -7,10 +7,14 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
+from .provenance.chemdraw25_mol_salt import P_da54e086c6cda3242227
+from .provenance.chemdraw25_mol_zwitterion import P_c4c32c613e43b4f2e44a
 from .provenance.revvity_dtd import (
     P_837cbeedc852e8fdfcaa,
     P_3625871724cf81deb77e,
 )
+from .provenance.sdk_caption_line_height_property import P_504ffdaef4b1dc3f336d
+from .provenance.sdk_cdxml_represents_property import P_f4f73d3bb02f5d9b7daa
 from .provenance.sdk_color import P_dbc992db016b528359ac
 from .provenance.sdk_coordinates import (
     P_3be2a23955e4b28c1835,
@@ -27,6 +31,8 @@ from .provenance.sdk_intro import (
     P_b7bbfd49819468120091,
     P_c569026a405718c6a207,
 )
+from .provenance.sdk_label_line_height_property import P_31da0f353bc489ce01d5
+from .provenance.sdk_line_height_property import P_063f243831326da257f0
 from .provenance.sdk_object_id import P_b3a5647325392ef5b676
 from .provenance.sdk_object_tag_type import P_12ae08cd93d47ebe2fcb
 from .provenance.sdk_object_tag_value import P_299c60a333d6ca0e5455
@@ -51,6 +57,32 @@ DATATYPE_METADATA: Final[Mapping[str, DatatypeMetadata]] = MappingProxyType(
             maximum=None,
             status="known",
             provenance=(P_b7bbfd49819468120091,),
+        ),
+        "line_height": DatatypeMetadata(
+            python_type="LineHeight",
+            kind="integer",
+            codec="line_height",
+            minimum=None,
+            maximum=None,
+            status="known",
+            provenance=(
+                P_063f243831326da257f0,
+                P_31da0f353bc489ce01d5,
+                P_504ffdaef4b1dc3f336d,
+                P_da54e086c6cda3242227,
+            ),
+        ),
+        "represent_attribute": DatatypeMetadata(
+            python_type="RepresentAttribute",
+            kind="integer",
+            codec="represent_attribute",
+            minimum=None,
+            maximum=None,
+            status="known",
+            provenance=(
+                P_f4f73d3bb02f5d9b7daa,
+                P_c4c32c613e43b4f2e44a,
+            ),
         ),
         "local_id": DatatypeMetadata(
             python_type="int",

@@ -39,6 +39,16 @@ the generated `CDXMLRoot` model.
 
 ## DTD element models
 
+The canonical schema retains the complete recursive content model for all 53
+pinned DTD elements, including sequence, choice, and occurrence operators.
+`document.validate()` checks complete order/choice/content acceptance for known
+direct child tags and significant text. Typed `.create()` inserts a modeled
+child at a legal position when one can be represented without rewriting text
+or moving existing nodes; incomplete parent trees remain editable. Unknown
+extension tags, namespaces, comments, and processing instructions are retained
+and ignored by content matching. This structural check is source-driven but is
+not a claim of complete XML DTD validation or ChemDraw application acceptance.
+
 Each row gives the exact case-sensitive XML tag and its public model class.
 The third column links to the lifecycle round-trip case for that tag. The
 groups are for navigation only; they do not imply extra chemical semantics.
@@ -228,16 +238,20 @@ See the [coverage methodology](coverage.md) for how current test evidence is cou
   flags, and context-dependent `ObjectTag.Value`. Reads are lazy and do not
   rewrite untouched lexical values.
 - **Child collections:** parent-owned collections support typed create/remove
-  where the DTD declares a route. Mutation preserves wrapper identity and
-  does not cascade-delete or rewrite references. A temporary tree may violate
-  minimum child cardinality; `validate()` reports it so the caller can repair
-  the tree.
-- **IDs and references:** document-scoped IDs are allocated without collision
-  with currently observed IDs. Font IDs are table-local; color rows and text
-  runs have no object ID. `Bond.begin` and `Bond.end` are typed `Node`
-  references. `ReactionStep.reactants`, `.products`, and `.arrows` are
-  reference arrays over modeled document objects rather than fixed chemical
-  roles; dangling or ambiguous links are reported and not guessed.
+  where the DTD declares a route. Creation selects a legal DTD content-model
+  position when the retained text permits one, without moving opaque nodes.
+  Mutation preserves wrapper identity and does not cascade-delete or rewrite
+  references. A temporary tree may violate minimum child cardinality;
+  `validate()` reports it so the caller can repair the tree.
+- **IDs and references:** document-scoped IDs are indexed, and duplicate IDs
+  remain ambiguous. Normal field assignment cannot change a document ID;
+  `document.rename_id()` atomically updates known inbound references by
+  default. `document.delete()` refuses objects with references from outside
+  the removed subtree. Font IDs are table-local; color rows and text runs have
+  no object ID. `Bond.begin` and `Bond.end` are typed `Node` references.
+  `ReactionStep.reactants`, `.products`, and `.arrows` are reference arrays
+  over modeled document objects rather than fixed chemical roles; dangling or
+  ambiguous links are reported and not guessed.
 - **Rich text and spectrum text:** `TextRun.content` edits are rejected when
   child nodes are present, protecting opaque mixed content. `Spectrum.data` is
   raw direct PCDATA (`element.text` plus direct child tails), not a parsed
@@ -245,12 +259,14 @@ See the [coverage methodology](coverage.md) for how current test evidence is cou
   descendant text-run content.
 - **Font and color tables:** document helpers expose/create the optional root
   tables, and table-owned collections expose `Font` and `Color` rows. Font IDs
-  are local to a FontTable; color rows do not have IDs. Font/color indices in
-  other elements are not resolved to `Font`/`Color` wrappers and are not
-  remapped automatically.
+  are local to a FontTable; color rows do not have IDs. Resolved resource
+  properties link font/color indexes to the scoped resource row or a built-in
+  color value, while the raw numeric fields remain available.
 - **Validation:** `document.validate()` returns structured findings for
   supported required fields, typed values/references, ID scopes, known parent
-  routes, and child cardinality. It does not reject parsing or mutate the tree.
+  routes, child cardinality, and complete content-model acceptance for known
+  direct children and significant text. It does not reject parsing or mutate
+  the tree.
 
 `CDATA` mapped to `str` means the raw XML lexical value is available as text; it
 does not promise chemistry interpretation, units, an application default, or a
@@ -260,8 +276,9 @@ source evidence establish an XML contract.
 ## Explicit limits
 
 - The coverage result is scoped to the pinned DTD, reviewed SDK XML extensions,
-  and tested API operations. It does not prove conformance to every DTD
-  sequence/choice grammar or to every CDXML revision/vendor extension.
+  and tested API operations. It does not prove compatibility with every
+  ChemDraw-produced document, CDXML revision, or vendor extension, nor does it
+  claim full XML DTD validation of opaque extensions and source syntax.
 - `validate()` is not a chemical correctness validator. No bond, structure,
   reaction, or spectrum meaning is inferred beyond the documented typed XML
   contract.

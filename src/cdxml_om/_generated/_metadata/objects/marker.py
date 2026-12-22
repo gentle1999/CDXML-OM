@@ -5,9 +5,48 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_63fa674613162cab9730
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="annotation",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="t",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="curve",
+    children=(),
+)
+_CONTENT_MODEL_0003: ContentModel = ContentModel(
+    kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0001,
+        _CONTENT_MODEL_0002,
+    ),
+)
+_CONTENT_MODEL_0004: ContentModel = ContentModel(
+    kind="or",
+    occurrence="mult",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0003,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="Marker",
@@ -52,5 +91,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "text_run.color": PROPERTY_METADATA["text_run.color"],
         }
     ),
+    content_model=_CONTENT_MODEL_0004,
     provenance=(P_63fa674613162cab9730,),
 )

@@ -53,6 +53,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrowhead_side.ee4d6e99",
             status="known",
             provenance=(
@@ -61,6 +62,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_752d9f72957b0d812ec0,
             ),
             xml_aliases=("ArrowHeadHead",),
+            resource_reference=None,
         ),
         "dtd.curve.arrowhead_tail": PropertyMetadata(
             owners=("curve",),
@@ -76,6 +78,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrowhead_side.ee4d6e99",
             status="known",
             provenance=(
@@ -84,6 +87,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6ebcca9feec33d1c2dcc,
             ),
             xml_aliases=("ArrowHeadTail",),
+            resource_reference=None,
         ),
         "dtd.curve.arrowhead_type": PropertyMetadata(
             owners=("curve",),
@@ -99,6 +103,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrowhead_type.7f4897fa",
             status="known",
             provenance=(
@@ -107,6 +112,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4c40acefa3d8d5a829a3,
             ),
             xml_aliases=("ArrowHeadType",),
+            resource_reference=None,
         ),
         "dtd.curve.closed": PropertyMetadata(
             owners=("curve",),
@@ -122,6 +128,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -132,6 +139,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_85096c472dc3c6a348de,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.curve.curve_points": PropertyMetadata(
             owners=("curve",),
@@ -147,6 +155,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -154,10 +163,11 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_728df83572f91aabb667,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.curve.curve_points3_d": PropertyMetadata(
             owners=("curve",),
-            name="curve_points3_d",
+            name="curve_points_3d",
             xml_name="CurvePoints3D",
             storage="attribute",
             cdx_id=2606,
@@ -169,6 +179,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -176,6 +187,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_b6f175806c6fcdea3dd0,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.curve.curve_spacing": PropertyMetadata(
             owners=("curve",),
@@ -191,6 +203,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -201,6 +214,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_85096c472dc3c6a348de,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.curve.head_center_size": PropertyMetadata(
             owners=("curve",),
@@ -216,6 +230,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -223,6 +238,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_cf9998d7736259a2f294,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.curve.head_width": PropertyMetadata(
             owners=("curve",),
@@ -238,6 +254,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -245,6 +262,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_87497ef2e08324728e94,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

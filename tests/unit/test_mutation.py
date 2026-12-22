@@ -5,7 +5,6 @@ from __future__ import annotations
 import pytest
 
 from cdxml_om import Bond, BondDisplay, BondOrder, CDXMLDocument, MutationError, Node, Point2D
-from cdxml_om.core.errors import ReferenceResolutionError
 
 _GRAPH = (
     '<CDXML xmlns:v="urn:vendor"><page id="1"><fragment id="2">'
@@ -62,23 +61,19 @@ def test_invalid_field_and_reference_updates_are_atomic() -> None:
     assert bond.begin is node
 
 
-def test_id_rename_updates_lookup_but_does_not_rewrite_raw_references() -> None:
+def test_document_id_fields_are_read_only_and_direct_rename_is_rejected() -> None:
     document = CDXMLDocument.from_string(_GRAPH)
     node = document.find(Node)[0]
     bond = document.find(Bond)[0]
 
-    node.id = 9
+    with pytest.raises(MutationError, match="use document.rename_id"):
+        node.id = 9
 
-    assert document.get(Node, 9) is node
-    assert document.get(Node, 3) is None
+    assert document.get(Node, 3) is node
+    assert document.get(Node, 9) is None
     assert bond.raw_reference_id("bond.begin") == 3
     assert bond.raw_attributes["B"] == "3"
-    with pytest.raises(ReferenceResolutionError):
-        _ = bond.begin
-    assert any(
-        issue.code == "dangling-reference" and issue.property_id == "bond.begin"
-        for issue in document.validate().errors
-    )
+    assert bond.begin is node
 
 
 def test_auto_ids_reserve_unknown_ids_dangling_refs_and_removed_ids() -> None:

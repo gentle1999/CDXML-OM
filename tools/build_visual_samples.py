@@ -190,8 +190,8 @@ def _build_reaction_and_resources() -> bytes:
     product_b = _add_atom(product, 6, 420.0, 267.0, "C")
     product.bonds.create(begin=product_a, end=product_b, order=BondOrder.DOUBLE)
 
-    scheme = page.schemes.create()
-    step = scheme.steps.create()
+    scheme = page.reaction_schemes.create()
+    step = scheme.reaction_steps.create()
     step.reactants = (reactant,)
     step.products = (product,)
     step.arrows = (arrow,)
@@ -280,7 +280,7 @@ def _build_spectrum_probe(*, include_sdk_required_fields: bool) -> bytes:
     if include_sdk_required_fields:
         spectrum_values["bounding_box"] = BoundingBox(160.0, 250.0, 500.0, 315.0)
         spectrum_values["x_spacing"] = 1.0
-    spectrum = page.spectrums.create(**spectrum_values)
+    spectrum = page.spectra.create(**spectrum_values)
     spectrum.annotations.create(content="Same unverified lexical payload in both probes")
     output_name = (
         "probe_spectrum_sdk_required_fields.cdxml"

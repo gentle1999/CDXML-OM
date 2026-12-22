@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_1ea9f40328e4d60fe2f0
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="empty",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="RLogicItem",
@@ -32,5 +41,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.rlogicitem.r_logic_group": PROPERTY_METADATA["dtd.rlogicitem.r_logic_group"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_1ea9f40328e4d60fe2f0,),
 )

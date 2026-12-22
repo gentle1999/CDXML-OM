@@ -8,6 +8,9 @@ from typing import TYPE_CHECKING, Literal
 if TYPE_CHECKING:
     from cdxml_om.core.models import CDXMLElement
 
+ValidationCategory = Literal["schema", "structure", "references", "resources", "document"]
+ValidationSeverity = Literal["error", "warning", "info"]
+
 
 @dataclass(frozen=True, slots=True)
 class ValidationIssue:
@@ -17,7 +20,8 @@ class ValidationIssue:
     message: str
     element: CDXMLElement | None
     property_id: str | None = None
-    severity: Literal["error", "warning"] = "error"
+    severity: ValidationSeverity = "error"
+    category: ValidationCategory = "schema"
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,5 +42,9 @@ class ValidationReport:
     def warnings(self) -> tuple[ValidationIssue, ...]:
         return tuple(issue for issue in self.issues if issue.severity == "warning")
 
+    @property
+    def infos(self) -> tuple[ValidationIssue, ...]:
+        return tuple(issue for issue in self.issues if issue.severity == "info")
 
-__all__ = ["ValidationIssue", "ValidationReport"]
+
+__all__ = ["ValidationCategory", "ValidationIssue", "ValidationReport", "ValidationSeverity"]

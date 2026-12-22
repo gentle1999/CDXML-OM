@@ -29,10 +29,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_a43c25dc2bdeb3241d09,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.annotation.keyword": PropertyMetadata(
             owners=("annotation",),
@@ -48,10 +50,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_335e229f55c391796aa0,),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

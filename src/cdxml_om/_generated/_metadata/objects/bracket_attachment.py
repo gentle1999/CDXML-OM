@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_39cbdc5f55d4638594da
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="mult",
+    name="crossingbond",
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="BracketAttachment",
@@ -21,7 +30,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     children=(
         ChildMetadata(
             object_type="crossing_bond",
-            collection_name="crossingbonds",
+            collection_name="crossing_bonds",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -34,5 +43,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "common.id": PROPERTY_METADATA["common.id"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_39cbdc5f55d4638594da,),
 )

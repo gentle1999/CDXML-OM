@@ -6,6 +6,10 @@ from __future__ import annotations
 from ..sources import SOURCE_URIS
 from ..types import ProvenanceMetadata
 
+P_1058ca8577e2b374aa51 = ProvenanceMetadata(
+    uri=SOURCE_URIS["sdk_page_font"],
+    locator="font id is a table-local identifier",
+)
 P_286011700606a39a91d8 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_font"],
     locator="table[1]/row[2]",

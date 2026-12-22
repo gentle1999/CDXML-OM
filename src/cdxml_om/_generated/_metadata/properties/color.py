@@ -40,6 +40,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -48,6 +49,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_27efd77ba6d8c6aed77d,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "color.g": PropertyMetadata(
             owners=("color",),
@@ -63,6 +65,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -71,6 +74,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7c39aec10eca75445a43,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "color.r": PropertyMetadata(
             owners=("color",),
@@ -86,6 +90,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -94,6 +99,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3874e21ce76508caec52,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

@@ -7,6 +7,11 @@ exactly `v` followed by the canonical PEP 440 version in
 such as `+local` are rejected. PEP 440 development, alpha, beta, and release
 candidate versions are accepted and marked as prereleases on GitHub.
 
+The package allowlist and vendor-source review are recorded in the
+[release artifact audit](release-audit.md). The DTD is excluded from wheel and
+sdist files. Its presence in GitHub source archives remains an external rights
+review item.
+
 ## One-time publishing configuration
 
 PyPI Trusted Publishing needs an external configuration before the first
@@ -30,14 +35,20 @@ Add a tag ruleset for `v*` that limits tag creation, updates, and deletion to
 release maintainers. The workflow independently checks that the tagged commit
 is already reachable from the default branch.
 
+Protect the default branch with required pull requests and successful CI
+checks for Python 3.11, 3.12, 3.13, and 3.14. Prevent force pushes and branch
+deletion. These repository settings require a maintainer to configure them;
+the checked-in workflow does not change settings.
+
 ## What the workflow does
 
 1. The unprivileged build job installs the locked development environment and
-   runs Ruff, Pyright, mypy, pytest, schema check/build, and the package checks.
+   runs Ruff, Pyright, mypy, pytest, tutorial notebook execution, corpus
+   manifest/evidence validation, schema check/build, and package checks.
 2. It runs the pinned-source feature cases with current JUnit-bound evidence and
    uploads that report as a separate quality artifact.
-3. It builds one wheel and one source distribution, smoke-tests those exact
-   files in an isolated runtime environment, checks the tag and metadata
+3. It builds one wheel and one source distribution, installs each exact file in
+   a separate isolated runtime environment, checks the tag and metadata
    versions, and writes `SHA256SUMS` outside the package directory.
 4. The single `release-dist` artifact carries those same package bytes and the
    checksum manifest. The PyPI job downloads and verifies the artifact, then

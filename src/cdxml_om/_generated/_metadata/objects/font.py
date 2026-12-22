@@ -5,10 +5,19 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_a2a3cd36107f37a47ccd
 from ..provenance.sdk_font import P_e2b47ddc4cde18d7ae1a
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="empty",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="Font",
@@ -27,6 +36,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "font.id": PROPERTY_METADATA["font.id"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(
         P_a2a3cd36107f37a47ccd,
         P_e2b47ddc4cde18d7ae1a,

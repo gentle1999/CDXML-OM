@@ -11,6 +11,7 @@ from ..provenance.revvity_dtd import (
     P_6d2ecec6555e2ba327e6,
     P_922c573e28eaa3b69f58,
 )
+from ..provenance.sdk_cdxml_represents_property import P_020640a39dfa87c9a6de
 from ..provenance.sdk_page_represent import (
     P_8245ba4f95380798abb1,
     P_dc02755c7a5dc3079e9b,
@@ -26,20 +27,23 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="integer",
-            codec="integer",
+            datatype="represent_attribute",
+            codec="represent_attribute",
             required=True,
             default=None,
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
                 P_922c573e28eaa3b69f58,
                 P_8245ba4f95380798abb1,
+                P_020640a39dfa87c9a6de,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.represent.object_reference": PropertyMetadata(
             owners=("represent",),
@@ -55,6 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="*",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -62,6 +67,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_dc02755c7a5dc3079e9b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

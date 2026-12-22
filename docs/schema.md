@@ -16,9 +16,22 @@ set. Source references and schema status describe evidence, not ChemDraw
 acceptance; runtime behavior and test coverage are summarized separately in
 [coverage](coverage.md).
 
+Each object also stores the full recursive DTD content tree, including
+`EMPTY`, `#PCDATA`, sequence, choice, and occurrence operators. The compiler
+retains these trees in immutable runtime metadata while keeping the existing
+flat child collection declarations. Validation applies complete ordered
+matching to known direct children and significant PCDATA. Typed child creation
+uses the same source model to find a legal representable insertion gap without
+moving existing or opaque nodes. Unknown extension elements are preserved and
+excluded from DTD matching.
+
 Every object definition declares an explicit ID scope (`document`, `local`, or
 `none`). Drawing/document objects use document scope; Font IDs are scoped to
 their FontTable; tables, text runs, and color rows have no object-ID scope.
+Each child collection also declares its public Python name explicitly in the
+canonical object schema. The compiler emits that name verbatim and does not
+infer a plural from an XML tag or class name; see the
+[API naming guide](api-naming.md) for the reviewed names and migration map.
 Shared binary properties are represented once with an explicit owner list.
 Properties stored as character data (`TextRun.content` and direct lexical
 `Spectrum.data`) declare text storage rather than pretending to be XML

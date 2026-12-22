@@ -33,6 +33,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="bond",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -40,6 +41,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_319abeb5599d15f033d9,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.crossingbond.inner_atom_id": PropertyMetadata(
             owners=("crossing_bond",),
@@ -55,6 +57,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target="node",
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -62,6 +65,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_62f63259624260f21515,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

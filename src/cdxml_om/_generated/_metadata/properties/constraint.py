@@ -40,6 +40,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -47,6 +48,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_04211eae1ae6a4966e8e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.constraint.constraint_min": PropertyMetadata(
             owners=("constraint",),
@@ -62,6 +64,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -69,6 +72,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_c5cbe6abb9f86363eb4d,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.constraint.constraint_type": PropertyMetadata(
             owners=("constraint",),
@@ -84,6 +88,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.constraint_type.eba13b7c",
             status="known",
             provenance=(
@@ -91,6 +96,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_4561a1e5bae152c58cf8,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.constraint.dihedral_is_chiral": PropertyMetadata(
             owners=("constraint",),
@@ -106,6 +112,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -113,6 +120,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_395d6835593785ebb5f0,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.constraint.ignore_unconnected_atoms": PropertyMetadata(
             owners=("constraint",),
@@ -128,6 +136,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -135,6 +144,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_15b5b13e1f24595e8e6b,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.constraint.point_is_directed": PropertyMetadata(
             owners=("constraint",),
@@ -150,10 +160,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_68fecebb0c4ad436cb89,),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

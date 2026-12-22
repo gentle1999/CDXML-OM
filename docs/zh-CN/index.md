@@ -5,18 +5,31 @@
 本文档介绍类型化 XML 对象模型、所覆盖的源规范范围，以及保守处理的兼容性边界。
 这不代表完整 CDXML 文法验证，也不代表已验证 ChemDraw 互操作性。
 
-## 指南
+## 用户指南
 
+- [用户指南](user-guide.md)：打开、浏览、编辑、创建对象、文本、反应、验证和原始 XML 访问。
 - [特性支持范围](feature-support.md)：支持的模型与 API、固定源范围及明确限制。
-- [特性测试索引](feature-tests.md)：按 XML 所属标签分组的全部 762 组 DTD 属性测试。
+- [公共 API 命名](api-naming.md)：生成模型集合、字段、缩写和源拼写例外的 Python 名称。
+- [兼容性与保留行为](compatibility.md)：解析、对象身份、混合内容、修改和验证。
+- [XML 保真与编码](xml-fidelity.md)：接受的编码、保留结构，以及结构/词法保真边界。
+- [运行时性能](performance.md)：可重现的 1k/10k/50k 索引查找基准方法和结果。
+- [ChemDraw 语料与应用证据](chemdraw-corpus.md)：来源记录、结构往返、候选文件准备和应用验证。
+- [交互式示例](examples.md)：三个双语 notebook 以及执行/更新命令。
+
+## 开发者指南
+
+- [项目现状与里程碑](roadmap.md)涵盖主线复现、API 迁移、ChemDraw 实机验证和首次预发布的验收条件。
+- [开发者指南](developer-guide.md)：以来源证据为先的 Schema/运行时修改、代码生成、测试和发布检查。
 - [架构](architecture.md)：生成式 schema 与保留原树的运行时。
 - [Schema 与编译器](schema.md)：规范 schema、静态生成和来源标注。
-- [兼容性与保留行为](compatibility.md)：解析、对象身份、混合内容、修改和验证。
-- [覆盖率计量方法](coverage.md)：分母、测试证据和生成新报告的命令。
-- [规范证据基线](specification-baseline.md)：DTD/SDK 源事实及未解决的来源异常。
+- [Schema 维护](schema-maintenance.md)：离线 API 快照差异和显式固定来源摘要检查。
 - [离线来源导入](ingestion.md)：安全地从本地来源生成待审候选。
+- [规范证据基线](specification-baseline.md)：DTD/SDK 源事实及未解决的来源异常。
+- [覆盖率计量方法](coverage.md)：分母、测试证据和生成新报告的命令。
+- [可选 RDKit 差异检查](rdkit-differential.md)：仅用于开发的分子图比较，不会将 RDKit 导入运行时包。
+- [特性测试索引](feature-tests.md)：按 XML 所属标签分组的全部 762 组 DTD 属性测试。
 - [发布流程](releasing.md)：版本标签、构建产物校验、PyPI Trusted Publishing 和 GitHub Release。
-- [交互式示例](examples.md)：三个双语 notebook 以及执行/更新命令。
+- [发行包审计](release-audit.md)：包内容、DTD 来源边界和维护者后续事项。
 
 ## 架构决策
 

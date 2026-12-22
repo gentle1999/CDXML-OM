@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 from tools.schema_compiler.errors import SchemaError, SchemaIssue
-from tools.schema_compiler.ir import ReferenceSpec, SchemaException
+from tools.schema_compiler.ir import ContentModelSpec, ReferenceSpec, SchemaException
 from tools.schema_compiler.loader import load_schema
 from tools.schema_compiler.validate import validate_schema
 
@@ -123,6 +123,60 @@ def test_many_valued_object_references_require_list_codec() -> None:
     assert "REFERENCE_LIST_CODEC" in codes(issues)
 
 
+def test_reference_null_sentinels_require_many_object_id_references() -> None:
+    schema = load_schema(ROOT)
+    indexes = {prop.id: index for index, prop in enumerate(schema.properties)}
+    bond_ordering_index = indexes["dtd.b.bond_circular_ordering"]
+    bond_begin_index = indexes["bond.begin"]
+
+    properties = list(schema.properties)
+    ordering = properties[bond_ordering_index]
+    assert ordering.reference is not None
+    assert ordering.reference.null_sentinel == 0
+    properties[bond_ordering_index] = replace(
+        ordering,
+        reference=replace(ordering.reference, null_sentinel=-1),
+    )
+    out_of_range = replace(schema, properties=tuple(properties))
+
+    properties = list(schema.properties)
+    begin = properties[bond_begin_index]
+    assert begin.reference is not None
+    properties[bond_begin_index] = replace(
+        begin,
+        reference=replace(begin.reference, null_sentinel=0),
+    )
+    scalar_sentinel = replace(schema, properties=tuple(properties))
+
+    properties = list(schema.properties)
+    properties[bond_ordering_index] = replace(
+        ordering,
+        reference=replace(ordering.reference, null_sentinel=True),  # type: ignore[arg-type]
+    )
+    noninteger_sentinel = replace(schema, properties=tuple(properties))
+
+    assert "REFERENCE_NULL_SENTINEL_RANGE" in codes(validate_schema(out_of_range))
+    assert "REFERENCE_NULL_SENTINEL_CARDINALITY" in codes(validate_schema(scalar_sentinel))
+    assert "REFERENCE_NULL_SENTINEL_TYPE" in codes(validate_schema(noninteger_sentinel))
+
+
+def test_loader_rejects_reference_null_sentinel_without_reference(tmp_path: Path) -> None:
+    import yaml
+
+    shutil.copytree(ROOT / "schema" / "canonical", tmp_path / "schema" / "canonical")
+    path = tmp_path / "schema" / "canonical" / "properties.yaml"
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    ordering = next(
+        item for item in raw["properties"] if item["id"] == "dtd.b.bond_circular_ordering"
+    )
+    ordering.pop("reference")
+    ordering["reference_null_sentinel"] = 0
+    path.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+
+    with pytest.raises(SchemaError, match="requires a reference declaration"):
+        load_schema(tmp_path)
+
+
 def test_unresolved_object_property_is_rejected_before_generation() -> None:
     schema = load_schema(ROOT)
     invalid = replace(
@@ -205,6 +259,95 @@ def test_unresolved_parent_is_rejected() -> None:
     )
 
     assert "UNRESOLVED_PARENT" in codes(validate_schema(invalid))
+
+
+def test_recursive_content_model_shape_is_validated() -> None:
+    schema = load_schema(ROOT)
+    malformed = ContentModelSpec(
+        kind="element",
+        occurrence="many",
+        name=None,
+        children=(ContentModelSpec(kind="empty"),),
+    )
+    invalid = replace(
+        schema,
+        objects=(replace(schema.objects[0], content_model=malformed), *schema.objects[1:]),
+    )
+
+    assert {
+        "INVALID_CONTENT_MODEL_OCCURRENCE",
+        "INVALID_CONTENT_MODEL_ELEMENT",
+        "INVALID_CONTENT_MODEL_SHAPE",
+    } <= codes(validate_schema(invalid))
+
+
+def test_any_content_model_allows_explicit_typed_child_collections() -> None:
+    schema = load_schema(ROOT)
+    color_table_index = next(
+        index for index, obj in enumerate(schema.objects) if obj.id == "color_table"
+    )
+    objects = list(schema.objects)
+    objects[color_table_index] = replace(
+        objects[color_table_index],
+        content_model=ContentModelSpec(kind="any"),
+    )
+
+    issues = validate_schema(replace(schema, objects=tuple(objects)))
+
+    assert not any(
+        issue.code == "CHILD_MISSING_FROM_CONTENT_MODEL" and issue.location == "object:color_table"
+        for issue in issues
+    )
+
+
+def test_content_model_loader_enforces_a_recursion_limit(tmp_path: Path) -> None:
+    import yaml
+
+    shutil.copytree(ROOT / "schema" / "canonical", tmp_path / "schema" / "canonical")
+    path = tmp_path / "schema" / "canonical" / "objects.yaml"
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    nested: dict[str, object] = {"kind": "empty", "occurrence": "once"}
+    for _ in range(66):
+        nested = {"kind": "seq", "occurrence": "once", "children": [nested]}
+    raw["objects"][0]["content_model"] = nested
+    path.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+
+    with pytest.raises(SchemaError, match="CONTENT_MODEL_DEPTH"):
+        load_schema(tmp_path)
+
+
+def test_content_model_loader_enforces_a_node_limit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import yaml
+    from tools.schema_compiler import loader
+
+    shutil.copytree(ROOT / "schema" / "canonical", tmp_path / "schema" / "canonical")
+    path = tmp_path / "schema" / "canonical" / "objects.yaml"
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    raw["objects"][0]["content_model"] = {
+        "kind": "seq",
+        "occurrence": "once",
+        "children": [{"kind": "empty", "occurrence": "once"} for _ in range(4)],
+    }
+    path.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    monkeypatch.setattr(loader, "_MAX_CONTENT_MODEL_NODES", 4)
+
+    with pytest.raises(SchemaError, match="CONTENT_MODEL_SIZE"):
+        load_schema(tmp_path)
+
+
+def test_content_model_loader_rejects_unknown_node_fields(tmp_path: Path) -> None:
+    import yaml
+
+    shutil.copytree(ROOT / "schema" / "canonical", tmp_path / "schema" / "canonical")
+    path = tmp_path / "schema" / "canonical" / "objects.yaml"
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    raw["objects"][0]["content_model"]["unexpected"] = "not supported"
+    path.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+
+    with pytest.raises(SchemaError, match="CONTENT_MODEL_FIELD"):
+        load_schema(tmp_path)
 
 
 @pytest.mark.parametrize(

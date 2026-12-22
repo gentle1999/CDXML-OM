@@ -3,6 +3,28 @@ objects:
 - id: cdxml_root
   python_name: CDXMLRoot
   xml_tag: CDXML
+  content_model:
+    kind: seq
+    occurrence: once
+    children:
+    - kind: element
+      occurrence: opt
+      name: colortable
+    - kind: seq
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: opt
+        name: fonttable
+      - kind: seq
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: plus
+          name: page
+        - kind: element
+          occurrence: opt
+          name: templategrid
   cdx_id: 32768
   cdx_constant: kCDXObj_Document
   category: document_root
@@ -124,6 +146,10 @@ objects:
 - id: color_table
   python_name: ColorTable
   xml_tag: colortable
+  content_model:
+    kind: element
+    occurrence: plus
+    name: color
   cdx_id: null
   cdx_constant: null
   category: resource_table
@@ -144,6 +170,9 @@ objects:
 - id: color
   python_name: Color
   xml_tag: color
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: local_resource
@@ -164,6 +193,10 @@ objects:
 - id: font_table
   python_name: FontTable
   xml_tag: fonttable
+  content_model:
+    kind: element
+    occurrence: plus
+    name: font
   cdx_id: null
   cdx_constant: null
   category: resource_table
@@ -184,6 +217,9 @@ objects:
 - id: font
   python_name: Font
   xml_tag: font
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: local_resource
@@ -204,6 +240,172 @@ objects:
 - id: page
   python_name: Page
   xml_tag: page
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: t
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: fragment
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: group
+        - kind: or
+          occurrence: once
+          children:
+          - kind: element
+            occurrence: once
+            name: graphic
+          - kind: or
+            occurrence: once
+            children:
+            - kind: element
+              occurrence: once
+              name: altgroup
+            - kind: or
+              occurrence: once
+              children:
+              - kind: element
+                occurrence: once
+                name: curve
+              - kind: or
+                occurrence: once
+                children:
+                - kind: element
+                  occurrence: once
+                  name: step
+                - kind: or
+                  occurrence: once
+                  children:
+                  - kind: element
+                    occurrence: once
+                    name: scheme
+                  - kind: or
+                    occurrence: once
+                    children:
+                    - kind: element
+                      occurrence: once
+                      name: spectrum
+                    - kind: or
+                      occurrence: once
+                      children:
+                      - kind: element
+                        occurrence: once
+                        name: embeddedobject
+                      - kind: or
+                        occurrence: once
+                        children:
+                        - kind: element
+                          occurrence: once
+                          name: sequence
+                        - kind: or
+                          occurrence: once
+                          children:
+                          - kind: element
+                            occurrence: once
+                            name: crossreference
+                          - kind: or
+                            occurrence: once
+                            children:
+                            - kind: element
+                              occurrence: once
+                              name: splitter
+                            - kind: or
+                              occurrence: once
+                              children:
+                              - kind: element
+                                occurrence: once
+                                name: table
+                              - kind: or
+                                occurrence: once
+                                children:
+                                - kind: element
+                                  occurrence: once
+                                  name: bracketedgroup
+                                - kind: or
+                                  occurrence: once
+                                  children:
+                                  - kind: element
+                                    occurrence: once
+                                    name: border
+                                  - kind: or
+                                    occurrence: once
+                                    children:
+                                    - kind: element
+                                      occurrence: once
+                                      name: geometry
+                                    - kind: or
+                                      occurrence: once
+                                      children:
+                                      - kind: element
+                                        occurrence: once
+                                        name: constraint
+                                      - kind: or
+                                        occurrence: once
+                                        children:
+                                        - kind: element
+                                          occurrence: once
+                                          name: tlcplate
+                                        - kind: or
+                                          occurrence: once
+                                          children:
+                                          - kind: element
+                                            occurrence: once
+                                            name: gepplate
+                                          - kind: or
+                                            occurrence: once
+                                            children:
+                                            - kind: element
+                                              occurrence: once
+                                              name: chemicalproperty
+                                            - kind: or
+                                              occurrence: once
+                                              children:
+                                              - kind: element
+                                                occurrence: once
+                                                name: arrow
+                                              - kind: or
+                                                occurrence: once
+                                                children:
+                                                - kind: element
+                                                  occurrence: once
+                                                  name: bioshape
+                                                - kind: or
+                                                  occurrence: once
+                                                  children:
+                                                  - kind: element
+                                                    occurrence: once
+                                                    name: stoichiometrygrid
+                                                  - kind: or
+                                                    occurrence: once
+                                                    children:
+                                                    - kind: element
+                                                      occurrence: once
+                                                      name: plasmidmap
+                                                    - kind: or
+                                                      occurrence: once
+                                                      children:
+                                                      - kind: element
+                                                        occurrence: once
+                                                        name: objecttag
+                                                      - kind: or
+                                                        occurrence: once
+                                                        children:
+                                                        - kind: element
+                                                          occurrence: once
+                                                          name: annotation
+                                                        - kind: element
+                                                          occurrence: once
+                                                          name: rlogic
   cdx_id: 32769
   cdx_constant: kCDXObj_Page
   category: drawing_space
@@ -229,7 +431,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: alt_group
-    collection_name: altgroups
+    collection_name: alt_groups
     min_occurs: 0
     max_occurs: null
   - object_type: curve
@@ -237,19 +439,19 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: reaction_step
-    collection_name: steps
+    collection_name: reaction_steps
     min_occurs: 0
     max_occurs: null
   - object_type: reaction_scheme
-    collection_name: schemes
+    collection_name: reaction_schemes
     min_occurs: 0
     max_occurs: null
   - object_type: spectrum
-    collection_name: spectrums
+    collection_name: spectra
     min_occurs: 0
     max_occurs: null
   - object_type: embedded_object
-    collection_name: embeddedobjects
+    collection_name: embedded_objects
     min_occurs: 0
     max_occurs: null
   - object_type: sequence
@@ -257,7 +459,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: cross_reference
-    collection_name: crossreferences
+    collection_name: cross_references
     min_occurs: 0
     max_occurs: null
   - object_type: splitter
@@ -269,7 +471,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: bracketed_group
-    collection_name: bracketedgroups
+    collection_name: bracketed_groups
     min_occurs: 0
     max_occurs: null
   - object_type: border
@@ -277,7 +479,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: geometry
-    collection_name: geometrys
+    collection_name: geometries
     min_occurs: 0
     max_occurs: null
   - object_type: constraint
@@ -285,15 +487,15 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: tlc_plate
-    collection_name: tlcplates
+    collection_name: tlc_plates
     min_occurs: 0
     max_occurs: null
   - object_type: gep_plate
-    collection_name: gepplates
+    collection_name: gep_plates
     min_occurs: 0
     max_occurs: null
   - object_type: chemical_property
-    collection_name: chemicalpropertys
+    collection_name: chemical_properties
     min_occurs: 0
     max_occurs: null
   - object_type: arrow
@@ -301,19 +503,19 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: bio_shape
-    collection_name: bioshapes
+    collection_name: bio_shapes
     min_occurs: 0
     max_occurs: null
   - object_type: stoichiometry_grid
-    collection_name: stoichiometrygrids
+    collection_name: stoichiometry_grids
     min_occurs: 0
     max_occurs: null
   - object_type: plasmid_map
-    collection_name: plasmidmaps
+    collection_name: plasmid_maps
     min_occurs: 0
     max_occurs: null
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -321,7 +523,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: rlogic
-    collection_name: rlogics
+    collection_name: r_logics
     min_occurs: 0
     max_occurs: null
   properties:
@@ -353,6 +555,94 @@ objects:
 - id: group
   python_name: Group
   xml_tag: group
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: t
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: fragment
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: group
+        - kind: or
+          occurrence: once
+          children:
+          - kind: element
+            occurrence: once
+            name: graphic
+          - kind: or
+            occurrence: once
+            children:
+            - kind: element
+              occurrence: once
+              name: altgroup
+            - kind: or
+              occurrence: once
+              children:
+              - kind: element
+                occurrence: once
+                name: curve
+              - kind: or
+                occurrence: once
+                children:
+                - kind: element
+                  occurrence: once
+                  name: step
+                - kind: or
+                  occurrence: once
+                  children:
+                  - kind: element
+                    occurrence: once
+                    name: scheme
+                  - kind: or
+                    occurrence: once
+                    children:
+                    - kind: element
+                      occurrence: once
+                      name: spectrum
+                    - kind: or
+                      occurrence: once
+                      children:
+                      - kind: element
+                        occurrence: once
+                        name: objecttag
+                      - kind: or
+                        occurrence: once
+                        children:
+                        - kind: element
+                          occurrence: once
+                          name: annotation
+                        - kind: or
+                          occurrence: once
+                          children:
+                          - kind: element
+                            occurrence: once
+                            name: plasmidmap
+                          - kind: or
+                            occurrence: once
+                            children:
+                            - kind: element
+                              occurrence: once
+                              name: rlogic
+                            - kind: or
+                              occurrence: once
+                              children:
+                              - kind: element
+                                occurrence: once
+                                name: arrow
+                              - kind: element
+                                occurrence: once
+                                name: bioshape
   cdx_id: 32770
   cdx_constant: kCDXObj_Group
   category: document_object
@@ -379,7 +669,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: alt_group
-    collection_name: altgroups
+    collection_name: alt_groups
     min_occurs: 0
     max_occurs: null
   - object_type: curve
@@ -387,19 +677,19 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: reaction_step
-    collection_name: steps
+    collection_name: reaction_steps
     min_occurs: 0
     max_occurs: null
   - object_type: reaction_scheme
-    collection_name: schemes
+    collection_name: reaction_schemes
     min_occurs: 0
     max_occurs: null
   - object_type: spectrum
-    collection_name: spectrums
+    collection_name: spectra
     min_occurs: 0
     max_occurs: null
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -407,11 +697,11 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: plasmid_map
-    collection_name: plasmidmaps
+    collection_name: plasmid_maps
     min_occurs: 0
     max_occurs: null
   - object_type: rlogic
-    collection_name: rlogics
+    collection_name: r_logics
     min_occurs: 0
     max_occurs: null
   - object_type: arrow
@@ -419,7 +709,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: bio_shape
-    collection_name: bioshapes
+    collection_name: bio_shapes
     min_occurs: 0
     max_occurs: null
   properties:
@@ -434,6 +724,58 @@ objects:
 - id: fragment
   python_name: Fragment
   xml_tag: fragment
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: n
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: b
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: t
+        - kind: or
+          occurrence: once
+          children:
+          - kind: element
+            occurrence: once
+            name: graphic
+          - kind: or
+            occurrence: once
+            children:
+            - kind: element
+              occurrence: once
+              name: curve
+            - kind: or
+              occurrence: once
+              children:
+              - kind: element
+                occurrence: once
+                name: objecttag
+              - kind: or
+                occurrence: once
+                children:
+                - kind: element
+                  occurrence: once
+                  name: annotation
+                - kind: or
+                  occurrence: once
+                  children:
+                  - kind: element
+                    occurrence: once
+                    name: regnum
+                  - kind: element
+                    occurrence: once
+                    name: coloredmoleculararea
   cdx_id: 32771
   cdx_constant: kCDXObj_Fragment
   category: chemical_structure
@@ -465,7 +807,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -473,11 +815,11 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: registry_number
-    collection_name: regnums
+    collection_name: registry_numbers
     min_occurs: 0
     max_occurs: null
   - object_type: colored_molecular_area
-    collection_name: coloredmolecularareas
+    collection_name: colored_molecular_areas
     min_occurs: 0
     max_occurs: null
   properties:
@@ -498,6 +840,22 @@ objects:
 - id: text
   python_name: Text
   xml_tag: t
+  content_model:
+    kind: or
+    occurrence: plus
+    children:
+    - kind: element
+      occurrence: once
+      name: s
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: objecttag
+      - kind: element
+        occurrence: once
+        name: annotation
   cdx_id: 32774
   cdx_constant: kCDXObj_Text
   category: document_object
@@ -522,7 +880,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -566,6 +924,9 @@ objects:
 - id: text_run
   python_name: TextRun
   xml_tag: s
+  content_model:
+    kind: pcdata
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: text_run
@@ -588,6 +949,28 @@ objects:
 - id: node
   python_name: Node
   xml_tag: n
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: t
+        - kind: element
+          occurrence: once
+          name: fragment
   cdx_id: 32772
   cdx_constant: kCDXObj_Node
   category: document_object
@@ -596,7 +979,7 @@ objects:
   - fragment
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -681,6 +1064,16 @@ objects:
 - id: bond
   python_name: Bond
   xml_tag: b
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: annotation
   cdx_id: 32773
   cdx_constant: kCDXObj_Bond
   category: document_object
@@ -689,7 +1082,7 @@ objects:
   - fragment
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -743,6 +1136,28 @@ objects:
 - id: graphic
   python_name: Graphic
   xml_tag: graphic
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: represent
+        - kind: element
+          occurrence: once
+          name: t
   cdx_id: 32775
   cdx_constant: kCDXObj_Graphic
   category: document_object
@@ -755,7 +1170,7 @@ objects:
   - plasmid_map
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -763,7 +1178,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: represent
-    collection_name: represents
+    collection_name: representations
     min_occurs: 0
     max_occurs: null
   - object_type: text
@@ -817,6 +1232,16 @@ objects:
 - id: arrow
   python_name: Arrow
   xml_tag: arrow
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: annotation
   cdx_id: 32807
   cdx_constant: kCDXObj_Arrow
   category: document_object
@@ -826,7 +1251,7 @@ objects:
   - group
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -877,6 +1302,16 @@ objects:
 - id: curve
   python_name: Curve
   xml_tag: curve
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: annotation
   cdx_id: 32776
   cdx_constant: kCDXObj_Curve
   category: document_object
@@ -890,7 +1325,7 @@ objects:
   - bio_shape
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -932,6 +1367,46 @@ objects:
 - id: alt_group
   python_name: AltGroup
   xml_tag: altgroup
+  content_model:
+    kind: or
+    occurrence: plus
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: t
+        - kind: or
+          occurrence: once
+          children:
+          - kind: element
+            occurrence: once
+            name: fragment
+          - kind: or
+            occurrence: once
+            children:
+            - kind: element
+              occurrence: once
+              name: group
+            - kind: or
+              occurrence: once
+              children:
+              - kind: element
+                occurrence: once
+                name: graphic
+              - kind: element
+                occurrence: once
+                name: bracket
   cdx_id: 32778
   cdx_constant: kCDXObj_NamedAlternativeGroup
   category: document_object
@@ -941,7 +1416,7 @@ objects:
   - group
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -986,6 +1461,9 @@ objects:
 - id: reaction_step
   python_name: ReactionStep
   xml_tag: step
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32782
   cdx_constant: kCDXObj_ReactionStep
   category: document_object
@@ -1013,6 +1491,10 @@ objects:
 - id: reaction_scheme
   python_name: ReactionScheme
   xml_tag: scheme
+  content_model:
+    kind: element
+    occurrence: plus
+    name: step
   cdx_id: 32781
   cdx_constant: kCDXObj_ReactionScheme
   category: document_object
@@ -1022,7 +1504,7 @@ objects:
   - group
   children:
   - object_type: reaction_step
-    collection_name: steps
+    collection_name: reaction_steps
     min_occurs: 1
     max_occurs: null
   properties:
@@ -1034,6 +1516,16 @@ objects:
 - id: geometry
   python_name: Geometry
   xml_tag: geometry
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: annotation
   cdx_id: 32801
   cdx_constant: kCDXObj_Geometry
   category: document_object
@@ -1042,7 +1534,7 @@ objects:
   - page
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1074,6 +1566,16 @@ objects:
 - id: constraint
   python_name: Constraint
   xml_tag: constraint
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: annotation
   cdx_id: 32802
   cdx_constant: kCDXObj_Constraint
   category: document_object
@@ -1082,7 +1584,7 @@ objects:
   - page
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1118,6 +1620,9 @@ objects:
 - id: template_grid
   python_name: TemplateGrid
   xml_tag: templategrid
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32779
   cdx_constant: kCDXObj_TemplateGrid
   category: document_object
@@ -1137,6 +1642,21 @@ objects:
 - id: spectrum
   python_name: Spectrum
   xml_tag: spectrum
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: pcdata
+      occurrence: once
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: objecttag
+      - kind: element
+        occurrence: once
+        name: annotation
   cdx_id: 32784
   cdx_constant: kCDXObj_Spectrum
   category: document_object
@@ -1146,7 +1666,7 @@ objects:
   - group
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1186,6 +1706,16 @@ objects:
 - id: embedded_object
   python_name: EmbeddedObject
   xml_tag: embeddedobject
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: annotation
   cdx_id: 32777
   cdx_constant: kCDXObj_EmbeddedObject
   category: document_object
@@ -1197,7 +1727,7 @@ objects:
   - sg_datum
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1238,6 +1768,9 @@ objects:
 - id: represent
   python_name: Represent
   xml_tag: represent
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: property_element
@@ -1255,6 +1788,10 @@ objects:
 - id: object_tag
   python_name: ObjectTag
   xml_tag: objecttag
+  content_model:
+    kind: element
+    occurrence: mult
+    name: t
   cdx_id: 32785
   cdx_constant: kCDXObj_ObjectTag
   category: document_object
@@ -1309,6 +1846,10 @@ objects:
 - id: sequence
   python_name: Sequence
   xml_tag: sequence
+  content_model:
+    kind: element
+    occurrence: mult
+    name: t
   cdx_id: 32787
   cdx_constant: kCDXObj_Sequence
   category: document_object
@@ -1329,6 +1870,10 @@ objects:
 - id: cross_reference
   python_name: CrossReference
   xml_tag: crossreference
+  content_model:
+    kind: element
+    occurrence: mult
+    name: t
   cdx_id: 32788
   cdx_constant: kCDXObj_CrossReference
   category: document_object
@@ -1352,6 +1897,9 @@ objects:
 - id: registry_number
   python_name: RegistryNumber
   xml_tag: regnum
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32780
   cdx_constant: kCDXObj_RegistryNumber
   category: document_object
@@ -1370,6 +1918,9 @@ objects:
 - id: splitter
   python_name: Splitter
   xml_tag: splitter
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32789
   cdx_constant: kCDXObj_Splitter
   category: document_object
@@ -1387,6 +1938,22 @@ objects:
 - id: table
   python_name: Table
   xml_tag: table
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: page
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: objecttag
+      - kind: element
+        occurrence: once
+        name: annotation
   cdx_id: 32790
   cdx_constant: kCDXObj_Table
   category: document_object
@@ -1399,7 +1966,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1428,6 +1995,22 @@ objects:
 - id: tlc_plate
   python_name: TLCPlate
   xml_tag: tlcplate
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: element
+        occurrence: once
+        name: tlclane
   cdx_id: 32803
   cdx_constant: kCDXObj_TLCPlate
   category: document_object
@@ -1436,7 +2019,7 @@ objects:
   - page
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1444,7 +2027,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: tlc_lane
-    collection_name: tlclanes
+    collection_name: tlc_lanes
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1481,6 +2064,22 @@ objects:
 - id: tlc_lane
   python_name: TLCLane
   xml_tag: tlclane
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: element
+        occurrence: once
+        name: tlcspot
   cdx_id: 32804
   cdx_constant: kCDXObj_TLCLane
   category: document_object
@@ -1489,7 +2088,7 @@ objects:
   - tlc_plate
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1497,7 +2096,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: tlc_spot
-    collection_name: tlcspots
+    collection_name: tlc_spots
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1510,6 +2109,22 @@ objects:
 - id: tlc_spot
   python_name: TLCSpot
   xml_tag: tlcspot
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: element
+        occurrence: once
+        name: embeddedobject
   cdx_id: 32805
   cdx_constant: kCDXObj_TLCSpot
   category: document_object
@@ -1518,7 +2133,7 @@ objects:
   - tlc_lane
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1526,7 +2141,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: embedded_object
-    collection_name: embeddedobjects
+    collection_name: embedded_objects
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1548,6 +2163,16 @@ objects:
 - id: gep_plate
   python_name: GEPPlate
   xml_tag: gepplate
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: annotation
+    - kind: element
+      occurrence: once
+      name: geplane
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1560,7 +2185,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: gep_lane
-    collection_name: geplanes
+    collection_name: gep_lanes
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1598,6 +2223,22 @@ objects:
 - id: gep_lane
   python_name: GEPLane
   xml_tag: geplane
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: annotation
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: gepband
+      - kind: element
+        occurrence: once
+        name: t
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1610,7 +2251,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: gep_band
-    collection_name: gepbands
+    collection_name: gep_bands
     min_occurs: 0
     max_occurs: null
   - object_type: text
@@ -1628,6 +2269,22 @@ objects:
 - id: gep_band
   python_name: GEPBand
   xml_tag: gepband
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: annotation
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: embeddedobject
+      - kind: element
+        occurrence: once
+        name: marker
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1640,7 +2297,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: embedded_object
-    collection_name: embeddedobjects
+    collection_name: embedded_objects
     min_occurs: 0
     max_occurs: null
   - object_type: marker
@@ -1665,6 +2322,22 @@ objects:
 - id: marker
   python_name: Marker
   xml_tag: marker
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: annotation
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: t
+      - kind: element
+        occurrence: once
+        name: curve
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1702,6 +2375,22 @@ objects:
 - id: stoichiometry_grid
   python_name: StoichiometryGrid
   xml_tag: stoichiometrygrid
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: element
+        occurrence: once
+        name: sgcomponent
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1710,7 +2399,7 @@ objects:
   - page
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1718,7 +2407,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: sg_component
-    collection_name: sgcomponents
+    collection_name: sg_components
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1743,6 +2432,16 @@ objects:
 - id: sg_component
   python_name: SGComponent
   xml_tag: sgcomponent
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: sgdatum
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1751,11 +2450,11 @@ objects:
   - stoichiometry_grid
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: sg_datum
-    collection_name: sgdatums
+    collection_name: sg_data
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1772,6 +2471,16 @@ objects:
 - id: sg_datum
   python_name: SGDatum
   xml_tag: sgdatum
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: element
+      occurrence: once
+      name: embeddedobject
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1780,11 +2489,11 @@ objects:
   - sg_component
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: embedded_object
-    collection_name: embeddedobjects
+    collection_name: embedded_objects
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1803,6 +2512,40 @@ objects:
 - id: plasmid_map
   python_name: PlasmidMap
   xml_tag: plasmidmap
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: plasmidregion
+        - kind: or
+          occurrence: once
+          children:
+          - kind: element
+            occurrence: once
+            name: plasmidmarker
+          - kind: or
+            occurrence: once
+            children:
+            - kind: element
+              occurrence: once
+              name: t
+            - kind: element
+              occurrence: once
+              name: graphic
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1812,7 +2555,7 @@ objects:
   - group
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1820,11 +2563,11 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: plasmid_region
-    collection_name: plasmidregions
+    collection_name: plasmid_regions
     min_occurs: 0
     max_occurs: null
   - object_type: plasmid_marker
-    collection_name: plasmidmarkers
+    collection_name: plasmid_markers
     min_occurs: 0
     max_occurs: null
   - object_type: text
@@ -1859,6 +2602,22 @@ objects:
 - id: plasmid_region
   python_name: PlasmidRegion
   xml_tag: plasmidregion
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: element
+        occurrence: once
+        name: plasmidmarker
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1867,7 +2626,7 @@ objects:
   - plasmid_map
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1875,7 +2634,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: plasmid_marker
-    collection_name: plasmidmarkers
+    collection_name: plasmid_markers
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1910,6 +2669,28 @@ objects:
 - id: plasmid_marker
   python_name: PlasmidMarker
   xml_tag: plasmidmarker
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: or
+        occurrence: once
+        children:
+        - kind: element
+          occurrence: once
+          name: t
+        - kind: element
+          occurrence: once
+          name: curve
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -1919,7 +2700,7 @@ objects:
   - plasmid_region
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -1952,6 +2733,16 @@ objects:
 - id: bracketed_group
   python_name: BracketedGroup
   xml_tag: bracketedgroup
+  content_model:
+    kind: seq
+    occurrence: once
+    children:
+    - kind: element
+      occurrence: plus
+      name: bracketattachment
+    - kind: element
+      occurrence: mult
+      name: bracketedgroup
   cdx_id: 32791
   cdx_constant: kCDXObj_BracketedGroup
   category: document_object
@@ -1961,11 +2752,11 @@ objects:
   - bracketed_group
   children:
   - object_type: bracket_attachment
-    collection_name: bracketattachments
+    collection_name: bracket_attachments
     min_occurs: 1
     max_occurs: null
   - object_type: bracketed_group
-    collection_name: bracketedgroups
+    collection_name: bracketed_groups
     min_occurs: 0
     max_occurs: null
   properties:
@@ -1984,6 +2775,10 @@ objects:
 - id: bracket_attachment
   python_name: BracketAttachment
   xml_tag: bracketattachment
+  content_model:
+    kind: element
+    occurrence: mult
+    name: crossingbond
   cdx_id: 32792
   cdx_constant: kCDXObj_BracketAttachment
   category: document_object
@@ -1992,7 +2787,7 @@ objects:
   - bracketed_group
   children:
   - object_type: crossing_bond
-    collection_name: crossingbonds
+    collection_name: crossing_bonds
     min_occurs: 0
     max_occurs: null
   properties:
@@ -2005,6 +2800,9 @@ objects:
 - id: crossing_bond
   python_name: CrossingBond
   xml_tag: crossingbond
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32793
   cdx_constant: kCDXObj_CrossingBond
   category: document_object
@@ -2023,6 +2821,9 @@ objects:
 - id: border
   python_name: Border
   xml_tag: border
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32800
   cdx_constant: kCDXObj_Border
   category: document_object
@@ -2045,6 +2846,9 @@ objects:
 - id: chemical_property
   python_name: ChemicalProperty
   xml_tag: chemicalproperty
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: 32806
   cdx_constant: kCDXObj_ChemicalProperty
   category: document_object
@@ -2071,6 +2875,22 @@ objects:
 - id: bio_shape
   python_name: BioShape
   xml_tag: bioshape
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: objecttag
+    - kind: or
+      occurrence: once
+      children:
+      - kind: element
+        occurrence: once
+        name: annotation
+      - kind: element
+        occurrence: once
+        name: curve
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -2080,7 +2900,7 @@ objects:
   - group
   children:
   - object_type: object_tag
-    collection_name: objecttags
+    collection_name: object_tags
     min_occurs: 0
     max_occurs: null
   - object_type: annotation
@@ -2142,6 +2962,9 @@ objects:
 - id: annotation
   python_name: Annotation
   xml_tag: annotation
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -2186,6 +3009,9 @@ objects:
 - id: rlogic_item
   python_name: RLogicItem
   xml_tag: rlogicitem
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -2206,6 +3032,16 @@ objects:
 - id: rlogic
   python_name: RLogic
   xml_tag: rlogic
+  content_model:
+    kind: or
+    occurrence: mult
+    children:
+    - kind: element
+      occurrence: once
+      name: s
+    - kind: element
+      occurrence: once
+      name: rlogicitem
   cdx_id: null
   cdx_constant: null
   category: document_object
@@ -2219,7 +3055,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   - object_type: rlogic_item
-    collection_name: rlogicitems
+    collection_name: r_logic_items
     min_occurs: 0
     max_occurs: null
   properties:
@@ -2237,6 +3073,9 @@ objects:
 - id: colored_molecular_area
   python_name: ColoredMolecularArea
   xml_tag: coloredmoleculararea
+  content_model:
+    kind: empty
+    occurrence: once
   cdx_id: null
   cdx_constant: null
   category: document_object

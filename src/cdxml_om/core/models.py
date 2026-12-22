@@ -10,7 +10,12 @@ from lxml import etree
 
 if TYPE_CHECKING:
     from cdxml_om.core.document import CDXMLDocument
-    from cdxml_om.core.fields import ChildCollection, ElementCollection, Field
+    from cdxml_om.core.fields import (
+        ChildCollection,
+        ElementCollection,
+        Field,
+        ResourceRefField,
+    )
 
 T = TypeVar("T")
 
@@ -29,6 +34,15 @@ class CDXMLElement:
 
     def __cdxml_write_field__(self, descriptor: Field[T], value: T) -> None:
         self._document.write_field(self._element, descriptor.property_id, value)
+
+    def __cdxml_read_resource_field__(self, descriptor: ResourceRefField[T]) -> T:
+        return cast(
+            T,
+            self._document.read_resource_field(self._element, descriptor.property_id),
+        )
+
+    def __cdxml_write_resource_field__(self, descriptor: ResourceRefField[T], value: T) -> None:
+        self._document.write_resource_field(self._element, descriptor.property_id, value)
 
     def __cdxml_read_collection__(self, descriptor: ChildCollection[T]) -> ElementCollection[T]:
         return cast(

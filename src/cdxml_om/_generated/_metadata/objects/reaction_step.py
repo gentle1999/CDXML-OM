@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_65fc4d09c9a4b4342e0c
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="empty",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="ReactionStep",
@@ -41,5 +50,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "reaction_step.arrows": PROPERTY_METADATA["reaction_step.arrows"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_65fc4d09c9a4b4342e0c,),
 )

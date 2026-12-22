@@ -5,4 +5,6 @@
 # do not normalize their contents on checkout or check-in.
 schema/** -text
 tests/fixtures/** -text
+# Preserve the original Windows line endings in contributor exports.
+tests/fixtures/chemdraw/manual/**/*.cdxml whitespace=cr-at-eol
 examples/render_samples/*.cdxml -text

@@ -47,7 +47,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
             cdx_value=None,
         ),
         EnumValueMetadata(
-            name="IMMUNOGLOBIN",
+            name="IMMUNOGLOBULIN",
             xml_value="Immunoglobin",
             cdx_value=None,
         ),

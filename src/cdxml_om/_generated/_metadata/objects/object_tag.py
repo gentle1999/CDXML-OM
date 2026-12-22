@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_3f4a0fdb9e9d93eccd4e
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="mult",
+    name="t",
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="ObjectTag",
@@ -69,5 +78,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "common.id": PROPERTY_METADATA["common.id"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_3f4a0fdb9e9d93eccd4e,),
 )

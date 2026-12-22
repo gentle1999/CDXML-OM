@@ -1,5 +1,11 @@
 # RDKit CDXML fixtures
 
+These source files are registered by path in the
+[`ChemDraw corpus manifest`](../chemdraw/manifest.json); the manifest and
+indexes do not duplicate their bytes. See the
+[corpus guide](../../../docs/chemdraw-corpus.md) for provenance and application
+verification boundaries.
+
 These two documents are unchanged copies of primary fixtures in the RDKit
 repository. They are round-trip verified by the library checks in
 [`test_corpus.py`](../../roundtrip/test_corpus.py), which compare the complete

@@ -50,6 +50,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.class.3a799156",
             status="known",
             provenance=(
@@ -57,6 +58,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_26efc89fc140f7bef2ae,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.x_axis_label": PropertyMetadata(
             owners=("spectrum",),
@@ -72,6 +74,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -79,6 +82,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_0237bb4a8dd48837a889,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.x_low": PropertyMetadata(
             owners=("spectrum",),
@@ -94,6 +98,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -101,6 +106,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_35bbdab4132e8f752a47,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.x_spacing": PropertyMetadata(
             owners=("spectrum",),
@@ -116,6 +122,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -123,6 +130,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6b0b2b9ed8d84b76c1c6,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.x_type": PropertyMetadata(
             owners=("spectrum",),
@@ -138,6 +146,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.x_type.a4fb96d1",
             status="known",
             provenance=(
@@ -145,6 +154,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_8a669cf90ed1a67b6d81,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.y_axis_label": PropertyMetadata(
             owners=("spectrum",),
@@ -160,6 +170,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -167,6 +178,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_f4dfb777e998f5330bdf,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.y_low": PropertyMetadata(
             owners=("spectrum",),
@@ -182,6 +194,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -189,6 +202,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_3b881d3755003bd6770f,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.y_scale": PropertyMetadata(
             owners=("spectrum",),
@@ -204,6 +218,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -211,6 +226,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_93b93c3c5b37a6ab7856,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.spectrum.y_type": PropertyMetadata(
             owners=("spectrum",),
@@ -226,6 +242,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.y_type.b80d81f1",
             status="known",
             provenance=(
@@ -233,6 +250,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_0728064a13812f7abe08,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "spectrum.data": PropertyMetadata(
             owners=("spectrum",),
@@ -248,6 +266,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -256,6 +275,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_74ec0f479ffdb9ccad6e,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

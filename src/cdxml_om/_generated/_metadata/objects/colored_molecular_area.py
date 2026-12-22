@@ -5,9 +5,18 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_edda57b6e5ed0a228932
 from ..types import ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="empty",
+    occurrence="once",
+    name=None,
+    children=(),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="ColoredMolecularArea",
@@ -26,5 +35,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.CDXML.bgcolor": PROPERTY_METADATA["dtd.CDXML.bgcolor"],
         }
     ),
+    content_model=_CONTENT_MODEL_0000,
     provenance=(P_edda57b6e5ed0a228932,),
 )

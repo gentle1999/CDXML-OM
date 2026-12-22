@@ -5,10 +5,17 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from cdxml_om.core.fields import ChildCollection, Field, RefField, RefListField
+from cdxml_om.core.fields import (
+    ChildCollection,
+    Field,
+    RefField,
+    RefListField,
+    ResourceRefField,
+)
 from cdxml_om.core.geometry import BoundingBox, Point2D, Point3D
 from cdxml_om.core.models import CDXMLElement
-from cdxml_om.core.values import ElementList, GenericList
+from cdxml_om.core.resources import BuiltinColor
+from cdxml_om.core.values import ElementList, GenericList, LineHeight, RepresentAttribute
 
 from .enums import (
     AminoAcidTermini,
@@ -102,8 +109,12 @@ class TextRun(CDXMLElement):
     alpha: Field[float | None] = Field(property_id="text_run.alpha")
     size: Field[float | None] = Field(property_id="text_run.size")
     font_id: Field[int | None] = Field(property_id="text_run.font_id")
+    font_resource: ResourceRefField[Font | None] = ResourceRefField(property_id="text_run.font_id")
     face: Field[int | None] = Field(property_id="text_run.face")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     content: Field[str] = Field(property_id="text_run.content")
 
 
@@ -148,38 +159,55 @@ class Text(CDXMLElement):
     superseded_by: RefField[CDXMLElement | None] = RefField(property_id="dtd.t.superseded_by")
     rotation_angle: Field[float | None] = Field(property_id="dtd.t.rotation_angle")
     position: Field[Point2D | None] = Field(property_id="node.position")
-    line_height: Field[int | None] = Field(property_id="dtd.t.line_height")
+    line_height: Field[LineHeight | None] = Field(property_id="dtd.t.line_height")
     line_starts: Field[tuple[int, ...] | None] = Field(property_id="dtd.t.line_starts")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
-    label_line_height: Field[int | None] = Field(property_id="dtd.CDXML.label_line_height")
+    label_line_height: Field[LineHeight | None] = Field(property_id="dtd.CDXML.label_line_height")
     label_justification: Field[LabelJustification] = Field(
         property_id="dtd.CDXML.label_justification"
     )
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     label_color: Field[int | None] = Field(property_id="dtd.CDXML.label_color")
+    label_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_color"
+    )
     label_alignment: Field[LabelJustification] = Field(property_id="dtd.t.label_alignment")
     justification: Field[Justification] = Field(property_id="dtd.t.justification")
     interpret_chemically: Field[bool] = Field(property_id="dtd.CDXML.interpret_chemically")
     ignore_warnings: Field[bool] = Field(property_id="text.ignore_warnings")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     caption_size: Field[float | None] = Field(property_id="dtd.CDXML.caption_size")
-    caption_line_height: Field[int | None] = Field(property_id="dtd.CDXML.caption_line_height")
+    caption_line_height: Field[LineHeight | None] = Field(
+        property_id="dtd.CDXML.caption_line_height"
+    )
     caption_justification: Field[CaptionJustification] = Field(
         property_id="dtd.CDXML.caption_justification"
     )
     caption_font: Field[int | None] = Field(property_id="dtd.CDXML.caption_font")
+    caption_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.caption_font"
+    )
     caption_face: Field[int | None] = Field(property_id="dtd.CDXML.caption_face")
     caption_color: Field[int | None] = Field(property_id="dtd.CDXML.caption_color")
+    caption_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.caption_color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     runs: ChildCollection[TextRun] = ChildCollection(
         object_type="text_run",
         collection_name="runs",
     )
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -227,6 +255,9 @@ class Node(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     label_display: Field[LabelJustification] = Field(property_id="dtd.n.label_display")
     isotopic_abundance: Field[IsotopicAbundance] = Field(property_id="dtd.n.isotopic_abundance")
@@ -254,6 +285,9 @@ class Node(CDXMLElement):
     element_list: Field[ElementList | None] = Field(property_id="dtd.n.element_list")
     element: Field[int] = Field(property_id="node.element")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     charge: Field[int] = Field(property_id="node.charge")
     bond_ordering: RefListField[CDXMLElement] = RefListField(property_id="dtd.n.bond_ordering")
     attachments: RefListField[Node] = RefListField(property_id="dtd.n.attachments")
@@ -262,9 +296,12 @@ class Node(CDXMLElement):
     as_value: Field[NodeStereochemistry] = Field(property_id="dtd.n.as_value")
     alt_group_id: RefField[CDXMLElement | None] = RefField(property_id="dtd.n.alt_group_id")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -298,6 +335,9 @@ class Bond(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     ignore_warnings: Field[bool] = Field(property_id="text.ignore_warnings")
     id: Field[int | None] = Field(property_id="common.id")
@@ -308,15 +348,18 @@ class Bond(CDXMLElement):
     double_position: Field[DoublePosition | None] = Field(property_id="dtd.b.double_position")
     display2: Field[BondDisplay] = Field(property_id="dtd.b.display2")
     display: Field[BondDisplay] = Field(property_id="bond.display")
-    crossing_bondss: Field[str | None] = Field(property_id="dtd.b.crossing_bondss")
+    crossing_bonds_text: Field[str | None] = Field(property_id="dtd.b.crossing_bondss")
     crossing_bonds: RefListField[CDXMLElement] = RefListField(property_id="dtd.b.crossing_bonds")
     connectivity: Field[Connectivity] = Field(property_id="dtd.b.connectivity")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bs: Field[BondStereochemistry] = Field(property_id="dtd.b.bs")
     bond_spacing_abs: Field[float | None] = Field(property_id="dtd.CDXML.bond_spacing_abs")
     bond_spacing: Field[int | None] = Field(property_id="dtd.CDXML.bond_spacing")
     bond_length: Field[float | None] = Field(property_id="dtd.CDXML.bond_length")
-    bond_circular_ordering: RefListField[CDXMLElement] = RefListField(
+    bond_circular_ordering: RefListField[Bond | None] = RefListField(
         property_id="dtd.b.bond_circular_ordering"
     )
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
@@ -324,9 +367,12 @@ class Bond(CDXMLElement):
     begin_attach: Field[int | None] = Field(property_id="dtd.b.begin_attach")
     begin: RefField[Node] = RefField(property_id="bond.begin")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -337,7 +383,7 @@ class Bond(CDXMLElement):
 class Represent(CDXMLElement):
     __spec_id__: ClassVar[str] = "represent"
     __slots__ = ()
-    attribute_id: Field[int] = Field(property_id="dtd.represent.attribute_id")
+    attribute_id: Field[RepresentAttribute] = Field(property_id="dtd.represent.attribute_id")
     object_reference: RefField[CDXMLElement] = RefField(
         property_id="dtd.represent.object_reference"
     )
@@ -378,9 +424,15 @@ class Graphic(CDXMLElement):
     fade_percent: Field[str | None] = Field(property_id="dtd.graphic.fade_percent")
     corner_radius: Field[int | None] = Field(property_id="dtd.graphic.corner_radius")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     center_3d: Field[Point3D | None] = Field(property_id="dtd.plasmidregion.center3_d")
     caption_size: Field[float | None] = Field(property_id="dtd.CDXML.caption_size")
     caption_font: Field[int | None] = Field(property_id="dtd.CDXML.caption_font")
+    caption_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.caption_font"
+    )
     caption_face: Field[int | None] = Field(property_id="dtd.CDXML.caption_face")
     bracket_usage: Field[BracketUsage | None] = Field(property_id="dtd.graphic.bracket_usage")
     bracket_type: Field[BracketType | None] = Field(property_id="dtd.graphic.bracket_type")
@@ -389,17 +441,20 @@ class Graphic(CDXMLElement):
     arrow_type: Field[ArrowType | None] = Field(property_id="dtd.graphic.arrow_type")
     angular_size: Field[int | None] = Field(property_id="dtd.graphic.angular_size")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    represents: ChildCollection[Represent] = ChildCollection(
+    representations: ChildCollection[Represent] = ChildCollection(
         object_type="represent",
-        collection_name="represents",
+        collection_name="representations",
     )
     texts: ChildCollection[Text] = ChildCollection(
         object_type="text",
@@ -427,21 +482,27 @@ class Curve(CDXMLElement):
     fade_percent: Field[str | None] = Field(property_id="dtd.graphic.fade_percent")
     curve_type: Field[int | None] = Field(property_id="dtd.curve.curve_type")
     curve_spacing: Field[int | None] = Field(property_id="dtd.curve.curve_spacing")
-    curve_points3_d: Field[tuple[Point3D, ...] | None] = Field(
+    curve_points_3d: Field[tuple[Point3D, ...] | None] = Field(
         property_id="dtd.curve.curve_points3_d"
     )
     curve_points: Field[tuple[Point2D, ...] | None] = Field(property_id="dtd.curve.curve_points")
     closed: Field[bool] = Field(property_id="dtd.curve.closed")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
     arrowhead_type: Field[ArrowheadType | None] = Field(property_id="dtd.curve.arrowhead_type")
     arrowhead_tail: Field[ArrowheadSide | None] = Field(property_id="dtd.curve.arrowhead_tail")
     arrowhead_head: Field[ArrowheadSide | None] = Field(property_id="dtd.curve.arrowhead_head")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -465,6 +526,9 @@ class ColoredMolecularArea(CDXMLElement):
         property_id="dtd.geometry.basis_objects"
     )
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
 
 
 class Fragment(CDXMLElement):
@@ -502,21 +566,21 @@ class Fragment(CDXMLElement):
         object_type="curve",
         collection_name="curves",
     )
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    regnums: ChildCollection[RegistryNumber] = ChildCollection(
+    registry_numbers: ChildCollection[RegistryNumber] = ChildCollection(
         object_type="registry_number",
-        collection_name="regnums",
+        collection_name="registry_numbers",
     )
-    coloredmolecularareas: ChildCollection[ColoredMolecularArea] = ChildCollection(
+    colored_molecular_areas: ChildCollection[ColoredMolecularArea] = ChildCollection(
         object_type="colored_molecular_area",
-        collection_name="coloredmolecularareas",
+        collection_name="colored_molecular_areas",
     )
 
 
@@ -535,11 +599,17 @@ class AltGroup(CDXMLElement):
     id: Field[int | None] = Field(property_id="common.id")
     group_frame: Field[BoundingBox | None] = Field(property_id="dtd.altgroup.group_frame")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -594,9 +664,9 @@ class ReactionScheme(CDXMLElement):
     __spec_id__: ClassVar[str] = "reaction_scheme"
     __slots__ = ()
     id: Field[int | None] = Field(property_id="common.id")
-    steps: ChildCollection[ReactionStep] = ChildCollection(
+    reaction_steps: ChildCollection[ReactionStep] = ChildCollection(
         object_type="reaction_step",
-        collection_name="steps",
+        collection_name="reaction_steps",
     )
 
 
@@ -619,18 +689,27 @@ class Spectrum(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     ignore_warnings: Field[bool] = Field(property_id="text.ignore_warnings")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     class_name: Field[SpectrumClass] = Field(property_id="dtd.spectrum.class_name")
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
     data: Field[str] = Field(property_id="spectrum.data")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -653,9 +732,12 @@ class PlasmidMarker(CDXMLElement):
     id: Field[int | None] = Field(property_id="common.id")
     display_name: Field[str | None] = Field(property_id="dtd.objecttag.display_name")
     color: Field[int | None] = Field(property_id="text_run.color")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -689,6 +771,9 @@ class PlasmidRegion(CDXMLElement):
     fill_type: Field[FillType | None] = Field(property_id="arrow.fill_type")
     fade_percent: Field[str | None] = Field(property_id="dtd.graphic.fade_percent")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     center_3d: Field[Point3D | None] = Field(property_id="dtd.plasmidregion.center3_d")
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     arrow_shaft_spacing: Field[str | None] = Field(property_id="dtd.arrow.arrow_shaft_spacing")
@@ -698,17 +783,17 @@ class PlasmidRegion(CDXMLElement):
     arrowhead_head: Field[ArrowheadSide | None] = Field(property_id="arrow.arrowhead_head")
     arrowhead_center_size: Field[str | None] = Field(property_id="dtd.arrow.arrowhead_center_size")
     angular_size: Field[int | None] = Field(property_id="dtd.graphic.angular_size")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    plasmidmarkers: ChildCollection[PlasmidMarker] = ChildCollection(
+    plasmid_markers: ChildCollection[PlasmidMarker] = ChildCollection(
         object_type="plasmid_marker",
-        collection_name="plasmidmarkers",
+        collection_name="plasmid_markers",
     )
 
 
@@ -726,26 +811,32 @@ class PlasmidMap(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    plasmidregions: ChildCollection[PlasmidRegion] = ChildCollection(
+    plasmid_regions: ChildCollection[PlasmidRegion] = ChildCollection(
         object_type="plasmid_region",
-        collection_name="plasmidregions",
+        collection_name="plasmid_regions",
     )
-    plasmidmarkers: ChildCollection[PlasmidMarker] = ChildCollection(
+    plasmid_markers: ChildCollection[PlasmidMarker] = ChildCollection(
         object_type="plasmid_marker",
-        collection_name="plasmidmarkers",
+        collection_name="plasmid_markers",
     )
     texts: ChildCollection[Text] = ChildCollection(
         object_type="text",
@@ -775,17 +866,20 @@ class RLogic(CDXMLElement):
     alpha: Field[str | None] = Field(property_id="dtd.CDXML.alpha")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     position: Field[Point2D | None] = Field(property_id="node.position")
-    line_height: Field[int | None] = Field(property_id="dtd.t.line_height")
+    line_height: Field[LineHeight | None] = Field(property_id="dtd.t.line_height")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     runs: ChildCollection[TextRun] = ChildCollection(
         object_type="text_run",
         collection_name="runs",
     )
-    rlogicitems: ChildCollection[RLogicItem] = ChildCollection(
+    r_logic_items: ChildCollection[RLogicItem] = ChildCollection(
         object_type="rlogic_item",
-        collection_name="rlogicitems",
+        collection_name="r_logic_items",
     )
 
 
@@ -812,9 +906,15 @@ class Arrow(CDXMLElement):
     fade_percent: Field[str | None] = Field(property_id="dtd.graphic.fade_percent")
     dipole: Field[bool] = Field(property_id="dtd.arrow.dipole")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     center_3d: Field[Point3D | None] = Field(property_id="dtd.plasmidregion.center3_d")
     caption_size: Field[float | None] = Field(property_id="dtd.CDXML.caption_size")
     caption_font: Field[int | None] = Field(property_id="dtd.CDXML.caption_font")
+    caption_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.caption_font"
+    )
     caption_face: Field[int | None] = Field(property_id="dtd.CDXML.caption_face")
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
@@ -830,9 +930,9 @@ class Arrow(CDXMLElement):
         property_id="dtd.arrow.arrow_equilibrium_ratio"
     )
     angular_size: Field[int | None] = Field(property_id="dtd.graphic.angular_size")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -866,8 +966,8 @@ class BioShape(CDXMLElement):
     major_axis_end_3d: Field[Point3D | None] = Field(property_id="dtd.arrow.major_axis_end3_d")
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     line_type: Field[LineType | None] = Field(property_id="dtd.graphic.line_type")
-    immunoglobin_width: Field[str | None] = Field(property_id="dtd.bioshape.immunoglobin_width")
-    immunoglobin_height: Field[str | None] = Field(property_id="dtd.bioshape.immunoglobin_height")
+    immunoglobulin_width: Field[str | None] = Field(property_id="dtd.bioshape.immunoglobin_width")
+    immunoglobulin_height: Field[str | None] = Field(property_id="dtd.bioshape.immunoglobin_height")
     id: Field[int | None] = Field(property_id="common.id")
     helix_protein_extra: Field[str | None] = Field(property_id="dtd.bioshape.helix_protein_extra")
     hash_spacing: Field[float | None] = Field(property_id="dtd.CDXML.hash_spacing")
@@ -893,12 +993,15 @@ class BioShape(CDXMLElement):
     cylinder_height: Field[str | None] = Field(property_id="dtd.bioshape.cylinder_height")
     cylinder_distance: Field[str | None] = Field(property_id="dtd.bioshape.cylinder_distance")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
     bio_shape_type: Field[BioShapeType | None] = Field(property_id="dtd.bioshape.bio_shape_type")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -933,49 +1036,49 @@ class Group(CDXMLElement):
         object_type="graphic",
         collection_name="graphics",
     )
-    altgroups: ChildCollection[AltGroup] = ChildCollection(
+    alt_groups: ChildCollection[AltGroup] = ChildCollection(
         object_type="alt_group",
-        collection_name="altgroups",
+        collection_name="alt_groups",
     )
     curves: ChildCollection[Curve] = ChildCollection(
         object_type="curve",
         collection_name="curves",
     )
-    steps: ChildCollection[ReactionStep] = ChildCollection(
+    reaction_steps: ChildCollection[ReactionStep] = ChildCollection(
         object_type="reaction_step",
-        collection_name="steps",
+        collection_name="reaction_steps",
     )
-    schemes: ChildCollection[ReactionScheme] = ChildCollection(
+    reaction_schemes: ChildCollection[ReactionScheme] = ChildCollection(
         object_type="reaction_scheme",
-        collection_name="schemes",
+        collection_name="reaction_schemes",
     )
-    spectrums: ChildCollection[Spectrum] = ChildCollection(
+    spectra: ChildCollection[Spectrum] = ChildCollection(
         object_type="spectrum",
-        collection_name="spectrums",
+        collection_name="spectra",
     )
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    plasmidmaps: ChildCollection[PlasmidMap] = ChildCollection(
+    plasmid_maps: ChildCollection[PlasmidMap] = ChildCollection(
         object_type="plasmid_map",
-        collection_name="plasmidmaps",
+        collection_name="plasmid_maps",
     )
-    rlogics: ChildCollection[RLogic] = ChildCollection(
+    r_logics: ChildCollection[RLogic] = ChildCollection(
         object_type="rlogic",
-        collection_name="rlogics",
+        collection_name="r_logics",
     )
     arrows: ChildCollection[Arrow] = ChildCollection(
         object_type="arrow",
         collection_name="arrows",
     )
-    bioshapes: ChildCollection[BioShape] = ChildCollection(
+    bio_shapes: ChildCollection[BioShape] = ChildCollection(
         object_type="bio_shape",
-        collection_name="bioshapes",
+        collection_name="bio_shapes",
     )
 
 
@@ -1017,12 +1120,18 @@ class EmbeddedObject(CDXMLElement):
         property_id="dtd.embeddedobject.compressed_enhanced_metafile"
     )
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bmp: Field[str | None] = Field(property_id="dtd.embeddedobject.bmp")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -1079,19 +1188,28 @@ class Table(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
     pages: ChildCollection[Page] = ChildCollection(
         object_type="page",
         collection_name="pages",
     )
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -1114,16 +1232,16 @@ class BracketAttachment(CDXMLElement):
         property_id="dtd.bracketattachment.graphic_id"
     )
     id: Field[int | None] = Field(property_id="common.id")
-    crossingbonds: ChildCollection[CrossingBond] = ChildCollection(
+    crossing_bonds: ChildCollection[CrossingBond] = ChildCollection(
         object_type="crossing_bond",
-        collection_name="crossingbonds",
+        collection_name="crossing_bonds",
     )
 
 
 class BracketedGroup(CDXMLElement):
     __spec_id__: ClassVar[str] = "bracketed_group"
     __slots__ = ()
-    bracketed_object_i_ds: RefListField[CDXMLElement] = RefListField(
+    bracketed_object_ids: RefListField[CDXMLElement] = RefListField(
         property_id="dtd.bracketedgroup.bracketed_object_i_ds"
     )
     sru_label: Field[str | None] = Field(property_id="dtd.bracketedgroup.sru_label")
@@ -1137,13 +1255,13 @@ class BracketedGroup(CDXMLElement):
     id: Field[int | None] = Field(property_id="common.id")
     component_order: Field[int | None] = Field(property_id="dtd.bracketedgroup.component_order")
     bracket_usage: Field[BracketUsage | None] = Field(property_id="dtd.graphic.bracket_usage")
-    bracketattachments: ChildCollection[BracketAttachment] = ChildCollection(
+    bracket_attachments: ChildCollection[BracketAttachment] = ChildCollection(
         object_type="bracket_attachment",
-        collection_name="bracketattachments",
+        collection_name="bracket_attachments",
     )
-    bracketedgroups: ChildCollection[BracketedGroup] = ChildCollection(
+    bracketed_groups: ChildCollection[BracketedGroup] = ChildCollection(
         object_type="bracketed_group",
-        collection_name="bracketedgroups",
+        collection_name="bracketed_groups",
     )
 
 
@@ -1157,6 +1275,9 @@ class Border(CDXMLElement):
     line_type: Field[LineType | None] = Field(property_id="dtd.graphic.line_type")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
 
 
 class Geometry(CDXMLElement):
@@ -1171,19 +1292,28 @@ class Geometry(CDXMLElement):
     id: Field[int | None] = Field(property_id="common.id")
     geometric_feature: Field[GeometricFeature] = Field(property_id="dtd.geometry.geometric_feature")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     basis_objects: RefListField[CDXMLElement] = RefListField(
         property_id="dtd.geometry.basis_objects"
     )
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     label_color: Field[int | None] = Field(property_id="dtd.CDXML.label_color")
+    label_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_color"
+    )
     bond_length: Field[float | None] = Field(property_id="dtd.CDXML.bond_length")
     point_is_directed: Field[bool | None] = Field(property_id="sdk.geometry.point_is_directed")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -1210,18 +1340,27 @@ class Constraint(CDXMLElement):
     constraint_min: Field[float | None] = Field(property_id="dtd.constraint.constraint_min")
     constraint_max: Field[float | None] = Field(property_id="dtd.constraint.constraint_max")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     basis_objects: RefListField[CDXMLElement] = RefListField(
         property_id="dtd.geometry.basis_objects"
     )
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     label_color: Field[int | None] = Field(property_id="dtd.CDXML.label_color")
+    label_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_color"
+    )
     bond_length: Field[float | None] = Field(property_id="dtd.CDXML.bond_length")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
@@ -1243,17 +1382,20 @@ class TLCSpot(CDXMLElement):
     height: Field[float | None] = Field(property_id="dtd.page.height")
     curve_type: Field[int | None] = Field(property_id="dtd.curve.curve_type")
     color: Field[int | None] = Field(property_id="text_run.color")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    embeddedobjects: ChildCollection[EmbeddedObject] = ChildCollection(
+    embedded_objects: ChildCollection[EmbeddedObject] = ChildCollection(
         object_type="embedded_object",
-        collection_name="embeddedobjects",
+        collection_name="embedded_objects",
     )
 
 
@@ -1262,17 +1404,17 @@ class TLCLane(CDXMLElement):
     __slots__ = ()
     id: Field[int | None] = Field(property_id="common.id")
     visible: Field[bool] = Field(property_id="common.visible")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    tlcspots: ChildCollection[TLCSpot] = ChildCollection(
+    tlc_spots: ChildCollection[TLCSpot] = ChildCollection(
         object_type="tlc_spot",
-        collection_name="tlcspots",
+        collection_name="tlc_spots",
     )
 
 
@@ -1298,26 +1440,35 @@ class TLCPlate(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     id: Field[int | None] = Field(property_id="common.id")
     hash_spacing: Field[float | None] = Field(property_id="dtd.CDXML.hash_spacing")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bottom_right: Field[Point2D | None] = Field(property_id="dtd.tlcplate.bottom_right")
     bottom_left: Field[Point2D | None] = Field(property_id="dtd.tlcplate.bottom_left")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    tlclanes: ChildCollection[TLCLane] = ChildCollection(
+    tlc_lanes: ChildCollection[TLCLane] = ChildCollection(
         object_type="tlc_lane",
-        collection_name="tlclanes",
+        collection_name="tlc_lanes",
     )
 
 
@@ -1336,6 +1487,9 @@ class Marker(CDXMLElement):
     id: Field[int | None] = Field(property_id="common.id")
     display_name: Field[str | None] = Field(property_id="dtd.objecttag.display_name")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
@@ -1362,14 +1516,17 @@ class GEPBand(CDXMLElement):
     height: Field[float | None] = Field(property_id="dtd.page.height")
     curve_type: Field[int | None] = Field(property_id="dtd.curve.curve_type")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     band_value: Field[str | None] = Field(property_id="dtd.gepband.band_value")
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    embeddedobjects: ChildCollection[EmbeddedObject] = ChildCollection(
+    embedded_objects: ChildCollection[EmbeddedObject] = ChildCollection(
         object_type="embedded_object",
-        collection_name="embeddedobjects",
+        collection_name="embedded_objects",
     )
     markers: ChildCollection[Marker] = ChildCollection(
         object_type="marker",
@@ -1387,9 +1544,9 @@ class GEPLane(CDXMLElement):
         object_type="annotation",
         collection_name="annotations",
     )
-    gepbands: ChildCollection[GEPBand] = ChildCollection(
+    gep_bands: ChildCollection[GEPBand] = ChildCollection(
         object_type="gep_band",
-        collection_name="gepbands",
+        collection_name="gep_bands",
     )
     texts: ChildCollection[Text] = ChildCollection(
         object_type="text",
@@ -1417,11 +1574,17 @@ class GEPPlate(CDXMLElement):
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     labels_angle: Field[str | None] = Field(property_id="dtd.gepplate.labels_angle")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     id: Field[int | None] = Field(property_id="common.id")
     hash_spacing: Field[float | None] = Field(property_id="dtd.CDXML.hash_spacing")
     end_range: Field[str | None] = Field(property_id="dtd.gepplate.end_range")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bottom_right: Field[Point2D | None] = Field(property_id="dtd.tlcplate.bottom_right")
     bottom_left: Field[Point2D | None] = Field(property_id="dtd.tlcplate.bottom_left")
@@ -1431,9 +1594,9 @@ class GEPPlate(CDXMLElement):
         object_type="annotation",
         collection_name="annotations",
     )
-    geplanes: ChildCollection[GEPLane] = ChildCollection(
+    gep_lanes: ChildCollection[GEPLane] = ChildCollection(
         object_type="gep_lane",
-        collection_name="geplanes",
+        collection_name="gep_lanes",
     )
 
 
@@ -1476,13 +1639,13 @@ class SGDatum(CDXMLElement):
     is_read_only: Field[bool] = Field(property_id="dtd.sgdatum.is_read_only")
     is_hidden: Field[bool] = Field(property_id="dtd.sgdatum.is_hidden")
     is_edited: Field[bool] = Field(property_id="dtd.sgdatum.is_edited")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
-    embeddedobjects: ChildCollection[EmbeddedObject] = ChildCollection(
+    embedded_objects: ChildCollection[EmbeddedObject] = ChildCollection(
         object_type="embedded_object",
-        collection_name="embeddedobjects",
+        collection_name="embedded_objects",
     )
 
 
@@ -1497,13 +1660,13 @@ class SGComponent(CDXMLElement):
         property_id="dtd.sgcomponent.component_reference_id"
     )
     component_is_reactant: Field[bool] = Field(property_id="dtd.sgcomponent.component_is_reactant")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
-    sgdatums: ChildCollection[SGDatum] = ChildCollection(
+    sg_data: ChildCollection[SGDatum] = ChildCollection(
         object_type="sg_datum",
-        collection_name="sgdatums",
+        collection_name="sg_data",
     )
 
 
@@ -1519,22 +1682,28 @@ class StoichiometryGrid(CDXMLElement):
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     id: Field[int | None] = Field(property_id="common.id")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    sgcomponents: ChildCollection[SGComponent] = ChildCollection(
+    sg_components: ChildCollection[SGComponent] = ChildCollection(
         object_type="sg_component",
-        collection_name="sgcomponents",
+        collection_name="sg_components",
     )
 
 
@@ -1560,9 +1729,15 @@ class Page(CDXMLElement):
     footer: Field[str | None] = Field(property_id="dtd.page.footer")
     drawing_space: Field[DrawingSpace] = Field(property_id="dtd.page.drawing_space")
     color: Field[int | None] = Field(property_id="text_run.color")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
     bounds_in_parent: Field[BoundingBox | None] = Field(property_id="dtd.page.bounds_in_parent")
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
     bgalpha: Field[str | None] = Field(property_id="dtd.CDXML.bgalpha")
     texts: ChildCollection[Text] = ChildCollection(
         object_type="text",
@@ -1580,37 +1755,37 @@ class Page(CDXMLElement):
         object_type="graphic",
         collection_name="graphics",
     )
-    altgroups: ChildCollection[AltGroup] = ChildCollection(
+    alt_groups: ChildCollection[AltGroup] = ChildCollection(
         object_type="alt_group",
-        collection_name="altgroups",
+        collection_name="alt_groups",
     )
     curves: ChildCollection[Curve] = ChildCollection(
         object_type="curve",
         collection_name="curves",
     )
-    steps: ChildCollection[ReactionStep] = ChildCollection(
+    reaction_steps: ChildCollection[ReactionStep] = ChildCollection(
         object_type="reaction_step",
-        collection_name="steps",
+        collection_name="reaction_steps",
     )
-    schemes: ChildCollection[ReactionScheme] = ChildCollection(
+    reaction_schemes: ChildCollection[ReactionScheme] = ChildCollection(
         object_type="reaction_scheme",
-        collection_name="schemes",
+        collection_name="reaction_schemes",
     )
-    spectrums: ChildCollection[Spectrum] = ChildCollection(
+    spectra: ChildCollection[Spectrum] = ChildCollection(
         object_type="spectrum",
-        collection_name="spectrums",
+        collection_name="spectra",
     )
-    embeddedobjects: ChildCollection[EmbeddedObject] = ChildCollection(
+    embedded_objects: ChildCollection[EmbeddedObject] = ChildCollection(
         object_type="embedded_object",
-        collection_name="embeddedobjects",
+        collection_name="embedded_objects",
     )
     sequences: ChildCollection[Sequence] = ChildCollection(
         object_type="sequence",
         collection_name="sequences",
     )
-    crossreferences: ChildCollection[CrossReference] = ChildCollection(
+    cross_references: ChildCollection[CrossReference] = ChildCollection(
         object_type="cross_reference",
-        collection_name="crossreferences",
+        collection_name="cross_references",
     )
     splitters: ChildCollection[Splitter] = ChildCollection(
         object_type="splitter",
@@ -1620,61 +1795,61 @@ class Page(CDXMLElement):
         object_type="table",
         collection_name="tables",
     )
-    bracketedgroups: ChildCollection[BracketedGroup] = ChildCollection(
+    bracketed_groups: ChildCollection[BracketedGroup] = ChildCollection(
         object_type="bracketed_group",
-        collection_name="bracketedgroups",
+        collection_name="bracketed_groups",
     )
     borders: ChildCollection[Border] = ChildCollection(
         object_type="border",
         collection_name="borders",
     )
-    geometrys: ChildCollection[Geometry] = ChildCollection(
+    geometries: ChildCollection[Geometry] = ChildCollection(
         object_type="geometry",
-        collection_name="geometrys",
+        collection_name="geometries",
     )
     constraints: ChildCollection[Constraint] = ChildCollection(
         object_type="constraint",
         collection_name="constraints",
     )
-    tlcplates: ChildCollection[TLCPlate] = ChildCollection(
+    tlc_plates: ChildCollection[TLCPlate] = ChildCollection(
         object_type="tlc_plate",
-        collection_name="tlcplates",
+        collection_name="tlc_plates",
     )
-    gepplates: ChildCollection[GEPPlate] = ChildCollection(
+    gep_plates: ChildCollection[GEPPlate] = ChildCollection(
         object_type="gep_plate",
-        collection_name="gepplates",
+        collection_name="gep_plates",
     )
-    chemicalpropertys: ChildCollection[ChemicalProperty] = ChildCollection(
+    chemical_properties: ChildCollection[ChemicalProperty] = ChildCollection(
         object_type="chemical_property",
-        collection_name="chemicalpropertys",
+        collection_name="chemical_properties",
     )
     arrows: ChildCollection[Arrow] = ChildCollection(
         object_type="arrow",
         collection_name="arrows",
     )
-    bioshapes: ChildCollection[BioShape] = ChildCollection(
+    bio_shapes: ChildCollection[BioShape] = ChildCollection(
         object_type="bio_shape",
-        collection_name="bioshapes",
+        collection_name="bio_shapes",
     )
-    stoichiometrygrids: ChildCollection[StoichiometryGrid] = ChildCollection(
+    stoichiometry_grids: ChildCollection[StoichiometryGrid] = ChildCollection(
         object_type="stoichiometry_grid",
-        collection_name="stoichiometrygrids",
+        collection_name="stoichiometry_grids",
     )
-    plasmidmaps: ChildCollection[PlasmidMap] = ChildCollection(
+    plasmid_maps: ChildCollection[PlasmidMap] = ChildCollection(
         object_type="plasmid_map",
-        collection_name="plasmidmaps",
+        collection_name="plasmid_maps",
     )
-    objecttags: ChildCollection[ObjectTag] = ChildCollection(
+    object_tags: ChildCollection[ObjectTag] = ChildCollection(
         object_type="object_tag",
-        collection_name="objecttags",
+        collection_name="object_tags",
     )
     annotations: ChildCollection[Annotation] = ChildCollection(
         object_type="annotation",
         collection_name="annotations",
     )
-    rlogics: ChildCollection[RLogic] = ChildCollection(
+    r_logics: ChildCollection[RLogic] = ChildCollection(
         object_type="rlogic",
-        collection_name="rlogics",
+        collection_name="r_logics",
     )
 
 
@@ -1742,13 +1917,19 @@ class CDXMLRoot(CDXMLElement):
     mac_print_info: Field[str | None] = Field(property_id="dtd.CDXML.mac_print_info")
     line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     label_size: Field[float | None] = Field(property_id="dtd.CDXML.label_size")
-    label_line_height: Field[int | None] = Field(property_id="dtd.CDXML.label_line_height")
+    label_line_height: Field[LineHeight | None] = Field(property_id="dtd.CDXML.label_line_height")
     label_justification: Field[LabelJustification] = Field(
         property_id="dtd.CDXML.label_justification"
     )
     label_font: Field[int | None] = Field(property_id="dtd.CDXML.label_font")
+    label_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_font"
+    )
     label_face: Field[int | None] = Field(property_id="dtd.CDXML.label_face")
     label_color: Field[int | None] = Field(property_id="dtd.CDXML.label_color")
+    label_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.label_color"
+    )
     interpret_chemically: Field[bool] = Field(property_id="dtd.CDXML.interpret_chemically")
     hide_implicit_hydrogens: Field[bool] = Field(property_id="dtd.CDXML.hide_implicit_hydrogens")
     hash_spacing: Field[float | None] = Field(property_id="dtd.CDXML.hash_spacing")
@@ -1760,7 +1941,10 @@ class CDXMLRoot(CDXMLElement):
     creation_date: Field[str | None] = Field(property_id="dtd.CDXML.creation_date")
     comment: Field[str | None] = Field(property_id="dtd.CDXML.comment")
     color: Field[int | None] = Field(property_id="text_run.color")
-    chem_propt_psa: Field[str | None] = Field(property_id="dtd.CDXML.chem_propt_psa")
+    color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="text_run.color"
+    )
+    chem_prop_t_psa: Field[str | None] = Field(property_id="dtd.CDXML.chem_propt_psa")
     chem_prop_name: Field[str | None] = Field(property_id="dtd.CDXML.chem_prop_name")
     chem_prop_mr: Field[str | None] = Field(property_id="dtd.CDXML.chem_prop_mr")
     chem_prop_m_over_z: Field[str | None] = Field(property_id="dtd.CDXML.chem_prop_m_over_z")
@@ -1782,19 +1966,30 @@ class CDXMLRoot(CDXMLElement):
     chain_angle: Field[int | None] = Field(property_id="dtd.CDXML.chain_angle")
     cartridge_data: Field[str | None] = Field(property_id="dtd.CDXML.cartridge_data")
     caption_size: Field[float | None] = Field(property_id="dtd.CDXML.caption_size")
-    caption_line_height: Field[int | None] = Field(property_id="dtd.CDXML.caption_line_height")
+    caption_line_height: Field[LineHeight | None] = Field(
+        property_id="dtd.CDXML.caption_line_height"
+    )
     caption_justification: Field[CaptionJustification] = Field(
         property_id="dtd.CDXML.caption_justification"
     )
     caption_font: Field[int | None] = Field(property_id="dtd.CDXML.caption_font")
+    caption_font_resource: ResourceRefField[Font | None] = ResourceRefField(
+        property_id="dtd.CDXML.caption_font"
+    )
     caption_face: Field[int | None] = Field(property_id="dtd.CDXML.caption_face")
     caption_color: Field[int | None] = Field(property_id="dtd.CDXML.caption_color")
+    caption_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.caption_color"
+    )
     bounding_box: Field[BoundingBox | None] = Field(property_id="geometry.bounding_box")
     bond_spacing_abs: Field[float | None] = Field(property_id="dtd.CDXML.bond_spacing_abs")
     bond_spacing: Field[int | None] = Field(property_id="dtd.CDXML.bond_spacing")
     bond_length: Field[float | None] = Field(property_id="dtd.CDXML.bond_length")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
     bgcolor: Field[int | None] = Field(property_id="dtd.CDXML.bgcolor")
+    bgcolor_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="dtd.CDXML.bgcolor"
+    )
     bgalpha: Field[str | None] = Field(property_id="dtd.CDXML.bgalpha")
     amino_acid_termini: Field[AminoAcidTermini] = Field(property_id="dtd.CDXML.amino_acid_termini")
     color_tables: ChildCollection[ColorTable] = ChildCollection(

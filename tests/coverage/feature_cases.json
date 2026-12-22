@@ -2544,7 +2544,7 @@
       "expected_model": "CDXMLRoot",
       "marker": "feature:CDXML@ChemProptPSA",
       "xml_attribute": "ChemProptPSA",
-      "field_name": "chem_propt_psa",
+      "field_name": "chem_prop_t_psa",
       "source_xml": "source54",
       "expected": {
         "type": "str",
@@ -9587,7 +9587,7 @@
       "expected_model": "Bond",
       "marker": "feature:b@CrossingBondss",
       "xml_attribute": "CrossingBondss",
-      "field_name": "crossing_bondss",
+      "field_name": "crossing_bonds_text",
       "source_xml": "source252",
       "expected": {
         "type": "str",
@@ -9903,12 +9903,12 @@
         "items": [
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60521
           },
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60522
           }
         ]
@@ -9919,19 +9919,19 @@
         "items": [
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60522
           },
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60521
           }
         ]
       },
       "source_profile": {
         "kind": "sdk_object_id_reference_contract",
-        "model": "Node"
+        "model": "Bond"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -9945,11 +9945,11 @@
       "source_context": {},
       "reference_targets": [
         {
-          "model": "Node",
+          "model": "Bond",
           "id": 60521
         },
         {
-          "model": "Node",
+          "model": "Bond",
           "id": 60522
         }
       ]
@@ -13337,7 +13337,7 @@
       "expected_model": "Curve",
       "marker": "feature:curve@CurvePoints3D",
       "xml_attribute": "CurvePoints3D",
-      "field_name": "curve_points3_d",
+      "field_name": "curve_points_3d",
       "source_xml": "1 2 3 4 5 6",
       "expected": {
         "type": "Point3DList",
@@ -24816,7 +24816,7 @@
       "expected_model": "BracketedGroup",
       "marker": "feature:bracketedgroup@BracketedObjectIDs",
       "xml_attribute": "BracketedObjectIDs",
-      "field_name": "bracketed_object_i_ds",
+      "field_name": "bracketed_object_ids",
       "source_xml": "61341 61342",
       "expected": {
         "type": "references",
@@ -26594,7 +26594,7 @@
       "expected_model": "BioShape",
       "marker": "feature:bioshape@ImmunoglobinWidth",
       "xml_attribute": "ImmunoglobinWidth",
-      "field_name": "immunoglobin_width",
+      "field_name": "immunoglobulin_width",
       "source_xml": "source718",
       "expected": {
         "type": "str",
@@ -26626,7 +26626,7 @@
       "expected_model": "BioShape",
       "marker": "feature:bioshape@ImmunoglobinHeight",
       "xml_attribute": "ImmunoglobinHeight",
-      "field_name": "immunoglobin_height",
+      "field_name": "immunoglobulin_height",
       "source_xml": "source719",
       "expected": {
         "type": "str",

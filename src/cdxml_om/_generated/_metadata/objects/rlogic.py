@@ -5,9 +5,33 @@ from __future__ import annotations
 
 from types import MappingProxyType
 
+from cdxml_om.core.content_model import ContentModel
+
 from ..properties import PROPERTY_METADATA
 from ..provenance.revvity_dtd import P_41c8cfa8d00cd9c35413
 from ..types import ChildMetadata, ObjectMetadata
+
+_CONTENT_MODEL_0000: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="s",
+    children=(),
+)
+_CONTENT_MODEL_0001: ContentModel = ContentModel(
+    kind="element",
+    occurrence="once",
+    name="rlogicitem",
+    children=(),
+)
+_CONTENT_MODEL_0002: ContentModel = ContentModel(
+    kind="or",
+    occurrence="mult",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0000,
+        _CONTENT_MODEL_0001,
+    ),
+)
 
 OBJECT_METADATA_ENTRY = ObjectMetadata(
     python_name="RLogic",
@@ -27,7 +51,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         ),
         ChildMetadata(
             object_type="rlogic_item",
-            collection_name="rlogicitems",
+            collection_name="r_logic_items",
             min_occurs=0,
             max_occurs=None,
         ),
@@ -43,5 +67,6 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "geometry.bounding_box": PROPERTY_METADATA["geometry.bounding_box"],
         }
     ),
+    content_model=_CONTENT_MODEL_0002,
     provenance=(P_41c8cfa8d00cd9c35413,),
 )

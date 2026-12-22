@@ -50,6 +50,10 @@ P_51c4e53de2cfa8942acc = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_page"],
     locator="table[2]/row[32]",
 )
+P_635a9ad64608a3a30d5e = ProvenanceMetadata(
+    uri=SOURCE_URIS["sdk_page_page"],
+    locator=("BackgroundColor is a two-based index into the object's color table"),
+)
 P_7a9279e40384cf618b29 = ProvenanceMetadata(
     uri=SOURCE_URIS["sdk_page_page"],
     locator="table[2]/row[35]",

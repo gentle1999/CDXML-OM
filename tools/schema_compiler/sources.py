@@ -38,6 +38,22 @@ SOURCES = {
     ),
     "sdk_node": Source("sdk_node", "https://chemapps.stolaf.edu/iupac/cdx/sdk/Node.htm"),
     "sdk_bond": Source("sdk_bond", "https://chemapps.stolaf.edu/iupac/cdx/sdk/Bond.htm"),
+    "sdk_cdxml_represents_property": Source(
+        "sdk_cdxml_represents_property",
+        "https://chemapps.stolaf.edu/iupac/cdx/sdk/DataType/CDXRepresentsProperty.htm",
+    ),
+    "sdk_line_height_property": Source(
+        "sdk_line_height_property",
+        "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/LineHeight.htm",
+    ),
+    "sdk_label_line_height_property": Source(
+        "sdk_label_line_height_property",
+        "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/LabelLineHeight.htm",
+    ),
+    "sdk_caption_line_height_property": Source(
+        "sdk_caption_line_height_property",
+        "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/CaptionLineHeight.htm",
+    ),
     "sdk_bond_order": Source(
         "sdk_bond_order",
         "https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/Bond_Order.htm",
@@ -74,6 +90,14 @@ SOURCES = {
     "sdk_color": Source("sdk_color", "https://chemapps.stolaf.edu/iupac/cdx/sdk/Color.htm"),
     "revvity_dtd": Source(
         "revvity_dtd", "https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd"
+    ),
+    "chemdraw25_mol_salt": Source(
+        "chemdraw25_mol_salt",
+        "urn:sha256:f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9",
+    ),
+    "chemdraw25_mol_zwitterion": Source(
+        "chemdraw25_mol_zwitterion",
+        "urn:sha256:ba1cb40ba75f5a1e9d7328564de4183b9d8904b9be5f705484a950d65d60cebf",
     ),
 }
 

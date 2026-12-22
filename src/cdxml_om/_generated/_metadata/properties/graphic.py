@@ -51,6 +51,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.arrow_type.7aa56e9a",
             status="known",
             provenance=(
@@ -58,6 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5697e9e2aaa4a436d5a4,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.bracket_type": PropertyMetadata(
             owners=("graphic",),
@@ -73,6 +75,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.bracket_type.8269cca1",
             status="known",
             provenance=(
@@ -80,6 +83,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_2abb049b8a0942f8db98,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.corner_radius": PropertyMetadata(
             owners=("graphic",),
@@ -95,6 +99,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -102,6 +107,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_286f4e0e2e53b2d14bba,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.frame_type": PropertyMetadata(
             owners=("graphic",),
@@ -117,6 +123,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -124,6 +131,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_6604dde6c24580e3c922,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.lip_size": PropertyMetadata(
             owners=("graphic",),
@@ -139,6 +147,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -146,6 +155,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_2bb2a12be9b4668705a1,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.orbital_type": PropertyMetadata(
             owners=("graphic",),
@@ -161,6 +171,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.orbital_type.7ae4dc1f",
             status="known",
             provenance=(
@@ -168,6 +179,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_5aec61b79dc5746e0973,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.oval_type": PropertyMetadata(
             owners=("graphic",),
@@ -183,6 +195,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -190,6 +203,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_01e5ffbfb927e6361929,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.rectangle_type": PropertyMetadata(
             owners=("graphic",),
@@ -205,6 +219,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(
@@ -212,6 +227,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_a87109bdbbdbf5960a21,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.shadow_size": PropertyMetadata(
             owners=("graphic",),
@@ -227,10 +243,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum=None,
             status="known",
             provenance=(P_5826a8154520f6a97617,),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "dtd.graphic.symbol_type": PropertyMetadata(
             owners=("graphic",),
@@ -246,6 +264,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="dtd.symbol_type.4aa0ee0c",
             status="known",
             provenance=(
@@ -253,6 +272,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_1831bd35ff6b6f0fccb2,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
         "graphic.graphic_type": PropertyMetadata(
             owners=("graphic",),
@@ -268,6 +288,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             cardinality="one",
             reference_target=None,
             reference_many=False,
+            reference_null_sentinel=None,
             enum="graphic_type",
             status="known",
             provenance=(
@@ -276,6 +297,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 P_7238aa17b32e89020183,
             ),
             xml_aliases=(),
+            resource_reference=None,
         ),
     }
 )

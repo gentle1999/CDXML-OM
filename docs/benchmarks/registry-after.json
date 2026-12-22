@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.13",
+    "revision": "5c6671d1fab21ce320051678bb9bc24291735ae2"
+  },
+  "import_cdxml_om_seconds": 0.054634301995974965,
+  "method": {
+    "construction_excluded_from_timings": true,
+    "fixture": "exactly size document-scoped objects: Page + Fragment + a near-even split of Nodes and Bonds",
+    "get_id_calls": "min(50, node_count)",
+    "import_timing": "fresh Python subprocess; includes interpreter startup",
+    "index_build": "document.reindex() when available; null means the implementation has no explicit persistent index build operation",
+    "reference_resolution_bonds": "min(25, bond_count), two endpoint accesses each",
+    "references_to_calls": 1,
+    "repeats": 1
+  },
+  "sizes": {
+    "1000": {
+      "bonds": 499,
+      "document_scoped_objects": 1000,
+      "full_reference_resolution_bonds": 499,
+      "full_reference_resolution_seconds": 0.001619638002011925,
+      "get_id_calls": 50,
+      "get_id_seconds": 2.4681008653715253e-05,
+      "index_build_seconds": 0.006610686992644332,
+      "load_seconds": 0.007845688000088558,
+      "nodes": 499,
+      "reference_resolution_bonds": 25,
+      "reference_resolution_seconds": 0.00022325701138470322,
+      "references_to_calls": 1,
+      "references_to_seconds": 1.6106991097331047e-05,
+      "serialization_seconds": 0.00020052499894518405,
+      "validation_seconds": 0.024732885998673737
+    },
+    "10000": {
+      "bonds": 4999,
+      "document_scoped_objects": 10000,
+      "full_reference_resolution_bonds": 4999,
+      "full_reference_resolution_seconds": 0.01634746100171469,
+      "get_id_calls": 50,
+      "get_id_seconds": 2.013800258282572e-05,
+      "index_build_seconds": 0.07373475599160884,
+      "load_seconds": 0.07477200499852188,
+      "nodes": 4999,
+      "reference_resolution_bonds": 25,
+      "reference_resolution_seconds": 9.763501293491572e-05,
+      "references_to_calls": 1,
+      "references_to_seconds": 2.0723004126921296e-05,
+      "serialization_seconds": 0.0016930620040511712,
+      "validation_seconds": 0.24208326799271163
+    },
+    "50000": {
+      "bonds": 24999,
+      "document_scoped_objects": 50000,
+      "full_reference_resolution_bonds": 24999,
+      "full_reference_resolution_seconds": 0.08149044199672062,
+      "get_id_calls": 50,
+      "get_id_seconds": 2.2489999537356198e-05,
+      "index_build_seconds": 0.37242911000794265,
+      "load_seconds": 0.40441821499553043,
+      "nodes": 24999,
+      "reference_resolution_bonds": 25,
+      "reference_resolution_seconds": 0.00010297700646333396,
+      "references_to_calls": 1,
+      "references_to_seconds": 2.3397005861625075e-05,
+      "serialization_seconds": 0.008209310006350279,
+      "validation_seconds": 1.2245245410013013
+    }
+  }
+}
