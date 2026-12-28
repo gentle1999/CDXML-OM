@@ -7,18 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_03dab709f6a237545e8f,
-    P_56ca9e445873f0207b1c,
-    P_bf5bc4a520866ab96d62,
-    P_c78b52656804f429e88b,
-)
-from ..provenance.sdk_page_templategrid import (
-    P_4bd28e0d3deb38873451,
-    P_4057d17482a5ac57007b,
-    P_881579fde7e8fdfa0e9b,
-    P_eaab2545c8d0bcd187e5,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -41,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_c78b52656804f429e88b,
-                P_eaab2545c8d0bcd187e5,
+                cite("revvity_dtd", "<!ATTLIST templategrid extent>"),
+                cite("sdk_page_templategrid", "table[1]/row[2]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -65,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_56ca9e445873f0207b1c,
-                P_4bd28e0d3deb38873451,
+                cite("revvity_dtd", "<!ATTLIST templategrid NumColumns>"),
+                cite("sdk_page_templategrid", "table[1]/row[11]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -89,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_bf5bc4a520866ab96d62,
-                P_881579fde7e8fdfa0e9b,
+                cite("revvity_dtd", "<!ATTLIST templategrid NumRows>"),
+                cite("sdk_page_templategrid", "table[1]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -113,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_03dab709f6a237545e8f,
-                P_4057d17482a5ac57007b,
+                cite("revvity_dtd", "<!ATTLIST templategrid PaneHeight>"),
+                cite("sdk_page_templategrid", "table[1]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=None,

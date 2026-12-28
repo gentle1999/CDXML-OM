@@ -53,9 +53,18 @@ object_models:
   annotation: {id: annotation, python_name: Annotation, category: document_object, id_scope: document}
   rlogicitem: {id: rlogic_item, python_name: RLogicItem, category: document_object, id_scope: document}
   rlogic: {id: rlogic, python_name: RLogic, category: document_object, id_scope: document}
-  coloredmoleculararea: {id: colored_molecular_area, python_name: ColoredMolecularArea, category: document_object, id_scope: document}
+  coloredmoleculararea:
+    id: colored_molecular_area
+    python_name: ColoredMolecularArea
+    category: document_object
+    id_scope: document
+    chemdraw_tag:
+      name: ColoredMolecularArea
+      source: chemdraw25_feng_s27
+      locator: FigS27.cdxml, fragment/ColoredMolecularArea objects 104198 and 104205
 field_aliases:
   n@AS: as_value
+  n@Geometry: node_geometry
   spectrum@Class: class_name
   tlcspot@Tail: tail_value
   curve@ArrowheadType: arrowhead_type
@@ -126,6 +135,76 @@ property_type_families:
     codec: point_3d
     provenance:
       - {source: sdk_coordinates, locator: "CDXPoint3D CDXML lexical form: x y z; decimal point units"}
+  RxnAutonumberStart:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_f01, locator: "F01.cdxml: CDXML RxnAutonumberStart='1'"}
+  RxnAutonumberConditions:
+    datatype: boolean
+    codec: bool
+    provenance:
+      - {source: chemdraw25_f01, locator: "F01.cdxml: CDXML RxnAutonumberConditions='no'"}
+  ResidueWrapCount:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_f01, locator: "F01.cdxml: CDXML ResidueWrapCount='40'"}
+  ResidueBlockCount:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw13_cyclic_peptide, locator: "Cyclic Peptide.cdxml: CDXML ResidueBlockCount='10'"}
+  MacPrintInfo:
+    datatype: hex_bytes
+    codec: hex_bytes
+    provenance:
+      - {source: chemdraw25_f01, locator: "F01.cdxml: CDXML MacPrintInfo contains 120 bytes in hexadecimal"}
+  PNG:
+    datatype: hex_bytes
+    codec: hex_bytes
+    provenance:
+      - {source: chemdraw25_embedded_image, locator: "document-embedded-image.cdxml: embeddedobject id=2 PNG begins 89504E470D0A1A0A"}
+  AtomID:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_feng_s27, locator: "FigS27.cdxml: n id=48251 has AtomID='59', a separate numeric label from the document ID"}
+  ExternalConnectionNum:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_feng_s27, locator: "FigS27.cdxml: n ExternalConnectionNum='1'"}
+  NumberBasePairs:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidmap id=37 NumberBasePairs='1000000'"}
+  RingRadius:
+    datatype: float
+    codec: float
+    provenance:
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidmap id=37 RingRadius='6626755' in stored units"}
+  RegionStart:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 RegionStart='250000'"}
+  RegionEnd:
+    datatype: integer
+    codec: integer
+    provenance:
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 RegionEnd='400000'"}
+  RegionOffset:
+    datatype: float
+    codec: float
+    provenance:
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 RegionOffset='0' in stored units"}
+  MarkerOffset:
+    datatype: float
+    codec: float
+    provenance:
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidmarker id=2 MarkerOffset='1620' in stored units"}
 sdk_xml_attribute_aliases:
   - owner_xml_name: curve
     xml_name: ArrowHeadType
@@ -143,6 +222,14 @@ sdk_xml_attribute_aliases:
     cdx_id: 2614
     cdx_constant: kCDXProp_Arrow_ArrowHead_Tail
 measurement_fields:
+  "CDXML@ChainAngle":
+    datatype: float
+    codec: float
+    rationale: >-
+      ChemDraw exports fractional degrees in CDXML. The signed fixed-point
+      encoding of the CDX property only applies to the binary file.
+    provenance:
+      - {source: sdk_document, locator: "table[2]/row[71]"}
   "CDXML@LabelSize":
     datatype: float
     codec: float
@@ -198,6 +285,15 @@ measurement_fields:
       - {source: sdk_rotation_angle, locator: "RotationAngle property description: angle measured in degrees"}
       - {source: revvity_dtd, locator: "<!ATTLIST t RotationAngle>"}
 measurement_property_families:
+  BondSpacing:
+    datatype: float
+    codec: float
+    rationale: >-
+      ChemDraw writes a decimal percentage on documents and bonds.
+      Only the binary property stores tenths of a percent as an integer.
+    provenance:
+      - {source: sdk_document, locator: "table[2]/row[74]"}
+      - {source: sdk_page_b, locator: "table[2]/row[71]"}
   LabelSize:
     datatype: float
     codec: float
@@ -231,6 +327,64 @@ measurement_property_families:
     provenance:
       - {source: sdk_page_graphic, locator: "Graphic property table: HeadSize uses kCDXProp_Arrowhead_Size (0x0A20), binary INT16"}
       - {source: sdk_arrow, locator: "Arrow object definition: HeadSize uses the same arrowhead-size property"}
+  alpha:
+    datatype: float
+    codec: float
+    rationale: Use the same finite scalar for document, object and text-run opacity.
+    provenance:
+      - {source: revvity_dtd, locator: "Shared alpha formatting attribute, following the numeric text-run alpha interface"}
+  bgalpha:
+    datatype: float
+    codec: float
+    rationale: Use the same finite scalar for document, object and text-run opacity.
+    provenance:
+      - {source: revvity_dtd, locator: "CDXML and page bgalpha use the same opacity convention as foreground alpha"}
+  ArrowEquilibriumRatio:
+    datatype: float
+    codec: float
+    rationale: The SVG equilibrium geometry accepts finite ratios, including fractional percentages.
+    provenance:
+      - {source: revvity_dtd, locator: "<!ATTLIST arrow ArrowEquilibriumRatio>"}
+  ArrowheadCenterSize:
+    datatype: float
+    codec: float
+    rationale: Expose the numeric XML measurement in its stored units.
+    provenance:
+      - {source: chemdraw25_arrow_types, locator: "reaction-arrow-types.cdxml: arrow id=14634 ArrowheadCenterSize='1313'"}
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 ArrowheadCenterSize='600'"}
+  ArrowheadWidth:
+    datatype: float
+    codec: float
+    rationale: Expose the numeric XML measurement in its stored units.
+    provenance:
+      - {source: chemdraw25_arrow_types, locator: "reaction-arrow-types.cdxml: arrow id=14634 ArrowheadWidth='375'"}
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 ArrowheadWidth='150'"}
+  ArrowShaftSpacing:
+    datatype: float
+    codec: float
+    rationale: Expose the numeric XML measurement in its stored units.
+    provenance:
+      - {source: chemdraw25_arrow_types, locator: "reaction-arrow-types.cdxml: arrow id=14634 ArrowShaftSpacing='300'"}
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 ArrowShaftSpacing='600'"}
+  FadePercent:
+    datatype: float
+    codec: float
+    rationale: Expose the numeric XML measurement in its stored units.
+    provenance:
+      - {source: chemdraw25_n48, locator: "advanced-bio-shape-pathway.cdxml: bioshape id=36 FadePercent='300'"}
+      - {source: chemdraw25_n49, locator: "advanced-plasmid-map.cdxml: plasmidregion id=3 FadePercent='300'"}
+  NeckWidth:
+    datatype: float
+    codec: float
+    rationale: Expose the numeric XML measurement in its stored units.
+    provenance:
+      - {source: chemdraw25_n48, locator: "advanced-bio-shape-pathway.cdxml: bioshape id=37 NeckWidth='25'"}
+  EnzymeReceptorSize:
+    datatype: float
+    codec: float
+    rationale: Expose the numeric XML measurement in its stored units.
+    provenance:
+      - {source: chemdraw25_n48, locator: "advanced-bio-shape-pathway.cdxml: bioshape id=36 EnzymeReceptorSize='25'"}
 lexical_string_fields:
   font@charset:
     rationale: >-
@@ -239,22 +393,6 @@ lexical_string_fields:
     provenance:
       - {source: sdk_font_charset_xml, locator: "CDXFontTable datatype page: CDXML charset values are encoding names"}
       - {source: sdk_page_font, locator: "Font page table row 5: INT16 is the binary storage type"}
-  arrow@ArrowheadWidth:
-    rationale: >-
-      Keep this DTD CDATA field lexical. The SDK's HeadWidth property is a
-      distinct XML name and does not establish a numeric grammar or fractional
-      values for ArrowheadWidth.
-    provenance:
-      - {source: revvity_dtd, locator: "<!ATTLIST arrow ArrowheadWidth>"}
-      - {source: sdk_page_curve, locator: "table[2]/row[44]: SDK XML name HeadWidth, not ArrowheadWidth"}
-  plasmidregion@ArrowheadWidth:
-    rationale: >-
-      Keep this DTD CDATA field lexical. The SDK's HeadWidth property is a
-      distinct XML name and does not establish a numeric grammar or fractional
-      values for ArrowheadWidth.
-    provenance:
-      - {source: revvity_dtd, locator: "<!ATTLIST plasmidregion ArrowheadWidth>"}
-      - {source: sdk_page_curve, locator: "table[2]/row[44]: SDK XML name HeadWidth, not ArrowheadWidth"}
 property_defaults:
   Value:
     value: 0

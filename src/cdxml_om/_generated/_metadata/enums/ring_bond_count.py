@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_b566912330a8fa6847d7
-from ..provenance.sdk_page_n import P_98d1a7488c697708526a
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -45,7 +44,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_b566912330a8fa6847d7,
-        P_98d1a7488c697708526a,
+        cite("revvity_dtd", "<!ATTLIST n RingBondCount> enumeration"),
+        cite("sdk_page_n", "table[2]/row[59]"),
     ),
 )

@@ -7,14 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_3b15cc8d2f3c41a885ca,
-    P_5f54cd60923c3a419ee1,
-    P_9f39c6caf839ddc58e7b,
-    P_85e9068931f95b4fad73,
-    P_230d2d13103e9a948685,
-    P_313d0e7ab49dd8037de3,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -36,7 +29,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_230d2d13103e9a948685,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgdatum IsEdited>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -57,7 +50,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_9f39c6caf839ddc58e7b,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgdatum IsHidden>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -78,7 +71,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_85e9068931f95b4fad73,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgdatum IsReadOnly>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -99,7 +92,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_5f54cd60923c3a419ee1,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgdatum SGDataType>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -120,7 +113,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_313d0e7ab49dd8037de3,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgdatum SGDataValue>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -141,7 +134,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_3b15cc8d2f3c41a885ca,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgdatum SGPropertyType>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

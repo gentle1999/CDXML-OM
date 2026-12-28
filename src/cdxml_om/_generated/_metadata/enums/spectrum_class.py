@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_8fb81f771a122879181b
-from ..provenance.sdk_page_spectrum import P_26efc89fc140f7bef2ae
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -65,7 +64,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_8fb81f771a122879181b,
-        P_26efc89fc140f7bef2ae,
+        cite("revvity_dtd", "<!ATTLIST spectrum Class> enumeration"),
+        cite("sdk_page_spectrum", "table[2]/row[65]"),
     ),
 )

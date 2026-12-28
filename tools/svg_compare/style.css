@@ -1,0 +1,117 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #183637; --sub: #597273; --rule: #d5e1df; --teal: #006c66;
+  --tint: #e3f3ef; --pad: clamp(14px, 3.2vw, 64px);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ink); background: #f4f7f6; font-variant-numeric: tabular-nums;
+}
+body, h1, h2, p { margin: 0 }
+header, .brand, .toolbar, nav, .modes, .zoom, .readout, #legend, h2, #legend span {
+  display: flex; align-items: center;
+}
+header { justify-content: space-between; padding: 15px var(--pad); background: white; border-bottom: 1px solid var(--rule) }
+.brand { gap: 10px; font-size: 18px; letter-spacing: -.4px }
+.brand svg { color: var(--teal) }
+h1 { font-size: 16px; font-weight: 550; border-left: 1px solid var(--rule); padding-left: 16px; margin-left: 6px }
+main { margin: 0 auto; max-width: 2048px; padding: 0 var(--pad) 32px }
+button, #download {
+  border: 1px solid transparent; padding: 7px 13px; border-radius: 6px; cursor: pointer; background: transparent;
+  font: inherit; color: var(--sub); font-weight: 550; white-space: nowrap;
+}
+button:hover { color: var(--teal); background: var(--tint) }
+#download { text-decoration: none; background: var(--teal); color: white; font-size: 13px; padding: 8px 15px }
+#download span { font-size: 16px; line-height: 1; padding-left: 6px }
+#download:hover { background: #005c56 }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px }
+.toolbar { gap: 12px; margin: 20px 0 14px; flex-wrap: wrap }
+nav { gap: 2px; margin-right: auto; flex-wrap: wrap }
+nav button[aria-pressed=true] { background: var(--ink); color: white }
+nav select {
+  appearance: auto; font: inherit; font-weight: 550; color: var(--ink);
+  padding: 8px 12px; border: 1px solid var(--rule); border-radius: 7px;
+  width: min(368px, 100%); background: white;
+}
+#tabs { min-width: 0; max-width: 100% }
+#regions:not(:empty) { gap: 8px; margin-bottom: 14px; color: var(--sub); font-size: 13px }
+#regions button { white-space: normal; text-align: left; padding: 6px 10px; border-color: var(--rule) }
+#regions button:not([aria-pressed=true]) { background: white; color: var(--teal) }
+#regions button:hover { border-color: var(--teal) }
+#control:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin-bottom: 12px; color: var(--sub); font-size: 13px;
+}
+#toggle { border-color: #dab39d; color: #913710; background: #fff9f4; padding: 5px 10px }
+#toggle[aria-pressed=true] { background: #913710; color: white }
+#normal-score { color: var(--teal) }
+#stage.negative #computed h2 i { background: #af4a1c }
+#stage.negative #computed h2 { background: #fff6ef; color: #913710 }
+.focus { position: absolute; pointer-events: none; outline: 1px solid #008786; border-radius: 2px }
+.zoom, .modes { gap: 2px; background: white; border: 1px solid var(--rule); padding: 3px; border-radius: 8px }
+.modes button { padding: 5px 13px }
+.modes button[aria-pressed=true] { color: var(--teal); background: var(--tint) }
+.zoom button { padding: 2px 9px; font-size: 18px; line-height: 27px; height: 31px }
+#fit { color: var(--ink); font-size: 13px; min-width: 62px }
+#stage { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px }
+#stage[data-mode=pair] { grid-template-columns: repeat(2, minmax(0,1fr)) }
+article { background: #fff; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden }
+h2 { gap: 8px; border-bottom: 1px solid #e6edeb; padding: 12px 17px; font-size: 14px; font-weight: 650 }
+small { font-size: 12px; font-weight: 450; color: var(--sub) }
+h2 small { margin-left: auto }
+i { display:inline-block; width: 9px; height: 9px; border-radius: 3px; background: #647a87 }
+#computed h2 i { background: var(--teal) }
+.viewport { position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none }
+.viewport:active { cursor: grabbing }
+.paper { position: absolute; top:50%; left:50%; transform-origin: center }
+.paper img, canvas { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none }
+#curtain, #split, #delta, #stage:not([data-mode=pair]) #original, #stage[data-mode=diff] #svg { display: none }
+#stage[data-mode=split] #curtain { display: block; background: white; clip-path: inset(0 var(--cut,50%) 0 0) }
+#stage[data-mode=diff] #delta { display: block }
+#stage[data-mode=split] #split {
+  display: block; position: absolute; top: calc(50% - 20px); margin: 0;
+  left: -17px; width: calc(100% + 34px); height: 40px; background: transparent;
+  appearance: none; cursor: ew-resize;
+}
+#split::-webkit-slider-thumb {
+  appearance: none; width: 34px; height: 34px; background: var(--teal); border: 3px solid white; border-radius: 50%;
+  box-shadow: 0 1px 9px #283b4344;
+}
+#split::-moz-range-thumb { width: 28px; height: 28px; background: var(--teal); border: 3px solid white; border-radius: 50% }
+#stage[data-mode=split] #computed .viewport::before {
+  content: ""; position: absolute; left: var(--slider,50%); inset-block: 0; width: 2px;
+  background: var(--teal); z-index: 1; pointer-events: none;
+}
+#threshold { color: var(--teal); font-size: 13px; cursor: pointer }
+input { accent-color: var(--teal); vertical-align: middle }
+.readout { padding: 16px 0; margin-bottom: 4px; flex-wrap: wrap; gap: 16px 28px; border-bottom: 1px solid var(--rule) }
+.metric { display: flex; align-items: center; gap: 10px }
+.metric strong { font-size: 18px; font-weight: 650 }
+#near { color: var(--teal) }
+#tip, #legend, details, footer { font-size: 13px; color: var(--sub) }
+#tip { margin-left: auto }
+#legend { gap: 14px }
+#legend span { gap: 6px }
+.ref { background: #d3441f }
+.new { background: #007aaf }
+.both { background: #8d999e }
+#status { color: #9c421e; padding-top: 5px; overflow-wrap: anywhere }
+details { padding: 11px 0 13px }
+summary { cursor: pointer; color: var(--ink); font-weight: 550 }
+details p, #hash { margin-top: 9px }
+#hash { font: 12px/1.8 monospace; white-space: pre-line; overflow-wrap: anywhere }
+footer { line-height: 1.7; max-width: 1100px; overflow-wrap: anywhere }
+@media(max-width: 780px) {
+  .toolbar { gap: 8px; margin: 12px 0 }
+  nav { width: 100% }
+  nav button { padding: 5px 10px }
+  .modes button { padding: 4px 8px }
+  .zoom { margin-left: auto }
+  .zoom button { padding: 0 6px; height: 29px }
+  #stage[data-mode=pair] { grid-template-columns: minmax(0,1fr) }
+  .readout { gap: 10px 18px }
+  .metric { gap: 6px }
+  .metric strong { font-size: 15px }
+  h2 { padding: 9px 12px }
+  .brand { gap: 5px; font-size: 15px }
+  h1 { font-size: 14px; padding-left: 10px }
+  #download { padding: 6px 10px }
+}

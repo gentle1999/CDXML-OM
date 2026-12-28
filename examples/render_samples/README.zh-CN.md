@@ -7,10 +7,9 @@
 30pt 键长作为起点。生成器会移除来源 `CreationProgram`、文档名、旧页面、旧视口和打印裁剪字段；
 不会声称这些文件由 ChemDraw 创建。
 
-用户报告称这些文件曾在 Windows ChemDraw Professional 25.5.0.5789 中打开：下表六个文件正常打开并渲染；
-较早的 `probe_curve_points.cdxml` 载荷出现 “vector too long”。未提供截图或可独立复现的应用产物。
-之后曲线文件已用不同载荷重新生成，等待用户复验。CDXML-OM 结构验证只说明内部结构检查通过。复验时请
-记录 ChemDraw 版本、文件名、缩放比例及错误/警告弹窗；对照原六个文件时使用相同视图设置。
+[第 06 批原始记录](../../tests/fixtures/chemdraw/experiments/01/observations/06-results.txt)覆盖七份样例，缩放均为 100%。
+D04 显示平滑曲线，未出现 “vector too long”。D05 没有展开列表。D06 只有空框，D07 显示折线和刻度。
+这组任务只观察显示，没有截图或另存文件。观察表与写出程序 ChemDraw 25.5.0.5789 的版本差异见[实验 01](../../docs/zh-CN/experiment-01.md)。
 
 下列 SHA-256 标识用户正常渲染反馈对应的六个文件字节。它们记录报告所指的文件，不是独立应用验证产物。
 
@@ -45,7 +44,7 @@ ID `4` 是 Times New Roman。SDK 说明 ForegroundColor 使用从 2 开始的色
 
 | 文件 | 隔离载荷与证据边界 |
 | --- | --- |
-| [`probe_curve_points.cdxml`](probe_curve_points.cdxml) | 用户报告中的旧两点 2D+3D 载荷（SHA-256 `abb94c07688e56763deb6a73e57bccc69cc6f60d69758f9b54b60525ef39d28c`）出现 “vector too long”。当前候选是带边界框的页面级开放曲线，含九个 2D 点；省略可选 3D 点，尚待用户复验。 |
+| [`probe_curve_points.cdxml`](probe_curve_points.cdxml) | 用户报告中的旧两点 2D+3D 载荷（SHA-256 `abb94c07688e56763deb6a73e57bccc69cc6f60d69758f9b54b60525ef39d28c`）出现 “vector too long”。当前候选是带边界框的页面级开放曲线，含九个 2D 点，省略 3D 点。D04（SHA-256 `77f6d338aedf174b37e4848c6cdde885f4f84c642bf4a106870fc197e28d9377`）复验通过。 |
 | [`probe_element_generic_lists.cdxml`](probe_element_generic_lists.cdxml) | 使用 `ElementList="NOT 6 8"` 和 `GenericList="alpha beta"`。用户报告称该文件可正常打开并渲染；这并不能独立确认这些 token 的化学含义。SDK 描述空格分隔的值及可选 `NOT` 前缀（例：`NOT 9 17 35` 和 `NOT R X A`）。 |
 | [`probe_spectrum_missing_required_fields.cdxml`](probe_spectrum_missing_required_fields.cdxml) | 使用 Spectrum 字段和词法载荷 `400 0.2 500 0.5`，不声称它是有效数值样本编码；与早先示例一样省略 `BoundingBox` 和 `XSpacing`。 |
 | [`probe_spectrum_sdk_required_fields.cdxml`](probe_spectrum_sdk_required_fields.cdxml) | 除添加 `BoundingBox` 和 `XSpacing` 外，与上一个探针的 Spectrum 载荷和字段相同。[存档 SDK Spectrum 对象页](https://chemapps.stolaf.edu/iupac/cdx/sdk/Spectrum.htm)将 `BoundingBox`、`XLow`、`XSpacing` 标为必需；固定 DTD 则将这些属性标为可选。两个探针均包含 `XLow`。此差异用于隔离来源不一致，不验证 PCDATA 语法。 |
@@ -58,11 +57,15 @@ Bezier 曲线，并将 `CurvePoints` 标记为必需、`CurvePoints3D` 标记为
 [Curve_Points3D](https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/Curve_Points3D.htm)）。
 XML 点数组没有二进制计数前缀；SDK 数据类型页中的二进制计数字段不代表 CDXML 也应添加该前缀
 （[CDXCurvePoints](https://chemapps.stolaf.edu/iupac/cdx/sdk/DataType/CDXCurvePoints.htm)）。
-新曲线候选尚未经 ChemDraw 验证；逐个尝试探针前，请先保存当前正在编辑的文档。相关事实位于
+逐个尝试探针前，请先保存当前正在编辑的文档。相关事实位于
 [`focused-properties.json`](../../schema/sources/sdk/focused-properties.json) 中的
 `curve_point_arrays`、`element_generic_and_formula_lists` 和 `spectrum_data_is_pcdata`。SDK 说明
-Spectrum 数据位于 CDXML PCDATA，但现有来源没有给出数值分隔符/编码。不要将探针词法文本解释为已确认
-的光谱样本。没有可复现的应用证据和来源事实定位到具体编码错误前，不应据此修改 codec。
+Spectrum 数据位于 CDXML PCDATA，现有来源没有给出数值分隔符和编码。
+2026-12-24，在 Windows x64 上两次独立启动 ChemDraw 25.5.0.5789，打开含 `BoundingBox` 和
+`XSpacing` 的探针，得到字节相同的 [PNG](../../tests/fixtures/svg/reference/SDK.png)。
+EPS 坐标显示 `400 0.2 500 0.5` 对应横坐标 0、1、2、3 上的四个纵坐标值。
+[SVG 回归检查](../../docs/zh-CN/svg-coverage.md)覆盖这一绘制行为，文档读写仍保留原始文本。
+其他编码和缺少这两个字段的探针仍待验证。
 
 ## 重新生成样例
 

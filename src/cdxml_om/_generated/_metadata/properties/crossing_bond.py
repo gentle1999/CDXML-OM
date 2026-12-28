@@ -7,14 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_2a7bf702d7f014a04ad5,
-    P_b4c517e90fbe12cf2dc7,
-)
-from ..provenance.sdk_page_crossingbond import (
-    P_62f63259624260f21515,
-    P_319abeb5599d15f033d9,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -37,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_2a7bf702d7f014a04ad5,
-                P_319abeb5599d15f033d9,
+                cite("revvity_dtd", "<!ATTLIST crossingbond BondID>"),
+                cite("sdk_page_crossingbond", "table[1]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -61,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_b4c517e90fbe12cf2dc7,
-                P_62f63259624260f21515,
+                cite("revvity_dtd", "<!ATTLIST crossingbond InnerAtomID>"),
+                cite("sdk_page_crossingbond", "table[1]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,

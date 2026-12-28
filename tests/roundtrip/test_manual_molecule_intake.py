@@ -11,7 +11,7 @@ import pytest
 from lxml import etree
 
 from cdxml_om import CDXMLDocument, Node, Point2D
-from cdxml_om._generated.schema_metadata import OBJECT_METADATA
+from cdxml_om._generated._metadata import OBJECT_METADATA
 from cdxml_om._generated.schema_registry import OBJECT_BY_XML_TAG
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -214,6 +214,7 @@ def test_manual_molecule_position_edit_changes_only_that_position(
     source_hash = hashlib.sha256(source_bytes).hexdigest()
     source_tree = _safe_tree(source_bytes)
     original = CDXMLDocument.from_file(source_path)
+    original.auto_layout = False  # Isolate the source-field fidelity contract.
     candidates = _positioned_nodes(original)
     assert candidates, f"{source_path.name} has no positioned node for controlled edit"
     node = candidates[0]
@@ -274,3 +275,11 @@ def test_intake_review_references_every_manual_molecule_file() -> None:
         assert source_path.stem in report
     for fixture_id in manual_ids:
         assert fixture_id in report
+
+
+def test_prime_label_setting_is_modeled_without_changing_any_manual_drawing() -> None:
+    for source_path in MANUAL_FILES:
+        document = CDXMLDocument.from_file(source_path)
+        before = document.to_string()
+        assert document.root.show_prime_labels is False
+        assert document.to_string() == before

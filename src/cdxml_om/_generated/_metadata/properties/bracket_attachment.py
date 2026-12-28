@@ -7,8 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import P_94b7aa7feae35cdf820b
-from ..provenance.sdk_page_bracketattachment import P_8fe87b73fa990c29bc23
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -31,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_94b7aa7feae35cdf820b,
-                P_8fe87b73fa990c29bc23,
+                cite("revvity_dtd", "<!ATTLIST bracketattachment GraphicID>"),
+                cite("sdk_page_bracketattachment", "table[2]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=None,

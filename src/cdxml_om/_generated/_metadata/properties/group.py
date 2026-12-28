@@ -7,9 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import P_fe03a68991d95c9d2c61
-from ..provenance.sdk_group import P_b7ae1aabb1946e3dce90
-from ..provenance.sdk_page_group import P_7c9684041bb58e6240f2
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -32,9 +30,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_b7ae1aabb1946e3dce90,
-                P_fe03a68991d95c9d2c61,
-                P_7c9684041bb58e6240f2,
+                cite("sdk_group", "Group Integral property (0x1100)"),
+                cite("revvity_dtd", "group Integral (yes|no) default no"),
+                cite("sdk_page_group", "table[2]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,

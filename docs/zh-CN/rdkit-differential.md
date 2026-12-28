@@ -2,9 +2,8 @@
 
 [English](../rdkit-differential.md) | 简体中文
 
-此工具仅用于开发阶段，对一小部分分子图语义进行交叉检查。它不会把
-RDKit 加入 CDXML-OM 的运行时依赖，也不会将 CDXML 对象转换或替换成 RDKit
-对象。只有执行工具时才会导入 RDKit。
+此工具供开发时交叉检查部分分子图语义，执行时才加载 RDKit。
+要在画布上创建可编辑的分子和反应，请参阅[样式表与绘图接口](stylesheets.md)。
 
 可临时安装 RDKit，并检查已登记的语料：
 
@@ -26,6 +25,10 @@ uv run --with 'rdkit>=2024.3' python -m tools.rdkit_differential \
 缩放不会被视为差异。默认相对均方根距离容差为 1%，可用
 `--coordinate-tolerance` 修改。
 
+含多份同拓扑分子的绘图可能在两个解析器中产生不同的分子顺序。
+[配对算法](../../tools/rdkit_differential/pairing.py)先找出拓扑相同的候选，再优先寻找一一配对且坐标形状相符的方案。
+若找不到这样的方案，仍保留拓扑配对用于报告坐标问题。
+
 页面上以及普通 `Group` 元素中的独立片段都会参与比较。`AltGroup` 候选项中的片段，
 以及原子节点下的片段（例如缩写展开图）都不视为独立分子；工具会明确报告这些内容，
 并将比较标记为“无法判定”，而不是静默地只比较部分结构。其他不支持的片段嵌套也会
@@ -40,10 +43,11 @@ uv run --with 'rdkit>=2024.3' python -m tools.rdkit_differential \
 `investigation` 表示发现了差异，供人工检查。即使存在差异，命令仍会成功
 退出并写出报告，因为单纯的解析器分歧无法说明哪一方正确。
 
-[语料库](chemdraw-corpus.md)包含 11 份贡献者导出文件和两份来自 RDKit 的样例
+[语料库](chemdraw-corpus.md)包含 11 份贡献者导出、39 份原生接口采集文件、7 份 Skydive 导出和两份来自 RDKit 的样例
 `atom-query` 和 `mol1`。其中 `atom-query` 包含元素列表查询原子，
 因此对普通元素子集的比较结果为“无法判定”。`mol1` 是一个带电小分子图的
-示例。两者均没有独立的 ChemDraw 应用验证。手工编写的
+示例。在 ChemDraw 实机验证中，`atom-query` 通过了两种保存重开检查，`mol1` 仍有标签问题。
+独立运行 RDKit 2026.03.6 后，59 份文件中 24 份图匹配，35 份无法判定。手工编写的
 [`synthetic-subset.cdxml`](../../tests/differential/fixtures/synthetic-subset.cdxml)
 仅用于测试原子属性、图映射、坐标和多个片段；它不属于 ChemDraw 语料。
 

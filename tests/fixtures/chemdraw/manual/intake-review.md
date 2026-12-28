@@ -6,9 +6,10 @@
 
 本目录收到 11 个用户亲自创建的 `.cdxml` 文件，均保留在原路径。贡献者确认文件由 ChemDraw 25.5.0.5789 在 Windows 上创建，并授权按项目 MIT 许可随项目分发；贡献者姓名未提供。所有文件根元素中的 `CreationProgram` 都与该版本声明逐字一致，但这只是文件内元数据加贡献者报告，不是独立的 ChemDraw 应用验证。
 
-原始保存日期未知，manifest 将 `exported_on` 记为 `null`，不根据文件时间戳推断。获取日期记为 `2026-10-06`；manifest 中的来源置信状态为 `contributor-reported-export`，应用验证状态仍为 `not-verified`。
+原始保存日期未知，manifest 将 `exported_on` 记为 `null`，不根据文件时间戳推断。获取日期记为 `2026-10-06`；manifest 中的来源置信状态为 `contributor-reported-export`，入库时的应用验证状态为 `not-verified`。
 
-这 11 个文件已按路径登记到 [`../manifest.json`](../manifest.json)，ID 形式为 `v25-5-0-5789-windows-<case-id>`；清单和特性/版本索引都引用原文件，没有复制 fixture。全库目前共登记 13 个来源文件（另有两个 RDKit 来源文件），ChemDraw 应用证据记录为 0。
+这 11 个文件已按路径登记到 [`../manifest.json`](../manifest.json)，ID 形式为 `v25-5-0-5789-windows-<case-id>`；清单和特性/版本索引都引用原文件，没有复制 fixture。入库时全库共登记 13 个来源文件（另有两个 RDKit 来源文件），当时应用证据为 0。
+后续的[实验 01](../../../../docs/zh-CN/experiment-01.md) 为这 11 份文件各取得两项通过记录。
 
 ## 结构审查结果
 
@@ -16,7 +17,7 @@
 
 最终验证结果为 11/11 文件零错误、零警告。实现兼容性修正前，zwitterion 文件有 2 个 `represent@attribute="Charge"` 类型错误，salt 文件有 2 个相同的 `represent` 类型错误，以及 2 个 `LineHeight="auto"` 和 2 个 `LabelLineHeight="auto"` 类型错误；organic multi-fragment 文件有 6 个 `BondCircularOrdering` 的 `0` 占位符被误判为悬空引用。现在这些值都由运行时按其来源语义处理，原始 XML 值没有被改写。
 
-根据当前生成模型，11 个文件没有未建模的元素标签；根元素 `ShowPrimeLabels` 是一个当前未建模的属性。它和其他 XML 内容在无关编辑后仍被保留。每份文件的文档范围 ID 唯一；字体表中的本地 `font id="3"` 与文档 ID 使用不同作用域。反向索引共解析 220 个唯一的来源属性/目标 ID 引用关系（同一多值属性指向不同目标时分别计数），未发现悬空引用。
+11 个文件中的元素标签均有对应模型。初次审查时，根属性 `ShowPrimeLabels` 仅以原文保留。现在可用 `doc.root.show_prime_labels` 读取，11 份文件的值均为 `False`。无关编辑会保留原始拼写。每份文件的文档范围 ID 唯一；字体表中的本地 `font id="3"` 与文档 ID 使用不同作用域。反向索引共解析 220 个唯一的来源属性/目标 ID 引用关系（同一多值属性指向不同目标时分别计数），未发现悬空引用。
 
 | Manifest ID | Case ID / 文件 | SHA-256 前 12 位 | 页面级 fragment / 嵌套 | Node / Bond | 实际 XML 观察 |
 | --- | --- | --- | ---: | ---: | --- |
@@ -44,4 +45,4 @@
 
 11 个 fixture 都支持当前候选生成器使用的受控编辑入口：`pages[0].fragments[0].nodes[0].position`。零编辑和受控编辑候选已生成到忽略目录 `build/chemdraw-manual-candidates/<fixture-id>/`，每个 fixture 都有输入 CDXML 和 `.candidates.json` sidecar；候选可重新解析，验证结果为零错误。机器清单为 [`build/chemdraw-manual-candidate-preparation.json`](../../../../build/chemdraw-manual-candidate-preparation.json)。
 
-这些文件只是等待人工执行的候选输入，不是 ChemDraw 应用证据。尚未在 ChemDraw 中执行“保存后重新打开”检查，因此应用证据仍为 0；需要在实际 ChemDraw 环境中分别检查零编辑和受控编辑候选，再另存为输出并登记真实观察。
+该次入库审查只生成了候选输入。[实验 01](../../../../docs/zh-CN/experiment-01.md) 后续为 11 份文件均补齐了零编辑和受控编辑保存重开的通过记录。

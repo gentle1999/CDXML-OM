@@ -8,7 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_edda57b6e5ed0a228932
+from ..provenance import cite
 from ..types import ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -36,5 +36,12 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         }
     ),
     content_model=_CONTENT_MODEL_0000,
-    provenance=(P_edda57b6e5ed0a228932,),
+    chemdraw_tag="ColoredMolecularArea",
+    provenance=(
+        cite("revvity_dtd", "<!ELEMENT coloredmoleculararea> and declared attributes/children"),
+        cite(
+            "chemdraw25_feng_s27",
+            ("FigS27.cdxml, fragment/ColoredMolecularArea objects 104198 and 104205"),
+        ),
+    ),
 )

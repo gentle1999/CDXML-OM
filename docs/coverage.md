@@ -41,8 +41,9 @@ distinguishes typed feature recipes from the separate raw-preservation cases.
 The accepted source-bound snapshot dated 2026-10-05 reports 53/53 elements,
 762/762 DTD pairs, 2/2 PCDATA features, and 23/23 SDK extension pairs
 implemented, typed, tested, and round-trip verified. This snapshot is specific
-to the pinned DTD and checked-in catalogs. ChemDraw verification remains 0; it
-requires a separate real-application artifact and observation.
+to the pinned DTD and checked-in catalogs. Feature-level ChemDraw verification
+remains 0. The [58 verified fixtures](chemdraw-corpus.md) are measured
+separately. Each feature needs its own linked application evidence.
 
 Generate the deterministic inventory report with:
 
@@ -75,7 +76,7 @@ the deterministic output and test-run formats are described by the adjacent
 The report also lists DTD content-model trees but does not claim complete
 strict grammar validation. The pinned source contains the undeclared child
 symbol `altgroup -> bracket`; `<bracket>` is retained as an unknown element
-unless a separate source defines it. `spectrum` character data has a typed
-lexical API, but no numeric sample grammar is asserted. ChemDraw verification
-remains 0 until there is a separately captured application artifact and
-observation.
+unless a separate source defines it. The `spectrum` character-data case covers
+direct text. Separate tests exercise numeric `Spectrum.samples` and the plotted trace.
+The spectrum observations are listed in the
+[sample guide](../examples/render_samples/README.md).

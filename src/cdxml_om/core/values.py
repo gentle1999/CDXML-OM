@@ -3,13 +3,89 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal, TypeAlias
+from enum import StrEnum
+from typing import Final, Literal, TypeAlias
+
+# Reserved annotation whose Content is a document-scoped node reference.
+LEVEL_REFERENCE_KEY: Final = "cdxml-om.level"
+
+
+class LineHeightMode(StrEnum):
+    AUTO = "auto"
+    VARIABLE = "variable"
+
+
+class EnhancedStereoGroup(StrEnum):
+    ABSOLUTE = "Absolute"
+    AND = "And"
+    OR = "Or"
+
+
+class RectangleStyle(StrEnum):
+    PLAIN = "Plain"
+    FILLED = "Filled"
+    ROUND_EDGE = "RoundEdge"
+    DASHED = "Dashed"
+    ROUND_EDGE_DASHED = "RoundEdge Dashed"
+    ROUND_EDGE_FILLED = "RoundEdge Filled"
+    FILLED_ROUND_EDGE = "Filled RoundEdge"
+    FILLED_DASHED = "Filled Dashed"
+    ROUND_EDGE_FILLED_DASHED = "RoundEdge Filled Dashed"
+
+    @property
+    def rounded(self) -> bool:
+        return self in (
+            self.ROUND_EDGE,
+            self.ROUND_EDGE_DASHED,
+            self.ROUND_EDGE_FILLED,
+            self.FILLED_ROUND_EDGE,
+            self.ROUND_EDGE_FILLED_DASHED,
+        )
+
+    @property
+    def filled(self) -> bool:
+        return self in (
+            self.FILLED,
+            self.ROUND_EDGE_FILLED,
+            self.FILLED_ROUND_EDGE,
+            self.FILLED_DASHED,
+            self.ROUND_EDGE_FILLED_DASHED,
+        )
+
+    @property
+    def dashed(self) -> bool:
+        return self in (
+            self.DASHED,
+            self.ROUND_EDGE_DASHED,
+            self.FILLED_DASHED,
+            self.ROUND_EDGE_FILLED_DASHED,
+        )
+
+    @classmethod
+    def compose(cls, *, rounded: bool, filled: bool, dashed: bool) -> RectangleStyle:
+        if filled:
+            if rounded:
+                return cls.ROUND_EDGE_FILLED_DASHED if dashed else cls.ROUND_EDGE_FILLED
+            return cls.FILLED_DASHED if dashed else cls.FILLED
+        if rounded:
+            return cls.ROUND_EDGE_DASHED if dashed else cls.ROUND_EDGE
+        return cls.DASHED if dashed else cls.PLAIN
+
+
+class OvalStyle(StrEnum):
+    EMPTY = ""
+    CIRCLE = "Circle"
+
 
 RepresentAttribute: TypeAlias = str | int
 """A CDXML property name or numeric legacy value for ``represent@attribute``."""
 
-LineHeight: TypeAlias = int | Literal["auto"]
-"""An integer line height or ChemDraw's literal automatic-height token."""
+# Numeric codes have no assumed correspondence with symbolic CDXML values.
+LineHeight: TypeAlias = int | Literal[LineHeightMode.AUTO]
+CaptionLineHeight: TypeAlias = int | LineHeightMode
+EnhancedStereoType: TypeAlias = int | EnhancedStereoGroup
+RectangleType: TypeAlias = int | RectangleStyle
+OvalType: TypeAlias = int | OvalStyle
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,4 +104,17 @@ class GenericList:
     negated: bool = False
 
 
-__all__ = ["ElementList", "GenericList", "LineHeight", "RepresentAttribute"]
+__all__ = [
+    "CaptionLineHeight",
+    "ElementList",
+    "EnhancedStereoGroup",
+    "EnhancedStereoType",
+    "GenericList",
+    "LineHeight",
+    "LineHeightMode",
+    "OvalStyle",
+    "OvalType",
+    "RectangleStyle",
+    "RectangleType",
+    "RepresentAttribute",
+]

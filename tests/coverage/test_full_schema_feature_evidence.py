@@ -12,8 +12,8 @@ from tests.coverage.feature_recipe_support import (
     BOND_DISPLAY_MEMBER_BY_XML_VALUE,
     ENUM_CLASS_BY_ATTRIBUTE,
 )
-from tools.schema_compiler.coverage import _element_operations
 from tools.schema_compiler.sources import SOURCES
+from tools.schema_coverage.operations import element_operations
 from tools.schema_importer.dtd_importer import import_dtd
 
 from cdxml_om import (
@@ -76,11 +76,7 @@ from cdxml_om import (
     UnknownElement,
     UnsaturatedBonds,
 )
-from cdxml_om._generated.schema_metadata import (
-    DATATYPE_METADATA,
-    ENUM_METADATA,
-    OBJECT_METADATA,
-)
+from cdxml_om._generated._metadata import DATATYPE_METADATA, ENUM_METADATA, OBJECT_METADATA
 from cdxml_om._generated.schema_registry import OBJECT_BY_XML_TAG
 
 TEST_DIR = Path(__file__).resolve().parent
@@ -149,6 +145,27 @@ EXPECTED_CURRENT_SDK_MAPPING_GAPS: dict[tuple[str, str], tuple[int | None, str |
 SDK_SOURCE_ID_CONFLICT_PAIRS = {("curve", "Closed"), ("curve", "CurveSpacing")}
 EXPECTED_CURRENT_SDK_NUMERIC_TYPE_GAPS: set[tuple[str, str]] = set()
 SDK_BINARY_TYPE_XML_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
+    ("CDXML", "ChainAngle"): {
+        "sdk_type": "INT32",
+        "xml_python_type": "float",
+        "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Document.htm",
+        "source_locator": "table[2]/row[71]",
+    },
+    ("CDXML", "BondSpacing"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "float",
+        "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Document.htm",
+        "source_locator": "table[2]/row[74]",
+    },
+    ("b", "BondSpacing"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "float",
+        "source_uri": (
+            "https://web.archive.org/web/20100503174525id_/http://www.cambridgesoft.com/"
+            "services/documentation/sdk/chemdraw/cdx/Bond.htm"
+        ),
+        "source_locator": "table[2]/row[71]",
+    },
     ("font", "charset"): {
         "sdk_type": "INT16",
         "xml_python_type": "str",
@@ -174,7 +191,7 @@ SDK_BINARY_TYPE_XML_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
     },
     ("t", "CaptionLineHeight"): {
         "sdk_type": "INT16",
-        "xml_python_type": "LineHeight",
+        "xml_python_type": "CaptionLineHeight",
         "source_uri": "https://web.archive.org/web/20100503174358id_/http://www.cambridgesoft.com/services/documentation/sdk/chemdraw/cdx/Text.htm",
         "source_locator": "table[2]/row[47]",
         "provenance_locator": "table[2]/row[47]",
@@ -190,10 +207,46 @@ SDK_BINARY_TYPE_XML_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
     },
     ("CDXML", "CaptionLineHeight"): {
         "sdk_type": "INT16",
-        "xml_python_type": "LineHeight",
+        "xml_python_type": "CaptionLineHeight",
         "source_uri": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Document.htm",
         "source_locator": "table[2]/row[56]",
         "provenance_locator": "table[2]/row[56]",
+        "expected_case_types": "int",
+    },
+    ("n", "EnhancedStereoType"): {
+        "sdk_type": "UINT8",
+        "xml_python_type": "EnhancedStereoType",
+        "source_uri": "urn:sha256:4f7e25f0e19184fbf36fca6222ebd6c9e168addf554e7d9eeecdad54da10ed2d",
+        "source_locator": (
+            "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/"
+            "stereo-enhanced-abs.cdxml: EnhancedStereoType='Absolute'"
+        ),
+        "expected_case_types": "int",
+    },
+    ("graphic", "RectangleType"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "RectangleType",
+        "source_uri": "urn:sha256:f8af24b84600f312951468a81b04da51f8a904286e8702b9347c47a8f3f0d31d",
+        "source_locator": (
+            "tests/fixtures/chemdraw/experiments/01/saved/F11.cdxml: RectangleType='Plain'"
+        ),
+        "expected_case_types": "int",
+    },
+    ("graphic", "AngularSize"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "int | float",
+        "source_uri": "urn:sha256:e1ec2c8cec0369de268a5e4d662f11802fab2a2545c1f5d3e741de4339f8be8f",
+        "source_locator": (
+            "tests/fixtures/chemdraw/experiments/03/controls/saved/R02.cdxml: "
+            "graphic and arrow AngularSize values include 90, 62.5 and -87.6"
+        ),
+        "expected_case_types": "int",
+    },
+    ("graphic", "OvalType"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "OvalType",
+        "source_uri": "urn:sha256:3c7d19e5845640ae73aeb17221adab238e75587d67d8f57a379ac81f704ad4a1",
+        "source_locator": "tests/fixtures/chemdraw/experiments/01/saved/F12.cdxml: OvalType=''",
         "expected_case_types": "int",
     },
     ("represent", "attribute"): {
@@ -530,6 +583,8 @@ def _expected_value(spec: dict[str, object], document: CDXMLDocument) -> object:
     kind = cast(str, spec["type"])
     if kind in {"str", "int", "float", "bool"}:
         return spec["value"]
+    if kind == "bytes":
+        return bytes(cast(list[int], spec["octets"]))
     if kind == "enum":
         enum_classes = {
             enum_type.__name__: enum_type
@@ -1554,7 +1609,7 @@ def test_cdxml_root_evidence_routes_only_marked_lifecycle_operations() -> None:
         "mutation": (node_id,),
         "round_trip": (node_id,),
     }
-    assert _element_operations("CDXML", case) == complete
+    assert element_operations("CDXML", case) == complete
 
     omitted_markers = {
         "exact_wrapper_type": {"dispatch"},
@@ -1565,7 +1620,7 @@ def test_cdxml_root_evidence_routes_only_marked_lifecycle_operations() -> None:
     for marker, omitted_operations in omitted_markers.items():
         incomplete = dict(case)
         incomplete["assertions"] = [item for item in assertions if item != marker]
-        actual = _element_operations("CDXML", incomplete)
+        actual = element_operations("CDXML", incomplete)
         assert set(actual) == set(complete)
         for operation, node_ids in complete.items():
             expected = () if operation in omitted_operations else node_ids
@@ -1638,6 +1693,8 @@ ROOT_CREATION_TARGETS = {
 }
 
 CREATION_RECIPES: dict[str, dict[str, object]] = {
+    # ChemDraw 25.5 drops the lowercase DTD spelling on save. See figure S27.
+    "coloredmoleculararea": {"output_tag": "ColoredMolecularArea"},
     "n": {"values": {"element": 6}},
     "b": {
         "precreate": (
@@ -1860,14 +1917,16 @@ def _ensure_removal_preserves_minimum_children(
 ) -> tuple[CDXMLElement, ...]:
     parent = value.parent
     assert parent is not None
-    xml_tag = value.xml_tag
+    xml_tag = MODEL_TAG_BY_NAME[type(value).__name__]
     required_children = cast(
         dict[str, int], SOURCE_CONTRACT_BY_TAG[parent.xml_tag].get("minimum_child_counts", {})
     )
     minimum = required_children.get(xml_tag, 0)
     guards: list[CDXMLElement] = []
     count = sum(
-        1 for child in parent.raw_element if isinstance(child.tag, str) and child.tag == xml_tag
+        1
+        for child in parent.raw_element
+        if isinstance(child.tag, str) and child.tag == value.xml_tag
     )
     while count <= minimum:
         guard = _create_with_recipe(parent, xml_tag)
@@ -1888,7 +1947,7 @@ def _ensure_removal_preserves_minimum_children(
             document.wrap(child)
             for child in parent.raw_element
             if isinstance(child.tag, str)
-            and child.tag == xml_tag
+            and child.tag == value.xml_tag
             and child is not value.raw_element
         )
         existing_guard.raw_element.set("{urn:vendor}feature-guard", f"{parent.xml_tag}:{xml_tag}")
@@ -1906,7 +1965,9 @@ def _ensure_removal_preserves_minimum_children(
 
 def _assert_created_id_scope(document: CDXMLDocument, value: CDXMLElement) -> None:
     metadata = OBJECT_METADATA[cast(str, type(value).__spec_id__)]
-    assert metadata.id_scope == EXPECTED_ID_SCOPE_BY_TAG[value.xml_tag]
+    dtd_tag = MODEL_TAG_BY_NAME[type(value).__name__]
+    assert metadata.xml_tag == dtd_tag
+    assert metadata.id_scope == EXPECTED_ID_SCOPE_BY_TAG[dtd_tag]
     id_properties = [prop for prop in metadata.properties.values() if prop.name == "id"]
     if metadata.id_scope == "none":
         assert not id_properties
@@ -1936,6 +1997,7 @@ CREATABLE_ELEMENT_CASES = tuple(
 @pytest.mark.parametrize("case", CREATABLE_ELEMENT_CASES, ids=_element_case_id)
 def test_element_create_remove_round_trip(case: dict[str, object]) -> None:
     xml_tag = cast(str, case["xml_name"])
+    output_tag = CREATION_RECIPES.get(xml_tag, {}).get("output_tag", xml_tag)
     model_name = cast(str, case["expected_model"])
     expected_type = _model_class(model_name)
     case_id = cast(str, case["case_id"])
@@ -1950,6 +2012,7 @@ def test_element_create_remove_round_trip(case: dict[str, object]) -> None:
     )
     created.raw_element.set("{urn:vendor}feature-case", case_id)
     assert type(created) is expected_type
+    assert created.xml_tag == output_tag
     assert created.parent is not None
     assert created.parent.xml_tag == expected_parent_tag
     required_attributes = cast(list[str], SOURCE_CONTRACT_BY_TAG[xml_tag]["required_attributes"])
@@ -1966,7 +2029,7 @@ def test_element_create_remove_round_trip(case: dict[str, object]) -> None:
     assert len(matches) == 1
     restored_target = matches[0]
     assert type(restored_target) is expected_type
-    assert restored_target.xml_tag == xml_tag
+    assert restored_target.xml_tag == output_tag
     assert restored_target.parent is not None
     assert restored_target.parent.xml_tag == expected_parent_tag
     assert set(required_attributes) <= set(restored_target.raw_attributes)

@@ -7,16 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_6084a2921c686c634b1b,
-    P_de89acc9d5ea200801b2,
-    P_e15e424f40650239c2ee,
-)
-from ..provenance.sdk_page_geometry import (
-    P_065b9cf7ea18d199733d,
-    P_22bc9bccdda33c3eeecd,
-    P_97a39ace4d07b8a558d5,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -39,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.geometric_feature.4250a286",
             status="known",
             provenance=(
-                P_e15e424f40650239c2ee,
-                P_22bc9bccdda33c3eeecd,
+                cite("revvity_dtd", "<!ATTLIST geometry GeometricFeature>"),
+                cite("sdk_page_geometry", "table[2]/row[29]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -63,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_de89acc9d5ea200801b2,
-                P_97a39ace4d07b8a558d5,
+                cite("revvity_dtd", "<!ATTLIST geometry RelationValue>"),
+                cite("sdk_page_geometry", "table[2]/row[32]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -87,8 +78,17 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_065b9cf7ea18d199733d,
-                P_6084a2921c686c634b1b,
+                cite(
+                    "sdk_page_geometry",
+                    (
+                        "table[2]/row[38]: PointIsDirected / kCDXProp_PointIsDirected / "
+                        "0x0B88 (CDXBooleanImplied)"
+                    ),
+                ),
+                cite(
+                    "revvity_dtd",
+                    ("Pinned DTD has no declared geometry@PointIsDirected attribute pair"),
+                ),
             ),
             xml_aliases=(),
             resource_reference=None,

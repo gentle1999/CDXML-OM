@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from lxml import etree
 
@@ -32,6 +33,9 @@ from cdxml_om import (
     UnknownElement,
 )
 
+if TYPE_CHECKING:
+    from cdxml_om.creation import SpectrumValues
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATH = PROJECT_ROOT / "tests" / "fixtures" / "corpus" / "mol1.cdxml"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "examples" / "render_samples"
@@ -51,9 +55,12 @@ class VisualSampleError(RuntimeError):
     """Raised when a sample cannot be validated or safely written."""
 
 
-def _styled_page(bounds: BoundingBox) -> tuple[CDXMLDocument, Page]:
+def styled_page(bounds: BoundingBox) -> tuple[CDXMLDocument, Page]:
     """Reuse accepted mol1 document styles, replacing only its page content."""
     document = CDXMLDocument.from_file(SOURCE_PATH)
+    # These accepted XML samples specify exactly which fields ChemDraw sees,
+    # including intentionally absent text bounds and incomplete spectrum data.
+    document.auto_layout = False
     root = document.root
     for page in tuple(document.pages):
         document.pages.remove(page)
@@ -96,10 +103,10 @@ def _styled_page(bounds: BoundingBox) -> tuple[CDXMLDocument, Page]:
 
 
 def _add_heading(page: Page, content: str, x: float, y: float) -> Text:
-    return _add_page_text(page, content, x, y, size=16.0, face=1, z=5)
+    return add_page_text(page, content, x, y, size=16.0, face=1, z=5)
 
 
-def _add_page_text(
+def add_page_text(
     page: Page,
     content: str,
     x: float,
@@ -120,13 +127,13 @@ def _add_node_label(node: Node, content: str, x: float, y: float) -> Text:
     return text
 
 
-def _add_atom(fragment: Fragment, element: int, x: float, y: float, label: str) -> Node:
+def add_atom(fragment: Fragment, element: int, x: float, y: float, label: str) -> Node:
     node = fragment.nodes.create(element=element, position=Point2D(x, y))
     _add_node_label(node, label, x, y)
     return node
 
 
-def _add_arrow(page: Page, tail_x: float, head_x: float, y: float) -> Arrow:
+def add_arrow(page: Page, tail_x: float, head_x: float, y: float) -> Arrow:
     return page.arrows.create(
         tail_3d=Point3D(tail_x, y, 0.0),
         head_3d=Point3D(head_x, y, 0.0),
@@ -135,7 +142,7 @@ def _add_arrow(page: Page, tail_x: float, head_x: float, y: float) -> Arrow:
     )
 
 
-def _validated_bytes(document: CDXMLDocument, name: str) -> bytes:
+def validated_bytes(document: CDXMLDocument, name: str) -> bytes:
     report = document.validate()
     if not report.is_valid:
         details = ", ".join(
@@ -148,21 +155,21 @@ def _validated_bytes(document: CDXMLDocument, name: str) -> bytes:
 
 
 def _build_before_after() -> bytes:
-    document, page = _styled_page(BoundingBox(100.0, 205.0, 490.0, 330.0))
+    document, page = styled_page(BoundingBox(100.0, 205.0, 490.0, 330.0))
     _add_heading(page, "BEFORE", 132.0, 225.0)
     _add_heading(page, "AFTER", 304.0, 225.0)
-    _add_page_text(page, "O added; bond order changed", 304.0, 247.0, size=10.0)
+    add_page_text(page, "O added; bond order changed", 304.0, 247.0, size=10.0)
 
     before = page.fragments.create()
-    before_a = _add_atom(before, 6, 137.0, 276.0, "C")
-    before_b = _add_atom(before, 6, 167.0, 276.0, "C")
+    before_a = add_atom(before, 6, 137.0, 276.0, "C")
+    before_b = add_atom(before, 6, 167.0, 276.0, "C")
     before.bonds.create(begin=before_a, end=before_b, order=BondOrder.SINGLE)
 
-    _add_arrow(page, 208.0, 270.0, 276.0)
+    add_arrow(page, 208.0, 270.0, 276.0)
 
     after = page.fragments.create()
-    after_a = _add_atom(after, 6, 310.0, 276.0, "C")
-    after_b = _add_atom(after, 6, 340.0, 276.0, "C")
+    after_a = add_atom(after, 6, 310.0, 276.0, "C")
+    after_b = add_atom(after, 6, 340.0, 276.0, "C")
     edited_bond = after.bonds.create(begin=after_a, end=after_b, order=BondOrder.SINGLE)
     edited_bond.order = BondOrder.DOUBLE
     added_oxygen = after.nodes.create(element=6, position=Point2D(370.0, 276.0))
@@ -170,24 +177,24 @@ def _build_before_after() -> bytes:
     _add_node_label(added_oxygen, "O", 370.0, 276.0)
     after.bonds.create(begin=after_b, end=added_oxygen, order=BondOrder.SINGLE)
 
-    return _validated_bytes(document, "01_before_after.cdxml")
+    return validated_bytes(document, "01_before_after.cdxml")
 
 
 def _build_reaction_and_resources() -> bytes:
-    document, page = _styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
+    document, page = styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
     heading = _add_heading(page, "RICH TEXT + REACTION  /  ", 126.0, 210.0)
     heading.runs.create(content="Arial + Times New Roman", font_id=4, size=13.0, face=2, color=4)
 
     reactant = page.fragments.create()
-    reactant_a = _add_atom(reactant, 6, 150.0, 267.0, "C")
-    reactant_b = _add_atom(reactant, 6, 180.0, 267.0, "C")
+    reactant_a = add_atom(reactant, 6, 150.0, 267.0, "C")
+    reactant_b = add_atom(reactant, 6, 180.0, 267.0, "C")
     reactant.bonds.create(begin=reactant_a, end=reactant_b, order=BondOrder.SINGLE)
 
-    arrow = _add_arrow(page, 260.0, 325.0, 267.0)
+    arrow = add_arrow(page, 260.0, 325.0, 267.0)
 
     product = page.fragments.create()
-    product_a = _add_atom(product, 6, 390.0, 267.0, "C")
-    product_b = _add_atom(product, 6, 420.0, 267.0, "C")
+    product_a = add_atom(product, 6, 390.0, 267.0, "C")
+    product_b = add_atom(product, 6, 420.0, 267.0, "C")
     product.bonds.create(begin=product_a, end=product_b, order=BondOrder.DOUBLE)
 
     scheme = page.reaction_schemes.create()
@@ -200,7 +207,7 @@ def _build_reaction_and_resources() -> bytes:
         graphic_type=GraphicType.RECTANGLE,
         bounding_box=BoundingBox(122.0, 305.0, 540.0, 342.0),
     )
-    _add_page_text(
+    add_page_text(
         page,
         "Font table: Arial + Times New Roman | color index 3 black, 4 red",
         138.0,
@@ -208,15 +215,15 @@ def _build_reaction_and_resources() -> bytes:
         size=10.0,
         z=6,
     )
-    return _validated_bytes(document, "02_reaction_and_resources.cdxml")
+    return validated_bytes(document, "02_reaction_and_resources.cdxml")
 
 
 def _build_unknown_preservation() -> bytes:
-    document, page = _styled_page(BoundingBox(100.0, 200.0, 460.0, 330.0))
+    document, page = styled_page(BoundingBox(100.0, 200.0, 460.0, 330.0))
     _add_heading(page, "UNKNOWN CONTENT RETENTION", 120.0, 230.0)
     fragment = page.fragments.create()
-    carbon = _add_atom(fragment, 6, 248.0, 276.0, "C")
-    oxygen = _add_atom(fragment, 8, 278.0, 276.0, "O")
+    carbon = add_atom(fragment, 6, 248.0, 276.0, "C")
+    oxygen = add_atom(fragment, 8, 278.0, 276.0, "O")
     fragment.bonds.create(begin=carbon, end=oxygen, order=BondOrder.SINGLE)
     oxygen.raw_element.set("VendorNode", "retained")
     extension = etree.SubElement(fragment.raw_element, f"{{{_VENDOR_NS}}}note")
@@ -224,11 +231,11 @@ def _build_unknown_preservation() -> bytes:
     extension.text = "Opaque extension; not a ChemDraw display claim"
     if not document.find(UnknownElement):
         raise VisualSampleError("unknown preservation sample lost its vendor element")
-    return _validated_bytes(document, "03_unknown_preservation.cdxml")
+    return validated_bytes(document, "03_unknown_preservation.cdxml")
 
 
 def _build_curve_probe() -> bytes:
-    document, page = _styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
+    document, page = styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
     _add_heading(page, "CurvePoints coordinate-array probe", 120.0, 220.0)
     # Point order is based on curve id 80755 in this pinned RDKit specimen;
     # only its 2D point sequence is translated/scaled into this page:
@@ -250,25 +257,25 @@ def _build_curve_probe() -> bytes:
         color=3,
         z=6,
     )
-    return _validated_bytes(document, "probe_curve_points.cdxml")
+    return validated_bytes(document, "probe_curve_points.cdxml")
 
 
 def _build_list_probe() -> bytes:
-    document, page = _styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
+    document, page = styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
     _add_heading(page, "ElementList + GenericList probe", 120.0, 220.0)
     fragment = page.fragments.create()
-    carbon = _add_atom(fragment, 6, 220.0, 278.0, "C")
-    oxygen = _add_atom(fragment, 8, 250.0, 278.0, "O")
+    carbon = add_atom(fragment, 6, 220.0, 278.0, "C")
+    oxygen = add_atom(fragment, 8, 250.0, 278.0, "O")
     fragment.bonds.create(begin=carbon, end=oxygen, order=BondOrder.SINGLE)
     carbon.element_list = ElementList(elements=(6, 8), negated=True)
     oxygen.generic_list = GenericList(values=("alpha", "beta"))
-    return _validated_bytes(document, "probe_element_generic_lists.cdxml")
+    return validated_bytes(document, "probe_element_generic_lists.cdxml")
 
 
 def _build_spectrum_probe(*, include_sdk_required_fields: bool) -> bytes:
-    document, page = _styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
+    document, page = styled_page(BoundingBox(100.0, 190.0, 560.0, 360.0))
     _add_heading(page, "Spectrum lexical payload differential", 120.0, 220.0)
-    spectrum_values: dict[str, object] = {
+    spectrum_values: SpectrumValues = {
         "class_name": SpectrumClass.UNKNOWN,
         "x_type": SpectrumXType.OTHER,
         "y_type": SpectrumYType.OTHER,
@@ -287,7 +294,7 @@ def _build_spectrum_probe(*, include_sdk_required_fields: bool) -> bytes:
         if include_sdk_required_fields
         else "probe_spectrum_missing_required_fields.cdxml"
     )
-    return _validated_bytes(document, output_name)
+    return validated_bytes(document, output_name)
 
 
 def collect_visual_samples() -> dict[str, bytes]:

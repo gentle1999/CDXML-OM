@@ -1,101 +1,584 @@
-"""Secure parser, retained-tree document API, and lazy typed field access."""
+"""Public document API over the retained XML tree and its runtime components."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from enum import Enum
+from collections.abc import Callable, Generator, Iterable, Mapping
+from contextlib import contextmanager
 from os import PathLike
-from typing import Literal, TypeVar, cast, overload
+from pathlib import Path
+from typing import TYPE_CHECKING, Literal, TypeVar, overload
 
 from lxml import etree
 
-from cdxml_om._generated import enums as generated_enums
+from cdxml_om._generated._metadata import OBJECT_METADATA
 from cdxml_om._generated.models import (
+    Annotation,
     Arrow,
+    Bond,
     CDXMLRoot,
     Color,
     ColorTable,
     Font,
     FontTable,
+    Fragment,
     Graphic,
     Group,
+    Node,
     Page,
     ReactionScheme,
     Text,
+    TextRun,
 )
-from cdxml_om._generated.schema_metadata import (
-    DATATYPE_METADATA,
-    ENUM_METADATA,
-    OBJECT_METADATA,
-    PROPERTY_METADATA,
-    ObjectMetadata,
-    PropertyMetadata,
-)
-from cdxml_om._generated.schema_registry import OBJECT_BY_SPEC_ID
-from cdxml_om.core.attributes import property_xml_names, read_property_attribute
-from cdxml_om.core.codecs import decode_property_value, encode_property_value
-from cdxml_om.core.collections import XMLBackedCollection
-from cdxml_om.core.content import content_tokens
-from cdxml_om.core.errors import (
-    CodecError,
-    MutationError,
-    ObjectDeletionError,
-    ParseError,
-    ReferenceResolutionError,
-    ResourceResolutionError,
-)
-from cdxml_om.core.fields import ElementCollection
-from cdxml_om.core.geometry import BoundingBox, Point2D, Point3D
-from cdxml_om.core.ids import IdManager
-from cdxml_om.core.models import CDXMLElement
+from cdxml_om._version import PROGRAM
+from cdxml_om.core.editing.collections import XMLBackedCollection
+from cdxml_om.core.editing.fields import FieldWriter, ProjectionScope
+from cdxml_om.core.editing.geometry import GeometryEditor
+from cdxml_om.core.editing.history import Entry, Retain, control_history
+from cdxml_om.core.editing.importer import Importer
+from cdxml_om.core.editing.inputs import snapshot
+from cdxml_om.core.editing.placement import MemberOrder as MemberOrder
+from cdxml_om.core.editing.references import ReferenceEditor
+from cdxml_om.core.editing.resources.manager import ResourceManager
+from cdxml_om.core.editing.tree import TreeEditor
+from cdxml_om.core.errors import ParseError
+from cdxml_om.core.fields import CollectionView, ElementCollection
+from cdxml_om.core.geometry import BoundingBox, Point2D
+from cdxml_om.core.handles import restore_writer
+from cdxml_om.core.models import CDXMLElement, unwrap
 from cdxml_om.core.registry import ObjectReference, ObjectRegistry
+from cdxml_om.core.registry.fields import FieldReader
+from cdxml_om.core.registry.objects import ProjectionInputs
+from cdxml_om.core.registry.versions import clone_tree
 from cdxml_om.core.resources import BuiltinColor
+from cdxml_om.core.schema.bindings import (
+    RESOURCE_LINKS,
+    SPEC_ID_BY_MODEL,
+    SPEC_ID_BY_XML_TAG,
+    root_error,
+)
+from cdxml_om.core.transactions import Access, Transaction, Transactions, operation
+from cdxml_om.io.cds import parse_style_source
 from cdxml_om.io.cdxml import parse_cdxml_file, parse_cdxml_string, serialize_cdxml, write_cdxml
 from cdxml_om.validation import ValidationReport
 
+if TYPE_CHECKING:
+    from contextlib import AbstractContextManager, ExitStack
+
+    from cdxml_om._generated.creation import NodeValues, TextRunValues
+    from cdxml_om.core.markers import MarkerValue
+    from cdxml_om.core.views import NumericInput
+    from cdxml_om.geometry.coordinates import GeometryModel
+    from cdxml_om.geometry.coordinates.bindings import Binding, CoordinateValue
+    from cdxml_om.geometry.coordinates.state import Control, Parameter, Query
+    from cdxml_om.geometry.operations.context import FollowerTarget
+    from cdxml_om.geometry.operations.gestures import MotionBatch
+    from cdxml_om.geometry.operations.markers import NewMarker
+    from cdxml_om.geometry.page.drawing import Drawing
+
 T = TypeVar("T", bound=CDXMLElement)
-_SPEC_ID_BY_XML_TAG = {metadata.xml_tag: spec_id for spec_id, metadata in OBJECT_METADATA.items()}
-
-
-def _direct_mixed_text(element: etree.Element) -> str:
-    """Read only an element's own PCDATA, excluding descendant element text."""
-    return (element.text or "") + "".join(child.tail or "" for child in element)
 
 
 class CDXMLDocument:
     """A secure, navigable view over a complete retained CDXML document tree.
 
-    Typed reads are lazy and never rewrite source attributes. The original tree,
-    including unknown XML nodes, comments, processing instructions, and DTD
-    declaration, remains the serialization source.
+    Indexing captures geometric inputs. Wrappers and measurements remain lazy.
+    Typed reads preserve the spelling of source attributes. Serialization keeps
+    unknown nodes, comments, processing instructions and the DTD declaration.
     """
 
-    __slots__ = ("_tree", "_objects", "_id_manager", "_local_id_managers")
+    __slots__ = (
+        "_tree",
+        "__objects",
+        "__reader",
+        "__fields",
+        "__editor",
+        "__references",
+        "__resources",
+        "__logical_labels",
+        "__remaining_labels",
+        "_transactions",
+        "_access",
+    )
 
     def __init__(self, tree: etree.ElementTree) -> None:
-        root = tree.getroot()
-        if root.tag != "CDXML":
-            raise ParseError(f"expected root tag 'CDXML', found {root.tag!r}")
+        """Own a full copy of caller-supplied XML, including nodes outside the root."""
+        self._initialize(clone_tree(tree))
+
+    @classmethod
+    def _from_owned_tree(cls, tree: etree.ElementTree) -> CDXMLDocument:
+        """Adopt a private parse result or revision branch without a second tree copy."""
+        document = cls.__new__(cls)
+        document._initialize(tree)
+        return document
+
+    def _initialize(self, tree: etree.ElementTree) -> None:
+        if error := root_error(tree.getroot()):
+            raise ParseError(error)
+        self._access = Access[None]()
         self._tree = tree
-        self._objects = ObjectRegistry(self, tree)
-        self._id_manager = IdManager(self._collect_reserved_ids())
-        self._local_id_managers: dict[etree.Element, IdManager] = {}
+        self.__logical_labels: set[Node] = set()
+        self.__remaining_labels: dict[Fragment, tuple[Node, ...]] = {}
+        controls = Importer()
+        self.__objects = ObjectRegistry(self, tree, controls)
+        self.__reader = FieldReader(self._objects)
+        self.__fields = FieldWriter(self._objects, controls)
+        self.__editor = TreeEditor(self._objects, self._fields)
+        self.__references = ReferenceEditor(self._objects, self._editor, self._fields.layout)
+        self.__resources = ResourceManager(self._objects, self._editor, self._fields)
+        self._transactions = Transactions(
+            self._edit_scope, self._fields.layout.resolve, access=self._access
+        )
+
+    def __cdxml_check_access__(self) -> None:
+        """Apply the same ownership check to handles retained before begin()."""
+        self._access.check()
+
+    def __cdxml_operation__(self) -> AbstractContextManager[None]:
+        """Hold the editor while a public operation uses a live tree or index."""
+        return self._access.operation()
+
+    @property
+    def _objects(self) -> ObjectRegistry:
+        self._access.check()
+        return self.__objects
+
+    @property
+    def _reader(self) -> FieldReader:
+        self._access.check()
+        return self.__reader
+
+    @property
+    def _fields(self) -> FieldWriter:
+        self._access.check()
+        return self.__fields
+
+    @property
+    def _editor(self) -> TreeEditor:
+        self._access.check()
+        return self.__editor
+
+    @property
+    def _references(self) -> ReferenceEditor:
+        self._access.check()
+        return self.__references
+
+    @property
+    def _resources(self) -> ResourceManager:
+        self._access.check()
+        return self.__resources
+
+    @contextmanager
+    def _edit_scope(self, nested: bool) -> Generator[None, None, None]:
+        """Public commit and explicit flush cover the same document inputs."""
+        # A transaction context can have been obtained before entering a rule.
+        self.__cdxml_check_unrestricted__()
+        layout = self._fields.layout
+        with layout.savepoint() if nested else layout.batch(native=True):
+            yield
+            if not nested:
+                layout.resolve()
+
+    @property
+    def auto_layout(self) -> bool:
+        """Update dependent placements on typed edits. Disable for single-field patches."""
+        self.__cdxml_check_unrestricted__()
+        return self._fields.layout.enabled
+
+    @auto_layout.setter
+    def auto_layout(self, enabled: bool) -> None:
+        self.__cdxml_check_unrestricted__()
+        if type(enabled) is not bool:
+            raise TypeError("auto_layout requires a boolean")
+        self._fields.layout.configure(enabled)
+
+    def __copy__(self) -> CDXMLDocument:
+        """A document copy owns its tree, wrappers, indexes and transaction state."""
+        return self.copy()
+
+    def __deepcopy__(self, memo: dict[int, object]) -> CDXMLDocument:
+        branch = self.copy()
+        memo[id(self)] = branch
+        return branch
+
+    @classmethod
+    def new(cls) -> CDXMLDocument:
+        """Create a blank document. Add the first page with `doc.pages.create()`."""
+        tag = OBJECT_METADATA[CDXMLRoot.__spec_id__].xml_tag
+        return cls._from_owned_tree(etree.ElementTree(etree.Element(tag, CreationProgram=PROGRAM)))
+
+    @operation
+    def mark_generator(self) -> None:
+        """Credit this export while preserving the original creating application.
+
+        Canvas calls this on its private branch. An imported native document
+        retains its original metadata unless its owner requests this edit.
+        """
+        self.__cdxml_check_unrestricted__()
+        root = self.root
+        creator = root.creation_program
+        if not creator or not creator.strip():
+            root.creation_program = PROGRAM
+        elif creator != PROGRAM and root.modification_program != PROGRAM:
+            root.modification_program = PROGRAM
 
     @classmethod
     def from_string(cls, source: str | bytes | bytearray) -> CDXMLDocument:
         """Parse a Unicode string or original XML bytes without network access."""
         tree = parse_cdxml_string(source)
-        return cls(tree)
+        return cls._from_owned_tree(tree)
 
     @classmethod
     def from_file(cls, source: str | PathLike[str]) -> CDXMLDocument:
         """Parse a local file using its declared byte encoding; URLs are not fetched."""
         tree = parse_cdxml_file(source)
-        return cls(tree)
+        return cls._from_owned_tree(tree)
+
+    @classmethod
+    def __cdxml_style_source__(cls, source: Path | str | bytes | bytearray) -> CDXMLDocument:
+        """Bind document defaults from CDXML or binary ChemDraw stationery."""
+        return cls._from_owned_tree(parse_style_source(source))
+
+    @operation
+    def copy(self) -> CDXMLDocument:
+        """Branch from the current typed result without exposing or reparsing XML.
+
+        The branch owns its objects, indexes and edit session. Local gesture
+        history and cache entries belong to the source, never to the copy.
+        """
+        self.__cdxml_check_unrestricted__()
+        layout = self._fields.layout
+        layout.resolve()
+        output = layout.projection.take(self._tree)
+        return self._from_owned_tree(output if output is not None else clone_tree(self._tree))
+
+    @property
+    def geometry_version(self) -> int:
+        """Document-local revision. A change can invalidate more than one sheet."""
+        self.__cdxml_check_unrestricted__()
+        return self._fields.layout.model.version
+
+    @property
+    def layout_pending(self) -> bool:
+        """Whether logical geometry edits still await a layout read."""
+        self.__cdxml_check_unrestricted__()
+        return self._fields.layout.model.pending
+
+    @operation
+    def clear_geometry_cache(self) -> None:
+        """Discard all computed coordinates and output plans, retaining edits and their order."""
+        self.__cdxml_check_unrestricted__()
+        self._fields.layout.clear_cache()
+
+    @property
+    def in_transaction(self) -> bool:
+        """Whether this document has a user-managed transaction."""
+        self.__objects.__cdxml_check_unscoped__()
+        return self._transactions.in_transaction
+
+    def begin(self) -> Transaction[None]:
+        """Open a transaction for manual commit or rollback."""
+        self.__objects.__cdxml_check_unscoped__()
+        return self._transactions.begin()
+
+    def begin_nested(self) -> Transaction[None]:
+        """Open a savepoint in an active transaction without solving pending work.
+
+        A successful child merges into its parent. A failed flush rolls back
+        only the current level. Only the root commit publishes the document.
+        """
+        self.__objects.__cdxml_check_unscoped__()
+        return self._transactions.begin_nested()
+
+    @property
+    def in_nested_transaction(self) -> bool:
+        """Whether an explicit savepoint is open in this transaction."""
+        self.__objects.__cdxml_check_unscoped__()
+        return self._transactions.in_nested_transaction
+
+    def transaction(self) -> AbstractContextManager[Transaction[None]]:
+        """Commit a group of typed edits and their layout together.
+
+        A failed solve or an exception leaving the block restores the original
+        object identities, fields and previously pending operations. Use
+        begin_nested() for savepoints. Writable XML access is excluded.
+        """
+        self.__objects.__cdxml_check_unscoped__()
+        return self._transactions.transaction()
+
+    def flush(self) -> None:
+        """Solve pending edits while keeping the current transaction reversible."""
+        self.__objects.__cdxml_check_unscoped__()
+        self._transactions.flush()
+
+    def commit(self) -> None:
+        """Release the active savepoint or solve and commit the root transaction."""
+        self.__objects.__cdxml_check_unscoped__()
+        self._transactions.commit()
+
+    def rollback(self) -> None:
+        """Restore the current level, including edits pending when it opened.
+
+        If the originating task or thread has finished, discard all levels
+        of the abandoned manual transaction.
+        """
+        self.__objects.__cdxml_check_unscoped__()
+        self._transactions.rollback()
+
+    def __cdxml_canvas_projection__(self) -> None:
+        """A private canvas output can contain provisional coordinate spellings."""
+        self.__cdxml_check_unrestricted__()
+        self._fields.layout.projection.logical_inputs = True
+
+    def __cdxml_snapshot__(self) -> Callable[[], CDXMLDocument]:
+        """Retain a completed canvas projection without reconstructing its OM."""
+        self.__cdxml_check_unrestricted__()
+        layout = self._fields.layout
+        layout.resolve()
+        branch = self._objects.__cdxml_versions__.retain()
+        restore = layout.projection.pin() if layout.model.edited else None
+        document = type(self)
+
+        def read() -> CDXMLDocument:
+            tree, targets = branch()
+            result = document._from_owned_tree(tree)
+            if restore is not None:
+                restore(
+                    result._fields.layout.projection,
+                    lambda item: result.wrap(targets[unwrap(item)]),
+                )
+            return result
+
+        return read
+
+    def __cdxml_preserve_snapshots__(self) -> None:
+        self._objects.__cdxml_versions__.freeze()
+
+    @contextmanager
+    def __cdxml_constructing__(
+        self, parent: Page | Group | None = None
+    ) -> Generator[None, None, None]:
+        """Only the native setup and finalization belong to the enclosing OM operation."""
+        fields = self._fields
+        with fields.delegated() as caller, fields.layout.constructing(parent):
+            with fields.delegated(caller):
+                yield
+
+    @contextmanager
+    def __cdxml_ordering__(self, order: MemberOrder) -> Generator[None, None, None]:
+        """Use the draft's insertion positions for this projection interval only."""
+        self.__cdxml_check_unrestricted__()
+        with restore_writer(self._editor, "member_order"):
+            self._editor.member_order = order
+            yield
+
+    @contextmanager
+    def __cdxml_trailing__(
+        self, parent: CDXMLElement, kind: type[CDXMLElement], count: int
+    ) -> Generator[None, None, None]:
+        """Reserve the final members of one ordered collection for the given role."""
+        self.__cdxml_check_access__()
+        order = self._editor.member_order
+        if not count or order is None:
+            yield
+            return
+        spec = SPEC_ID_BY_MODEL[kind]
+        element = unwrap(parent)
+        self._fields.require_member(spec, element)
+        with restore_writer(order, "suffix"):
+            order.suffix = element, spec, count
+            yield
+
+    def __cdxml_batch__(self) -> AbstractContextManager[None]:
+        """Internal atomic edit boundary for a logical canvas projection."""
+        return self._fields.layout.batch()
+
+    def __cdxml_projecting__(
+        self,
+        fields: frozenset[str] | None,
+        members: frozenset[str] | None = None,
+        scope: ProjectionScope | None = None,
+        inputs: ProjectionInputs | None = None,
+    ) -> AbstractContextManager[None]:
+        """Check adapter reads and writes in this document only, including nested projections."""
+        return self._fields.projecting(fields, members, scope, inputs)
+
+    def __cdxml_project_parts__(
+        self, slot: Binding, assignments: tuple[tuple[CDXMLElement, CoordinateValue], ...]
+    ) -> None:
+        """A single logical degree of freedom can drive several native components."""
+        self._fields.require_target(slot.property_id)
+        for owner, _ in assignments:
+            self._fields.require_owner(owner)
+        with self._fields.delegated():
+            self._fields.layout.project_parts(slot, assignments)
+
+    def __cdxml_project_geometry__(
+        self, target: GeometryModel, *, writes: tuple[Binding, ...]
+    ) -> None:
+        """Project related sibling controls together, including their final frames."""
+        for slot in writes:
+            self._fields.require_target(slot.property_id)
+        for change in target:
+            self._fields.require_owner(change.owner)
+        with self._fields.delegated():
+            self._fields.layout.project_geometry(target, writes)
+
+    def __cdxml_project_motions__(self, batch: MotionBatch) -> None:
+        """Project nested canvas gestures and their final member targets together."""
+        self.__cdxml_check_unrestricted__()
+        self._fields.layout.project_motions(batch)
+
+    def __cdxml_motion_inputs__(
+        self, owner: CDXMLElement, fields: frozenset[str], values: Mapping[str, object]
+    ) -> tuple[tuple[Control, ...], tuple[Parameter, ...]]:
+        """Decode motion inputs with the same contracts as standalone targets."""
+        with self._fields.delegated():
+            return self._fields.component_inputs(owner, fields, values)
+
+    def __cdxml_project_controls__(
+        self,
+        rows: Mapping[CDXMLElement, tuple[frozenset[str], Mapping[str, object]]],
+        parts: tuple[tuple[Control, ...], ...] = (),
+        followers: tuple[tuple[CDXMLElement, FollowerTarget], ...] = (),
+        *,
+        motion: MotionBatch | None = None,
+    ) -> None:
+        """Apply independent component fields together, retaining per-owner declarations."""
+        self.__cdxml_check_unrestricted__()
+        with self._fields.delegated():
+            self._fields.project_controls(rows, parts, followers, motion=motion)
+
+    def __cdxml_check_link__(self, target: CDXMLElement) -> None:
+        """Check access to a future link while the declaring component rule is active."""
+        if (inputs := self._fields.inputs) is not None:
+            inputs.require_field(target, Node.id.property_id)
+        self._objects.require_current(target, "annotation target")
+
+    def __cdxml_project_link__(self, owner: CDXMLElement, key: str, target: CDXMLElement) -> None:
+        """Bind a reserved link only when the projection finalizes its visible targets."""
+        self.__cdxml_check_unrestricted__()
+        self._fields.require_target(Node.id.property_id)
+        self._references.project_link(owner, key, target)
+
+    def __cdxml_project_pose__(self, changes: tuple[NewMarker, ...]) -> None:
+        """Install nonprinting local pose metadata in the active projection."""
+        undo = self._objects.__cdxml_transaction__
+        if undo is None:
+            raise RuntimeError("a pose target needs an active projection batch")
+        self._fields.require_member(Annotation.__spec_id__)
+        for marker in changes:
+            self._fields.require_owner(marker.owner)
+        with self._fields.delegated():
+            self._editor.pose_markers(changes, undo)
+
+    def __cdxml_before_change__(self, append_to: etree.Element | None = None) -> None:
+        self._fields.layout.before_change(append_to)
+
+    def __cdxml_changing__(self, element: etree.Element, undo: ExitStack) -> None:
+        self._fields.layout.changing(element, undo)
+
+    def __cdxml_retire_palette__(self) -> bool:
+        """Remove a new temporary color table only after its last reference vanished."""
+        table = self.color_table
+        if table is None:
+            return False
+        used = self._objects.ids.__cdxml_resource_values__("color")
+        if any(index not in (BuiltinColor.BLACK.index, BuiltinColor.WHITE.index) for index in used):
+            return False
+        self.root.color_tables.remove(table)
+        return True
+
+    def __cdxml_control_history__(
+        self, undo: ExitStack, restore: Iterable[Entry], retain: Retain, refit: set[CDXMLElement]
+    ) -> AbstractContextManager[None]:
+        """Amend a private projection from the original typed controls."""
+        return control_history(self._fields.layout, undo, restore, retain, refit)
+
+    def __cdxml_recording__(self, undo: ExitStack) -> AbstractContextManager[None]:
+        """Tie the logical effects of a physical mutation to its local inverses."""
+        return self._fields.layout.recording(undo)
+
+    def __cdxml_changed__(self, touched: set[etree.Element] | None = None) -> None:
+        self._fields.layout.changed(touched)
+
+    def __cdxml_label_cleanup__(self, fragment: Fragment) -> tuple[Node, ...]:
+        """Return the label followers still owned by the native motion."""
+        if (remaining := self.__remaining_labels.get(fragment)) is not None:
+            return remaining
+        return self._fields.layout.label_cleanup(fragment)
+
+    def __cdxml_delegate_labels__(
+        self, fragment: Fragment, followers: tuple[Node, ...], logical: frozenset[Node]
+    ) -> None:
+        """Assign complete source captions to the component that recovered them.
+
+        Only the private projection carries this partition. A detached document
+        or editable snapshot owns all its motion followers again.
+        """
+        self.__cdxml_check_unrestricted__()
+        if not self._fields.layout.projection.logical_inputs or fragment in self.__remaining_labels:
+            raise RuntimeError("caption ownership must be bound once on a canvas projection")
+        self.__logical_labels.update(logical)
+        self.__remaining_labels[fragment] = tuple(node for node in followers if node not in logical)
+
+    def __cdxml_project_labels__(self, target: GeometryModel) -> None:
+        """Publish all delegated caption baselines as one reaction target."""
+        self.__cdxml_check_unrestricted__()
+        for change in target:
+            self._fields.require_target(change.slot.property_id)
+            self._fields.require_owner(change.owner)
+        with self._fields.delegated():
+            self._fields.layout.project_labels(target)
+
+    def __cdxml_logical_label__(self, node: Node) -> bool:
+        """Whether a logical component supplies the complete final baseline."""
+        return node in self.__logical_labels
+
+    def __cdxml_check_structure__(self, owner: CDXMLElement) -> None:
+        if (inputs := self._fields.inputs) is not None:
+            inputs.require_structure(owner)
+
+    def __cdxml_check_parent__(self, owner: CDXMLElement) -> None:
+        if (inputs := self._fields.inputs) is not None:
+            inputs.require_parent(owner)
+
+    def __cdxml_observe_children__(self, owner: CDXMLElement) -> None:
+        self.__cdxml_check_structure__(owner)
+        fields = self._fields
+        if fields.layout.model.pending:
+            with fields.delegated():
+                fields.layout.require_markers(owner)
+
+    def __cdxml_observe_text__(self, owner: CDXMLElement) -> None:
+        if (inputs := self._fields.inputs) is not None:
+            inputs.require_collection(owner, TextRun.__spec_id__)
+            inputs.require_field(owner, TextRun.content.property_id)
+
+    def __cdxml_check_unrestricted__(self) -> None:
+        """A scoped rule cannot inspect raw XML or scan a whole document."""
+        self.__objects.__cdxml_check_unrestricted__()
+
+    def __cdxml_drawing__(self, owner: Query = None) -> Drawing:
+        layout = self._fields.layout
+        layout.resolve(owner)
+        if self._objects.raw_exposed:
+            # A live lxml handle can change outside the editor until reindex().
+            layout.model.drawing.invalidate()
+        return layout.model.drawing
+
+    @operation
+    def __cdxml_expose_xml__(self) -> None:
+        """A caller can now change local IDs without passing through an editor."""
+        self.__cdxml_check_unrestricted__()
+        self.__cdxml_preserve_snapshots__()
+        self._fields.layout.synchronize()
+        self._fields.layout.model.drawing.invalidate()
+        self._objects.__cdxml_note_raw_access__()
 
     @property
     def tree(self) -> etree.ElementTree:
         """The retained full lxml tree (including document-level nodes)."""
+        self.__cdxml_expose_xml__()
         return self._tree
 
     @property
@@ -107,61 +590,115 @@ class CDXMLDocument:
 
     @property
     def pages(self) -> ElementCollection[Page]:
-        root = self._tree.getroot()
-        return self._children_of_tag(root, "page", Page, "page", "pages")
+        return self.root.pages
+
+    def geometry(
+        self, *items: CDXMLElement, include_external_vertices: bool = True
+    ) -> GeometryEditor:
+        """Select components for one shared transform without changing their parents.
+
+        By default a group bond or molecular area carries its external vertices.
+        Set `include_external_vertices=False` to move only the selected branches.
+        A directly selected bond or area always carries its defining vertices.
+        """
+        return GeometryEditor(
+            self._objects, self._fields, items, _include_external_vertices=include_external_vertices
+        )
+
+    def group(self, *items: CDXMLElement) -> Group:
+        """Wrap siblings in a persistent group at the first member's position in tree order."""
+        with self._fields.delegated():
+            return self._editor.group(items)
+
+    def ungroup(self, group: Group) -> tuple[CDXMLElement, ...]:
+        """Promote a group's members in place, preserving their identities and coordinates."""
+        with self._fields.delegated():
+            return self._editor.ungroup(group)
+
+    def _all_elements_of_tag(self, tag: str, model_type: type[T]) -> CollectionView[T]:
+        return XMLBackedCollection(
+            self._objects, self._editor, None, SPEC_ID_BY_XML_TAG[tag], model_type, ""
+        )
 
     @property
-    def groups(self) -> ElementCollection[Group]:
+    def groups(self) -> CollectionView[Group]:
         return self._all_elements_of_tag("group", Group)
 
     @property
-    def texts(self) -> ElementCollection[Text]:
+    def texts(self) -> CollectionView[Text]:
         return self._all_elements_of_tag("t", Text)
 
     @property
-    def graphics(self) -> ElementCollection[Graphic]:
+    def graphics(self) -> CollectionView[Graphic]:
         return self._all_elements_of_tag("graphic", Graphic)
 
     @property
-    def arrows(self) -> ElementCollection[Arrow]:
+    def arrows(self) -> CollectionView[Arrow]:
         return self._all_elements_of_tag("arrow", Arrow)
 
     @property
-    def reaction_schemes(self) -> ElementCollection[ReactionScheme]:
+    def reaction_schemes(self) -> CollectionView[ReactionScheme]:
         return self._all_elements_of_tag("scheme", ReactionScheme)
 
     @property
-    def schemes(self) -> ElementCollection[ReactionScheme]:
-        """Compatibility alias for :attr:`reaction_schemes`."""
-        return self.reaction_schemes
-
-    @property
     def font_table(self) -> FontTable | None:
-        return self._root_table("fonttable", FontTable)
+        self._editor.observe_collection(None, FontTable.__spec_id__)
+        return self._resources.font_table
 
     @property
     def color_table(self) -> ColorTable | None:
-        return self._root_table("colortable", ColorTable)
+        self._editor.observe_collection(None, ColorTable.__spec_id__)
+        return self._resources.color_table
 
     @property
     def fonts(self) -> tuple[Font, ...]:
         """Font rows in the unique root FontTable, or an empty tuple."""
-        table = self._resource_table("font_table", property_id="document.fonts", value=None)
-        return tuple(table.fonts) if isinstance(table, FontTable) else ()
+        table = self.font_table
+        return tuple(table.fonts) if table is not None else ()
 
     @property
     def colors(self) -> tuple[Color, ...]:
         """Color rows in the unique root ColorTable, or an empty tuple."""
-        table = self._resource_table("color_table", property_id="document.colors", value=None)
-        return tuple(table.colors) if isinstance(table, ColorTable) else ()
+        table = self.color_table
+        return tuple(table.colors) if table is not None else ()
+
+    @overload
+    def __cdxml_resource__(self, target: Literal["font"], value: int) -> Font: ...
+
+    @overload
+    def __cdxml_resource__(self, target: Literal["color"], value: int) -> Color | BuiltinColor: ...
+
+    def __cdxml_resource__(
+        self, target: Literal["font", "color"], value: int
+    ) -> Font | Color | BuiltinColor:
+        """Resolve an effective style in the same scope as a typed resource field."""
+        self._editor.check_collection(None, target)
+        with self._fields.delegated():
+            row = self._reader.resource(target, value)
+        if isinstance(row, (Font, Color, BuiltinColor)):
+            return row
+        raise RuntimeError(f"unexpected {target} resource type")
+
+    def __cdxml_index__(self, row: Font | Color | BuiltinColor) -> int:
+        """Return a resource number without exposing a writable table or its XML."""
+        target = "font" if isinstance(row, Font) else "color"
+        self._editor.check_collection(None, target)
+        if isinstance(row, Font) and (inputs := self._fields.inputs) is not None:
+            inputs.require_field(row, Font.id.property_id)
+        with self._fields.delegated():
+            return self._resources.index_of(row, RESOURCE_LINKS[target], target)
 
     def create_font_table(self) -> FontTable:
         """Insert the optional root FontTable before pages, if absent."""
-        return self._create_root_table("fonttable", FontTable)
+        self._editor.observe_collection(None, FontTable.__spec_id__)
+        with self._fields.delegated():
+            return self._resources.create_font_table()
 
     def create_color_table(self) -> ColorTable:
         """Insert the optional root ColorTable before fonts and pages, if absent."""
-        return self._create_root_table("colortable", ColorTable)
+        self._editor.observe_collection(None, ColorTable.__spec_id__)
+        with self._fields.delegated():
+            return self._resources.create_color_table()
 
     def get_or_create_font(self, name: str, *, charset: str | None = None) -> Font:
         """Return an exact known Font row or append one to the root FontTable.
@@ -169,56 +706,9 @@ class CDXMLDocument:
         Matching compares every retained font attribute except its table-local
         ``id``. Rows carrying additional vendor attributes are kept distinct.
         """
-        name_raw = self._prepare_field_value(None, "font.name", name)
-        charset_raw = self._prepare_field_value(None, "font.charset", charset)
-        if name_raw is None:
-            raise MutationError("font name cannot be empty", property_id="font.name")
-        requested_attributes = {"name": name_raw}
-        if charset_raw is not None:
-            requested_attributes["charset"] = charset_raw
-
-        table = self._resource_table("font_table", property_id="document.fonts", value=None)
-        if isinstance(table, FontTable):
-            for font in table.fonts:
-                attrs = dict(font.raw_attributes)
-                attrs.pop("id", None)
-                if (
-                    attrs != requested_attributes
-                    or len(font.raw_element)
-                    or (font.raw_element.text or "").strip()
-                ):
-                    continue
-                try:
-                    local_id = font.id
-                except CodecError:
-                    continue
-                if type(local_id) is not int:
-                    # A row without a usable table-local identity cannot be
-                    # returned as a resource suitable for assignment.
-                    continue
-                duplicates = 0
-                for sibling in table.fonts:
-                    try:
-                        sibling_id = sibling.id
-                    except CodecError:
-                        continue
-                    if sibling_id == local_id:
-                        duplicates += 1
-                if duplicates > 1:
-                    raise ResourceResolutionError(
-                        f"font.id: table-local ID {local_id} is ambiguous",
-                        property_id="font.id",
-                        resource_value=local_id,
-                        reason="ambiguous",
-                    )
-                return font
-        else:
-            table = self.create_font_table()
-
-        created = table.fonts.create(name=name, charset=charset)
-        if type(created) is not Font:
-            raise RuntimeError("generated registry mismatch for FontTable.fonts")
-        return created
+        self._editor.observe_collection(None, FontTable.__spec_id__)
+        with self._fields.delegated():
+            return self._resources.get_or_create_font(name, charset=charset)
 
     def get_or_create_color(self, red: float, green: float, blue: float) -> Color | BuiltinColor:
         """Return an exact color resource, preserving reserved/default indexes.
@@ -227,87 +717,70 @@ class CDXMLDocument:
         indexes 2 and 3 before a custom color is appended. Unknown row
         attributes prevent exact deduplication.
         """
-        values = (red, green, blue)
-        raw_values = tuple(
-            self._prepare_field_value(None, f"color.{channel}", value)
-            for channel, value in zip(("r", "g", "b"), values, strict=True)
-        )
-        if any(value is None for value in raw_values):
-            raise MutationError("RGB components cannot be cleared")
-        encoded = cast(tuple[str, str, str], raw_values)
-        requested_rgb = tuple(
-            cast(float, decode_property_value(f"color.{channel}", raw))
-            for channel, raw in zip(("r", "g", "b"), encoded, strict=True)
-        )
-        table = self._resource_table("color_table", property_id="document.colors", value=None)
-        if isinstance(table, ColorTable):
-            for color in table.colors:
-                attributes = dict(color.raw_attributes)
-                if (
-                    set(attributes) != {"r", "g", "b"}
-                    or len(color.raw_element)
-                    or (color.raw_element.text or "").strip()
-                ):
-                    continue
-                try:
-                    existing_rgb = (color.r, color.g, color.b)
-                except CodecError:
-                    continue
-                if existing_rgb == requested_rgb:
-                    return color
-            built_in = self._builtin_color_for_rgb(requested_rgb)
-            if built_in is not None:
-                return built_in
-            created = table.colors.create(r=red, g=green, b=blue)
-            if type(created) is not Color:
-                raise RuntimeError("generated registry mismatch for ColorTable.colors")
-            return created
+        self._editor.observe_collection(None, ColorTable.__spec_id__)
+        with self._fields.delegated():
+            return self._resources.get_or_create_color(red, green, blue)
 
-        built_in = self._builtin_color_for_rgb(requested_rgb)
-        if built_in is not None:
-            return built_in
+    @operation
+    def move_color(self, color: Color, new_index: int) -> None:
+        """Move a row to a CDXML color index (first row 2), updating known links."""
+        self._resources.move_color(color, new_index)
 
-        # Validate all rows before mutating the tree so helper input failures
-        # cannot leave a newly created table behind.
-        defaults = ((1.0, 1.0, 1.0), (0.0, 0.0, 0.0))
-        for components in (*defaults, values):
-            for channel, component in zip(("r", "g", "b"), components, strict=True):
-                self._prepare_field_value(None, f"color.{channel}", component)
-        table = self.create_color_table()
-        white = table.colors.create(r=1.0, g=1.0, b=1.0)
-        black = table.colors.create(r=0.0, g=0.0, b=0.0)
-        created = table.colors.create(r=red, g=green, b=blue)
-        if type(white) is not Color or type(black) is not Color or type(created) is not Color:
-            raise RuntimeError("generated registry mismatch for ColorTable.colors")
-        return created
+    @operation
+    def rename_font_id(self, font: Font, new_id: int) -> None:
+        """Rename a unique table-local font ID and its known references atomically."""
+        self._resources.rename_font_id(font, new_id)
 
-    @staticmethod
-    def _builtin_color_for_rgb(rgb: tuple[float, ...]) -> BuiltinColor | None:
-        for color in (BuiltinColor.BLACK, BuiltinColor.WHITE):
-            if rgb == color.rgb:
-                return color
-        return None
+    @operation
+    def delete_resource(self, resource: Font | Color) -> None:
+        """Delete an unreferenced row and adjust later color indexes.
+
+        Refuses deletion of the last row in a table or a referenced resource.
+        Only resource links declared in the schema participate.
+        """
+        self._resources.delete_resource(resource)
 
     @property
     def objects(self) -> ObjectRegistry:
         """Identity-preserving registry for modeled object wrappers and IDs."""
         return self._objects
 
+    @operation
     def references_to(self, target: CDXMLElement) -> tuple[ObjectReference, ...]:
         """Return indexed references to a same-document modeled object."""
-        return self._objects.references_to(target)
+        self.__cdxml_check_structure__(target)
+        fields = self._fields
+        if isinstance(target, Bond) and target.document is self:
+            with fields.delegated():
+                fields.layout.require_field(target, Bond.crossing_bonds.property_id)
+        return self._objects.__cdxml_references_to__(target)
 
+    @operation
     def reindex(self) -> None:
         """Rebuild object indexes after structural, ID, or reference raw-XML edits.
 
         Direct edits through ``raw_element`` bypass typed index synchronization.
         Call this method after raw changes to IDs, references, or tree structure
-        before using document ID lookup, reference resolution, or reverse lookup.
+        before reading collections, looking up IDs, resolving links or editing again.
         IDs observed by the allocator remain reserved for the document lifetime.
         """
-        self._objects.reindex()
-        self._refresh_reserved_ids()
+        self.__cdxml_check_unrestricted__()
+        self._fields.layout.synchronize(reindexing=True)
+        self._objects.__cdxml_reindex__()
+        self._fields.layout.reset()
+        self.__cdxml_changed__()
 
+    def update_atom(self, node: Node, *, element: int, num_hydrogens: int | None) -> None:
+        """Change an elemental atom and its explicit hydrogen count in one transaction.
+
+        Supply None to clear the count. With auto_layout enabled a simple automatic
+        label is synchronized and an ambiguous explicit label raises MutationError.
+        With auto_layout disabled only the two requested fields are edited.
+        """
+        with self._fields.delegated():
+            self._fields.update_atom(node, element=element, num_hydrogens=num_hydrogens)
+
+    @operation
     def rename_id(
         self,
         target: CDXMLElement,
@@ -321,155 +794,9 @@ class CDXMLDocument:
         change. With ``update_references=False``, inbound reference attributes
         intentionally retain the old ID and become dangling.
         """
-        if type(update_references) is not bool:
-            raise TypeError("update_references must be bool")
-        _, metadata = self._require_current_object(target, "rename target")
-        if metadata.id_scope != "document":
-            raise MutationError("only document-scoped objects can be renamed")
-        id_property = next(
-            (
-                property_id
-                for property_id, prop in metadata.properties.items()
-                if prop.name == "id" and prop.datatype == "object_id"
-            ),
-            None,
-        )
-        if id_property is None:
-            raise MutationError(f"{metadata.python_name} has no document ID property")
-        id_prop = metadata.properties[id_property]
-        try:
-            old_raw, id_xml_name = read_property_attribute(target.raw_element, id_prop, id_property)
-            old_id_value = (
-                decode_property_value(id_property, old_raw) if old_raw is not None else None
-            )
-        except CodecError as exc:
-            raise MutationError(f"rename target has an invalid ID: {exc}") from exc
-        if (
-            id_xml_name is None
-            or not isinstance(old_id_value, int)
-            or isinstance(old_id_value, bool)
-        ):
-            raise MutationError("rename target has no valid document-scoped ID")
-        old_id = old_id_value
-        matches = self._objects.elements_by_id(old_id)
-        if len(matches) != 1 or matches[0] is not target.raw_element:
-            raise MutationError(f"cannot rename ambiguous or unindexed document ID {old_id}")
-
-        try:
-            new_raw = encode_property_value(id_property, new_id)
-        except (CodecError, OverflowError, ValueError) as exc:
-            raise MutationError(
-                f"new object ID is invalid: {exc}", property_id=id_property
-            ) from exc
-        try:
-            parsed_new_id = int(new_raw)
-        except ValueError as exc:
-            raise MutationError(
-                "new object ID must be an integer", property_id=id_property
-            ) from exc
-        if parsed_new_id == old_id:
-            return
-        if self._objects.elements_by_id(parsed_new_id):
-            raise MutationError(f"object ID {parsed_new_id} already exists in this document")
-        if self._id_manager.is_reserved(parsed_new_id):
-            raise MutationError(f"object ID {parsed_new_id} is already reserved")
-
-        planned_attributes: list[tuple[etree.Element, str, str, str]] = []
-        if update_references:
-            seen_properties: set[tuple[etree.Element, str]] = set()
-            for reference in self.references_to(target):
-                source = reference.source.raw_element
-                key = (source, reference.property_id)
-                if key in seen_properties:
-                    continue
-                seen_properties.add(key)
-                source_metadata = self._metadata_for_element(source)
-                ref_prop = source_metadata.properties[reference.property_id]
-                try:
-                    raw_value, reference_xml_name = read_property_attribute(
-                        source, ref_prop, reference.property_id
-                    )
-                    if raw_value is None or reference_xml_name is None:
-                        raise MutationError(f"{reference.property_id} changed without reindexing")
-                    decoded = decode_property_value(
-                        reference.property_id,
-                        raw_value,
-                        context_attributes=dict(source.attrib),
-                    )
-                    if ref_prop.reference_many:
-                        if not isinstance(decoded, tuple):
-                            raise MutationError(
-                                f"{reference.property_id} no longer contains ID {old_id}"
-                            )
-                        decoded_items = cast(tuple[object, ...], decoded)
-                        if old_id not in decoded_items:
-                            raise MutationError(
-                                f"{reference.property_id} no longer contains ID {old_id}"
-                            )
-                        if (
-                            ref_prop.reference_null_sentinel is not None
-                            and parsed_new_id == ref_prop.reference_null_sentinel
-                        ):
-                            raise MutationError(
-                                f"cannot rename ID {old_id} to null-slot sentinel "
-                                f"{parsed_new_id} while {reference.property_id} references it",
-                                property_id=reference.property_id,
-                            )
-                        replacement: object = tuple(
-                            parsed_new_id if item == old_id else item for item in decoded_items
-                        )
-                    else:
-                        if decoded != old_id:
-                            raise MutationError(
-                                f"{reference.property_id} no longer targets ID {old_id}"
-                            )
-                        replacement = parsed_new_id
-                    encoded_reference = encode_property_value(
-                        reference.property_id,
-                        replacement,
-                        context_attributes=dict(source.attrib),
-                    )
-                except MutationError:
-                    raise
-                except (CodecError, OverflowError, ValueError) as exc:
-                    raise MutationError(
-                        f"cannot safely update {reference.property_id}: {exc}",
-                        property_id=reference.property_id,
-                    ) from exc
-                planned_attributes.append(
-                    (source, reference.property_id, reference_xml_name, encoded_reference)
-                )
-
-        originals: list[tuple[etree.Element, str, str | None]] = [
-            (target.raw_element, id_xml_name, old_raw)
-        ]
-        originals.extend(
-            (
-                source,
-                xml_name,
-                source.get(xml_name),
-            )
-            for source, _, xml_name, _ in planned_attributes
-        )
-        try:
-            target.raw_element.set(id_xml_name, new_raw)
-            for source, _, xml_name, encoded_reference in planned_attributes:
-                source.set(xml_name, encoded_reference)
-        except Exception as exc:
-            self._restore_attributes(originals)
-            raise MutationError("ID rename failed; all XML changes were rolled back") from exc
-
-        try:
-            self._objects.update_property(target.raw_element, id_property)
-            for source, property_id, _, _ in planned_attributes:
-                self._objects.update_property(source, property_id)
-        except Exception as exc:
-            self._restore_attributes(originals)
-            self._objects.reindex()
-            raise MutationError(
-                "ID rename index update failed; XML changes were rolled back"
-            ) from exc
-        self._id_manager.reserve(parsed_new_id)
+        self._fields.require_target("id")
+        self._fields.require_owner(target)
+        self._references.rename_id(target, new_id, update_references=update_references)
 
     def delete(self, target: CDXMLElement, *, on_reference: Literal["error"] = "error") -> None:
         """Safely remove an attached modeled subtree without cascading references.
@@ -478,76 +805,37 @@ class CDXMLDocument:
         ``ObjectDeletionError.references``. References whose source and target
         are both inside the removed subtree disappear with that subtree.
         """
-        if on_reference != "error":
-            raise ValueError("the only supported deletion policy is on_reference='error'")
-        spec_id, metadata = self._require_current_object(target, "deletion target")
-        if metadata.id_scope != "document":
-            raise MutationError(
-                "safe deletion currently supports document-scoped objects only; "
-                "resource-aware deletion is not available"
-            )
-        parent = target.raw_element.getparent()
-        if parent is None:
-            raise MutationError("the document root cannot be deleted")
+        self._fields.require_member(getattr(target, "__spec_id__", ""))
+        self._fields.require_owner(target)
+        with self._fields.delegated():
+            self._references.delete(target, on_reference=on_reference)
 
-        subtree_elements = tuple(target.raw_element.iter())
-        subtree = set(subtree_elements)
-        indexed_ids: dict[int, etree.Element] = {}
-        for element in subtree_elements:
-            object_id = self._objects.document_id_for(element)
-            if object_id is None:
+    @operation
+    def normalize_chemdraw_tags(self) -> int:
+        """Use observed ChemDraw spellings in place and return the number changed.
+
+        Normal serialization keeps existing tag names. Use this before exporting
+        older DTD-spelled areas to ChemDraw, which drops lowercase area tags.
+        Both names dispatch to the same model, so wrappers and indexes stay valid.
+        """
+        self.__cdxml_check_unrestricted__()
+        self.__cdxml_before_change__()
+        self.__cdxml_preserve_snapshots__()
+        undo = self._objects.__cdxml_transaction__
+        changed = 0
+        for metadata in OBJECT_METADATA.values():
+            if metadata.chemdraw_tag is None:
                 continue
-            matches = self._objects.elements_by_id(object_id)
-            if len(matches) != 1:
-                raise MutationError(
-                    f"cannot safely delete a subtree containing ambiguous ID {object_id}"
-                )
-            indexed_ids[object_id] = element
+            for element in self._tree.iter(metadata.xml_tag):
+                if undo is not None:
+                    undo.callback(setattr, element, "tag", element.tag)
+                element.tag = metadata.chemdraw_tag
+                changed += 1
+        if changed:
+            self.__cdxml_changed__()
+        return changed
 
-        external_references: dict[tuple[etree.Element, str, int], ObjectReference] = {}
-        for element in indexed_ids.values():
-            wrapper = self.wrap(element)
-            for reference in self.references_to(wrapper):
-                source_element = reference.source.raw_element
-                if source_element not in subtree:
-                    external_references[
-                        (source_element, reference.property_id, reference.target_id)
-                    ] = reference
-        if external_references:
-            references = tuple(external_references.values())
-            target_id = self._objects.document_id_for(target.raw_element)
-            target_label = f"ID {target_id}" if target_id is not None else target.xml_tag
-            raise ObjectDeletionError(
-                f"cannot delete {target_label}; {len(references)} external reference "
-                "property/properties still target this subtree",
-                target_id=target_id,
-                references=references,
-            )
-        self.remove_child(parent, spec_id, target)
-
-    def _require_current_object(
-        self, target: CDXMLElement, label: str
-    ) -> tuple[str, ObjectMetadata]:
-        if target.document is not self:
-            raise MutationError(f"{label} belongs to a different document")
-        if self.wrap(target.raw_element) is not target:
-            raise MutationError(f"{label} wrapper is stale after a raw XML retag; reacquire it")
-        self._ensure_attached(target.raw_element, label)
-        spec_id = _SPEC_ID_BY_XML_TAG.get(target.xml_tag)
-        if spec_id is None or type(target) is not OBJECT_BY_SPEC_ID[spec_id]:
-            raise MutationError(f"{label} is not the current generated wrapper for its XML tag")
-        return spec_id, OBJECT_METADATA[spec_id]
-
-    @staticmethod
-    def _restore_attributes(
-        originals: list[tuple[etree.Element, str, str | None]],
-    ) -> None:
-        for element, xml_name, raw_value in reversed(originals):
-            if raw_value is None:
-                element.attrib.pop(xml_name, None)
-            else:
-                element.set(xml_name, raw_value)
-
+    @operation
     def to_string(
         self,
         *,
@@ -556,13 +844,47 @@ class CDXMLDocument:
         pretty_print: bool = False,
     ) -> str:
         """Serialize the full tree; structure is preserved, not source bytes."""
+        self.__cdxml_check_unrestricted__()
+        output = self._fields.layout.output(self._tree)
         return serialize_cdxml(
-            self._tree,
+            output.tree if output is not None else self._tree,
             encoding=encoding,
             xml_declaration=xml_declaration,
             pretty_print=pretty_print,
         )
 
+    @operation
+    def to_svg(
+        self,
+        *,
+        page: int = 1,
+        frame: Literal["auto", "page", "content"] | BoundingBox = "auto",
+        padding: float = 2.0,
+        strict: bool = False,
+        raster_size: tuple[int, int] | None = None,
+    ) -> str:
+        """Render a logical page (numbered from 1) to standalone SVG in points.
+
+        Pass a pixel (width, height) as raster_size to match fixed dashes
+        and hydrogen dots to a ChemDraw export. The automatic frame also
+        accounts for graphic margins and pen widths on a known pixel grid.
+        A BoundingBox frame uses fixed coordinates in points. Use padding=0
+        to preserve an already padded frame across edits.
+        """
+        self.__cdxml_check_unrestricted__()
+        from cdxml_om.svg import render_page
+
+        if not 1 <= page <= len(self.pages):
+            raise ValueError(f"page {page} is unavailable ({len(self.pages)} pages)")
+        return render_page(
+            self.pages[page - 1],
+            padding=padding,
+            frame=frame,
+            strict=strict,
+            raster_size=raster_size,
+        ).svg
+
+    @operation
     def to_file(
         self,
         destination: str | PathLike[str],
@@ -572,18 +894,24 @@ class CDXMLDocument:
         pretty_print: bool = False,
     ) -> None:
         """Write the complete tree with a declaration matching the output bytes."""
+        self.__cdxml_check_unrestricted__()
+        output = self._fields.layout.output(self._tree)
         write_cdxml(
-            self._tree,
+            output.tree if output is not None else self._tree,
             destination,
             encoding=encoding,
             xml_declaration=xml_declaration,
             pretty_print=pretty_print,
         )
 
+    @operation
     def find(self, model_type: type[T]) -> list[T]:
         """Return modeled or unknown elements matching a wrapper type in tree order."""
+        self.__cdxml_check_unrestricted__()
+        if issubclass(Annotation, model_type):
+            self._fields.layout.require_markers(None)
         matches: list[T] = []
-        for element in self._tree.iter():
+        for element in self._objects.__cdxml_candidates__(model_type):
             if not isinstance(element.tag, str):
                 continue
             wrapper = self.wrap(element)
@@ -609,445 +937,19 @@ class CDXMLDocument:
         return self._objects.by_id(key)
 
     def wrap(self, element: etree.Element) -> CDXMLElement:
+        """Wrap a node owned by this XML document, including a detached subtree."""
         return self._objects.wrap(element)
 
+    @operation
     def validate(self) -> ValidationReport:
         """Return schema-backed findings without changing or rejecting the tree."""
-        from cdxml_om.validation.document import validate_document
+        self.__cdxml_check_unrestricted__()
+        from cdxml_om.validation.document import validate_tree
 
-        return validate_document(self)
-
-    def _children_of_tag(
-        self,
-        element: etree.Element,
-        tag: str,
-        model_type: type[T],
-        object_type: str,
-        collection_name: str,
-    ) -> XMLBackedCollection[T]:
-        def load() -> tuple[T, ...]:
-            items: list[T] = []
-            for child in element:
-                if not isinstance(child.tag, str) or child.tag != tag:
-                    continue
-                wrapper = self.wrap(child)
-                if not isinstance(wrapper, model_type):
-                    raise RuntimeError(f"registry mismatch for child tag {tag!r}")
-                items.append(wrapper)
-            return tuple(items)
-
-        return XMLBackedCollection(
-            load,
-            lambda values: cast(
-                T, self.create_child(element, object_type, collection_name, values)
-            ),
-            lambda value: self.remove_child(element, object_type, value),
-        )
-
-    def _all_elements_of_tag(self, tag: str, model_type: type[T]) -> XMLBackedCollection[T]:
-        def load() -> tuple[T, ...]:
-            result: list[T] = []
-            for element in self._tree.iter():
-                if not isinstance(element.tag, str) or element.tag != tag:
-                    continue
-                wrapper = self.wrap(element)
-                if isinstance(wrapper, model_type):
-                    result.append(wrapper)
-            return tuple(result)
-
-        def no_parent_create(values: Mapping[str, object]) -> T:
-            del values
-            raise MutationError("document-wide collections are navigational; create via parent")
-
-        def no_parent_remove(value: T) -> None:
-            del value
-            raise MutationError("remove an object through its parent collection")
-
-        return XMLBackedCollection(load, no_parent_create, no_parent_remove)
-
-    def _root_table(self, tag: str, model_type: type[T]) -> T | None:
-        elements = [
-            child
-            for child in self._tree.getroot()
-            if isinstance(child.tag, str) and child.tag == tag
-        ]
-        if len(elements) > 1:
-            raise ReferenceResolutionError(f"multiple root {tag!r} tables are ambiguous")
-        if not elements:
-            return None
-        wrapper = self.wrap(elements[0])
-        if not isinstance(wrapper, model_type):
-            raise RuntimeError(f"generated registry mismatch for root table {tag!r}")
-        return wrapper
-
-    def _create_root_table(self, tag: str, model_type: type[T]) -> T:
-        if self._root_table(tag, model_type) is not None:
-            raise MutationError(f"root {tag!r} table already exists")
-        root = self._tree.getroot()
-        root_spec_id = _SPEC_ID_BY_XML_TAG.get("CDXML")
-        child_spec_id = _SPEC_ID_BY_XML_TAG.get(tag)
-        if root_spec_id is not None and child_spec_id is not None:
-            root_metadata = OBJECT_METADATA[root_spec_id]
-            child_spec = next(
-                (child for child in root_metadata.children if child.object_type == child_spec_id),
-                None,
-            )
-            if child_spec is not None:
-                wrapper = self.create_child(root, child_spec_id, child_spec.collection_name, {})
-                if not isinstance(wrapper, model_type):
-                    raise RuntimeError(f"generated registry mismatch for root table {tag!r}")
-                return wrapper
-
-        # Compatibility for generated schemas predating a modeled CDXML root.
-        element = etree.Element(tag)
-        preceding_tags = {"page"} if tag == "fonttable" else {"fonttable", "page"}
-        insertion = next(
-            (
-                index
-                for index, child in enumerate(root)
-                if isinstance(child.tag, str) and child.tag in preceding_tags
-            ),
-            len(root),
-        )
-        root.insert(insertion, element)
-        wrapper = self.wrap(element)
-        if not isinstance(wrapper, model_type):
-            raise RuntimeError(f"generated registry mismatch for root table {tag!r}")
-        return wrapper
-
-    def _local_id_manager(self, scope_element: etree.Element) -> IdManager:
-        manager = self._local_id_managers.get(scope_element)
-        reserved: set[int] = set()
-        for child in scope_element:
-            if not isinstance(child.tag, str):
-                continue
-            spec_id = _SPEC_ID_BY_XML_TAG.get(child.tag)
-            if spec_id is None or OBJECT_METADATA[spec_id].id_scope != "local":
-                continue
-            id_property = next(
-                (
-                    property_id
-                    for property_id, prop in OBJECT_METADATA[spec_id].properties.items()
-                    if prop.name == "id"
-                ),
-                None,
-            )
-            if id_property is None:
-                continue
-            raw_id = child.get(PROPERTY_METADATA[id_property].xml_name)
-            if raw_id is None:
-                continue
-            try:
-                candidate = decode_property_value(id_property, raw_id)
-            except CodecError:
-                continue
-            if isinstance(candidate, int) and not isinstance(candidate, bool):
-                reserved.add(candidate)
-        if manager is None:
-            manager = IdManager(reserved, datatype_id="local_id")
-            self._local_id_managers[scope_element] = manager
-        else:
-            for local_id in reserved:
-                manager.reserve(local_id)
-        return manager
-
-    def _collect_reserved_ids(self) -> set[int]:
-        datatype = DATATYPE_METADATA["object_id"]
-        maximum = datatype.maximum
-        if not isinstance(maximum, int):
-            raise RuntimeError("object_id datatype must have an integer maximum")
-        reserved: set[int] = set()
-
-        def add_tokens(raw_value: str, *, null_sentinel: int | None = None) -> None:
-            for token in raw_value.split():
-                try:
-                    candidate = int(token)
-                except ValueError:
-                    continue
-                if 0 <= candidate <= maximum and candidate != null_sentinel:
-                    reserved.add(candidate)
-
-        for element in self._tree.iter():
-            raw_id = element.get("id")
-            if not isinstance(element.tag, str):
-                if raw_id is not None:
-                    add_tokens(raw_id)
-                continue
-            spec_id = _SPEC_ID_BY_XML_TAG.get(element.tag)
-            if spec_id is None:
-                if raw_id is not None:
-                    add_tokens(raw_id)
-                continue
-            metadata = OBJECT_METADATA[spec_id]
-            if metadata.id_scope == "document" and raw_id is not None:
-                add_tokens(raw_id)
-            for prop in metadata.properties.values():
-                if prop.reference_target is not None:
-                    for xml_name in property_xml_names(prop):
-                        raw_reference = element.get(xml_name)
-                        if raw_reference is not None:
-                            add_tokens(
-                                raw_reference,
-                                null_sentinel=prop.reference_null_sentinel,
-                            )
-        return reserved
-
-    def _refresh_reserved_ids(self) -> None:
-        for object_id in self._collect_reserved_ids():
-            self._id_manager.reserve(object_id)
-
-    def _metadata_for_element(self, element: etree.Element) -> ObjectMetadata:
-        if not isinstance(element.tag, str) or element.tag not in _SPEC_ID_BY_XML_TAG:
-            raise MutationError(f"XML tag {element.tag!r} has no generated object metadata")
-        return OBJECT_METADATA[_SPEC_ID_BY_XML_TAG[element.tag]]
-
-    def _property_for_element(self, element: etree.Element, property_id: str) -> PropertyMetadata:
-        metadata = self._metadata_for_element(element)
-        resolved_id = property_id
-        prop = metadata.properties.get(resolved_id)
-        if prop is None:
-            matches = [
-                (candidate_id, candidate)
-                for candidate_id, candidate in metadata.properties.items()
-                if candidate.name == property_id
-            ]
-            if len(matches) == 1:
-                resolved_id, prop = matches[0]
-        if prop is None:
-            raise MutationError(
-                f"property {property_id!r} does not belong to XML tag {element.tag!r}",
-                property_id=property_id,
-            )
-        return prop
-
-    def _ensure_attached(self, element: etree.Element, label: str) -> None:
-        ancestor = element
-        while ancestor.getparent() is not None:
-            parent = ancestor.getparent()
-            if parent is None:
-                break
-            ancestor = parent
-        if ancestor is not self._tree.getroot():
-            raise MutationError(f"{label} is detached from this document")
-
-    @staticmethod
-    def _coerce_mutation_value(value: object, prop: PropertyMetadata) -> object:
-        if prop.codec in {"point_2d", "point_3d", "bounding_box"} and isinstance(
-            value, (tuple, list)
-        ):
-            coordinates = cast(Sequence[object], value)
-            expected_count = {"point_2d": 2, "point_3d": 3, "bounding_box": 4}[prop.codec]
-            if len(coordinates) == expected_count:
-                numbers: list[float] = []
-                for item in coordinates:
-                    if isinstance(item, bool) or not isinstance(item, (int, float)):
-                        return cast(object, value)
-                    numbers.append(float(item))
-                if prop.codec == "point_2d":
-                    return Point2D(numbers[0], numbers[1])
-                if prop.codec == "point_3d":
-                    return Point3D(numbers[0], numbers[1], numbers[2])
-                return BoundingBox(numbers[0], numbers[1], numbers[2], numbers[3])
-            return cast(object, value)
-        if isinstance(value, (tuple, list)):
-            value = cast(object, value)
-        if prop.enum is None or isinstance(value, Enum):
-            return value
-        enum_metadata = ENUM_METADATA[prop.enum]
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            return value
-        selected = None
-        for member in enum_metadata.values:
-            if enum_metadata.representation == "intflag":
-                try:
-                    matches = float(member.xml_value) == float(value)
-                except (OverflowError, ValueError):
-                    matches = False
-            else:
-                matches = member.cdx_value == value
-            if matches:
-                selected = member
-                break
-        if selected is None:
-            return value
-        enum_type = cast(type[Enum], getattr(generated_enums, enum_metadata.python_name))
-        if enum_metadata.representation == "str":
-            enum_value: str | int = selected.xml_value
-        elif selected.cdx_value is not None:
-            enum_value = selected.cdx_value
-        else:
-            return value
-        return enum_type(enum_value)
-
-    def _reference_id_for_wrapper(
-        self,
-        value: object,
-        property_id: str,
-        target_type: str,
-    ) -> int:
-        if not isinstance(value, CDXMLElement):
-            raise MutationError(
-                f"{property_id} requires an attached CDXMLElement reference",
-                property_id=property_id,
-            )
-        if target_type != "*":
-            expected_type = OBJECT_BY_SPEC_ID[target_type]
-            if type(value) is not expected_type:
-                raise MutationError(
-                    f"{property_id} requires an exact {expected_type.__name__} wrapper",
-                    property_id=property_id,
-                )
-        if value.document is not self:
-            raise MutationError(
-                f"{property_id} target belongs to a different document",
-                property_id=property_id,
-            )
-        if self.wrap(value.raw_element) is not value:
-            raise MutationError(
-                f"{property_id} target wrapper is stale after a raw XML retag; "
-                "reacquire it after reindex",
-                property_id=property_id,
-            )
-        self._ensure_attached(value.raw_element, f"{property_id} target")
-        target_spec_id = _SPEC_ID_BY_XML_TAG.get(value.xml_tag)
-        if target_spec_id is None or OBJECT_METADATA[target_spec_id].id_scope != "document":
-            raise MutationError(
-                f"{property_id} target has no document-scoped ID", property_id=property_id
-            )
-        target_metadata = OBJECT_METADATA[target_spec_id]
-        id_property = next(
-            (
-                property_id
-                for property_id, target_prop in target_metadata.properties.items()
-                if target_prop.name == "id" and target_prop.datatype == "object_id"
-            ),
-            None,
-        )
-        if id_property is None:
-            raise MutationError(f"{property_id} target type has no ID property")
-        target_prop = target_metadata.properties[id_property]
-        raw_target_id = value.raw_element.get(target_prop.xml_name)
-        if raw_target_id is None:
-            raise MutationError(f"{property_id} target has no object ID")
-        try:
-            target_id = decode_property_value(id_property, raw_target_id)
-        except CodecError as exc:
-            raise MutationError(
-                f"{property_id} target has an invalid object ID", property_id=property_id
-            ) from exc
-        if not isinstance(target_id, int) or isinstance(target_id, bool):
-            raise MutationError(
-                f"{property_id} target has an invalid object ID", property_id=property_id
-            )
-        matches = self._objects.elements_by_id(target_id)
-        if len(matches) != 1 or matches[0] is not value.raw_element:
-            raise MutationError(
-                f"{property_id} target ID {target_id} is not unique in this document",
-                property_id=property_id,
-            )
-        return target_id
-
-    def _prepare_field_value(
-        self,
-        element: etree.Element | None,
-        property_id: str,
-        value: object,
-        *,
-        context_attributes: Mapping[str, str] | None = None,
-    ) -> str | None:
-        prop = PROPERTY_METADATA[property_id]
-        if value is None:
-            if prop.required:
-                raise MutationError(
-                    f"required property {property_id!r} cannot be cleared",
-                    property_id=property_id,
-                )
-            return None
-
-        if prop.reference_target is not None:
-            if prop.reference_many:
-                if not isinstance(value, (tuple, list)):
-                    raise MutationError(
-                        f"{property_id} requires a sequence of object references",
-                        property_id=property_id,
-                    )
-                values = cast(Sequence[object], value)
-                encoded_ids: list[int] = []
-                for item in values:
-                    if item is None and prop.reference_null_sentinel is not None:
-                        encoded_ids.append(prop.reference_null_sentinel)
-                        continue
-                    if item is None:
-                        raise MutationError(
-                            f"{property_id} does not allow null references",
-                            property_id=property_id,
-                        )
-                    target_id = self._reference_id_for_wrapper(
-                        item, property_id, prop.reference_target
-                    )
-                    if target_id == prop.reference_null_sentinel:
-                        raise MutationError(
-                            f"{property_id} cannot reference object ID {target_id}; "
-                            "that value is its null-slot sentinel",
-                            property_id=property_id,
-                        )
-                    encoded_ids.append(target_id)
-                value = tuple(encoded_ids)
-            else:
-                value = self._reference_id_for_wrapper(value, property_id, prop.reference_target)
-        else:
-            try:
-                value = self._coerce_mutation_value(value, prop)
-            except (OverflowError, ValueError) as exc:
-                raise MutationError(
-                    "numeric value is outside the finite range", property_id=property_id
-                ) from exc
-
-        try:
-            raw_value = encode_property_value(
-                property_id, value, context_attributes=context_attributes
-            )
-        except (OverflowError, ValueError) as exc:
-            raise MutationError(
-                "numeric value is outside the finite range", property_id=property_id
-            ) from exc
-        except CodecError as exc:
-            raise MutationError(str(exc), property_id=property_id) from exc
-
-        if prop.name == "id" and element is not None:
-            try:
-                object_id = int(raw_value)
-            except ValueError as exc:
-                raise MutationError("object IDs must be integers", property_id=property_id) from exc
-            spec_id = _SPEC_ID_BY_XML_TAG.get(element.tag) if isinstance(element.tag, str) else None
-            if spec_id is None:
-                raise MutationError(
-                    "ID property has no generated object metadata", property_id=property_id
-                )
-            metadata = OBJECT_METADATA[spec_id]
-            if metadata.id_scope == "none":
-                raise MutationError("object has no ID scope", property_id=property_id)
-            manager = self._id_manager
-            if metadata.id_scope == "local":
-                parent = element.getparent()
-                if parent is None:
-                    raise MutationError(
-                        "local ID object has no containing table", property_id=property_id
-                    )
-                manager = self._local_id_manager(parent)
-            old_raw = element.get(prop.xml_name)
-            old_id: int | None = None
-            if old_raw is not None:
-                try:
-                    old_id = int(old_raw)
-                except ValueError:
-                    old_id = None
-            if object_id != old_id and manager.is_reserved(object_id):
-                raise MutationError(
-                    f"object ID {object_id} is already reserved in its scope",
-                    property_id=property_id,
-                )
-        return raw_value
+        output = self._fields.layout.output(self._tree)
+        if output is None:
+            return validate_tree(self._tree, self.wrap)
+        return validate_tree(output.tree, lambda element: self.wrap(output.source_of(element)))
 
     def create_child(
         self,
@@ -1057,728 +959,153 @@ class CDXMLDocument:
         values: Mapping[str, object],
     ) -> CDXMLElement:
         """Create one generated child after all attributes and references validate."""
-        self._ensure_attached(parent, "parent")
-        metadata = OBJECT_METADATA.get(object_type)
-        if metadata is None:
-            raise MutationError(f"object type {object_type!r} is not generated")
-        parent_spec_id = (
-            _SPEC_ID_BY_XML_TAG.get(parent.tag) if isinstance(parent.tag, str) else None
-        )
-        parent_metadata = OBJECT_METADATA[parent_spec_id] if parent_spec_id is not None else None
-        child_spec = None
-        if parent_metadata is not None and parent_spec_id is not None:
-            child_spec = next(
-                (
-                    child
-                    for child in parent_metadata.children
-                    if child.object_type == object_type and child.collection_name == collection_name
-                ),
-                None,
-            )
-            if child_spec is None or parent_spec_id not in metadata.allowed_parents:
-                raise MutationError(
-                    f"{metadata.python_name} is not available in "
-                    f"{parent_metadata.python_name}.{collection_name}"
-                )
-        elif parent.tag == "CDXML" and "$document" in metadata.allowed_parents:
-            # Older schema snapshots did not model the XML document root itself.
-            if collection_name != "pages" or object_type != "page":
-                raise MutationError(f"{metadata.python_name} is not a child of the CDXML document")
-        else:
-            raise MutationError("parent has no generated child collection metadata")
-
-        if child_spec is not None:
-            parent_name = parent_metadata.python_name if parent_metadata is not None else "CDXML"
-            current_count = sum(
-                1
-                for child in parent
-                if isinstance(child.tag, str) and child.tag == metadata.xml_tag
-            )
-            if child_spec.max_occurs is not None and current_count >= child_spec.max_occurs:
-                raise MutationError(
-                    f"{parent_name}.{collection_name} reached its maximum cardinality"
-                )
-
-        insertion_index = len(parent)
-        if parent_metadata is not None and parent_metadata.content_model is not None:
-            model = parent_metadata.content_model
-            current_content = content_tokens(parent, model)
-            gap = model.choose_insertion_gap(current_content.tokens, metadata.xml_tag)
-            if gap is None:
-                raise MutationError(
-                    f"{metadata.python_name} cannot be inserted without violating "
-                    f"{parent_metadata.python_name}'s DTD content model"
-                )
-            mapped_index = current_content.insertion_index(parent, gap)
-            if mapped_index is None:
-                raise MutationError(
-                    f"the legal {metadata.python_name} content-model gap falls inside "
-                    "retained text and cannot be represented without rewriting XML"
-                )
-            insertion_index = mapped_index
-
-        values_by_name: dict[str, tuple[str, object]] = {}
-        for property_id, prop in metadata.properties.items():
-            values_by_name[prop.name] = (property_id, values.get(prop.name))
-            values_by_name[property_id] = (property_id, values.get(property_id))
-
-        supplied: set[str] = set()
-        explicit_id: object | None = None
-        attribute_values: dict[str, str] = {}
-        text_values: dict[str, str] = {}
-        contextual_values: dict[str, object] = {}
-        for name, value in values.items():
-            item = values_by_name.get(name)
-            if item is None:
-                raise MutationError(f"unknown {metadata.python_name} creation field {name!r}")
-            property_id, _ = item
-            if property_id in supplied:
-                raise MutationError(f"property {property_id!r} was supplied more than once")
-            supplied.add(property_id)
-            prop = metadata.properties[property_id]
-            if prop.name == "id":
-                explicit_id = value
-                continue
-            if prop.codec == "object_tag_value":
-                contextual_values[property_id] = value
-                continue
-            raw_value = self._prepare_field_value(None, property_id, value)
-            if raw_value is not None:
-                if prop.storage == "text":
-                    text_values[property_id] = raw_value
-                else:
-                    attribute_values[prop.xml_name] = raw_value
-
-        # Context-dependent XML values are encoded only after sibling lexical
-        # attributes (notably ObjectTag.TagType) have been staged.
-        for property_id, value in contextual_values.items():
-            prop = metadata.properties[property_id]
-            raw_value = self._prepare_field_value(
-                None, property_id, value, context_attributes=attribute_values
-            )
-            if raw_value is not None:
-                if prop.storage == "text":
-                    text_values[property_id] = raw_value
-                else:
-                    attribute_values[prop.xml_name] = raw_value
-
-        for property_id, prop in metadata.properties.items():
-            allocator_supplies_id = prop.name == "id" and metadata.id_scope in {
-                "document",
-                "local",
-            }
-            if (
-                prop.required
-                and prop.default is None
-                and property_id not in supplied
-                and not allocator_supplies_id
-            ):
-                raise MutationError(
-                    f"required creation field {prop.name!r} is missing",
-                    property_id=property_id,
-                )
-
-        id_property = next(
-            (property_id for property_id, prop in metadata.properties.items() if prop.name == "id"),
-            None,
-        )
-        if metadata.id_scope != "none" and id_property is None:
-            raise MutationError(f"{metadata.python_name} has no generated ID property")
-        manager: IdManager | None = None
-        id_value: int | None = None
-        if metadata.id_scope == "document":
-            manager = self._id_manager
-        elif metadata.id_scope == "local":
-            manager = self._local_id_manager(parent)
-        if id_property is not None:
-            if manager is None:
-                raise MutationError(f"{metadata.python_name} has no supported ID manager")
-            if explicit_id is None:
-                id_value = manager.next_available()
-            else:
-                try:
-                    raw_id = encode_property_value(id_property, explicit_id)
-                except CodecError as exc:
-                    raise MutationError(str(exc), property_id=id_property) from exc
-                id_value = int(raw_id)
-                if manager.is_reserved(id_value):
-                    raise MutationError(
-                        f"object ID {id_value} is already reserved in its scope",
-                        property_id=id_property,
-                    )
-
-        attributes = dict(attribute_values)
-        if id_property is not None and id_value is not None:
-            id_prop = metadata.properties[id_property]
-            attributes[id_prop.xml_name] = str(id_value)
-        child = etree.Element(metadata.xml_tag)
-        for name, value in attributes.items():
-            child.set(name, value)
-        for value in text_values.values():
-            child.text = value
-        if (
-            parent_metadata is not None
-            and parent_metadata.content_model is None
-            and parent.tag == "CDXML"
-            and child_spec is not None
-        ):
-            # Compatibility path for older developer schemas with no AST.
-            order_by_tag = {
-                OBJECT_METADATA[item.object_type].xml_tag: index
-                for index, item in enumerate(parent_metadata.children)
-            }
-            target_order = order_by_tag.get(metadata.xml_tag)
-            if target_order is not None:
-                insertion_index = next(
-                    (
-                        index
-                        for index, existing in enumerate(parent)
-                        if isinstance(existing.tag, str)
-                        and (existing_order := order_by_tag.get(existing.tag)) is not None
-                        and existing_order > target_order
-                    ),
-                    len(parent),
-                )
-        parent.insert(insertion_index, child)
-        if manager is not None and id_value is not None:
-            manager.reserve(id_value)
-        self._objects.index_subtree(child)
-        return self.wrap(child)
+        row = snapshot(values) if self._fields.inputs is not None else values
+        with self._fields.delegated():
+            return self._editor.create_child(parent, object_type, collection_name, row)
 
     def remove_child(self, parent: etree.Element, object_type: str, value: CDXMLElement) -> None:
         """Detach one direct collection member without cascading references."""
-        self._ensure_attached(parent, "parent")
-        if value.document is not self:
-            raise MutationError("cannot remove an element from a different document")
-        expected_type = OBJECT_BY_SPEC_ID[object_type]
-        if type(value) is not expected_type:
-            raise MutationError(f"collection removal requires a {expected_type.__name__} wrapper")
-        child = value.raw_element
-        if child.getparent() is not parent:
-            raise MutationError("element is detached or is not a direct member of this collection")
-        metadata = OBJECT_METADATA[object_type]
-        if metadata.id_scope == "local":
-            self._local_id_manager(parent)
-        tail = child.tail
-        if tail is not None:
-            index = parent.index(child)
-            if index == 0:
-                parent.text = (parent.text or "") + tail
-            else:
-                previous = parent[index - 1]
-                previous.tail = (previous.tail or "") + tail
-            child.tail = None
-        self._objects.unindex_subtree(child)
-        parent.remove(child)
+        with self._fields.delegated():
+            self._editor.remove_child(parent, object_type, value)
 
     def raw_reference_id(
         self, element: etree.Element, property_id: str
     ) -> int | tuple[int, ...] | None:
-        prop = self._property_for_element(element, property_id)
-        metadata = self._metadata_for_element(element)
-        canonical_property_id = (
-            property_id
-            if property_id in metadata.properties
-            else next(
-                candidate_id
-                for candidate_id, candidate in metadata.properties.items()
-                if candidate.name == property_id
-            )
-        )
-        if prop.reference_target is None:
-            raise MutationError(
-                f"{property_id!r} is not a reference property", property_id=property_id
-            )
-        raw_value, _ = read_property_attribute(element, prop, canonical_property_id)
-        if raw_value is None:
-            return None
-        decoded = self.decode_value(canonical_property_id, raw_value, element)
-        if prop.reference_many:
-            if not isinstance(decoded, tuple):
-                raise CodecError(
-                    "reference list did not decode to object IDs", property_id=property_id
-                )
-            values = cast(tuple[object, ...], decoded)
-            ids: list[int] = []
-            for item in values:
-                if isinstance(item, bool) or not isinstance(item, int):
-                    raise CodecError(
-                        "reference list contains a non-integer ID", property_id=property_id
-                    )
-                ids.append(item)
-            return tuple(ids)
-        if not isinstance(decoded, int) or isinstance(decoded, bool):
-            raise CodecError("reference did not decode to an object ID", property_id=property_id)
-        return decoded
-
-    def _resource_table(
-        self,
-        scope_id: str,
-        *,
-        property_id: str,
-        value: int | None,
-    ) -> CDXMLElement | None:
-        scope_metadata = OBJECT_METADATA[scope_id]
-        matches = [
-            child
-            for child in self._tree.getroot()
-            if isinstance(child.tag, str) and child.tag == scope_metadata.xml_tag
-        ]
-        if len(matches) > 1:
-            raise ResourceResolutionError(
-                f"{property_id}: multiple root {scope_metadata.xml_tag!r} tables are ambiguous",
-                property_id=property_id,
-                resource_value=value,
-                reason="ambiguous",
-            )
-        if not matches:
-            return None
-        wrapper = self.wrap(matches[0])
-        expected = OBJECT_BY_SPEC_ID[scope_id]
-        if type(wrapper) is not expected:
-            raise RuntimeError(f"generated registry mismatch for {scope_metadata.xml_tag!r}")
-        return wrapper
-
-    @staticmethod
-    def _resource_error(
-        property_id: str,
-        value: int | None,
-        reason: str,
-        message: str,
-    ) -> ResourceResolutionError:
-        return ResourceResolutionError(
-            f"{property_id}: {message}",
-            property_id=property_id,
-            resource_value=value,
-            reason=reason,
-        )
+        self._objects.ensure_owned(element)
+        if (inputs := self._fields.inputs) is not None:
+            inputs.require_field(self.wrap(element), property_id)
+        with self._fields.delegated():
+            return self._fields.layout.reference_id(element, property_id, self._reader)
 
     def read_resource_field(self, element: etree.Element, property_id: str) -> object:
         """Resolve a resource-specific numeric link without treating it as an ObjectID."""
-        prop = self._property_for_element(element, property_id)
-        relationship = prop.resource_reference
-        if relationship is None:
-            raise MutationError(
-                f"{property_id!r} has no generated resource relationship",
-                property_id=property_id,
-            )
-        try:
-            raw_value, _ = read_property_attribute(element, prop, property_id)
-        except CodecError as exc:
-            raise self._resource_error(property_id, None, "invalid", str(exc)) from exc
-        if raw_value is None:
-            if prop.default is None and not prop.required:
-                return None
-            if prop.default is not None:
-                raw_value = str(prop.default)
-            else:
-                raise self._resource_error(
-                    property_id, None, "missing", "required resource index is absent"
-                )
-        try:
-            decoded = self.decode_value(property_id, raw_value, element)
-        except CodecError as exc:
-            raise self._resource_error(property_id, None, "invalid", str(exc)) from exc
-        if not isinstance(decoded, int) or isinstance(decoded, bool):
-            raise self._resource_error(
-                property_id, None, "invalid", "resource index is not an integer"
-            )
-        resource_value = decoded
-        scope_metadata = OBJECT_METADATA[relationship.scope]
-        target_metadata = OBJECT_METADATA[relationship.target]
-
-        if relationship.selector == "position":
-            if relationship.target == "color" and resource_value in {0, 1}:
-                return BuiltinColor.BLACK if resource_value == 0 else BuiltinColor.WHITE
-            if resource_value < relationship.index_offset:
-                raise self._resource_error(
-                    property_id,
-                    resource_value,
-                    "invalid",
-                    f"resource index precedes table offset {relationship.index_offset}",
-                )
-            table = self._resource_table(
-                relationship.scope, property_id=property_id, value=resource_value
-            )
-            if table is None:
-                if relationship.target == "color" and resource_value == 2:
-                    return BuiltinColor.WHITE
-                if relationship.target == "color" and resource_value == 3:
-                    return BuiltinColor.BLACK
-                raise self._resource_error(
-                    property_id,
-                    resource_value,
-                    "missing",
-                    f"no {scope_metadata.xml_tag!r} table contains this resource",
-                )
-            rows = [
-                child
-                for child in table.raw_element
-                if isinstance(child.tag, str) and child.tag == target_metadata.xml_tag
-            ]
-            row_index = resource_value - relationship.index_offset
-            if row_index >= len(rows):
-                raise self._resource_error(
-                    property_id,
-                    resource_value,
-                    "missing",
-                    f"color table has no row at position {row_index}",
-                )
-            wrapper = self.wrap(rows[row_index])
-            expected = OBJECT_BY_SPEC_ID[relationship.target]
-            if type(wrapper) is not expected:
-                raise RuntimeError(f"generated registry mismatch for {target_metadata.xml_tag!r}")
-            return wrapper
-
-        if relationship.selector == "local_id":
-            table = self._resource_table(
-                relationship.scope, property_id=property_id, value=resource_value
-            )
-            if table is None:
-                raise self._resource_error(
-                    property_id,
-                    resource_value,
-                    "missing",
-                    f"no {scope_metadata.xml_tag!r} table contains this local ID",
-                )
-            id_property = next(
-                (
-                    key
-                    for key, candidate in target_metadata.properties.items()
-                    if candidate.name == "id"
-                ),
-                None,
-            )
-            if id_property is None:
-                raise RuntimeError(f"resource target {relationship.target!r} has no ID property")
-            id_metadata = target_metadata.properties[id_property]
-            matches: list[etree.Element] = []
-            for child in table.raw_element:
-                if not isinstance(child.tag, str) or child.tag != target_metadata.xml_tag:
-                    continue
-                try:
-                    raw_id, _ = read_property_attribute(child, id_metadata, id_property)
-                    candidate = (
-                        decode_property_value(id_property, raw_id) if raw_id is not None else None
-                    )
-                except CodecError:
-                    continue
-                if candidate == resource_value and isinstance(candidate, int):
-                    matches.append(child)
-            if not matches:
-                raise self._resource_error(
-                    property_id,
-                    resource_value,
-                    "missing",
-                    f"no {target_metadata.python_name} has this table-local ID",
-                )
-            if len(matches) > 1:
-                raise self._resource_error(
-                    property_id,
-                    resource_value,
-                    "ambiguous",
-                    f"multiple {target_metadata.python_name} rows have this table-local ID",
-                )
-            wrapper = self.wrap(matches[0])
-            expected = OBJECT_BY_SPEC_ID[relationship.target]
-            if type(wrapper) is not expected:
-                raise RuntimeError(f"generated registry mismatch for {target_metadata.xml_tag!r}")
-            return wrapper
-
-        raise RuntimeError(f"unsupported resource selector {relationship.selector!r}")
+        self._objects.ensure_owned(element)
+        if (inputs := self._fields.inputs) is not None:
+            inputs.require_field(self.wrap(element), property_id)
+        with self._fields.delegated():
+            return self._reader.read_resource_field(element, property_id)
 
     def write_resource_field(self, element: etree.Element, property_id: str, value: object) -> None:
         """Set a resource link from a same-document resource wrapper or built-in color."""
-        self._ensure_attached(element, "edited element")
-        prop = self._property_for_element(element, property_id)
-        relationship = prop.resource_reference
-        if relationship is None:
-            raise MutationError(
-                f"{property_id!r} has no generated resource relationship",
-                property_id=property_id,
+        self._fields.require_target(property_id)
+        self._fields.require_owner(element)
+        with self._fields.delegated():
+            self._resources.write_resource_field(element, property_id, value)
+
+    def __cdxml_apply_atom__(
+        self,
+        node: Node,
+        fields: NodeValues,
+        *,
+        retire: Text | None = None,
+        label: tuple[Text, str, Point2D | None] | None = None,
+    ) -> None:
+        """Apply the chemical part of a logical atom and its label lifetime together."""
+        with self._fields.delegated():
+            self._editor.apply_atom(node, fields, retire, label)
+
+    def __cdxml_insert_runs__(
+        self, text: Text, before: TextRun, values: list[TextRunValues]
+    ) -> None:
+        """Insert styled text without replacing the runs following the edit."""
+        self._objects.require_current(text, "text")
+        with self._fields.delegated():
+            self._editor.create_many(
+                unwrap(text), TextRun.__spec_id__, "runs", values, before_run=before
             )
-        if value is None:
-            self.write_field(element, property_id, None)
-            return
 
-        encoded_value: int
-        target_type = OBJECT_BY_SPEC_ID[relationship.target]
-        if isinstance(value, BuiltinColor):
-            if relationship.target != "color" or relationship.selector != "position":
-                raise MutationError(
-                    f"{property_id} does not accept built-in colors", property_id=property_id
-                )
-            encoded_value = value.index
-        else:
-            if type(value) is not target_type:
-                raise MutationError(
-                    f"{property_id} requires a {target_type.__name__} resource",
-                    property_id=property_id,
-                )
-            resource = value
-            self._require_current_object(resource, f"{property_id} resource")
-            table = self._resource_table(relationship.scope, property_id=property_id, value=None)
-            if table is None:
-                raise MutationError(
-                    f"{property_id} resource table is absent", property_id=property_id
-                )
-            if resource.raw_element.getparent() is not table.raw_element:
-                raise MutationError(
-                    f"{property_id} resource is not a direct member of the root table",
-                    property_id=property_id,
-                )
-            target_metadata = OBJECT_METADATA[relationship.target]
-            if relationship.selector == "local_id":
-                id_property = next(
-                    (
-                        key
-                        for key, candidate in target_metadata.properties.items()
-                        if candidate.name == "id"
-                    ),
-                    None,
-                )
-                if id_property is None:
-                    raise RuntimeError(
-                        f"resource target {relationship.target!r} has no ID property"
-                    )
-                id_metadata = target_metadata.properties[id_property]
-                try:
-                    raw_id, _ = read_property_attribute(
-                        resource.raw_element, id_metadata, id_property
-                    )
-                    decoded_id = (
-                        decode_property_value(id_property, raw_id) if raw_id is not None else None
-                    )
-                except CodecError as exc:
-                    raise MutationError(
-                        f"{property_id} resource has an invalid local ID",
-                        property_id=property_id,
-                    ) from exc
-                if not isinstance(decoded_id, int) or isinstance(decoded_id, bool):
-                    raise MutationError(
-                        f"{property_id} resource has no valid local ID", property_id=property_id
-                    )
-                for sibling in table.raw_element:
-                    if sibling is resource.raw_element or sibling.tag != target_metadata.xml_tag:
-                        continue
-                    try:
-                        sibling_raw, _ = read_property_attribute(sibling, id_metadata, id_property)
-                        sibling_id = (
-                            decode_property_value(id_property, sibling_raw)
-                            if sibling_raw is not None
-                            else None
-                        )
-                    except CodecError:
-                        continue
-                    if sibling_id == decoded_id:
-                        raise MutationError(
-                            f"{property_id} resource local ID {decoded_id} is ambiguous",
-                            property_id=property_id,
-                        )
-                encoded_value = decoded_id
-            elif relationship.selector == "position":
-                rows = [
-                    child
-                    for child in table.raw_element
-                    if isinstance(child.tag, str) and child.tag == target_metadata.xml_tag
-                ]
-                try:
-                    row_index = rows.index(resource.raw_element)
-                except ValueError as exc:
-                    raise MutationError(
-                        f"{property_id} resource is not a table row", property_id=property_id
-                    ) from exc
-                encoded_value = row_index + relationship.index_offset
-            else:
-                raise RuntimeError(f"unsupported resource selector {relationship.selector!r}")
+    @operation
+    def __cdxml_attributes__(self, owner: CDXMLElement) -> dict[str, str]:
+        self.__cdxml_check_unrestricted__()
+        return self._fields.layout.attributes(owner)
 
-        # write_field pre-encodes the raw numeric property before changing XML.
-        self.write_field(element, property_id, encoded_value)
+    def __cdxml_extra_data__(self, owner: CDXMLElement, allowed: tuple[str, ...]) -> bool:
+        self.__cdxml_check_structure__(owner)
+        with self._fields.delegated():
+            return self._reader.has_extra_data(
+                unwrap(owner), self.__cdxml_attributes__(owner), allowed
+            )
+
+    def __cdxml_input__(self, owner: CDXMLElement, property_id: str) -> object:
+        """Typed authored control, before any gestures still waiting for layout."""
+        generation = self._access.generation
+        self.__objects.ensure_owned(unwrap(owner))
+        fields = self.__fields
+        if fields.inputs is not None:
+            fields.inputs.require_field(owner, property_id)
+        value = fields.layout.read_input(owner, property_id, self.__reader)
+        return self._access.observed(generation, value)
+
+    def __cdxml_numeric__(self, owner: CDXMLElement, key: str) -> NumericInput | None:
+        """A numeric view observes the same declared dependency as its literal field."""
+        generation = self._access.generation
+        self.__objects.ensure_owned(unwrap(owner))
+        fields = self.__fields
+        if fields.inputs is not None:
+            fields.inputs.require_field(owner, key)
+        return self._access.observed(generation, fields.layout.numeric(owner, key))
+
+    def __cdxml_marker__(self, owner: Annotation) -> MarkerValue | None:
+        """Typed interpretation has the same access and declaration checks as both fields."""
+        self.__objects.ensure_owned(unwrap(owner))
+        fields = self.__fields
+        if (inputs := fields.inputs) is not None:
+            inputs.require_field(owner, Annotation.keyword.property_id)
+            inputs.require_field(owner, Annotation.content.property_id)
+        with fields.delegated():
+            return fields.layout.read_marker(owner, self.__reader)
+
+    def __cdxml_field__(self, owner: CDXMLElement, property_id: str) -> object:
+        # Check the caller and element once at the descriptor boundary.
+        # A full export already owns the editor. Only a pending solve needs
+        # a new multi-step operation when a scalar is read independently.
+        generation = self._access.generation
+        self.__objects.ensure_owned(unwrap(owner))
+        fields = self.__fields
+        inputs = fields.inputs
+        if inputs is not None:
+            inputs.require_field(owner, property_id)
+        with fields.observing():
+            fields.layout.require_field(owner, property_id)
+            value = fields.layout.read_input(owner, property_id, self.__reader)
+            self._access.observed(generation, value)
+        if inputs is not None and isinstance(value, CDXMLElement):
+            inputs.follow(owner, property_id, value)
+        return value
 
     def read_field(self, element: etree.Element, property_id: str) -> object:
-        prop = PROPERTY_METADATA[property_id]
-        raw_value: str | None
-        if prop.storage == "text":
-            raw_value = (
-                _direct_mixed_text(element)
-                if element.tag == "spectrum"
-                else "".join(element.itertext())
-            )
-        else:
-            raw_value, _ = read_property_attribute(element, prop, property_id)
-        if raw_value is None:
-            if prop.reference_many:
-                return ()
-            if prop.default is not None:
-                raw_value = str(prop.default)
-            elif not prop.required:
-                return None
-            elif prop.reference_target is not None:
-                raise ReferenceResolutionError(
-                    f"required reference {property_id!r} has no XML attribute "
-                    f"{property_xml_names(prop)!r}"
-                )
-            else:
-                raise CodecError(
-                    f"required XML attribute {property_xml_names(prop)!r} is missing",
-                    property_id=property_id,
-                    xml_tag=element.tag if isinstance(element.tag, str) else None,
-                )
+        return self.__cdxml_field__(self.wrap(element), property_id)
 
-        value = self.decode_value(property_id, raw_value, element)
-        if prop.reference_target is None:
-            return value
-        target_type = (
-            None if prop.reference_target == "*" else OBJECT_BY_SPEC_ID[prop.reference_target]
-        )
-        if prop.reference_many:
-            if not isinstance(value, tuple):
-                raise CodecError(
-                    f"reference list {property_id!r} did not decode to an ID tuple",
-                    property_id=property_id,
-                )
-            resolved: list[CDXMLElement | None] = []
-            target_ids = cast(tuple[object, ...], value)
-            for target_id in target_ids:
-                if not isinstance(target_id, int) or isinstance(target_id, bool):
-                    raise CodecError(f"invalid object ID in reference {property_id!r}")
-                if target_id == prop.reference_null_sentinel:
-                    resolved.append(None)
-                    continue
-                resolved.append(self._resolve_reference(target_id, target_type, property_id))
-            return tuple(resolved)
-        if not isinstance(value, int) or isinstance(value, bool):
-            raise CodecError(f"invalid object ID for reference {property_id!r}")
-        return self._resolve_reference(value, target_type, property_id)
-
-    def _resolve_reference(
-        self,
-        object_id: int,
-        target_type: type[CDXMLElement] | None,
-        property_id: str,
-    ) -> CDXMLElement:
-        try:
-            result = self._objects.by_id(object_id, target_type)
-        except ReferenceResolutionError as exc:
-            raise ReferenceResolutionError(f"{property_id}: {exc}") from exc
-        if result is None:
-            target_name = target_type.__name__ if target_type is not None else "document object"
-            raise ReferenceResolutionError(
-                f"{property_id}: no {target_name} with object ID {object_id}"
-            )
-        return result
+    def field_is_explicit(self, element: etree.Element, property_id: str) -> bool:
+        generation = self._access.generation
+        self.__objects.ensure_owned(element)
+        owner = self.wrap(element)
+        fields = self.__fields
+        if fields.inputs is not None:
+            fields.inputs.require_field(owner, property_id)
+        with fields.observing():
+            value = fields.layout.is_explicit(owner, property_id, self.__reader)
+            return self._access.observed(generation, value)
 
     def decode_value(self, property_id: str, raw_value: str, element: etree.Element) -> object:
-        try:
-            return decode_property_value(
-                property_id, raw_value, context_attributes=dict(element.attrib)
-            )
-        except CodecError as exc:
-            if exc.xml_tag is None and isinstance(element.tag, str):
-                exc.xml_tag = element.tag
-            raise
+        # A contextual codec can consult sibling attributes on the raw XML node.
+        self.__cdxml_check_unrestricted__()
+        return self._reader.decode_value(property_id, raw_value, element)
 
     def write_field(self, element: etree.Element, property_id: str, value: object) -> None:
-        self._ensure_attached(element, "edited element")
-        prop = self._property_for_element(element, property_id)
-        metadata = self._metadata_for_element(element)
-        if prop.name == "id" and metadata.id_scope == "document":
-            raise MutationError(
-                "document-scoped object IDs are read-only; use document.rename_id(...) instead",
-                property_id=property_id,
-            )
-        target_xml_name = prop.xml_name
-        if prop.storage != "text":
-            try:
-                _, existing_xml_name = read_property_attribute(element, prop, property_id)
-            except CodecError as exc:
-                raise MutationError(str(exc), property_id=property_id) from exc
-            if existing_xml_name is not None:
-                target_xml_name = existing_xml_name
-        is_spectrum_text = prop.storage == "text" and element.tag == "spectrum"
-        if prop.storage == "text" and len(element) and not is_spectrum_text:
-            raise MutationError(
-                f"cannot replace {property_id!r} because the element contains opaque children",
-                property_id=property_id,
-            )
-        raw_value = self._prepare_field_value(
-            element, property_id, value, context_attributes=dict(element.attrib)
-        )
-        if prop.xml_name == "TagType":
-            candidate_attributes = dict(element.attrib)
-            if raw_value is None:
-                candidate_attributes.pop(prop.xml_name, None)
-            else:
-                candidate_attributes[prop.xml_name] = raw_value
-            metadata = self._metadata_for_element(element)
-            for value_property_id, value_prop in metadata.properties.items():
-                if value_prop.codec != "object_tag_value":
-                    continue
-                existing_value = element.get(value_prop.xml_name)
-                if existing_value is None and value_prop.default is not None:
-                    existing_value = str(value_prop.default)
-                if existing_value is None:
-                    continue
-                try:
-                    decode_property_value(
-                        value_property_id,
-                        existing_value,
-                        context_attributes=candidate_attributes,
-                    )
-                except CodecError as exc:
-                    raise MutationError(str(exc), property_id=value_property_id) from exc
-        if prop.storage == "text":
-            element.text = raw_value
-            if is_spectrum_text:
-                # Replacing the parent PCDATA must not delete or reinterpret its
-                # child elements. Store the replacement before children and clear
-                # their old tails, which were part of the replaced PCDATA value.
-                for child in element:
-                    child.tail = None
-            return
-        if raw_value is None:
-            element.attrib.pop(target_xml_name, None)
-        else:
-            element.set(target_xml_name, raw_value)
-
-        metadata = self._metadata_for_element(element)
-        canonical_property_id = property_id
-        if canonical_property_id not in metadata.properties:
-            canonical_property_id = next(
-                key for key, candidate in metadata.properties.items() if candidate.name == prop.name
-            )
-        self._objects.update_property(element, canonical_property_id)
-        if prop.name == "id" and raw_value is not None:
-            if metadata.id_scope == "document":
-                self._id_manager.reserve(int(raw_value))
-            elif metadata.id_scope == "local":
-                parent = element.getparent()
-                if parent is not None:
-                    self._local_id_manager(parent).reserve(int(raw_value))
+        fields = self._fields
+        with fields.delegated() as caller:
+            fields.write_field(element, property_id, value)
+        if caller is not None:
+            caller.assigned(self.wrap(element), property_id)
 
     def read_collection(
         self,
         element: etree.Element,
         object_type: str,
     ) -> ElementCollection[CDXMLElement]:
-        child_type = OBJECT_METADATA[object_type]
-        model_type = OBJECT_BY_SPEC_ID[object_type]
-        parent_metadata = self._metadata_for_element(element)
-        child_spec = next(
-            (child for child in parent_metadata.children if child.object_type == object_type),
-            None,
-        )
-        if child_spec is None:
-            raise MutationError(
-                f"{parent_metadata.python_name} has no generated {object_type!r} collection"
-            )
-        return self._children_of_tag(
-            element,
-            child_type.xml_tag,
-            model_type,
-            object_type,
-            child_spec.collection_name,
-        )
+        self._objects.ensure_owned(element)
+        return self._editor.collection(element, object_type)
 
 
 __all__ = ["CDXMLDocument"]

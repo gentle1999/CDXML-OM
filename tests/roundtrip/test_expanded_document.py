@@ -157,7 +157,7 @@ def test_expanded_typed_navigation_and_local_resources_roundtrip() -> None:
     assert (arrow.head_3d.x, arrow.head_3d.y, arrow.head_3d.z) == (7.0, 8.0, 9.0)
 
     _assert_roundtrip_reaction_references(document)
-    assert document.schemes[0] is document.get(ReactionScheme, 80)
+    assert document.reaction_schemes[0] is document.get(ReactionScheme, 80)
     serialized = document.to_string()
     assert 'VendorRoot="preserve-root"' in serialized
     assert 'VendorGraphic="keep-graphic"' in serialized

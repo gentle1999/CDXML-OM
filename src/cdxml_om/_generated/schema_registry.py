@@ -62,9 +62,9 @@ from .models import (
     TLCPlate,
     TLCSpot,
 )
-from .schema_metadata import SCHEMA_HASH as SCHEMA_HASH
 
-MODEL_REGISTRY: Final[Mapping[str, type[CDXMLElement]]] = MappingProxyType(
+SCHEMA_HASH: Final[str] = "9ae7fd9b61409e6c525866b507e07cb98448a78b12ee297332b693757f447439"
+OBJECT_BY_SPEC_ID: Final[Mapping[str, type[CDXMLElement]]] = MappingProxyType(
     {
         "alt_group": AltGroup,
         "annotation": Annotation,
@@ -178,4 +178,3 @@ OBJECT_BY_XML_TAG: Final[Mapping[str, type[CDXMLElement]]] = MappingProxyType(
         "tlcspot": TLCSpot,
     }
 )
-OBJECT_BY_SPEC_ID: Final[Mapping[str, type[CDXMLElement]]] = MODEL_REGISTRY

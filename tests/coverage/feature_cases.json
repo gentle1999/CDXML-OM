@@ -702,19 +702,20 @@
       "marker": "feature:CDXML@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source0",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source0"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed0",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed0"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -797,19 +798,20 @@
       "marker": "feature:CDXML@RxnAutonumberStart",
       "xml_attribute": "RxnAutonumberStart",
       "field_name": "rxn_autonumber_start",
-      "source_xml": "source3",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source3"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed3",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed3"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@RxnAutonumberStart",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -861,19 +863,20 @@
       "marker": "feature:CDXML@RxnAutonumberConditions",
       "xml_attribute": "RxnAutonumberConditions",
       "field_name": "rxn_autonumber_conditions",
-      "source_xml": "source5",
+      "source_xml": "yes",
       "expected": {
-        "type": "str",
-        "value": "source5"
+        "type": "bool",
+        "value": true
       },
-      "mutation_xml": "changed5",
+      "mutation_xml": "no",
       "mutation": {
-        "type": "str",
-        "value": "changed5"
+        "type": "bool",
+        "value": false
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@RxnAutonumberConditions",
+        "family": "bool"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -893,19 +896,20 @@
       "marker": "feature:CDXML@ResidueWrapCount",
       "xml_attribute": "ResidueWrapCount",
       "field_name": "residue_wrap_count",
-      "source_xml": "source6",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source6"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed6",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed6"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@ResidueWrapCount",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -925,19 +929,20 @@
       "marker": "feature:CDXML@ResidueBlockCount",
       "xml_attribute": "ResidueBlockCount",
       "field_name": "residue_block_count",
-      "source_xml": "source7",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source7"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed7",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed7"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@ResidueBlockCount",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -1870,23 +1875,28 @@
       "marker": "feature:CDXML@MacPrintInfo",
       "xml_attribute": "MacPrintInfo",
       "field_name": "mac_print_info",
-      "source_xml": "source35",
+      "source_xml": "00aF 80",
       "expected": {
-        "type": "str",
-        "value": "source35"
+        "type": "bytes",
+        "octets": [
+          0,
+          175,
+          128
+        ]
       },
-      "mutation_xml": "changed35",
+      "mutation_xml": "FF1000",
       "mutation": {
-        "type": "str",
-        "value": "changed35"
+        "type": "bytes",
+        "octets": [
+          255,
+          16,
+          0
+        ]
       },
       "source_profile": {
-        "kind": "sdk_type_family",
-        "sdk_type": "Unformatted",
-        "source": {
-          "locator": "table[2]/row[62]",
-          "source_id": "sdk_document"
-        }
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@MacPrintInfo",
+        "family": "bytes"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -3153,23 +3163,20 @@
       "marker": "feature:CDXML@ChainAngle",
       "xml_attribute": "ChainAngle",
       "field_name": "chain_angle",
-      "source_xml": "17",
+      "source_xml": "119.6",
       "expected": {
-        "type": "int",
-        "value": 17
+        "type": "float",
+        "value": 119.6
       },
-      "mutation_xml": "23",
+      "mutation_xml": "109.5",
       "mutation": {
-        "type": "int",
-        "value": 23
+        "type": "float",
+        "value": 109.5
       },
       "source_profile": {
-        "kind": "sdk_type_family",
-        "sdk_type": "INT32",
-        "source": {
-          "locator": "table[2]/row[71]",
-          "source_id": "sdk_document"
-        }
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@ChainAngle",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -3517,23 +3524,20 @@
       "marker": "feature:CDXML@BondSpacing",
       "xml_attribute": "BondSpacing",
       "field_name": "bond_spacing",
-      "source_xml": "17",
+      "source_xml": "15.7",
       "expected": {
-        "type": "int",
-        "value": 17
+        "type": "float",
+        "value": 15.7
       },
-      "mutation_xml": "23",
+      "mutation_xml": "18.5",
       "mutation": {
-        "type": "int",
-        "value": 23
+        "type": "float",
+        "value": 18.5
       },
       "source_profile": {
-        "kind": "sdk_type_family",
-        "sdk_type": "INT16",
-        "source": {
-          "locator": "table[2]/row[74]",
-          "source_id": "sdk_document"
-        }
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@BondSpacing",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -3660,19 +3664,20 @@
       "marker": "feature:CDXML@bgalpha",
       "xml_attribute": "bgalpha",
       "field_name": "bgalpha",
-      "source_xml": "source87",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source87"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed87",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed87"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "CDXML@bgalpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -4002,19 +4007,20 @@
       "marker": "feature:page@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source97",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source97"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed97",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed97"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "page@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -4756,19 +4762,20 @@
       "marker": "feature:page@bgalpha",
       "xml_attribute": "bgalpha",
       "field_name": "bgalpha",
-      "source_xml": "source117",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source117"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed117",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed117"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "page@bgalpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -5317,19 +5324,20 @@
       "marker": "feature:t@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source132",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source132"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed132",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed132"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "t@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -8008,7 +8016,7 @@
       "expected_model": "Node",
       "marker": "feature:n@Geometry",
       "xml_attribute": "Geometry",
-      "field_name": "geometry",
+      "field_name": "node_geometry",
       "source_xml": "Unknown",
       "expected": {
         "type": "enum",
@@ -8115,19 +8123,20 @@
       "marker": "feature:n@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source212",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source212"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed212",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed212"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "n@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -8147,19 +8156,20 @@
       "marker": "feature:n@ExternalConnectionNum",
       "xml_attribute": "ExternalConnectionNum",
       "field_name": "external_connection_num",
-      "source_xml": "source213",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source213"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed213",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed213"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "n@ExternalConnectionNum",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -8443,12 +8453,12 @@
         "items": [
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60443
           },
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60444
           }
         ]
@@ -8459,19 +8469,19 @@
         "items": [
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60444
           },
           {
             "type": "reference",
-            "model": "Node",
+            "model": "Bond",
             "id": 60443
           }
         ]
       },
       "source_profile": {
         "kind": "sdk_object_id_reference_contract",
-        "model": "Node"
+        "model": "Bond"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -8485,11 +8495,11 @@
       "source_context": {},
       "reference_targets": [
         {
-          "model": "Node",
+          "model": "Bond",
           "id": 60443
         },
         {
-          "model": "Node",
+          "model": "Bond",
           "id": 60444
         }
       ]
@@ -8603,19 +8613,20 @@
       "marker": "feature:n@AtomID",
       "xml_attribute": "AtomID",
       "field_name": "atom_id",
-      "source_xml": "source224",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source224"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed224",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed224"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "n@AtomID",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -8714,19 +8725,20 @@
       "marker": "feature:b@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source227",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source227"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed227",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed227"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "b@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -9825,23 +9837,20 @@
       "marker": "feature:b@BondSpacing",
       "xml_attribute": "BondSpacing",
       "field_name": "bond_spacing",
-      "source_xml": "17",
+      "source_xml": "15.7",
       "expected": {
-        "type": "int",
-        "value": 17
+        "type": "float",
+        "value": 15.7
       },
-      "mutation_xml": "23",
+      "mutation_xml": "12.3",
       "mutation": {
-        "type": "int",
-        "value": 23
+        "type": "float",
+        "value": 12.3
       },
       "source_profile": {
-        "kind": "sdk_type_family",
-        "sdk_type": "INT16",
-        "source": {
-          "locator": "table[2]/row[71]",
-          "source_id": "sdk_page_b"
-        }
+        "kind": "reviewed_xml_type_override",
+        "rule": "b@BondSpacing",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -10115,19 +10124,20 @@
       "marker": "feature:graphic@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source265",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source265"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed265",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed265"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "graphic@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -11010,19 +11020,20 @@
       "marker": "feature:graphic@FadePercent",
       "xml_attribute": "FadePercent",
       "field_name": "fade_percent",
-      "source_xml": "source290",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source290"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed290",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed290"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "graphic@FadePercent",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -11480,19 +11491,20 @@
       "marker": "feature:arrow@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source303",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source303"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed303",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed303"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "arrow@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12093,19 +12105,20 @@
       "marker": "feature:arrow@FadePercent",
       "xml_attribute": "FadePercent",
       "field_name": "fade_percent",
-      "source_xml": "source320",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source320"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed320",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed320"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "arrow@FadePercent",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12479,19 +12492,20 @@
       "marker": "feature:arrow@ArrowShaftSpacing",
       "xml_attribute": "ArrowShaftSpacing",
       "field_name": "arrow_shaft_spacing",
-      "source_xml": "source331",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source331"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed331",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed331"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "arrow@ArrowShaftSpacing",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12579,19 +12593,20 @@
       "marker": "feature:arrow@ArrowheadWidth",
       "xml_attribute": "ArrowheadWidth",
       "field_name": "arrowhead_width",
-      "source_xml": "source334",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source334"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed334",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed334"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "arrow@ArrowheadWidth",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12645,19 +12660,20 @@
       "marker": "feature:arrow@ArrowheadCenterSize",
       "xml_attribute": "ArrowheadCenterSize",
       "field_name": "arrowhead_center_size",
-      "source_xml": "source336",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source336"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed336",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed336"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "arrow@ArrowheadCenterSize",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12677,19 +12693,20 @@
       "marker": "feature:arrow@ArrowEquilibriumRatio",
       "xml_attribute": "ArrowEquilibriumRatio",
       "field_name": "arrow_equilibrium_ratio",
-      "source_xml": "source337",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source337"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed337",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed337"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "arrow@ArrowEquilibriumRatio",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12744,19 +12761,20 @@
       "marker": "feature:curve@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source339",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source339"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed339",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed339"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "curve@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -13234,19 +13252,20 @@
       "marker": "feature:curve@FadePercent",
       "xml_attribute": "FadePercent",
       "field_name": "fade_percent",
-      "source_xml": "source353",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source353"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed353",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed353"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "curve@FadePercent",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -13684,19 +13703,20 @@
       "marker": "feature:altgroup@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source365",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source365"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed365",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed365"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "altgroup@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -14839,19 +14859,20 @@
       "marker": "feature:geometry@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source389",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source389"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed389",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed389"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "geometry@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -15275,19 +15296,20 @@
       "marker": "feature:constraint@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source400",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source400"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed400",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed400"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "constraint@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -16026,19 +16048,20 @@
       "marker": "feature:spectrum@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source420",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source420"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed420",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed420"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "spectrum@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -16850,19 +16873,20 @@
       "marker": "feature:embeddedobject@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source443",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source443"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed443",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed443"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "embeddedobject@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -17164,23 +17188,28 @@
       "marker": "feature:embeddedobject@PNG",
       "xml_attribute": "PNG",
       "field_name": "png",
-      "source_xml": "source452",
+      "source_xml": "00aF 80",
       "expected": {
-        "type": "str",
-        "value": "source452"
+        "type": "bytes",
+        "octets": [
+          0,
+          175,
+          128
+        ]
       },
-      "mutation_xml": "changed452",
+      "mutation_xml": "FF1000",
       "mutation": {
-        "type": "str",
-        "value": "changed452"
+        "type": "bytes",
+        "octets": [
+          255,
+          16,
+          0
+        ]
       },
       "source_profile": {
-        "kind": "sdk_type_family",
-        "sdk_type": "Unformatted",
-        "source": {
-          "locator": "table[2]/row[44]",
-          "source_id": "sdk_page_embeddedobject"
-        }
+        "kind": "reviewed_xml_type_override",
+        "rule": "embeddedobject@PNG",
+        "family": "bytes"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -18557,19 +18586,20 @@
       "marker": "feature:table@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source491",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source491"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed491",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed491"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "table@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -19032,19 +19062,20 @@
       "marker": "feature:tlcplate@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source504",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source504"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed504",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed504"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "tlcplate@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -20004,19 +20035,20 @@
       "marker": "feature:tlcspot@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source531",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source531"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed531",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed531"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "tlcspot@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -21302,19 +21334,20 @@
       "marker": "feature:gepplate@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source568",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source568"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed568",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed568"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "gepplate@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -21432,19 +21465,20 @@
       "marker": "feature:gepband@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source572",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source572"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed572",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed572"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "gepband@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -21938,19 +21972,20 @@
       "marker": "feature:marker@MarkerOffset",
       "xml_attribute": "MarkerOffset",
       "field_name": "marker_offset",
-      "source_xml": "source587",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source587"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed587",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed587"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "marker@MarkerOffset",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -22104,19 +22139,20 @@
       "marker": "feature:stoichiometrygrid@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source592",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source592"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed592",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed592"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "stoichiometrygrid@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23061,19 +23097,20 @@
       "marker": "feature:plasmidmap@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source620",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source620"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed620",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed620"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidmap@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23204,19 +23241,20 @@
       "marker": "feature:plasmidmap@RingRadius",
       "xml_attribute": "RingRadius",
       "field_name": "ring_radius",
-      "source_xml": "source624",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source624"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed624",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed624"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidmap@RingRadius",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23277,19 +23315,20 @@
       "marker": "feature:plasmidmap@NumberBasePairs",
       "xml_attribute": "NumberBasePairs",
       "field_name": "number_base_pairs",
-      "source_xml": "source626",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source626"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed626",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed626"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidmap@NumberBasePairs",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23632,19 +23671,20 @@
       "marker": "feature:plasmidregion@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source636",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source636"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed636",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed636"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23740,19 +23780,20 @@
       "marker": "feature:plasmidregion@RegionStart",
       "xml_attribute": "RegionStart",
       "field_name": "region_start",
-      "source_xml": "source639",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source639"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed639",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed639"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@RegionStart",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23772,19 +23813,20 @@
       "marker": "feature:plasmidregion@RegionOffset",
       "xml_attribute": "RegionOffset",
       "field_name": "region_offset",
-      "source_xml": "source640",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source640"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed640",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed640"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@RegionOffset",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -23804,19 +23846,20 @@
       "marker": "feature:plasmidregion@RegionEnd",
       "xml_attribute": "RegionEnd",
       "field_name": "region_end",
-      "source_xml": "source641",
+      "source_xml": "17",
       "expected": {
-        "type": "str",
-        "value": "source641"
+        "type": "int",
+        "value": 17
       },
-      "mutation_xml": "changed641",
+      "mutation_xml": "23",
       "mutation": {
-        "type": "str",
-        "value": "changed641"
+        "type": "int",
+        "value": 23
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@RegionEnd",
+        "family": "int"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -24095,19 +24138,20 @@
       "marker": "feature:plasmidregion@FadePercent",
       "xml_attribute": "FadePercent",
       "field_name": "fade_percent",
-      "source_xml": "source649",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source649"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed649",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed649"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@FadePercent",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -24248,19 +24292,20 @@
       "marker": "feature:plasmidregion@ArrowShaftSpacing",
       "xml_attribute": "ArrowShaftSpacing",
       "field_name": "arrow_shaft_spacing",
-      "source_xml": "source653",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source653"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed653",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed653"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@ArrowShaftSpacing",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -24280,19 +24325,20 @@
       "marker": "feature:plasmidregion@ArrowheadWidth",
       "xml_attribute": "ArrowheadWidth",
       "field_name": "arrowhead_width",
-      "source_xml": "source654",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source654"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed654",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed654"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@ArrowheadWidth",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -24414,19 +24460,20 @@
       "marker": "feature:plasmidregion@ArrowheadCenterSize",
       "xml_attribute": "ArrowheadCenterSize",
       "field_name": "arrowhead_center_size",
-      "source_xml": "source658",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source658"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed658",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed658"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidregion@ArrowheadCenterSize",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -24651,19 +24698,20 @@
       "marker": "feature:plasmidmarker@MarkerOffset",
       "xml_attribute": "MarkerOffset",
       "field_name": "marker_offset",
-      "source_xml": "source665",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source665"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed665",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed665"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "plasmidmarker@MarkerOffset",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -25335,19 +25383,20 @@
       "marker": "feature:border@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source683",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source683"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed683",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed683"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "border@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -26002,19 +26051,20 @@
       "marker": "feature:bioshape@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source701",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source701"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed701",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed701"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "bioshape@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -26220,19 +26270,20 @@
       "marker": "feature:bioshape@NeckWidth",
       "xml_attribute": "NeckWidth",
       "field_name": "neck_width",
-      "source_xml": "source707",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source707"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed707",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed707"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "bioshape@NeckWidth",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -26955,19 +27006,20 @@
       "marker": "feature:bioshape@FadePercent",
       "xml_attribute": "FadePercent",
       "field_name": "fade_percent",
-      "source_xml": "source729",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source729"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed729",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed729"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "bioshape@FadePercent",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -27019,19 +27071,20 @@
       "marker": "feature:bioshape@EnzymeReceptorSize",
       "xml_attribute": "EnzymeReceptorSize",
       "field_name": "enzyme_receptor_size",
-      "source_xml": "source731",
+      "source_xml": "1.25",
       "expected": {
-        "type": "str",
-        "value": "source731"
+        "type": "float",
+        "value": 1.25
       },
-      "mutation_xml": "changed731",
+      "mutation_xml": "2.5",
       "mutation": {
-        "type": "str",
-        "value": "changed731"
+        "type": "float",
+        "value": 2.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "bioshape@EnzymeReceptorSize",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -27717,19 +27770,20 @@
       "marker": "feature:rlogic@alpha",
       "xml_attribute": "alpha",
       "field_name": "alpha",
-      "source_xml": "source752",
+      "source_xml": "0.25",
       "expected": {
-        "type": "str",
-        "value": "source752"
+        "type": "float",
+        "value": 0.25
       },
-      "mutation_xml": "changed752",
+      "mutation_xml": "0.5",
       "mutation": {
-        "type": "str",
-        "value": "changed752"
+        "type": "float",
+        "value": 0.5
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "reviewed_xml_type_override",
+        "rule": "rlogic@alpha",
+        "family": "float"
       },
       "assertions": [
         "exact_wrapper_type",

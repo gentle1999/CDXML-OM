@@ -6,7 +6,7 @@ English | [简体中文](README.zh-CN.md)
 
 [![Ruff lint and format](https://img.shields.io/badge/Ruff-lint%20%2B%20format%20configured-46a2f1)](pyproject.toml) [![Pytest suite](https://img.shields.io/badge/Tests-pytest%20configured-0a9edc)](tests/) [![CI and releases configured](https://img.shields.io/badge/CI%20%2B%20release-GitHub%20Actions%20configured-lightgrey)](.github/workflows/release.yml) [![Generated static models](https://img.shields.io/badge/Models-53%20static%20wrappers-2ea44f)](docs/architecture.md) [![CDXML XML model](https://img.shields.io/badge/XML-lxml%20tree%20preservation-00599c)](docs/compatibility.md)
 
-[![Pinned DTD scope](https://img.shields.io/badge/Pinned%20DTD-53%20elements%20%2F%20762%20pairs-2ea44f)](docs/feature-support.md) [![PCDATA and SDK extension scope](https://img.shields.io/badge/PCDATA%20%2B%20SDK-2%2F2%20%2B%2023%2F23%20round--trip-2ea44f)](docs/feature-support.md) [![Bilingual documentation](https://img.shields.io/badge/Docs-English%20%2B%20Simplified%20Chinese-blue)](docs/index.md) [![Runtime dependencies](https://img.shields.io/badge/Runtime-lxml%20only%20%2F%20no%20RDKit-blue)](pyproject.toml) [![ChemDraw application verification](https://img.shields.io/badge/ChemDraw%20app%20verification-none-lightgrey)](docs/feature-support.md)
+[![Pinned DTD scope](https://img.shields.io/badge/Pinned%20DTD-53%20elements%20%2F%20762%20pairs-2ea44f)](docs/feature-support.md) [![PCDATA and SDK extension scope](https://img.shields.io/badge/PCDATA%20%2B%20SDK-2%2F2%20%2B%2023%2F23%20round--trip-2ea44f)](docs/feature-support.md) [![Bilingual documentation](https://img.shields.io/badge/Docs-English%20%2B%20Simplified%20Chinese-blue)](docs/index.md) [![Runtime dependencies](https://img.shields.io/badge/Runtime-lxml%20%2B%20optional%20RDKit-blue)](pyproject.toml) [![ChemDraw paired fixtures](https://img.shields.io/badge/ChemDraw%20paired%20fixtures-58%2F59-blue)](docs/chemdraw-corpus.md)
 
 These 15 badges describe static configuration and source scope, not live CI,
 package-index, or download statistics. The pinned-source test counts do not
@@ -24,19 +24,31 @@ separately measured set of SDK-documented XML extensions.
 - Retains the complete `lxml` tree, including unknown tags, attributes, and
   ordering; wrapper identity is stable for each underlying element.
 - Secure local XML parsing without network access or external-entity loading.
+- [Group and transform objects](docs/geometry.md) with `obj.geometry` or
+  `doc.geometry(*items)`. Edit positions and endpoints in page coordinates
+  or along a group's local axes, rotate or scale a selection, and save groups in CDXML.
+  Once established, the local origin stays fixed when you move individual
+  members. The default rotation center follows the contents.
+- [Automatic layout](docs/layout.md) resolves the edits needed for a query
+  or export. Independent components on the same sheet can remain pending. Use
+  `cdxml_om.geometry.coordinates_of(obj)` for projected
+  control fields and [`resolve_page(page)`](docs/layout.md#inspect-the-resolved-drawing)
+  for effective positions, connections and diagnostics.
+  Use `doc.update_atom()` for a combined element and hydrogen edit or set
+  `doc.auto_layout = False` for a single-field patch.
+- [Export a page to SVG](docs/svg.md) using its current coordinates, labels,
+  bonds and drawing objects. Rendering uses only the runtime dependency.
 - Retains recursive DTD content rules; validation checks known child order and
   choices, and typed child creation inserts at a legal position when possible.
-- Source-bound feature tests exercise typed reads, writes, mutations, and
-  serialize/reload behavior. No independent ChemDraw verification artifact
-  has been captured; user-reported application observations below are not
-  counted as verification.
+- Source-bound feature tests cover typed reads, writes, mutations and
+  serialization. File-level interoperability is tracked separately.
 
-The user reports that six files in the [manual sample set](examples/render_samples/README.md)
-opened and rendered normally in Windows ChemDraw Professional 25.5.0.5789; an
-earlier curve payload produced “vector too long”. The curve candidate has since
-changed and is pending retest. There are no screenshots or independent
-application-verification artifacts, so this report does not change the
-`ChemDrawVerified=0` boundary.
+In [three Windows ChemDraw 25.5.0.5789 experiments](docs/chemdraw-corpus.md),
+**58 of 59** source fixtures passed both save/reopen scenarios. The original
+`mol1` still shows overlapping labels and an extra H query label. The revised
+[visual curve probe](examples/render_samples/README.md) opened at 100% zoom
+without the earlier “vector too long” error. These file-level observations
+are separate from the feature catalog (`ChemDrawVerified=0`).
 
 ## Install from a checkout
 
@@ -52,7 +64,7 @@ python -m pip install -e .
 ```
 
 Python 3.11 or newer is required. The only required runtime dependency is
-`lxml`; RDKit is not required.
+`lxml`.
 
 ## Versioning and releases
 
@@ -96,6 +108,9 @@ assert reloaded_bond.end is reloaded_fragment.nodes[1]
 assert reloaded.validate().is_valid
 ```
 
+To insert multiple nodes or bonds at once, use [`create_many()`](docs/user-guide.md#create-a-batch)
+on their parent collection. Each batch validates its inputs and commits as one edit.
+
 Font and color resource links have resolved siblings while preserving their raw
 numeric fields: `run.font_id` remains the table-local ID, while
 `run.font_resource` returns its `Font` row. `run.color_resource` resolves to a
@@ -107,12 +122,25 @@ Validation checks known schema constraints and modeled direct DTD content; it
 is not chemical validation or complete XML DTD validation. Unknown extensions
 remain opaque and are ignored by content matching. Removing an object does not cascade or rewrite
 its references. See the [feature-support guide](docs/feature-support.md) for
-the exact mapped elements and boundaries. This code illustrates the object API,
-not page layout or ChemDraw rendering; see the [manual samples](examples/render_samples/README.md)
-for separate visual inspection candidates. Use `document.references_to(node)`
+the exact mapped elements and boundaries. Use `document.references_to(node)`
 to find modeled fields that point to an object. Structural, ID, or reference
-changes made through `raw_element` require `document.reindex()` before indexed
-ID lookup or reference resolution.
+changes made through `raw_element` require `document.reindex()` before reading
+collections, looking up IDs, resolving links or editing again. To keep known
+resource links consistent, use [`rename_font_id()`, `move_color()` and
+`delete_resource()`](docs/user-guide.md#fonts-and-colors).
+
+## Export SVG
+
+Use `document.to_svg()` for the current drawing or render one of the
+[manual samples](examples/render_samples/README.md) from the checkout.
+
+```bash
+python -m cdxml_om.svg examples/render_samples/02_reaction_and_resources.cdxml -o reaction.svg
+```
+
+The [SVG guide](docs/svg.md) covers page selection, diagnostics, limitations
+and offline comparisons with PNGs exported by ChemDraw.
+The [SVG feature matrix](docs/svg-coverage.md) links drawings to visual checks and known differences.
 
 ## Interactive notebooks
 
@@ -149,4 +177,4 @@ Project documentation is indexed at [docs](docs/index.md). The package is
 licensed under the [MIT License](LICENSE).
 
 The [public API naming guide](docs/api-naming.md) lists generated collection
-and field names, including the V0.2 naming changes.
+and field names alongside their XML spellings.

@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_958b7e31a916fd31f509
-from ..provenance.sdk_document import P_1330e52fdede9325a561
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -50,7 +49,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_958b7e31a916fd31f509,
-        P_1330e52fdede9325a561,
+        cite("revvity_dtd", "<!ATTLIST CDXML LabelJustification> enumeration"),
+        cite("sdk_document", "table[2]/row[131]"),
     ),
 )

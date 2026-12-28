@@ -7,10 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_e51381d743814a98fe38,
-    P_f2f27f2aa9796719e97d,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -22,8 +19,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="integer",
+            codec="integer",
             required=False,
             default=None,
             cardinality="one",
@@ -32,7 +29,13 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_f2f27f2aa9796719e97d,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST plasmidmap NumberBasePairs>"),
+                cite(
+                    "chemdraw25_n49",
+                    ("advanced-plasmid-map.cdxml: plasmidmap id=37 NumberBasePairs='1000000'"),
+                ),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -43,8 +46,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="float",
+            codec="float",
             required=False,
             default=None,
             cardinality="one",
@@ -53,7 +56,16 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_e51381d743814a98fe38,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST plasmidmap RingRadius>"),
+                cite(
+                    "chemdraw25_n49",
+                    (
+                        "advanced-plasmid-map.cdxml: plasmidmap id=37 "
+                        "RingRadius='6626755' in stored units"
+                    ),
+                ),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),

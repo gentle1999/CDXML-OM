@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_0c9350bd2314935329b8
-from ..provenance.sdk_page_geometry import P_22bc9bccdda33c3eeecd
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -60,7 +59,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_0c9350bd2314935329b8,
-        P_22bc9bccdda33c3eeecd,
+        cite("revvity_dtd", "<!ATTLIST geometry GeometricFeature> enumeration"),
+        cite("sdk_page_geometry", "table[2]/row[29]"),
     ),
 )

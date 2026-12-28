@@ -7,16 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_6b134746cf7f2a885508,
-    P_84c0502c813af38f042e,
-    P_fa81733dc9dbfe435971,
-)
-from ..provenance.sdk_page_tlcspot import (
-    P_9f65b395878dfb0a6e76,
-    P_491a81fb90a0e6edd6d9,
-    P_e55eee85cf786039c8ca,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -39,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_6b134746cf7f2a885508,
-                P_491a81fb90a0e6edd6d9,
+                cite("revvity_dtd", "<!ATTLIST tlcspot Rf>"),
+                cite("sdk_page_tlcspot", "table[2]/row[17]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -63,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_84c0502c813af38f042e,
-                P_9f65b395878dfb0a6e76,
+                cite("revvity_dtd", "<!ATTLIST tlcspot ShowRf>"),
+                cite("sdk_page_tlcspot", "table[2]/row[23]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -87,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_fa81733dc9dbfe435971,
-                P_e55eee85cf786039c8ca,
+                cite("revvity_dtd", "<!ATTLIST tlcspot Tail>"),
+                cite("sdk_page_tlcspot", "table[2]/row[20]"),
             ),
             xml_aliases=(),
             resource_reference=None,

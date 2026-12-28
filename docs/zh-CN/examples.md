@@ -43,7 +43,6 @@ uv run --no-sync python -m tools.run_notebooks --check
 视为可信代码，不要因为文件位于仓库内就执行未经审查的 notebook。交互式运行时，在安装
 `notebooks` extra 后，用支持 Jupyter 的编辑器打开文件并选择当前检出目录的 Python 环境。
 
-仓库还包含七个供人工检查的持久 CDXML 文件。打开顺序、来源说明和兼容性边界见
-[人工检查样例说明](../../examples/render_samples/README.zh-CN.md)。用户报告称，其中六个文件在 Windows
-ChemDraw Professional 25.5.0.5789 中正常打开并渲染；较早的曲线载荷出现 “vector too long”。曲线探针
-随后已更新，等待复验。该报告没有截图或可独立复现的应用产物，不构成独立 ChemDraw 验证。
+[七份视觉样例](../../examples/render_samples/README.zh-CN.md)已在 100% 缩放下复验。
+新版曲线没有再出现 “vector too long”。两个光谱探针分别显示空框与带刻度的折线。
+这组样例只检查了显示，保存重开结果见[实验 01](experiment-01.md)。

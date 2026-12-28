@@ -7,12 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_aaafb992e964608389ed,
-    P_c32d7cd96a2ccfdd277e,
-    P_ce64ad6b359d4db2d356,
-    P_d0f463ff7f89ad57b31b,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -34,7 +29,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_c32d7cd96a2ccfdd277e,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST rlogicitem RLogicGroup>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -55,7 +50,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_d0f463ff7f89ad57b31b,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST rlogicitem RLogicIfThenGroup>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -76,7 +71,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_aaafb992e964608389ed,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST rlogicitem RLogicOccurrence>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -97,7 +92,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_ce64ad6b359d4db2d356,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST rlogicitem RLogicRestH>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

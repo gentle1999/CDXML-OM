@@ -7,32 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_0d3bc94f53dd2290b6b1,
-    P_5a42e693123f2a032356,
-    P_6a2e690fea624eb70517,
-    P_48a6bbef6c53ae487207,
-    P_52ae9ef9a25ff34f6cad,
-    P_53d3a5c5009cc25f3710,
-    P_344c5d54d2fb6b3d7d68,
-    P_5826a8154520f6a97617,
-    P_b150b6683f4edfcd157c,
-    P_f6010676a3e823544923,
-    P_ffa0e61a289e1044c6b1,
-)
-from ..provenance.sdk_graphic import P_63b9f60942c7b472bb2d
-from ..provenance.sdk_page_graphic import (
-    P_01e5ffbfb927e6361929,
-    P_2abb049b8a0942f8db98,
-    P_2bb2a12be9b4668705a1,
-    P_5aec61b79dc5746e0973,
-    P_286f4e0e2e53b2d14bba,
-    P_1831bd35ff6b6f0fccb2,
-    P_5697e9e2aaa4a436d5a4,
-    P_6604dde6c24580e3c922,
-    P_7238aa17b32e89020183,
-    P_a87109bdbbdbf5960a21,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -55,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.arrow_type.7aa56e9a",
             status="known",
             provenance=(
-                P_48a6bbef6c53ae487207,
-                P_5697e9e2aaa4a436d5a4,
+                cite("revvity_dtd", "<!ATTLIST graphic ArrowType>"),
+                cite("sdk_page_graphic", "table[2]/row[59]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -79,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.bracket_type.8269cca1",
             status="known",
             provenance=(
-                P_6a2e690fea624eb70517,
-                P_2abb049b8a0942f8db98,
+                cite("revvity_dtd", "<!ATTLIST graphic BracketType>"),
+                cite("sdk_page_graphic", "table[2]/row[71]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -103,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_53d3a5c5009cc25f3710,
-                P_286f4e0e2e53b2d14bba,
+                cite("revvity_dtd", "<!ATTLIST graphic CornerRadius>"),
+                cite("sdk_page_graphic", "table[2]/row[95]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -127,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_344c5d54d2fb6b3d7d68,
-                P_6604dde6c24580e3c922,
+                cite("revvity_dtd", "<!ATTLIST graphic FrameType>"),
+                cite("sdk_page_graphic", "table[2]/row[98]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -151,8 +126,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_b150b6683f4edfcd157c,
-                P_2bb2a12be9b4668705a1,
+                cite("revvity_dtd", "<!ATTLIST graphic LipSize>"),
+                cite("sdk_page_graphic", "table[2]/row[83]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -175,8 +150,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.orbital_type.7ae4dc1f",
             status="known",
             provenance=(
-                P_52ae9ef9a25ff34f6cad,
-                P_5aec61b79dc5746e0973,
+                cite("revvity_dtd", "<!ATTLIST graphic OrbitalType>"),
+                cite("sdk_page_graphic", "table[2]/row[68]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -188,8 +163,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=2564,
             cdx_constant="kCDXProp_Oval_Type",
-            datatype="integer",
-            codec="integer",
+            datatype="oval_type",
+            codec="oval_type",
             required=False,
             default=None,
             cardinality="one",
@@ -199,8 +174,19 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_0d3bc94f53dd2290b6b1,
-                P_01e5ffbfb927e6361929,
+                cite(
+                    "chemdraw25_f12",
+                    ("tests/fixtures/chemdraw/experiments/01/saved/F12.cdxml: OvalType=''"),
+                ),
+                cite(
+                    "chemdraw25_n49",
+                    (
+                        "tests/fixtures/chemdraw/experiments/03/collected/"
+                        "advanced-plasmid-map.cdxml: OvalType='Circle'"
+                    ),
+                ),
+                cite("revvity_dtd", "<!ATTLIST graphic OvalType>"),
+                cite("sdk_page_graphic", "table[2]/row[65]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -212,8 +198,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=2563,
             cdx_constant="kCDXProp_Rectangle_Type",
-            datatype="integer",
-            codec="integer",
+            datatype="rectangle_type",
+            codec="rectangle_type",
             required=False,
             default=None,
             cardinality="one",
@@ -223,8 +209,30 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f6010676a3e823544923,
-                P_a87109bdbbdbf5960a21,
+                cite(
+                    "chemdraw25_f11",
+                    (
+                        "tests/fixtures/chemdraw/experiments/01/saved/F11.cdxml: "
+                        "RectangleType='Plain'"
+                    ),
+                ),
+                cite(
+                    "chemdraw25_r01",
+                    (
+                        "tests/fixtures/chemdraw/experiments/03/controls/saved/"
+                        "R01.cdxml: RectangleType='Filled'"
+                    ),
+                ),
+                cite(
+                    "chemdraw25_r02",
+                    (
+                        "tests/fixtures/chemdraw/experiments/03/controls/saved/"
+                        "R02.cdxml: RectangleType='RoundEdge', 'Dashed', 'RoundEdge "
+                        "Dashed'"
+                    ),
+                ),
+                cite("revvity_dtd", "<!ATTLIST graphic RectangleType>"),
+                cite("sdk_page_graphic", "table[2]/row[62]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -246,7 +254,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_5826a8154520f6a97617,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST graphic ShadowSize>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -268,8 +276,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.symbol_type.4aa0ee0c",
             status="known",
             provenance=(
-                P_5a42e693123f2a032356,
-                P_1831bd35ff6b6f0fccb2,
+                cite("revvity_dtd", "<!ATTLIST graphic SymbolType>"),
+                cite("sdk_page_graphic", "table[2]/row[74]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -292,9 +300,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="graphic_type",
             status="known",
             provenance=(
-                P_63b9f60942c7b472bb2d,
-                P_ffa0e61a289e1044c6b1,
-                P_7238aa17b32e89020183,
+                cite("sdk_graphic", "GraphicType property (0x0A00) and DTD values"),
+                cite("revvity_dtd", "graphic GraphicType enumeration; default Undefined"),
+                cite("sdk_page_graphic", "table[2]/row[53]"),
             ),
             xml_aliases=(),
             resource_reference=None,

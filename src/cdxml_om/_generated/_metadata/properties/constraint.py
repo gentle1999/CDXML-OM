@@ -7,21 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_0225b4e8c4563a5b4914,
-    P_2d1e7d57384e1f342f7d,
-    P_7e187206c5054c7a31c8,
-    P_68fecebb0c4ad436cb89,
-    P_d4919fe040ff8f0c55d9,
-    P_e8a94b55eaeb5c567ab5,
-)
-from ..provenance.sdk_page_constraint import (
-    P_04211eae1ae6a4966e8e,
-    P_15b5b13e1f24595e8e6b,
-    P_395d6835593785ebb5f0,
-    P_4561a1e5bae152c58cf8,
-    P_c5cbe6abb9f86363eb4d,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -44,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_e8a94b55eaeb5c567ab5,
-                P_04211eae1ae6a4966e8e,
+                cite("revvity_dtd", "<!ATTLIST constraint ConstraintMax>"),
+                cite("sdk_page_constraint", "table[2]/row[41]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -68,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_2d1e7d57384e1f342f7d,
-                P_c5cbe6abb9f86363eb4d,
+                cite("revvity_dtd", "<!ATTLIST constraint ConstraintMin>"),
+                cite("sdk_page_constraint", "table[2]/row[38]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -92,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.constraint_type.eba13b7c",
             status="known",
             provenance=(
-                P_0225b4e8c4563a5b4914,
-                P_4561a1e5bae152c58cf8,
+                cite("revvity_dtd", "<!ATTLIST constraint ConstraintType>"),
+                cite("sdk_page_constraint", "table[2]/row[35]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -116,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_d4919fe040ff8f0c55d9,
-                P_395d6835593785ebb5f0,
+                cite("revvity_dtd", "<!ATTLIST constraint DihedralIsChiral>"),
+                cite("sdk_page_constraint", "table[2]/row[47]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -140,8 +126,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_7e187206c5054c7a31c8,
-                P_15b5b13e1f24595e8e6b,
+                cite("revvity_dtd", "<!ATTLIST constraint IgnoreUnconnectedAtoms>"),
+                cite("sdk_page_constraint", "table[2]/row[44]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -163,7 +149,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_68fecebb0c4ad436cb89,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST constraint PointIsDirected>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

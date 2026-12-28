@@ -7,47 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_5be2df41a92e4cdaf03b,
-    P_6b27bbfdab36ee953bce,
-    P_6d2c1b58ebd556b58ac8,
-    P_8c9a289a2b523770c850,
-    P_9f12b389e171b47da98b,
-    P_88cb4c2259a9102f3090,
-    P_357e8144328f9c160e0a,
-    P_461e49607fd5773e6bbd,
-    P_801c2c2b387f286306ca,
-    P_67345b91863d1f29715b,
-    P_7905629c91a7f5aa16f0,
-    P_ae5d5d72f2911d24ebb7,
-    P_e5460abb62517dbd1f60,
-    P_ebb681b69c2135c54928,
-    P_ebf127463fb5a6a776d5,
-    P_f26c2aa84b1bf51cc7f0,
-    P_f902048cd94bfc67c699,
-)
-from ..provenance.sdk_bond import (
-    P_0594d36bcd4812c6e389,
-    P_410db1792b42afe4c128,
-    P_a2f0f90970c6deaaa698,
-)
-from ..provenance.sdk_bond_display import P_b5fc1e5fceca7a841994
-from ..provenance.sdk_bond_order import P_4fca3f9374d4241a9460
-from ..provenance.sdk_page_b import (
-    P_0a1df81d2115172b0071,
-    P_0a235fde206caeee74f4,
-    P_2e18ca92b1d310a2918d,
-    P_3d08b97937bcec9512d3,
-    P_7ef83e63e5ac7d5f2c63,
-    P_18e10b765cf3ca6060b3,
-    P_430a84d8994ae9ce6f3f,
-    P_43024b55a2d302cc7386,
-    P_86085748829606a7fbbe,
-    P_ac6a612ef707fe455ecb,
-    P_b43973d3b3b05462e5db,
-    P_d1f25042c1d8b077fa3f,
-    P_e56396bbe3c10900c893,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -70,9 +30,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_410db1792b42afe4c128,
-                P_6d2c1b58ebd556b58ac8,
-                P_86085748829606a7fbbe,
+                cite("sdk_bond", "Bond properties: Bond_Begin (0x0604)"),
+                cite("revvity_dtd", "b B CDATA #REQUIRED"),
+                cite("sdk_page_b", "table[2]/row[35]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -95,9 +55,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="bond_display",
             status="known",
             provenance=(
-                P_b5fc1e5fceca7a841994,
-                P_5be2df41a92e4cdaf03b,
-                P_d1f25042c1d8b077fa3f,
+                cite("sdk_bond_display", "Bond_Display enumerated property (0x0601)"),
+                cite("revvity_dtd", "b Display enumeration; default Solid"),
+                cite("sdk_page_b", "table[2]/row[26]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -120,9 +80,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_0594d36bcd4812c6e389,
-                P_461e49607fd5773e6bbd,
-                P_b43973d3b3b05462e5db,
+                cite("sdk_bond", "Bond properties: Bond_End (0x0605)"),
+                cite("revvity_dtd", "b E CDATA #REQUIRED"),
+                cite("sdk_page_b", "table[2]/row[38]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -145,10 +105,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="bond_order",
             status="known",
             provenance=(
-                P_a2f0f90970c6deaaa698,
-                P_4fca3f9374d4241a9460,
-                P_801c2c2b387f286306ca,
-                P_43024b55a2d302cc7386,
+                cite("sdk_bond", "Bond properties: Bond_Order (0x0600)"),
+                cite(
+                    "sdk_bond_order", "If this property is absent, it is treated as a single bond"
+                ),
+                cite("revvity_dtd", "b Order CDATA #IMPLIED"),
+                cite("sdk_page_b", "table[2]/row[23]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -171,8 +133,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_e5460abb62517dbd1f60,
-                P_ac6a612ef707fe455ecb,
+                cite("revvity_dtd", "<!ATTLIST b BeginAttach>"),
+                cite("sdk_page_b", "table[2]/row[47]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -194,7 +156,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_357e8144328f9c160e0a,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST b BeginExternalNum>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -216,8 +178,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_ebf127463fb5a6a776d5,
-                P_18e10b765cf3ca6060b3,
+                cite("revvity_dtd", "<!ATTLIST b BondCircularOrdering>"),
+                cite("sdk_page_b", "table[2]/row[56]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -240,8 +202,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.bs.c9410bb4",
             status="known",
             provenance=(
-                P_6b27bbfdab36ee953bce,
-                P_2e18ca92b1d310a2918d,
+                cite("revvity_dtd", "<!ATTLIST b BS>"),
+                cite("sdk_page_b", "table[2]/row[53]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -263,7 +225,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum="dtd.connectivity.086332b0",
             status="known",
-            provenance=(P_9f12b389e171b47da98b,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST b Connectivity>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -285,8 +247,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_67345b91863d1f29715b,
-                P_0a235fde206caeee74f4,
+                cite("revvity_dtd", "<!ATTLIST b CrossingBonds>"),
+                cite("sdk_page_b", "table[2]/row[65]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -308,7 +270,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_f26c2aa84b1bf51cc7f0,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST b CrossingBondss>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -330,8 +292,15 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="bond_display",
             status="known",
             provenance=(
-                P_ebb681b69c2135c54928,
-                P_3d08b97937bcec9512d3,
+                cite("revvity_dtd", "<!ATTLIST b Display2>"),
+                cite(
+                    "chemdraw25_h02",
+                    (
+                        "tests/fixtures/chemdraw/experiments/03/controls/saved/"
+                        "H02.cdxml: bond 10, Display2='DottedHydrogen'"
+                    ),
+                ),
+                cite("sdk_page_b", "table[2]/row[29]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -354,8 +323,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.double_position.94c4e4b1",
             status="known",
             provenance=(
-                P_8c9a289a2b523770c850,
-                P_7ef83e63e5ac7d5f2c63,
+                cite("revvity_dtd", "<!ATTLIST b DoublePosition>"),
+                cite("sdk_page_b", "table[2]/row[32]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -378,8 +347,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f902048cd94bfc67c699,
-                P_430a84d8994ae9ce6f3f,
+                cite("revvity_dtd", "<!ATTLIST b EndAttach>"),
+                cite("sdk_page_b", "table[2]/row[50]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -401,7 +370,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_7905629c91a7f5aa16f0,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST b EndExternalNum>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -423,8 +392,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.rxn_participation.71b2b5ce",
             status="known",
             provenance=(
-                P_88cb4c2259a9102f3090,
-                P_0a1df81d2115172b0071,
+                cite("revvity_dtd", "<!ATTLIST b RxnParticipation>"),
+                cite("sdk_page_b", "table[2]/row[44]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -447,8 +416,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.topology.62163c3d",
             status="known",
             provenance=(
-                P_ae5d5d72f2911d24ebb7,
-                P_e56396bbe3c10900c893,
+                cite("revvity_dtd", "<!ATTLIST b Topology>"),
+                cite("sdk_page_b", "table[2]/row[41]"),
             ),
             xml_aliases=(),
             resource_reference=None,

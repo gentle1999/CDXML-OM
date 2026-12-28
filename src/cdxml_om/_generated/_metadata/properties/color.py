@@ -7,21 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_78bf66efe87149d8abc1,
-    P_96219d4310673e6d4c15,
-    P_e87c730f2e1bca5c0351,
-)
-from ..provenance.sdk_color import (
-    P_3876728f8ce07e3464c1,
-    P_aec287375754c4943da4,
-    P_f9d6530514e1937ff0c2,
-)
-from ..provenance.sdk_page_color import (
-    P_7c39aec10eca75445a43,
-    P_27efd77ba6d8c6aed77d,
-    P_3874e21ce76508caec52,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -44,9 +30,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_3876728f8ce07e3464c1,
-                P_96219d4310673e6d4c15,
-                P_27efd77ba6d8c6aed77d,
+                cite("sdk_color", "Color blue component range 0..1"),
+                cite("revvity_dtd", "color b CDATA #REQUIRED"),
+                cite("sdk_page_color", "table[1]/row[2]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -69,9 +55,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f9d6530514e1937ff0c2,
-                P_e87c730f2e1bca5c0351,
-                P_7c39aec10eca75445a43,
+                cite("sdk_color", "Color green component range 0..1"),
+                cite("revvity_dtd", "color g CDATA #REQUIRED"),
+                cite("sdk_page_color", "table[1]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -94,9 +80,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_aec287375754c4943da4,
-                P_78bf66efe87149d8abc1,
-                P_3874e21ce76508caec52,
+                cite("sdk_color", "Color red component range 0..1"),
+                cite("revvity_dtd", "color r CDATA #REQUIRED"),
+                cite("sdk_page_color", "table[1]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,

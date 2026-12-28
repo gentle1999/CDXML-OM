@@ -3,9 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_801c2c2b387f286306ca
-from ..provenance.sdk_bond import P_2bc112fb03b8ea75ed40
-from ..provenance.sdk_bond_order import P_848222e269e6d1d97def
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -96,8 +94,14 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_2bc112fb03b8ea75ed40,
-        P_848222e269e6d1d97def,
-        P_801c2c2b387f286306ca,
+        cite("sdk_bond", "Bond_Order property values"),
+        cite(
+            "sdk_bond_order",
+            (
+                "If this property is absent, it is treated as a single bond; XML "
+                "values include all 16 documented bond flags"
+            ),
+        ),
+        cite("revvity_dtd", "b Order CDATA #IMPLIED"),
     ),
 )

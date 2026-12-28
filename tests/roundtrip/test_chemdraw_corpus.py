@@ -161,12 +161,19 @@ def test_source_application_metadata_is_not_independent_chemdraw_verification() 
             "field": "CreationProgram",
             "independently_verified": False,
         }
-        assert entry["application_verification"] == {
-            "status": "not-verified",
-            "evidence_ids": [],
-        }
-    assert validate_evidence(EVIDENCE, repository_root=ROOT) == 0
-    assert len(CORPUS.fixtures) >= 2
+    assert validate_evidence(EVIDENCE, repository_root=ROOT) == sum(
+        len(fixture.verification_evidence_ids) for fixture in CORPUS.fixtures
+    )
+
+
+def test_embedded_metadata_alone_leaves_a_fixture_unverified(tmp_path: Path) -> None:
+    root, path, _ = _temporary_manifest(tmp_path)
+    corpus = load_corpus(path, repository_root=root)
+    fixture = corpus.fixtures[0]
+    assert fixture.application_metadata_basis == "embedded-metadata"
+    assert fixture.independently_verified is False
+    assert fixture.verification_status == "not-verified"
+    assert validate_evidence(path.with_name("application-evidence.json"), repository_root=root) == 0
 
 
 def test_controlled_typed_edit_reloads_and_preserves_other_source_structure() -> None:
@@ -177,6 +184,7 @@ def test_controlled_typed_edit_reloads_and_preserves_other_source_structure() ->
     assert original_position == "131.35 270"
 
     document = CDXMLDocument.from_file(source_path)
+    document.auto_layout = False  # Exercise the single-coordinate edit mode.
     node = document.pages[0].fragments[0].nodes[0]
     position = node.position
     assert position == Point2D(131.35, 270.0)
@@ -228,7 +236,9 @@ def _temporary_manifest(tmp_path: Path) -> tuple[Path, Path, dict[str, Any]]:
     )
     (root / "tests/fixtures/chemdraw").mkdir(parents=True)
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    manifest["fixtures"] = [manifest["fixtures"][0]]
+    entry = next(f for f in manifest["fixtures"] if f["id"] == "atom-query")
+    entry["application_verification"] = {"status": "not-verified", "evidence_ids": []}
+    manifest["fixtures"] = [entry]
     path = root / "tests/fixtures/chemdraw/manifest.json"
     path.write_text(json.dumps(manifest), encoding="utf-8")
     (root / "tests/fixtures/chemdraw/application-evidence.json").write_text(
@@ -617,3 +627,57 @@ def test_independent_application_claim_requires_two_crosslinked_records(tmp_path
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(CorpusError, match="verification evidence IDs do not match"):
         load_corpus(manifest_path, repository_root=root)
+
+
+EXPERIMENT_01 = MANIFEST.parent / "experiments/01"
+EXPERIMENT_CHECKSUMS = json.loads((EXPERIMENT_01 / "checksums.json").read_bytes())
+
+
+@pytest.mark.parametrize(
+    "case", [k for k, v in EXPERIMENT_CHECKSUMS["tasks"].items() if v["output_sha256"]]
+)
+def test_experiment_saved_files_validate_and_retain_the_complete_tree(case: str) -> None:
+    path = EXPERIMENT_01 / "saved" / f"{case}.cdxml"
+    data = path.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == EXPERIMENT_CHECKSUMS["tasks"][case]["output_sha256"]
+    initial = _document_fingerprint(_safe_tree(data))
+    for _ in range(2):
+        doc = CDXMLDocument.from_string(data)
+        assert not doc.validate().issues
+        assert doc.root.creation_program == "ChemDraw 25.5.0.5789"
+        data = doc.to_string().encode()
+        assert _document_fingerprint(_safe_tree(data)) == initial
+
+
+def test_experiment_pairs_preserve_connectivity_and_flag_the_extra_query_label() -> None:
+    records = json.loads(EVIDENCE.read_bytes())["evidence"]
+    by_id = {row["id"]: row for row in records}
+    for num in range(1, 14):
+        for scenario in "bc":
+            record = by_id[f"experiment-01-{scenario}{num:02}"]
+            source = _safe_tree((ROOT / record["input_file"]).read_bytes())
+            output = _safe_tree((ROOT / record["output_file"]).read_bytes())
+            assert record["version"] == "25.5.0.5789"
+            assert record["outcome"] == ("failed" if num == 13 else "passed")
+            for tag, attributes in (
+                (
+                    "n",
+                    "id Element Charge Isotope NumHydrogens ImplicitHydrogens Radical "
+                    "NodeType ElementList GenericNickname",
+                ),
+                ("b", "id B E Order Display"),
+                ("represent", "attribute object"),
+            ):
+                for a, b in zip(source.iter(tag), output.iter(tag), strict=True):
+                    assert all(a.get(k) == b.get(k) for k in attributes.split())
+                    if tag == "n":
+                        assert list(map(float, a.attrib["p"].split())) == list(
+                            map(float, b.attrib["p"].split())
+                        )
+                        assert a.xpath("t/s/text()") == b.xpath("t/s/text()")
+            for a, b in zip(source.iter("fragment"), output.iter("fragment"), strict=True):
+                assert a.xpath("n/@id | b/@id") == b.xpath("n/@id | b/@id")
+            if num == 13:
+                query = "//n[@id='26']/objecttag[@Name='query']/t/s/text()"
+                assert not source.xpath(query)
+                assert output.xpath(query) == ["H"]

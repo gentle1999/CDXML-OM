@@ -21,3 +21,7 @@ class SchemaError(Exception):
     def __init__(self, issues: tuple[SchemaIssue, ...]) -> None:
         self.issues = issues
         super().__init__("\n".join(map(str, issues)))
+
+
+class GenerationError(RuntimeError):
+    """Raised when generated modules cannot be formatted or safely written."""

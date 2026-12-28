@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_0ab3a7f82ea1385106db
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -41,7 +41,18 @@ ENUM_METADATA_ENTRY = EnumMetadata(
             xml_value="RNA",
             cdx_value=None,
         ),
+        EnumValueMetadata(
+            name="BIOPOLYMER",
+            xml_value="Biopolymer",
+            cdx_value=None,
+        ),
     ),
     status="known",
-    provenance=(P_0ab3a7f82ea1385106db,),
+    provenance=(
+        cite("revvity_dtd", "<!ATTLIST fragment SequenceType> enumeration"),
+        cite(
+            "chemdraw13_cyclic_peptide",
+            ("Samples/Cyclic Peptide.cdxml, first fragment, SequenceType='Biopolymer'"),
+        ),
+    ),
 )

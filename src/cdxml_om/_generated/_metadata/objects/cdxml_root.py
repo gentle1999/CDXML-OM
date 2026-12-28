@@ -8,8 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_c35dfc2ee15aff46afd0
-from ..provenance.sdk_objects import P_39449c3015fe27b4fa8d
+from ..provenance import cite
 from ..types import ChildMetadata, ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -103,6 +102,9 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         {
             "dtd.CDXML.alpha": PROPERTY_METADATA["dtd.CDXML.alpha"],
             "dtd.CDXML.show_residue_id": PROPERTY_METADATA["dtd.CDXML.show_residue_id"],
+            "chemdraw.CDXML.show_prime_labels": PROPERTY_METADATA[
+                "chemdraw.CDXML.show_prime_labels"
+            ],
             "dtd.CDXML.rxn_autonumber_style": PROPERTY_METADATA["dtd.CDXML.rxn_autonumber_style"],
             "dtd.CDXML.rxn_autonumber_start": PROPERTY_METADATA["dtd.CDXML.rxn_autonumber_start"],
             "dtd.CDXML.rxn_autonumber_format": PROPERTY_METADATA["dtd.CDXML.rxn_autonumber_format"],
@@ -210,7 +212,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     content_model=_CONTENT_MODEL_0006,
     provenance=(
-        P_c35dfc2ee15aff46afd0,
-        P_39449c3015fe27b4fa8d,
+        cite("revvity_dtd", "<!ELEMENT CDXML> and declared attributes/children"),
+        cite("sdk_objects", "Document object (kCDXObj_Document)"),
     ),
 )

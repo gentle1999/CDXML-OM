@@ -153,6 +153,29 @@ def test_extractor_rejects_self_edges_and_parallel_bonds(
     assert any(expected_fragment in notice.message for notice in extraction.notices)
 
 
+def test_reordering_equal_topologies_keeps_their_compatible_shapes() -> None:
+    def chain(label: str, last: tuple[float, float]) -> MolecularGraph:
+        return MolecularGraph(
+            label,
+            (
+                GraphAtom(6, 0, 0, (0.0, 0.0)),
+                GraphAtom(7, 0, 0, (1.0, 0.0)),
+                GraphAtom(8, 0, 0, last),
+            ),
+            (GraphBond(0, 1, "single"), GraphBond(1, 2, "single")),
+        )
+
+    linear = chain("linear", (2.0, 0.0))
+    bent = chain("bent", (1.0, 1.0))
+    source = GraphExtraction(2, (linear, bent), ())
+    report = compare_graph_extractions(source, GraphExtraction(2, (bent, linear), ()))
+    assert report["outcome"] == "matched"
+    assert [pair["rdkit_molecule_index"] for pair in report["graph_pairs"]] == [1, 0]
+    changed = compare_graph_extractions(source, GraphExtraction(2, (bent, bent), ()))
+    assert changed["outcome"] == "investigation"
+    assert any(finding["code"] == "coordinate-shape" for finding in changed["findings"])
+
+
 def test_graph_matcher_caps_large_inputs_as_inconclusive() -> None:
     atoms = tuple(GraphAtom(6, 0, 0, None) for _ in range(129))
     large = MolecularGraph("large", atoms, ())

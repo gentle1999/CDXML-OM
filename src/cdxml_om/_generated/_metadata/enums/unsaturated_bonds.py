@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_5d62a4de4dd12922a138
-from ..provenance.sdk_page_n import P_f78a5124e97cd1256bf4
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -30,7 +29,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_5d62a4de4dd12922a138,
-        P_f78a5124e97cd1256bf4,
+        cite("revvity_dtd", "<!ATTLIST n UnsaturatedBonds> enumeration"),
+        cite("sdk_page_n", "table[2]/row[62]"),
     ),
 )

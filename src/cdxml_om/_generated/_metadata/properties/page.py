@@ -7,32 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_3efa66dfc5b98e389445,
-    P_25ec544fd0e7483c8b21,
-    P_33deaf9632b4c11b7c6a,
-    P_193a9a3b6f1a0e2e012d,
-    P_81467de196e66007bb0c,
-    P_a01242cef64a4ecc9a5c,
-    P_b0370342721333e8189f,
-    P_ba062260af1cec98a5c5,
-    P_cd60403384572bba8ed8,
-    P_d1a72e038bafe133ddba,
-    P_fd6a35f6a10d457dc1d1,
-)
-from ..provenance.sdk_page_page import (
-    P_3d9cfde636d52d50f818,
-    P_4d65ae681644666b024c,
-    P_7a9279e40384cf618b29,
-    P_9d997af9e9df55bc43c8,
-    P_21f433d09997b43185b6,
-    P_51c4e53de2cfa8942acc,
-    P_141f3631aaacfd5ffd2d,
-    P_3962cc35d1d03b56feac,
-    P_1175581c49cb1caf3d97,
-    P_a8cf9dfdc71fc513cc7e,
-    P_cde2a9fe0afb438d204b,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -55,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_fd6a35f6a10d457dc1d1,
-                P_9d997af9e9df55bc43c8,
+                cite("revvity_dtd", "<!ATTLIST page BoundsInParent>"),
+                cite("sdk_page_page", "table[2]/row[50]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -79,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.drawing_space.46069ac7",
             status="known",
             provenance=(
-                P_d1a72e038bafe133ddba,
-                P_141f3631aaacfd5ffd2d,
+                cite("revvity_dtd", "<!ATTLIST page DrawingSpace>"),
+                cite("sdk_page_page", "table[2]/row[17]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -103,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_33deaf9632b4c11b7c6a,
-                P_7a9279e40384cf618b29,
+                cite("revvity_dtd", "<!ATTLIST page Footer>"),
+                cite("sdk_page_page", "table[2]/row[35]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -127,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_81467de196e66007bb0c,
-                P_cde2a9fe0afb438d204b,
+                cite("revvity_dtd", "<!ATTLIST page FooterPosition>"),
+                cite("sdk_page_page", "table[2]/row[38]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -151,8 +126,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_ba062260af1cec98a5c5,
-                P_a8cf9dfdc71fc513cc7e,
+                cite("revvity_dtd", "<!ATTLIST page Header>"),
+                cite("sdk_page_page", "table[2]/row[29]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -175,8 +150,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_3efa66dfc5b98e389445,
-                P_51c4e53de2cfa8942acc,
+                cite("revvity_dtd", "<!ATTLIST page HeaderPosition>"),
+                cite("sdk_page_page", "table[2]/row[32]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -199,8 +174,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_b0370342721333e8189f,
-                P_3d9cfde636d52d50f818,
+                cite("revvity_dtd", "<!ATTLIST page HeightPages>"),
+                cite("sdk_page_page", "table[2]/row[14]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -223,8 +198,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_193a9a3b6f1a0e2e012d,
-                P_3962cc35d1d03b56feac,
+                cite("revvity_dtd", "<!ATTLIST page PageOverlap>"),
+                cite("sdk_page_page", "table[2]/row[26]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -247,8 +222,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_25ec544fd0e7483c8b21,
-                P_1175581c49cb1caf3d97,
+                cite("revvity_dtd", "<!ATTLIST page PrintTrimMarks>"),
+                cite("sdk_page_page", "table[2]/row[41]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -271,8 +246,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_a01242cef64a4ecc9a5c,
-                P_21f433d09997b43185b6,
+                cite("revvity_dtd", "<!ATTLIST page SplitterPositions>"),
+                cite("sdk_page_page", "table[2]/row[44]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -295,8 +270,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_cd60403384572bba8ed8,
-                P_4d65ae681644666b024c,
+                cite("revvity_dtd", "<!ATTLIST page WidthPages>"),
+                cite("sdk_page_page", "table[2]/row[11]"),
             ),
             xml_aliases=(),
             resource_reference=None,

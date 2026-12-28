@@ -8,7 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_0b58f0d3b5f0fbb15469
+from ..provenance import cite
 from ..types import ChildMetadata, ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -40,7 +40,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     cdx_constant="kCDXObj_Bond",
     category="document_object",
     id_scope="document",
-    allowed_parents=("fragment",),
+    allowed_parents=("fragment", "group"),
     status="known",
     children=(
         ChildMetadata(
@@ -100,5 +100,14 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         }
     ),
     content_model=_CONTENT_MODEL_0002,
-    provenance=(P_0b58f0d3b5f0fbb15469,),
+    provenance=(
+        cite("revvity_dtd", "<!ELEMENT b> and declared attributes/children"),
+        cite(
+            "chemdraw25_h02",
+            (
+                "tests/fixtures/chemdraw/experiments/03/controls/saved/"
+                "H02.cdxml: group/b links two fragments"
+            ),
+        ),
+    ),
 )

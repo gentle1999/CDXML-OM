@@ -7,10 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_335e229f55c391796aa0,
-    P_a43c25dc2bdeb3241d09,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -32,7 +29,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_a43c25dc2bdeb3241d09,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST annotation Content>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -53,7 +50,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_335e229f55c391796aa0,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST annotation Keyword>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

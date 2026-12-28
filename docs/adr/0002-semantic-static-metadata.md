@@ -15,18 +15,19 @@ tools.
 
 ## Decision
 
-The compiler emits ordinary static Python maintained in the repository under
-`cdxml_om._generated._metadata/`, organized by schema meaning:
+The compiler generates static Python in `cdxml_om._generated._metadata/`.
+Each object and enum has its own module. Properties are grouped by owner,
+and owners import a single definition of each shared property. Separate
+modules hold the frozen metadata types, datatype definitions and source URIs.
 
-- frozen metadata types and shared source/datatype constants have dedicated
-  modules;
-- each object and each enum has a module named from its canonical schema ID;
-- properties are grouped by logical owner, with common property definitions
-  emitted once and imported by owners that share them;
-- provenance constants are grouped by their source ID, with symbol names
-  derived from stable content hashes of source URI and locator.
+Generated metadata cites evidence in place. For example, the display property
+of a bond includes `cite("revvity_dtd", "b Display enumeration; default Solid")`.
+The private helper in `provenance.py` looks up the source ID in the read-only
+`SOURCE_URIS` mapping in `sources.py`. It caches each `ProvenanceMetadata`
+record by resolved URI and locator so source aliases share one record.
 
-`schema_metadata.py` remains a thin backward-compatible re-export facade.
+The four read-only tables live in `_generated._metadata`. Record classes
+live in `_generated._metadata.types`.
 Generated wrapper classes, registries, enums, and metadata are static imports;
 the runtime does not parse JSON/YAML schema files, interpret the schema, or use
 `exec`/`eval`/JIT model construction. Python imports the static modules
@@ -37,12 +38,11 @@ stale Python files bearing the generated-file notice.
 
 ## Consequences
 
-Reviewers can find metadata by object, enum, property owner/shared family, or
-source instead of counting into a numbered shard. Common property metadata
-retains single-instance identity. Adding an unrelated provenance reference
-does not renumber existing provenance symbols. The module graph is larger, but
-the organization follows the canonical schema and the installed runtime still
-imports only Python modules.
+Reviewers can read a source ID and locator next to the definition they support.
+Within each provenance tuple, the compiler keeps the first occurrence of each
+URI and locator pair in schema order. Consumers can inspect the resulting
+records in the metadata tables, for example
+`PROPERTY_METADATA["bond.display"].provenance`.
 
 This layout is an implementation organization, not a claim of complete DTD
 grammar or ChemDraw behavior. Coverage remains reported independently by the

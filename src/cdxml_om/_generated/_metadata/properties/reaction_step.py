@@ -7,33 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_06a893220d946f301062,
-    P_07f9d17dfa623f0833d0,
-    P_5fcf351d3ec8c9afcc9c,
-    P_bc8b4652bec516f035ca,
-    P_bf76bee86ded105b5e97,
-    P_c87cc52b95d66126ca5f,
-    P_e9540d9695fb73414dad,
-    P_eef18b0c4bdfc60edfdf,
-    P_f03e35f47e1327794933,
-)
-from ..provenance.sdk_page_step import (
-    P_0d44e5e6f54bc328f93f,
-    P_017dd0105e30727f1029,
-    P_4f97057078107ac11ab4,
-    P_94ea208a1554499fc9ff,
-    P_720ca4271639a8b6be86,
-    P_a3624f5e84c96aa2170c,
-    P_c3c67771239f0d0d6099,
-    P_e3ddd204d837bd441252,
-    P_e76136dbcc7e5e09f630,
-)
-from ..provenance.sdk_step import (
-    P_9c52a26a3970e8437a40,
-    P_30bae66a7e73653dc67a,
-    P_efebae1ec31022e05453,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -56,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_e9540d9695fb73414dad,
-                P_94ea208a1554499fc9ff,
+                cite("revvity_dtd", "<!ATTLIST step ReactionStepAtomMap>"),
+                cite("sdk_page_step", "table[1]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -80,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f03e35f47e1327794933,
-                P_720ca4271639a8b6be86,
+                cite("revvity_dtd", "<!ATTLIST step ReactionStepAtomMapAuto>"),
+                cite("sdk_page_step", "table[1]/row[29]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -104,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_5fcf351d3ec8c9afcc9c,
-                P_e3ddd204d837bd441252,
+                cite("revvity_dtd", "<!ATTLIST step ReactionStepAtomMapManual>"),
+                cite("sdk_page_step", "table[1]/row[26]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -128,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_07f9d17dfa623f0833d0,
-                P_a3624f5e84c96aa2170c,
+                cite("revvity_dtd", "<!ATTLIST step ReactionStepObjectsAboveArrow>"),
+                cite("sdk_page_step", "table[1]/row[20]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -152,8 +126,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_bc8b4652bec516f035ca,
-                P_e76136dbcc7e5e09f630,
+                cite("revvity_dtd", "<!ATTLIST step ReactionStepObjectsBelowArrow>"),
+                cite("sdk_page_step", "table[1]/row[23]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -176,8 +150,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_bf76bee86ded105b5e97,
-                P_0d44e5e6f54bc328f93f,
+                cite("revvity_dtd", "<!ATTLIST step ReactionStepPlusses>"),
+                cite("sdk_page_step", "table[1]/row[14]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -200,9 +174,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_30bae66a7e73653dc67a,
-                P_06a893220d946f301062,
-                P_c3c67771239f0d0d6099,
+                cite("sdk_step", "Arrows ID-array property (0x0C04)"),
+                cite("revvity_dtd", "step ReactionStepArrows CDATA attribute"),
+                cite("sdk_page_step", "table[1]/row[17]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -225,9 +199,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_efebae1ec31022e05453,
-                P_eef18b0c4bdfc60edfdf,
-                P_4f97057078107ac11ab4,
+                cite("sdk_step", "Products ID-array property (0x0C02)"),
+                cite("revvity_dtd", "step ReactionStepProducts CDATA attribute"),
+                cite("sdk_page_step", "table[1]/row[11]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -250,9 +224,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_9c52a26a3970e8437a40,
-                P_c87cc52b95d66126ca5f,
-                P_017dd0105e30727f1029,
+                cite("sdk_step", "Reactants ID-array property (0x0C01)"),
+                cite("revvity_dtd", "step ReactionStepReactants CDATA attribute"),
+                cite("sdk_page_step", "table[1]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,

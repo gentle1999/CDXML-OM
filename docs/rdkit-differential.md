@@ -2,10 +2,9 @@
 
 English | [简体中文](zh-CN/rdkit-differential.md)
 
-This is a development-only cross-check of a small molecular graph subset. It
-does not add RDKit to CDXML-OM's runtime dependencies and does not convert or
-replace CDXML objects with RDKit objects. The checker imports RDKit only when
-run.
+The development tool compares a subset of the molecular graph with RDKit.
+It imports RDKit only when run. For creating editable molecules and reactions
+on a page, see [drawing with style sheets](stylesheets.md).
 
 Install RDKit ephemerally and compare the registered corpus:
 
@@ -29,6 +28,11 @@ rotation, reflection, and a uniform scale difference do not count as a mismatch.
 The default relative RMS distance tolerance is 1%; set
 `--coordinate-tolerance` to change it.
 
+The parsers may return several molecules with the same topology in different
+orders. The [pairing algorithm](../tools/rdkit_differential/pairing.py) finds
+topological matches and prefers a one-to-one assignment with compatible shapes.
+If that fails, it retains a topology-based assignment to report coordinate issues.
+
 Independent fragments on pages and inside ordinary `Group` elements are
 included. Fragments inside `AltGroup` alternatives and fragments nested under
 atom nodes (such as abbreviation expansions) are not independent molecules;
@@ -50,11 +54,14 @@ human to inspect. The command exits successfully after producing a report even
 when differences exist, because a disagreement alone does not identify which
 parser is correct.
 
-The [corpus](chemdraw-corpus.md) includes 11 contributor exports alongside
+The [corpus](chemdraw-corpus.md) includes 11 contributor exports, 39 automated exports and
+7 [Skydive exports](zh-CN/experiment-03.md) alongside
 two RDKit fixtures, `atom-query` and `mol1`. The first RDKit fixture
 contains an element-list query atom and is reported as inconclusive for this
 ordinary-element subset. The `mol1` comparison is a useful small charged graph
-case. Neither fixture is independently ChemDraw-verified. The hand-authored
+case. In ChemDraw, `atom-query` passed both save/reopen tests and `mol1` had
+a label issue. The separate RDKit 2026.03.6 comparison returned 24 matches
+and 35 inconclusive cases across the 59 files. The hand-authored
 [`synthetic-subset.cdxml`](../tests/differential/fixtures/synthetic-subset.cdxml)
 is used only by tests for atom properties, graph mapping, coordinates, and
 multiple fragments; it is not part of the ChemDraw corpus.

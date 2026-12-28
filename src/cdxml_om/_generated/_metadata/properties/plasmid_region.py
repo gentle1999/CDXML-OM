@@ -7,11 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_56a5f7a27b6402dee903,
-    P_b1f38137da57d5bab9dc,
-    P_cea7d078aaf0751475a8,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -23,8 +19,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="integer",
+            codec="integer",
             required=False,
             default=None,
             cardinality="one",
@@ -33,7 +29,13 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_cea7d078aaf0751475a8,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST plasmidregion RegionEnd>"),
+                cite(
+                    "chemdraw25_n49",
+                    ("advanced-plasmid-map.cdxml: plasmidregion id=3 RegionEnd='400000'"),
+                ),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -44,8 +46,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="float",
+            codec="float",
             required=False,
             default=None,
             cardinality="one",
@@ -54,7 +56,16 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_b1f38137da57d5bab9dc,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST plasmidregion RegionOffset>"),
+                cite(
+                    "chemdraw25_n49",
+                    (
+                        "advanced-plasmid-map.cdxml: plasmidregion id=3 RegionOffset='0' "
+                        "in stored units"
+                    ),
+                ),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -65,8 +76,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="integer",
+            codec="integer",
             required=False,
             default=None,
             cardinality="one",
@@ -75,7 +86,13 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_56a5f7a27b6402dee903,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST plasmidregion RegionStart>"),
+                cite(
+                    "chemdraw25_n49",
+                    ("advanced-plasmid-map.cdxml: plasmidregion id=3 RegionStart='250000'"),
+                ),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),

@@ -7,14 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_0d06d1d3027d785dd72f,
-    P_1e4c6bd47704c586fb76,
-    P_5cb24370f0a8610339ee,
-    P_37fa4070b4af84b93382,
-    P_abaabb7c3bcad37caadd,
-    P_f9226407ab4abbaeda5a,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -36,7 +29,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_f9226407ab4abbaeda5a,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST gepplate AxisWidth>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -57,7 +50,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_0d06d1d3027d785dd72f,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST gepplate EndRange>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -78,7 +71,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_5cb24370f0a8610339ee,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST gepplate LabelsAngle>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -99,7 +92,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_37fa4070b4af84b93382,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST gepplate ShowScale>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -120,7 +113,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_1e4c6bd47704c586fb76,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST gepplate StartRange>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -141,7 +134,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_abaabb7c3bcad37caadd,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST gepplate UnitID>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

@@ -52,11 +52,8 @@ unreviewed notebook merely because it is in a repository. For interactive use,
 open the files in a Jupyter-capable editor and select the checkout's Python
 environment after installing the `notebooks` extra.
 
-The repository also includes seven persisted CDXML files for manual
-application inspection. See the [render-sample guide](../examples/render_samples/README.md)
-for the opening order, source notes, and compatibility boundaries. The user
-reports that six files opened and rendered normally in Windows ChemDraw
-Professional 25.5.0.5789; an earlier curve payload produced “vector too long”.
-The curve probe has since changed and awaits retest. This report has no
-screenshots or independently reproducible application artifact and is not
-independent ChemDraw verification.
+The [seven visual samples](../examples/render_samples/README.md) were
+checked at 100% zoom. The revised curve opened without “vector too long”.
+One spectrum showed an empty box, the other a trace and ticks. These are
+display observations. See the [corpus guide](chemdraw-corpus.md) for the
+separate save/reopen checks.

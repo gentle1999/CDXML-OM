@@ -7,20 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_4a085cbff93341e59660,
-    P_7bf8806571b6030d687f,
-    P_9bb3399ad41f75c75d82,
-    P_33e9acb63fba0ac7a48a,
-    P_dec4b48a3262026c9a86,
-)
-from ..provenance.sdk_page_font import P_1058ca8577e2b374aa51
-from ..provenance.sdk_page_fonttable import P_cdc18328615c265d88d1
-from ..provenance.sdk_page_s import (
-    P_02888b786608e41cf9c1,
-    P_4e008ce016e96fee5346,
-    P_c801f592dc0bcaaa8546,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata, ResourceReferenceMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -42,7 +29,16 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_4a085cbff93341e59660,),
+            provenance=(
+                cite("revvity_dtd", "s alpha CDATA formatting attribute"),
+                cite(
+                    "revvity_dtd",
+                    (
+                        "Shared alpha formatting attribute, following the numeric "
+                        "text-run alpha interface"
+                    ),
+                ),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -63,7 +59,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_33e9acb63fba0ac7a48a,),
+            provenance=(cite("revvity_dtd", "s element character data (#PCDATA)"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -85,8 +81,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_dec4b48a3262026c9a86,
-                P_4e008ce016e96fee5346,
+                cite("revvity_dtd", "s face CDATA formatting attribute"),
+                cite("sdk_page_s", "table[1]/row[2]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -109,8 +105,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_9bb3399ad41f75c75d82,
-                P_02888b786608e41cf9c1,
+                cite("revvity_dtd", "s font CDATA formatting attribute, a FontTable-local ID"),
+                cite("sdk_page_s", "table[1]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=ResourceReferenceMetadata(
@@ -120,8 +116,11 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                 selector="local_id",
                 index_offset=0,
                 provenance=(
-                    P_cdc18328615c265d88d1,
-                    P_1058ca8577e2b374aa51,
+                    cite(
+                        "sdk_page_fonttable",
+                        "Description: other objects use a FontTable entry's ID",
+                    ),
+                    cite("sdk_page_font", "font id is a table-local identifier"),
                 ),
             ),
         ),
@@ -143,8 +142,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_7bf8806571b6030d687f,
-                P_c801f592dc0bcaaa8546,
+                cite("revvity_dtd", "s size CDATA formatting attribute"),
+                cite("sdk_page_s", "table[1]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,

@@ -8,58 +8,65 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_f2894afa97e4828bba56
+from ..provenance import cite
 from ..types import ChildMetadata, ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
     kind="element",
     occurrence="once",
-    name="objecttag",
+    name="arrow",
     children=(),
 )
 _CONTENT_MODEL_0001: ContentModel = ContentModel(
     kind="element",
     occurrence="once",
-    name="annotation",
+    name="objecttag",
     children=(),
 )
 _CONTENT_MODEL_0002: ContentModel = ContentModel(
     kind="element",
     occurrence="once",
-    name="t",
+    name="annotation",
     children=(),
 )
 _CONTENT_MODEL_0003: ContentModel = ContentModel(
     kind="element",
     occurrence="once",
-    name="curve",
+    name="t",
     children=(),
 )
 _CONTENT_MODEL_0004: ContentModel = ContentModel(
-    kind="or",
+    kind="element",
     occurrence="once",
-    name=None,
-    children=(
-        _CONTENT_MODEL_0002,
-        _CONTENT_MODEL_0003,
-    ),
+    name="curve",
+    children=(),
 )
 _CONTENT_MODEL_0005: ContentModel = ContentModel(
     kind="or",
     occurrence="once",
     name=None,
     children=(
-        _CONTENT_MODEL_0001,
+        _CONTENT_MODEL_0003,
         _CONTENT_MODEL_0004,
     ),
 )
 _CONTENT_MODEL_0006: ContentModel = ContentModel(
     kind="or",
+    occurrence="once",
+    name=None,
+    children=(
+        _CONTENT_MODEL_0002,
+        _CONTENT_MODEL_0005,
+    ),
+)
+_CONTENT_MODEL_0007: ContentModel = ContentModel(
+    kind="or",
     occurrence="mult",
     name=None,
     children=(
         _CONTENT_MODEL_0000,
-        _CONTENT_MODEL_0005,
+        _CONTENT_MODEL_0001,
+        _CONTENT_MODEL_0006,
     ),
 )
 
@@ -97,6 +104,12 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             min_occurs=0,
             max_occurs=None,
         ),
+        ChildMetadata(
+            object_type="arrow",
+            collection_name="arrows",
+            min_occurs=0,
+            max_occurs=None,
+        ),
     ),
     properties=MappingProxyType(
         {
@@ -107,11 +120,24 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
             "dtd.objecttag.name": PROPERTY_METADATA["dtd.objecttag.name"],
             "dtd.marker.marker_offset": PROPERTY_METADATA["dtd.marker.marker_offset"],
             "dtd.marker.marker_angle": PROPERTY_METADATA["dtd.marker.marker_angle"],
+            "dtd.objecttag.positioning_type": PROPERTY_METADATA["dtd.objecttag.positioning_type"],
+            "dtd.objecttag.positioning_offset": PROPERTY_METADATA[
+                "dtd.objecttag.positioning_offset"
+            ],
             "common.id": PROPERTY_METADATA["common.id"],
             "dtd.objecttag.display_name": PROPERTY_METADATA["dtd.objecttag.display_name"],
             "text_run.color": PROPERTY_METADATA["text_run.color"],
         }
     ),
-    content_model=_CONTENT_MODEL_0006,
-    provenance=(P_f2894afa97e4828bba56,),
+    content_model=_CONTENT_MODEL_0007,
+    provenance=(
+        cite("revvity_dtd", "<!ELEMENT plasmidmarker> and declared attributes/children"),
+        cite(
+            "chemdraw25_n49",
+            (
+                "tests/fixtures/chemdraw/experiments/03/collected/"
+                "advanced-plasmid-map.cdxml: plasmidmarker/arrow"
+            ),
+        ),
+    ),
 )

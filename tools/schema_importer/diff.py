@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import asdict
 
+from tools.schema_compiler.index import SchemaIndex
 from tools.schema_compiler.ir import ObjectSpec, PropertySpec, Schema
 from tools.schema_importer.candidate import (
     CandidateDocument,
-    ContentModelCandidate,
     DTDAttributeCandidate,
     DTDElementCandidate,
     SDKEntryCandidate,
@@ -16,330 +17,194 @@ from tools.schema_importer.candidate import (
 DiffEntry = dict[str, object]
 
 
-def _entry(kind: str, target: str, **evidence: object) -> DiffEntry:
-    serializable = {
-        key: asdict(value)
-        if isinstance(
-            value,
-            (ContentModelCandidate, DTDAttributeCandidate, DTDElementCandidate, SDKEntryCandidate),
-        )
-        else value
-        for key, value in evidence.items()
-    }
-    return {"kind": kind, "target": target, **serializable}
+class _Review:
+    """Compare raw spellings with canonical declarations, retaining source locations."""
 
-
-def _object_properties(schema: Schema, obj: ObjectSpec) -> tuple[PropertySpec, ...]:
-    ids = set(obj.properties)
-    return tuple(prop for prop in schema.properties if prop.id in ids)
-
-
-def _dtd_diff(candidate: CandidateDocument, schema: Schema) -> list[DiffEntry]:
-    differences: list[DiffEntry] = []
-    object_by_tag = {obj.xml_tag: obj for obj in schema.objects}
-    dtd_by_tag = {item.xml_name: item for item in candidate.dtd_elements}
-
-    for item in candidate.dtd_elements:
-        obj = object_by_tag.get(item.xml_name)
-        if obj is None:
-            differences.append(_entry("added", f"object:{item.xml_name}", evidence=item))
-            continue
-
-        properties = _object_properties(schema, obj)
-        canonical_attributes = {
-            prop.xml_name: prop for prop in properties if prop.storage == "attribute"
-        }
-        source_attributes = {attribute.name: attribute for attribute in item.attributes}
-        for name, attribute in source_attributes.items():
-            prop = canonical_attributes.get(name)
-            if prop is None:
-                differences.append(
-                    _entry(
-                        "added",
-                        f"attribute:{item.xml_name}.{name}",
-                        evidence=attribute,
-                    )
-                )
-                continue
-            if attribute.required != prop.required:
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"attribute:{item.xml_name}.{name}",
-                        field="required",
-                        canonical=prop.required,
-                        candidate=attribute.required,
-                        evidence=attribute,
-                    )
-                )
-            canonical_default = None if prop.default is None else str(prop.default)
-            if attribute.default_value != canonical_default:
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"attribute:{item.xml_name}.{name}.default",
-                        canonical=canonical_default,
-                        candidate=attribute.default_value,
-                        candidate_default_kind=attribute.default_kind,
-                        interpretation="lexical comparison only; no datatype normalization applied",
-                        evidence=attribute,
-                    )
-                )
-
-            canonical_enum: tuple[str, ...] | None = None
-            if prop.enum is not None:
-                enum = next((value for value in schema.enums if value.id == prop.enum), None)
-                if enum is not None:
-                    canonical_enum = tuple(value.xml_value for value in enum.values)
-            source_enum = attribute.enum_values or None
-            if source_enum != canonical_enum and (
-                source_enum is not None or canonical_enum is not None
-            ):
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"attribute:{item.xml_name}.{name}.enum_values",
-                        canonical=None if canonical_enum is None else list(canonical_enum),
-                        candidate=None if source_enum is None else list(source_enum),
-                        interpretation="raw lexical alternatives; no enum normalization applied",
-                        evidence=attribute,
-                    )
-                )
-
-            if attribute.declared_type.casefold() != "cdata":
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"attribute:{item.xml_name}.{name}.declared_type",
-                        canonical=prop.datatype,
-                        candidate=attribute.declared_type,
-                        interpretation="raw DTD declared type; no datatype mapping applied",
-                        evidence=attribute,
-                    )
-                )
-
-        for name, prop in canonical_attributes.items():
-            if name not in source_attributes:
-                differences.append(
-                    _entry(
-                        "missing",
-                        f"attribute:{item.xml_name}.{name}",
-                        canonical_property_id=prop.id,
-                    )
-                )
-
-        canonical_children = tuple(
-            child.xml_tag
-            for child in schema.objects
-            if any(link.object_type == child.id for link in obj.children)
-        )
-        if set(item.children) != set(canonical_children):
-            differences.append(
-                _entry(
-                    "changed",
-                    f"children:{item.xml_name}",
-                    canonical=list(canonical_children),
-                    candidate=list(item.children),
-                    evidence=item.content_model,
-                )
-            )
-
-    for obj in schema.objects:
-        if obj.xml_tag not in dtd_by_tag:
-            differences.append(
-                _entry("missing", f"object:{obj.xml_tag}", canonical_object_id=obj.id)
-            )
-    return differences
-
-
-def _sdk_expected_namespace(obj: ObjectSpec) -> str:
-    if obj.cdx_id is not None or obj.cdx_constant is not None:
-        return "object"
-    return "xml-only"
-
-
-def _sdk_diff(candidate: CandidateDocument, schema: Schema) -> list[DiffEntry]:
-    differences: list[DiffEntry] = []
-    objects_by_xml = {obj.xml_tag: obj for obj in schema.objects}
-
-    if candidate.scope == "inventory":
-        seen: set[str] = set()
-        for item in candidate.sdk_entries:
-            if item.relation != "inventory":
-                continue
-            obj = objects_by_xml.get(item.xml_name or "")
-            if obj is None:
-                differences.append(
-                    _entry(
-                        "added",
-                        f"sdk:{item.namespace}:{item.xml_name or item.cdx_constant}",
-                        evidence=item,
-                    )
-                )
-                continue
-            seen.add(obj.id)
-            expected_namespace = _sdk_expected_namespace(obj)
-            if item.namespace != expected_namespace:
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"namespace:{obj.xml_tag}",
-                        field="CDX namespace",
-                        canonical=expected_namespace,
-                        candidate=item.namespace,
-                        evidence=item,
-                    )
-                )
-            if item.cdx_id != obj.cdx_id:
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"object:{obj.xml_tag}.cdx_id",
-                        canonical=obj.cdx_id,
-                        candidate=item.cdx_id,
-                        candidate_lexical=item.value_text,
-                        evidence=item,
-                    )
-                )
-            if item.cdx_constant != obj.cdx_constant:
-                differences.append(
-                    _entry(
-                        "changed",
-                        f"object:{obj.xml_tag}.cdx_constant",
-                        canonical=obj.cdx_constant,
-                        candidate=item.cdx_constant,
-                        evidence=item,
-                    )
-                )
+    def __init__(self, schema: Schema) -> None:
+        self.entries: list[DiffEntry] = []
+        self.index = SchemaIndex(schema)
+        self.objects = {obj.xml_tag: obj for obj in schema.objects}
+        self.properties: dict[str, dict[str, PropertySpec]] = {}
         for obj in schema.objects:
-            if (obj.cdx_id is not None or obj.cdx_constant is not None) and obj.id not in seen:
-                differences.append(
-                    _entry("missing", f"object:{obj.xml_tag}", canonical_object_id=obj.id)
-                )
-        return differences
+            fields = (self.index.properties[key] for key in obj.properties)
+            self.properties[obj.xml_tag] = {field.xml_name: field for field in fields}
 
-    summaries = [item for item in candidate.sdk_entries if item.relation == "summary"]
-    for item in summaries:
-        obj = objects_by_xml.get(item.xml_name or "")
-        if obj is None:
-            differences.append(
-                _entry("added", f"object:{item.xml_name or item.cdx_constant}", evidence=item)
-            )
-            continue
-        expected_namespace = _sdk_expected_namespace(obj)
-        if item.namespace != expected_namespace:
-            differences.append(
-                _entry(
-                    "changed",
-                    f"namespace:{obj.xml_tag}",
-                    field="CDX namespace",
-                    canonical=expected_namespace,
-                    candidate=item.namespace,
-                    evidence=item,
-                )
-            )
-        if item.cdx_id != obj.cdx_id:
-            differences.append(
-                _entry(
-                    "changed",
-                    f"object:{obj.xml_tag}.cdx_id",
-                    canonical=obj.cdx_id,
-                    candidate=item.cdx_id,
-                    candidate_lexical=item.value_text,
-                    evidence=item,
-                )
-            )
-        if item.cdx_constant != obj.cdx_constant:
-            differences.append(
-                _entry(
-                    "changed",
-                    f"object:{obj.xml_tag}.cdx_constant",
-                    canonical=obj.cdx_constant,
-                    candidate=item.cdx_constant,
-                    evidence=item,
-                )
+    def _record(self, kind: str, target: str, **details: object) -> None:
+        self.entries.append({"kind": kind, "target": target, **details})
+
+    def _compare(
+        self,
+        target: str,
+        expected: object,
+        observed: object,
+        source: DTDAttributeCandidate | SDKEntryCandidate,
+        **details: object,
+    ) -> None:
+        if expected != observed:
+            self._record(
+                "changed",
+                target,
+                canonical=expected,
+                candidate=observed,
+                **details,
+                evidence=asdict(source),
             )
 
-    properties_by_tag = {
-        obj.xml_tag: {prop.xml_name: prop for prop in _object_properties(schema, obj)}
-        for obj in schema.objects
-    }
-    observed: dict[str, set[str]] = {}
-    for item in candidate.sdk_entries:
-        if item.relation != "property" or item.xml_name is None:
-            continue
-        owner_tag = item.owner_xml_name or ""
-        owner = objects_by_xml.get(owner_tag)
-        prop = properties_by_tag.get(owner_tag, {}).get(item.xml_name)
-        observed.setdefault(owner_tag, set()).add(item.xml_name)
-        target = f"property:{owner_tag}.{item.xml_name}"
-        if owner is None or prop is None:
-            differences.append(_entry("added", target, evidence=item))
-            continue
-        if item.cdx_id != prop.cdx_id:
-            differences.append(
-                _entry(
-                    "changed",
-                    f"{target}.cdx_id",
-                    canonical=prop.cdx_id,
-                    candidate=item.cdx_id,
-                    candidate_lexical=item.value_text,
-                    evidence=item,
-                )
+    def _attribute(self, target: str, prop: PropertySpec, item: DTDAttributeCandidate) -> None:
+        self._compare(target, prop.required, item.required, item, field="required")
+        self._compare(
+            f"{target}.default",
+            None if prop.default is None else str(prop.default),
+            item.default_value,
+            item,
+            candidate_default_kind=item.default_kind,
+            interpretation="lexical comparison only; no datatype normalization applied",
+        )
+        enum = self.index.enums.get(prop.enum) if prop.enum is not None else None
+        self._compare(
+            f"{target}.enum_values",
+            [value.xml_value for value in enum.values] if enum else None,
+            list(item.enum_values) or None,
+            item,
+            interpretation="raw lexical alternatives; no enum normalization applied",
+        )
+        # A non-CDATA DTD type is evidence even when it spells a datatype ID.
+        if item.declared_type.casefold() != "cdata":
+            self._record(
+                "changed",
+                f"{target}.declared_type",
+                canonical=prop.datatype,
+                candidate=item.declared_type,
+                interpretation="raw DTD declared type; no datatype mapping applied",
+                evidence=asdict(item),
             )
-        if item.cdx_constant != prop.cdx_constant:
-            differences.append(
-                _entry(
-                    "changed",
-                    f"{target}.cdx_constant",
-                    canonical=prop.cdx_constant,
-                    candidate=item.cdx_constant,
-                    evidence=item,
-                )
+
+    def _element(self, item: DTDElementCandidate, obj: ObjectSpec) -> None:
+        attributes = {
+            name: prop
+            for name, prop in self.properties[obj.xml_tag].items()
+            if prop.storage == "attribute"
+        }
+        source = {attribute.name: attribute for attribute in item.attributes}
+        for name, attribute in source.items():
+            target = f"attribute:{obj.xml_tag}.{name}"
+            if name in attributes:
+                self._attribute(target, attributes[name], attribute)
+            else:
+                self._record("added", target, evidence=asdict(attribute))
+        self._missing_properties("attribute", obj.xml_tag, attributes, set(source))
+
+        targets = {link.object_type for link in obj.children}
+        children = [child.xml_tag for child in self.index.objects.values() if child.id in targets]
+        if set(item.children) != set(children):
+            self._record(
+                "changed",
+                f"children:{item.xml_name}",
+                canonical=children,
+                candidate=list(item.children),
+                evidence=asdict(item.content_model) if item.content_model is not None else None,
             )
-        if item.type_name is not None and item.type_name != prop.datatype:
-            differences.append(
-                _entry(
-                    "changed",
+
+    def dtd(self, candidate: CandidateDocument) -> None:
+        seen: set[str] = set()
+        for item in candidate.dtd_elements:
+            seen.add(item.xml_name)
+            obj = self.objects.get(item.xml_name)
+            if obj is None:
+                self._record("added", f"object:{item.xml_name}", evidence=asdict(item))
+            else:
+                self._element(item, obj)
+        self._missing_objects(seen, inventory=False)
+
+    def _missing_objects(self, seen: set[str], *, inventory: bool) -> None:
+        for tag, obj in self.objects.items():
+            if tag in seen or (inventory and _namespace(obj) == "xml-only"):
+                continue
+            self._record("missing", f"object:{tag}", canonical_object_id=obj.id)
+
+    def _missing_properties(
+        self, kind: str, owner: str, fields: dict[str, PropertySpec], seen: set[str]
+    ) -> None:
+        for name, prop in fields.items():
+            if name not in seen:
+                self._record("missing", f"{kind}:{owner}.{name}", canonical_property_id=prop.id)
+
+    def _cdx(self, target: str, spec: ObjectSpec | PropertySpec, item: SDKEntryCandidate) -> None:
+        self._compare(
+            f"{target}.cdx_id", spec.cdx_id, item.cdx_id, item, candidate_lexical=item.value_text
+        )
+        self._compare(f"{target}.cdx_constant", spec.cdx_constant, item.cdx_constant, item)
+
+    def sdk(self, candidate: CandidateDocument) -> None:
+        inventory = candidate.scope == "inventory"
+        relation = "inventory" if inventory else "summary"
+        owners: list[str] = []
+        for item in candidate.sdk_entries:
+            if item.relation != relation:
+                continue
+            tag = item.xml_name or ""
+            owners.append(tag)
+            obj = self.objects.get(tag)
+            if obj is None:
+                prefix = f"sdk:{item.namespace}" if inventory else "object"
+                self._record("added", f"{prefix}:{tag or item.cdx_constant}", evidence=asdict(item))
+                continue
+            self._compare(
+                f"namespace:{tag}", _namespace(obj), item.namespace, item, field="CDX namespace"
+            )
+            self._cdx(f"object:{tag}", obj, item)
+        if inventory:
+            self._missing_objects(set(owners), inventory=True)
+        else:
+            self._sdk_properties(candidate, owners)
+
+    def _sdk_properties(self, candidate: CandidateDocument, owners: list[str]) -> None:
+        observed: dict[str, set[str]] = {}
+        for item in candidate.sdk_entries:
+            if item.relation != "property" or item.xml_name is None:
+                continue
+            owner = item.owner_xml_name or ""
+            observed.setdefault(owner, set()).add(item.xml_name)
+            target = f"property:{owner}.{item.xml_name}"
+            prop = self.properties.get(owner, {}).get(item.xml_name)
+            if prop is None:
+                self._record("added", target, evidence=asdict(item))
+                continue
+            self._cdx(target, prop, item)
+            if item.type_name is not None:
+                self._compare(
                     f"{target}.type_evidence",
-                    canonical=prop.datatype,
-                    candidate=item.type_name,
+                    prop.datatype,
+                    item.type_name,
+                    item,
                     interpretation="raw SDK type evidence; no normalization applied",
-                    evidence=item,
                 )
+        # A detail page can only establish omissions for its own object.
+        for owner in owners:
+            self._missing_properties(
+                "property", owner, self.properties.get(owner, {}), observed.get(owner, set())
             )
 
-    for item in summaries:
-        owner_tag = item.xml_name or ""
-        for name, prop in properties_by_tag.get(owner_tag, {}).items():
-            if name not in observed.get(owner_tag, set()):
-                differences.append(
-                    _entry("missing", f"property:{owner_tag}.{name}", canonical_property_id=prop.id)
-                )
-    return differences
+
+def _namespace(obj: ObjectSpec) -> str:
+    return "object" if obj.cdx_id is not None or obj.cdx_constant is not None else "xml-only"
 
 
 def compare_candidate(candidate: CandidateDocument, schema: Schema) -> dict[str, object]:
     """Compare source evidence without converting its syntax into semantics."""
+    review = _Review(schema)
     if candidate.source.kind == "dtd":
-        differences = _dtd_diff(candidate, schema)
+        review.dtd(candidate)
     else:
-        differences = _sdk_diff(candidate, schema)
-    differences.sort(key=lambda item: (str(item["kind"]), str(item["target"])))
+        review.sdk(candidate)
+    review.entries.sort(key=lambda item: (str(item["kind"]), str(item["target"])))
+    counts = Counter(item["kind"] for item in review.entries)
     return {
         "format": "cdxml-om-schema-diff",
         "format_version": 1,
-        "candidate_source": {
-            "kind": candidate.source.kind,
-            "path": candidate.source.path,
-            "sha256": candidate.source.sha256,
-        },
+        "candidate_source": asdict(candidate.source),
         "candidate_scope": candidate.scope,
         "canonical_schema_version": schema.version,
-        "differences": differences,
-        "summary": {
-            "added": sum(item["kind"] == "added" for item in differences),
-            "changed": sum(item["kind"] == "changed" for item in differences),
-            "missing": sum(item["kind"] == "missing" for item in differences),
-        },
+        "differences": review.entries,
+        "summary": {key: counts[key] for key in ("added", "changed", "missing")},
     }

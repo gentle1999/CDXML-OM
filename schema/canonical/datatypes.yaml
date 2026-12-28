@@ -1,4 +1,4 @@
-version: 1
+version: 2
 datatypes:
   - id: object_id
     python_type: int
@@ -32,6 +32,58 @@ datatypes:
         locator: "CaptionLineHeight property page: numeric screen-unit values; automatic height is numeric 1 in the SDK representation"
       - source: chemdraw25_mol_salt
         locator: "tests/fixtures/chemdraw/manual/molecules/mol-salt-multi-fragment.cdxml, SHA-256 f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9: CDXML LabelLineHeight and text LineHeight use the literal token 'auto'"
+  - id: caption_line_height
+    python_type: CaptionLineHeight
+    kind: integer
+    codec: caption_line_height
+    status: known
+    provenance:
+      - source: sdk_caption_line_height_property
+        locator: "CaptionLineHeight property page: numeric screen-unit values"
+      - source: chemdraw25_f01
+        locator: "tests/fixtures/chemdraw/experiments/01/saved/F01.cdxml: CaptionLineHeight='variable'"
+  - id: enhanced_stereo_type
+    python_type: EnhancedStereoType
+    kind: integer
+    codec: enhanced_stereo_type
+    status: known
+    provenance:
+      - source: chemdraw25_n16
+        locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-abs.cdxml: EnhancedStereoType='Absolute'"
+      - source: chemdraw25_n17
+        locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-and.cdxml: EnhancedStereoType='And'"
+      - source: chemdraw25_n18
+        locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-or.cdxml: EnhancedStereoType='Or'"
+  - id: rectangle_type
+    python_type: RectangleType
+    kind: integer
+    codec: rectangle_type
+    status: known
+    provenance:
+      - source: chemdraw25_f11
+        locator: "tests/fixtures/chemdraw/experiments/01/saved/F11.cdxml: RectangleType='Plain'"
+      - source: chemdraw25_r01
+        locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R01.cdxml: RectangleType='Filled'"
+      - source: chemdraw25_r02
+        locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R02.cdxml: RectangleType='RoundEdge', 'Dashed', 'RoundEdge Dashed'"
+  - id: angular_size
+    python_type: int | float
+    kind: float
+    codec: angular_size
+    status: known
+    provenance:
+      - source: chemdraw25_r02
+        locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R02.cdxml: graphic and arrow AngularSize values include 90, 62.5 and -87.6"
+  - id: oval_type
+    python_type: OvalType
+    kind: integer
+    codec: oval_type
+    status: known
+    provenance:
+      - source: chemdraw25_f12
+        locator: "tests/fixtures/chemdraw/experiments/01/saved/F12.cdxml: OvalType=''"
+      - source: chemdraw25_n49
+        locator: "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml: OvalType='Circle'"
   - id: represent_attribute
     python_type: RepresentAttribute
     kind: integer
@@ -62,6 +114,26 @@ datatypes:
     provenance:
       - source: sdk_intro
         locator: "CDXML properties are quoted text values"
+  - id: spectrum_data
+    python_type: str
+    kind: string
+    codec: spectrum_data
+    status: known
+    provenance:
+      - source: sdk_spectrum_data_point
+        locator: "Spectrum data is direct character data"
+      - source: spectrum_numeric_probe
+        locator: "probe_spectrum_sdk_required_fields.cdxml: spectrum id=3 has four space-separated numeric samples"
+  - id: hex_bytes
+    python_type: bytes
+    kind: structured
+    codec: hex_bytes
+    status: known
+    provenance:
+      - source: chemdraw25_embedded_image
+        locator: "document-embedded-image.cdxml: embeddedobject PNG stores the hexadecimal bytes of a PNG file"
+      - source: chemdraw25_f01
+        locator: "F01.cdxml: MacPrintInfo contains 120 bytes as hexadecimal pairs"
   - id: float
     python_type: float
     kind: float

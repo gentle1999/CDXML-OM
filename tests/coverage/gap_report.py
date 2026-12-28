@@ -20,7 +20,7 @@ def build_gap_report() -> dict[str, object]:
         sys.path.insert(0, str(PROJECT_ROOT))
     from tools.schema_importer.dtd_importer import import_dtd
 
-    from cdxml_om._generated.schema_metadata import OBJECT_METADATA
+    from cdxml_om._generated._metadata import OBJECT_METADATA
 
     dtd = import_dtd(str(DTD_PATH))
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))

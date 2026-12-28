@@ -16,8 +16,7 @@ runtime covers all 53 declarations in the pinned DTD, including a typed
 Parent-scoped collections are live and support typed creation/removal.
 Document-level `.groups`, `.texts`, `.graphics`, `.arrows`, and
 `.reaction_schemes` collections are navigational; creation requires a valid
-parent collection. `.schemes` remains a compatibility alias for
-`document.reaction_schemes`.
+parent collection.
 Twenty documented SDK XML attributes not declared in the DTD and three
 case-variant Curve spellings are handled as a separate extension set. Unknown
 tags and attributes remain navigable through generic `CDXMLElement` wrappers.
@@ -29,18 +28,21 @@ indexes; typed ID/reference changes and typed child creation/removal synchronize
 them. Font IDs are `local` to each FontTable and are not returned by
 `document.get(Font, id)`; color rows and text runs have `none` ID scope. Root
 FontTable/ColorTable IDs, font IDs, and unknown-tag `id` attributes are not
-treated as document IDs. Typed allocation reserves document IDs and raw
-reference IDs observed at load or reindex, plus IDs introduced by typed
-mutations, for the document lifetime. It does not rescan the tree on each
-allocation. Local Font IDs are independently allocated and validated per
-table.
+treated as lookup targets. The [document registry](architecture.md#numbering-and-references)
+reserves opaque object numbers and unresolved references as well as known
+document IDs. Font IDs have a separate scope per table. A typed edit uses the
+indexes to allocate IDs. After writable XML has been exposed the registry can
+also scan the tree for new numbers and incoming references. A lookup does
+not reserve a number. Call `document.reindex()` after making raw changes,
+before further editing.
 
 Font and color links have generated resolved sibling properties while keeping
 their raw integer/index fields available. For example, `TextRun.font_id` stays
 an integer and `TextRun.font_resource` resolves it against the unique root
 FontTable using FontTable-local IDs. A missing, duplicate, or ambiguous table
-entry raises `ResourceResolutionError`; document object lookup never includes
-font IDs. Color resource properties such as `TextRun.color_resource` resolve
+entry raises `ResourceResolutionError`, a subclass of `ReferenceResolutionError`.
+Catch the more specific exception first to examine `reason`, `property_id` and
+`resource_value`. Document object lookup excludes font IDs. Color resource properties such as `TextRun.color_resource` resolve
 indexes 0 and 1 to `BuiltinColor.BLACK` and `BuiltinColor.WHITE`, then map
 indexes from 2 to rows in the unique root ColorTable. Without a table, indexes
 2 and 3 resolve to the sourced default white and black values. Multiple root
@@ -62,10 +64,24 @@ escape hatch that leaves those references dangling. `document.delete(obj)`
 refuses removal when references from outside the removed subtree still target
 it, and raises `ObjectDeletionError` with the target ID and structured
 references. References wholly inside the deleted subtree disappear with it.
-Safe deletion currently accepts document-scoped targets only because font and
-color resource links have separate scopes; resource/table deletion is rejected
-until those links can be checked. Lower-level collection removal and raw XML
-edits remain less restrictive escape hatches.
+`document.delete()` accepts document-scoped objects only.
+
+Table rows have separate [editing methods](user-guide.md#fonts-and-colors).
+`rename_font_id()` rejects reserved IDs and IDs that would capture a dangling
+font link. `move_color()` takes an absolute CDXML index starting at 2.
+`delete_resource()` refuses to remove a referenced font or color, the last row
+or an entire table. Color moves and deletions update the affected indexes.
+The library checks explicit resource attributes declared in the schema before
+writing and leaves unknown attributes untouched. Direct `font.id` assignment
+updates the same links as `rename_font_id()`. Low-level collection removal
+and raw XML edits bypass link updates. A modeled descendant inside a row
+also prevents safe removal when an external object references it.
+
+Automatic font allocation skips IDs named by dangling links. Inserting a
+color that would capture a dangling positional link raises `MutationError`.
+If a document without a table uses index 2 or 3, direct table creation also
+materializes the default white and black rows. See [batch creation](user-guide.md#create-a-batch)
+for ordering and rollback across multiple rows.
 
 ReactionStep `reactants`, `products`, and `arrows` use whitespace-separated
 document-ID arrays. Their typed values are tuples of modeled `CDXMLElement`
@@ -79,11 +95,18 @@ does not cascade reference edits.
 Several XML values retain source-specific lexical forms. The historical
 `Represent.attribute_id` field reads symbolic property names such as `Charge`
 as strings and numeric legacy values as integers; symbolic names are not
-normalized. `LineHeight`, `LabelLineHeight`, and `CaptionLineHeight` accept
-integers or the exact token `"auto"`, which remains a string in the object
-model and serialized XML. For `Bond.bond_circular_ordering`, each nonzero slot
+normalized. Line heights, rectangle and oval styles, and enhanced stereo groups
+accept integers and [named members](#python-types-for-drawing-fields). `AngularSize` retains integer
+readings and accepts finite fractional degrees. The legacy graphic and its
+replacement arrow can have different angles.
+[Experiment 03](zh-CN/experiment-03.md) documents two extensions to the pinned
+DTD. A `plasmidmarker` may contain an `arrow`. A `group` may contain a `b`
+linking two fragments. The water control maps `Display2="DottedHydrogen"`
+to `BondDisplay.DOTTED_HYDROGEN`. This display style leaves the bond order unchanged.
+
+For `Node.bond_ordering` and `Bond.bond_circular_ordering`, each nonzero slot
 resolves to a `Bond` and each zero slot resolves to `None`; the tuple keeps the
-original slot order. Zero has this meaning only for `BondCircularOrdering`.
+original slot order. Zero is a placeholder only in these two fields.
 Ordinary document references can still target object ID `0`, and reverse
 reference lookup, rename, deletion, and ID allocation treat those references
 normally.
@@ -102,10 +125,12 @@ content for convenience.
 comments, processing-instruction text, and unexpanded entity references are
 not interpreted as samples. Setting `.data` changes only those direct
 character-data segments while retaining child wrappers and order (and setting
-the direct segments clears their previous child tails). The archived SDK says
-Spectrum data is stored in CDXML PCDATA, but the pinned sources do not establish
-a numeric sample separator/encoding. This API is lexical, not a spectrum
-parser; it does not resolve or fetch entities.
+the direct segments clears their previous child tails). Use `spectrum.samples`
+to read whitespace-separated finite numbers as a tuple. Create a series with
+`data=(400, 0.2, 500, 0.5)` or assign to `samples`. The four numbers in the
+[numeric probe](../examples/render_samples/probe_spectrum_sdk_required_fields.cdxml)
+give four samples. For other encodings `data` stays readable, while unsupported
+`samples` raise `CodecError`. Neither accessor expands or fetches external entities.
 
 Curve's DTD spellings `ArrowheadType`, `ArrowheadHead`, and `ArrowheadTail`
 remain canonical. The SDK's case variants `ArrowHeadType`, `ArrowHeadHead`,
@@ -119,9 +144,9 @@ DTD/entity references, and unknown content. It is not byte-identical: lxml may
 normalize quoting, declaration details, or other lexical forms. Raw edits
 through `raw_element` remain in the serialized tree and are visible to
 validation, but bypass typed checks and index synchronization. After raw edits
-to tree structure, document IDs, or reference attributes, call
-`document.reindex()` before indexed lookup, reference resolution, or reverse
-reference queries. Reindexing retains IDs the allocator observed earlier in the
+to tree structure, tags, IDs or reference attributes, call `document.reindex()`
+before collection reads, indexed lookups, link resolution or further editing.
+Reacquire wrappers whose tags now select a different model. Reindexing retains IDs the allocator observed earlier in the
 document lifetime; IDs introduced and removed entirely between reindexes cannot
 be tracked.
 
@@ -142,31 +167,121 @@ direct text participates as `#PCDATA`. Validation is not complete XML DTD
 validation, chemical validation, or an application interoperability guarantee.
 
 The canonical definitions are based on the pinned Revvity DTD and archived
-CambridgeSoft SDK documentation. The checked-in corpus currently has 13 files:
-two unchanged RDKit-hosted samples whose embedded metadata names ChemDraw
-6.0.1, and 11 unchanged contributor-reported exports created in Windows
-ChemDraw 25.5.0.5789. Their manifest records the distinct
-provenance and redistribution basis. Embedded application metadata and
-contributor reports are not independent ChemDraw verification; all 13 files
-remain marked `not-verified` for application reopen. Automated parse and
-round-trip checks do not change that status. The application observations
-below concern separate render-sample artifacts. Binary CDX support and
-chemistry adapters are not part of this runtime. The core package has no RDKit
-dependency.
+CambridgeSoft SDK documentation. The [59 source files](chemdraw-corpus.md)
+include two pinned RDKit samples, 11 contributor exports, 39 documents
+created through the native Windows automation interface and 7 Skydive exports.
+Of these, 58 passed
+zero-edit and controlled-edit save/reopen checks. In `mol1` both runs retained
+the atom count but showed crowded labels and a new H query label.
+
+The [style sheet reader](stylesheets.md) reads document defaults from binary
+`.cds` files. General `.cdx` drawings and writing `.cds` files are outside its scope.
+The optional RDKit extra creates editable molecules and reactions. The core package
+has no RDKit dependency.
 
 The reasoning behind the conservative ID, reference, mixed-content, and
 resource-linking boundaries is recorded in
 [ADR 0001](adr/0001-conservative-reference-and-content-boundaries.md).
 
+## Program credits on export
+
+New documents and canvas drawings record `CDXML-OM` and the installed version in
+`CreationProgram` on the CDXML root. A blank canvas started from a `.cds` file or
+CDXML template inherits drawing settings only. The template's author and program
+stay with the template.
+
+| Operation | Program credit |
+| --- | --- |
+| Open and export a drawing via `Canvas.from_file`, `from_string` or `from_document` | The private copy fills a missing or blank `CreationProgram`. For a different program or version it keeps the original value and records the current exporter in `ModificationProgram`. |
+| Round-trip a native document opened via `CDXMLDocument.from_file` or `from_string` | `to_string()` and `to_file()` preserve the stored metadata. Call `doc.mark_generator()` to record an edit explicitly, optionally on a copy made with `doc.copy()`. |
+| Render SVG | The `<metadata>` element carries `dc:creator` and `xmp:CreatorTool`. The renderer adds no visible text and copies no CDXML author details. |
+
+The credit contains no timestamp, account name or local path. Repeated exports of
+the same drawing are deterministic. In our save tests ChemDraw 25.5.0.5789 replaced
+`CreationProgram` with its own name and version. See the
+[CDX document properties](https://iupac.github.io/IUPAC-FAIRSpec/cdx_sdk/Document.htm).
+
+## Python types for drawing fields
+
+`chain_angle` on the document and `bond_spacing` on the document and individual
+bonds now read as `float` when present. CDXML stores degrees and percentages
+including fractional values. The binary reader handles the CDX integer scales.
+
+The following 22 names now have specific types on 54 formerly string-valued
+owner fields. An absent optional attribute still reads as `None`. Existing
+CDXML files open directly. In Python use assignments such as
+`arrow.arrowhead_width = 250`, `region.region_start = 0` or `image.png = path.read_bytes()`.
+
+| Read type | Python fields |
+| --- | --- |
+| `float` | `alpha`, `bgalpha`, `fade_percent`, `arrowhead_center_size`, `arrowhead_width`, `arrow_shaft_spacing`, `arrow_equilibrium_ratio`, `neck_width`, `enzyme_receptor_size`, `ring_radius`, `region_offset`, `marker_offset` |
+| `int` | `rxn_autonumber_start`, `residue_wrap_count`, `atom_id`, `external_connection_num`, `number_base_pairs`, `region_start`, `region_end` |
+| `bool` | `rxn_autonumber_conditions` |
+| `bytes` | `png`, `mac_print_info` |
+
+Measurements keep their stored units. For example, 65,536 `ring_radius` units
+represent one point. The `atom_id` label is independent of the document `id`.
+PNG and Mac print settings use hexadecimal byte pairs in XML, uppercase on
+write. The model never decompresses or executes those bytes. The existing
+floating-point `TextRun.alpha` interface stays the same.
+
+The fields below accept integer codes or specific `StrEnum` members.
+Use `graphic.rectangle_type = RectangleStyle.FILLED` for assignment and
+`page.graphics.create(rectangle_type=RectangleStyle.FILLED)` for creation.
+The final column shows XML values. Passing those strings directly to either
+Python API raises `MutationError`.
+
+| Python field | Symbolic type or member | XML value |
+| --- | --- | --- |
+| `line_height`, `label_line_height` | `LineHeightMode.AUTO` | `"auto"` |
+| `caption_line_height` | `LineHeightMode` | `"auto"`, `"variable"` |
+| `enhanced_stereo_type` | `EnhancedStereoGroup` | `"Absolute"`, `"And"`, `"Or"` |
+| `rectangle_type` | `RectangleStyle` | `"Plain"`, `"Filled"`, `"RoundEdge"`, `"Dashed"`, `"RoundEdge Dashed"` |
+| `oval_type` | `OvalStyle` | `""`, `"Circle"` |
+
+`OvalType=""` reads as `OvalStyle.EMPTY`. An absent oval type reads as `None`.
+Both are false in a boolean context, so use `value is None` to test for absence.
+
+`CDXMLRoot.show_prime_labels` comes from ChemDraw files and defaults to `None`.
+`PlasmidMarker.positioning_type` and `positioning_offset` use `PositioningType`
+and `Point2D`. On `ObjectTag`, `Marker` and `PlasmidMarker`, `TagType` continues
+to govern `value`. The read-only `numeric_value` accessor interprets a numeric
+string such as `"025"` as 25 while retaining the caption's leading zero.
+
+Use `node.is_explicit(Node.element)` to distinguish a stored 6 from the default.
+An empty attribute counts as present. Text requires at least one character.
+The check handles aliases without resolving references. Reading a field preserves
+its original spelling and unrelated extensions. A malformed attribute stays in
+the tree and raises `CodecError` on access. Invalid assignments raise `MutationError`
+without replacing the previous value. Open text remains `str`, including encoding
+labels such as `"2"` and `"iso-8859-1"` in `font.charset` and captions such as `ChemPropMolWt`.
+
+## Colored molecular areas
+
+ChemDraw writes `ColoredMolecularArea` in [figure S27](chemdraw-corpus.md#large-reaction-diagrams).
+The pinned DTD declares `coloredmoleculararea`. Both names select the same
+model in `MODEL_REGISTRY` and the same `fragment.colored_molecular_areas`
+collection. Other case variants and namespaced tags remain opaque.
+
+Read the ordered `BasisObjects` references through `area.basis_objects` and
+the fill color through `area.bgcolor_resource`. Renaming a referenced bond
+updates the corresponding list entries. Safe deletion rejects removal of a
+bond while an area still refers to it.
+
+**Before opening an older file in ChemDraw**, call
+`doc.normalize_chemdraw_tags()` and write a separate copy with
+`doc.to_file("for-chemdraw.cdxml")`. The method renames lowercase area tags
+in memory and returns the number changed. Reading, editing fields and saving
+otherwise preserve the original spelling. New areas use `ColoredMolecularArea`.
+Consumers that validate XML against the pinned DTD should account for this
+spelling difference.
+
 ## Application observations
 
-The user reports that the six current files other than the curve probe opened
-and rendered normally in Windows ChemDraw Professional 25.5.0.5789. The earlier
-two-point 2D+3D curve payload (SHA-256
-`abb94c07688e56763deb6a73e57bccc69cc6f60d69758f9b54b60525ef39d28c`) produced
-“vector too long”; the curve probe has since been regenerated with a
-source-grounded 2D candidate and is pending retest. No screenshots or
-independently reproducible application artifact were supplied. See the
-[sample guide](../examples/render_samples/README.md) for the observed-file
-hashes and source notes. The changed curve has not been rechecked, and none of
-these reports changes the source-bound `ChemDrawVerified` status.
+The revised nine-point curve (D04) opened at 100% zoom without the earlier
+“vector too long” error. D06 showed an empty frame and D07 showed a trace
+with ticks. See the [sample guide](../examples/render_samples/README.md).
+These observations cover display only. In separate save/reopen tests,
+ChemDraw converted two captions into atoms, changed reaction participants,
+collapsed multiple XML pages and omitted all ten extension markers. Inspect
+the [run evidence](zh-CN/experiment-01.md) before relying on these constructs.

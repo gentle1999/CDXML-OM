@@ -7,18 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_76bd1f928b74e0f8bff9,
-    P_297a12b9999566849a17,
-    P_418a9bd27d12d95f908e,
-    P_f50651f731d96b9a0d07,
-)
-from ..provenance.sdk_page_crossreference import (
-    P_4c98e65f8793d9eb5a33,
-    P_7b81c5ba450721332806,
-    P_2108c535fc606d1f4399,
-    P_2630f609af8368ef4a04,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -41,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f50651f731d96b9a0d07,
-                P_4c98e65f8793d9eb5a33,
+                cite("revvity_dtd", "<!ATTLIST crossreference CrossReferenceContainer>"),
+                cite("sdk_page_crossreference", "table[1]/row[2]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -65,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_76bd1f928b74e0f8bff9,
-                P_2630f609af8368ef4a04,
+                cite("revvity_dtd", "<!ATTLIST crossreference CrossReferenceDocument>"),
+                cite("sdk_page_crossreference", "table[1]/row[5]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -89,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_418a9bd27d12d95f908e,
-                P_2108c535fc606d1f4399,
+                cite("revvity_dtd", "<!ATTLIST crossreference CrossReferenceIdentifier>"),
+                cite("sdk_page_crossreference", "table[1]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -113,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_297a12b9999566849a17,
-                P_7b81c5ba450721332806,
+                cite("revvity_dtd", "<!ATTLIST crossreference CrossReferenceSequence>"),
+                cite("sdk_page_crossreference", "table[1]/row[11]"),
             ),
             xml_aliases=(),
             resource_reference=None,

@@ -9,14 +9,13 @@ and 30-point bond length as a starting reference. The generator removes the
 source `CreationProgram`, document name, old page, old viewport, and print
 cropping fields; it does not claim that these files were created by ChemDraw.
 
-The user reports opening these files in Windows ChemDraw Professional
-25.5.0.5789: the six files in the table below opened and rendered normally; an
-earlier `probe_curve_points.cdxml` payload produced “vector too long”. No
-screenshots or independently reproducible application artifact were provided.
-The curve file has since been regenerated with a different payload and is
-pending user retest. Passing CDXML-OM validation is only a structural check.
-When retesting, record the ChemDraw version, filename, zoom, and any error or
-warning dialogs; compare the original six files at the same view settings.
+The [batch 06 run log](../../tests/fixtures/chemdraw/experiments/01/observations/06-results.txt)
+records all seven samples at 100% zoom on Windows. D04 showed a smooth
+curve with no “vector too long” error. D05 did not expand the lists. D06
+showed an empty frame, while D07 showed a trace and ticks. No screenshots
+or saved CDXML were collected for these read-only tasks.
+[Experiment 01](../../docs/zh-CN/experiment-01.md) explains the discrepancy
+between the build in the notes and ChemDraw 25.5.0.5789 in saved files.
 
 The following SHA-256 values identify the six files covered by the user's
 normal-rendering report. They record which bytes were reported, not an
@@ -56,7 +55,7 @@ behavior:
 
 | File | Isolated payload and evidence boundary |
 | --- | --- |
-| [`probe_curve_points.cdxml`](probe_curve_points.cdxml) | The previous two-point 2D+3D payload (SHA-256 `abb94c07688e56763deb6a73e57bccc69cc6f60d69758f9b54b60525ef39d28c`) produced “vector too long” in the user's report. The current candidate is a page-level, open curve with a bounding box and nine 2D points; it omits optional 3D points and has not yet been retested. |
+| [`probe_curve_points.cdxml`](probe_curve_points.cdxml) | The previous two-point 2D+3D payload (SHA-256 `abb94c07688e56763deb6a73e57bccc69cc6f60d69758f9b54b60525ef39d28c`) produced “vector too long” in the user's report. The current candidate is a page-level, open curve with a bounding box and nine 2D points; D04 (SHA-256 `77f6d338aedf174b37e4848c6cdde885f4f84c642bf4a106870fc197e28d9377`) omits 3D points and opened without the error. |
 | [`probe_element_generic_lists.cdxml`](probe_element_generic_lists.cdxml) | Uses `ElementList="NOT 6 8"` and `GenericList="alpha beta"`. The user reports this file opens and renders normally; that observation does not independently establish the chemical meaning of these tokens. The SDK describes whitespace-separated values and an optional `NOT` prefix (examples: `NOT 9 17 35` and `NOT R X A`). |
 | [`probe_spectrum_missing_required_fields.cdxml`](probe_spectrum_missing_required_fields.cdxml) | Uses Spectrum fields and lexical `400 0.2 500 0.5` payload, which is not asserted to be a valid numeric sample encoding. It omits `BoundingBox` and `XSpacing`, as the earlier example did. |
 | [`probe_spectrum_sdk_required_fields.cdxml`](probe_spectrum_sdk_required_fields.cdxml) | Same Spectrum payload and other fields as the preceding probe; adds only `BoundingBox` and `XSpacing`. The [archived SDK Spectrum object page](https://chemapps.stolaf.edu/iupac/cdx/sdk/Spectrum.htm) marks `BoundingBox`, `XLow`, and `XSpacing` required, whereas the pinned DTD marks these attributes optional. `XLow` is present in both probes. The field difference isolates that source discrepancy; it does not validate the PCDATA syntax. |
@@ -73,15 +72,17 @@ is optional ([Curve](https://chemapps.stolaf.edu/iupac/cdx/sdk/Curve.htm),
 The XML point array has no binary count prefix; the SDK datatype page's binary
 count field is not an instruction to add one to CDXML
 ([CDXCurvePoints](https://chemapps.stolaf.edu/iupac/cdx/sdk/DataType/CDXCurvePoints.htm)).
-The new candidate remains unverified by ChemDraw; save any document currently
-being edited before trying probes one at a time. The relevant checked-in facts are `curve_point_arrays`,
+Save your work before trying the probes one at a time. The relevant checked-in facts are `curve_point_arrays`,
 `element_generic_and_formula_lists`, and `spectrum_data_is_pcdata` in
 [`focused-properties.json`](../../schema/sources/sdk/focused-properties.json).
-The SDK says Spectrum data is stored as CDXML PCDATA, but the available source
-does not define a numeric separator/encoding. Do not interpret the probe's
-lexical text as confirmed spectrum samples. These probes are not grounds to
-change a codec unless reproducible application evidence and source facts
-identify a concrete encoding defect.
+The SDK describes Spectrum data as CDXML PCDATA without specifying a numeric
+separator or encoding. On 2026-12-24 two independent sessions of ChemDraw
+25.5.0.5789 on Windows x64 exported identical [PNGs](../../tests/fixtures/svg/reference/SDK.png)
+from the probe with `BoundingBox` and `XSpacing`. The EPS coordinates show four
+successive heights, `400 0.2 500 0.5`, at x = 0, 1, 2 and 3. The
+[SVG checks](../../docs/svg-coverage.md) cover this rendering. The document
+codec preserves the original text. Other encodings and the probe without
+the two fields remain unverified.
 
 ## Regenerate samples
 

@@ -24,6 +24,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+rdkit = ["rdkit>=2024.3"]
 dev = [
   "hypothesis>=6.100",
   "ipykernel>=6.29",
@@ -86,12 +87,12 @@ venvPath = "."
 venv = ".venv"
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
-include = ["src", "tools", "tests/typecheck"]
+include = ["src", "tools", "tests/typecheck", "tests/package"]
 exclude = [".venv", "build", "dist"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src", "tools", "tests/typecheck"]
+files = ["src", "tools", "tests/typecheck", "tests/package"]
 mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
 strict = true
 show_error_codes = true

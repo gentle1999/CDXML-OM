@@ -8,7 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_095cf9121daff10bfe21
+from ..provenance import cite
 from ..types import ChildMetadata, ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -40,7 +40,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     cdx_constant="kCDXObj_Arrow",
     category="document_object",
     id_scope="document",
-    allowed_parents=("page", "group"),
+    allowed_parents=("page", "group", "marker", "plasmid_marker"),
     status="known",
     children=(
         ChildMetadata(
@@ -101,5 +101,17 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         }
     ),
     content_model=_CONTENT_MODEL_0002,
-    provenance=(P_095cf9121daff10bfe21,),
+    provenance=(
+        cite("revvity_dtd", "<!ELEMENT arrow> and declared attributes/children"),
+        cite(
+            "chemdraw25_n49",
+            (
+                "tests/fixtures/chemdraw/experiments/03/collected/"
+                "advanced-plasmid-map.cdxml: plasmidmarker/arrow"
+            ),
+        ),
+        cite(
+            "chemdraw13_human_insulin", "Human Insulin.cdxml: gepplate/geplane/gepband/marker/arrow"
+        ),
+    ),
 )

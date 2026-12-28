@@ -10,44 +10,66 @@ snake_case，枚举成员使用大写名称。
 
 ## 集合名称
 
-集合名在 `schema/canonical/objects.yaml` 中逐项明确写出。编译器会原样生成这些名称，
-不会猜测英语复数。复合集合名使用下划线，不规则复数使用规范形式：
+在下表中按 CDXML 子元素标签查找父对象的 Python 集合名。集合由
+[对象定义](../../schema/canonical/objects.yaml)指定。表中使用 DTD 的标准拼写，
+ChemDraw 导出的 `ColoredMolecularArea` 同样属于 `colored_molecular_areas`。
 
-| 旧集合名 | 当前集合名 |
+| XML 子元素 | Python 集合 |
 | --- | --- |
-| `altgroups` | `alt_groups` |
-| `bioshapes` | `bio_shapes` |
-| `bracketattachments` | `bracket_attachments` |
-| `bracketedgroups` | `bracketed_groups` |
-| `chemicalpropertys` | `chemical_properties` |
-| `coloredmolecularareas` | `colored_molecular_areas` |
-| `crossreferences` | `cross_references` |
-| `crossingbonds` | `crossing_bonds` |
-| `embeddedobjects` | `embedded_objects` |
-| `gepbands` | `gep_bands` |
-| `geplanes` | `gep_lanes` |
-| `gepplates` | `gep_plates` |
-| `geometrys` | `geometries` |
-| `objecttags` | `object_tags` |
-| `plasmidmarkers` | `plasmid_markers` |
-| `plasmidmaps` | `plasmid_maps` |
-| `plasmidregions` | `plasmid_regions` |
-| `regnums` | `registry_numbers` |
-| `represents` | `representations` |
-| `rlogicitems` | `r_logic_items` |
-| `rlogics` | `r_logics` |
-| `schemes` | `reaction_schemes` |
-| `sgcomponents` | `sg_components` |
-| `sgdatums` | `sg_data` |
-| `spectrums` | `spectra` |
-| `steps` | `reaction_steps` |
-| `stoichiometrygrids` | `stoichiometry_grids` |
-| `tlclanes` | `tlc_lanes` |
-| `tlcplates` | `tlc_plates` |
-| `tlcspots` | `tlc_spots` |
+| `altgroup` | `alt_groups` |
+| `annotation` | `annotations` |
+| `arrow` | `arrows` |
+| `b` | `bonds` |
+| `bioshape` | `bio_shapes` |
+| `border` | `borders` |
+| `bracketattachment` | `bracket_attachments` |
+| `bracketedgroup` | `bracketed_groups` |
+| `chemicalproperty` | `chemical_properties` |
+| `color` | `colors` |
+| `coloredmoleculararea` | `colored_molecular_areas` |
+| `colortable` | `color_tables` |
+| `constraint` | `constraints` |
+| `crossingbond` | `crossing_bonds` |
+| `crossreference` | `cross_references` |
+| `curve` | `curves` |
+| `embeddedobject` | `embedded_objects` |
+| `font` | `fonts` |
+| `fonttable` | `font_tables` |
+| `fragment` | `fragments` |
+| `geometry` | `geometries` |
+| `gepband` | `gep_bands` |
+| `geplane` | `gep_lanes` |
+| `gepplate` | `gep_plates` |
+| `graphic` | `graphics` |
+| `group` | `groups` |
+| `marker` | `markers` |
+| `n` | `nodes` |
+| `objecttag` | `object_tags` |
+| `page` | `pages` |
+| `plasmidmap` | `plasmid_maps` |
+| `plasmidmarker` | `plasmid_markers` |
+| `plasmidregion` | `plasmid_regions` |
+| `regnum` | `registry_numbers` |
+| `represent` | `representations` |
+| `rlogic` | `r_logics` |
+| `rlogicitem` | `r_logic_items` |
+| `s` | `runs` |
+| `scheme` | `reaction_schemes` |
+| `sequence` | `sequences` |
+| `sgcomponent` | `sg_components` |
+| `sgdatum` | `sg_data` |
+| `spectrum` | `spectra` |
+| `splitter` | `splitters` |
+| `step` | `reaction_steps` |
+| `stoichiometrygrid` | `stoichiometry_grids` |
+| `t` | `texts` |
+| `table` | `tables` |
+| `templategrid` | `template_grids` |
+| `tlclane` | `tlc_lanes` |
+| `tlcplate` | `tlc_plates` |
+| `tlcspot` | `tlc_spots` |
 
-这些名称用于父对象下的模型集合。文档级导航 API 优先使用
-`document.reaction_schemes`；`document.schemes` 仍作为兼容别名。创建反应对象时，可从有效父集合开始：
+用 `document.reaction_schemes` 遍历整份文档的反应方案。要新建反应和步骤，先选择所属页面。
 
 ```python
 page = document.pages[0]
@@ -55,42 +77,41 @@ scheme = page.reaction_schemes.create()
 step = scheme.reaction_steps.create()
 ```
 
-## 字段和枚举迁移
+## 创建参数和文档级视图
 
-更新调用代码和关键字参数中的旧名称。直接访问 XML 时沿用右栏拼写。
+父对象的子集合提供 `create()`、`create_many()` 和 `remove()`。`document.pages` 属于根元素。
+文档级的 `groups`、`texts`、`graphics`、`arrows` 和 `reaction_schemes` 返回
+`CollectionView[T]`，供浏览使用。增删时请选择具体的父对象。
 
-| 旧 Python API | 当前 Python API | XML 拼写 |
-| --- | --- | --- |
-| `Curve.curve_points3_d` | `Curve.curve_points_3d` | `CurvePoints3D` |
-| `BracketedGroup.bracketed_object_i_ds` | `BracketedGroup.bracketed_object_ids` | `BracketedObjectIDs` |
-| `CDXMLRoot.chem_propt_psa` | `CDXMLRoot.chem_prop_t_psa` | `ChemProptPSA` |
-| `Bond.crossing_bondss` | `Bond.crossing_bonds_text` | `CrossingBondss` |
-| `BioShape.immunoglobin_width` | `BioShape.immunoglobulin_width` | `ImmunoglobinWidth` |
-| `BioShape.immunoglobin_height` | `BioShape.immunoglobulin_height` | `ImmunoglobinHeight` |
-| `BioShapeType.IMMUNOGLOBIN` | `BioShapeType.IMMUNOGLOBULIN` | `Immunoglobin` |
+创建参数沿用模型的 Python 字段名。记录类型在模型名后加 `Values`，例如 `cdxml_om.creation.NodeValues`。
+创建富文本片段时可传入数字字段 `font_id` 和 `color`。若要关联资源对象，可在创建后给
+`font_resource` 和 `color_resource` 赋值。示例见[批量创建](user-guide.md#批量创建)。
 
-DTD 为 Bond 声明了两个不同属性。`Bond.crossing_bonds` 是 SDK 文档记录的
-`CrossingBonds` 引用列表。`Bond.crossing_bonds_text` 是不透明字符串属性
-`CrossingBondss`，目前没有独立语义说明。两个 API 分开保留源定义，不对多出的 `s` 猜测含义。
+## 字段和枚举
 
-## 从原型 `5c6671d` 迁移
+`node.geometry` 提供[几何编辑器](geometry.md)。读写原子构型用 `node.node_geometry`，
+创建节点时传 `node_geometry=NodeGeometry.TETRAHEDRAL`。下表列出容易混淆的 Python 名称及其 XML 拼写。
 
-[Schema 差异工具](schema-maintenance.md)共统计到 200 项变化。137 项可能影响兼容性，其中包括
-67 处父类集合改名（对应 30 组不同名称）、6 个字段改名和 1 个旧枚举成员移除。
-另外 63 项涉及值类型、引用和内容规则。
-
-| 变化 | 调用方如何调整 |
+| Python 名称 | XML 拼写 |
 | --- | --- |
-| 6 个行高字段 | 参与计算前先处理缺失值和 `"auto"`。涉及 `Text` 和 `RLogic` 的 `line_height`，以及 `Text` 和 `CDXMLRoot` 的 `label_line_height`、`caption_line_height`。原有整数值仍然有效。 |
-| `Represent.attribute_id` | 用 `isinstance(value, str)` 区分 `"Charge"` 等符号名称。旧版整数编码仍返回整数。 |
-| `Bond.bond_circular_ordering` | 元组类型、引用目标和空位标记同时变化。非零位置使用 `Bond` 对象，写回时保留 `None` 占位。只有这个字段将零解析为 `None`。 |
-| 53 个内容模型 | 通过类型化集合创建子元素，编辑后调用 `document.validate()`。已知子元素的顺序、可选分支和有效文本会影响验证结果。过去假定新元素总在末尾的调用方应核对实际插入位置。 |
+| `Node.node_geometry` | `Geometry` |
+| `Curve.curve_points_3d` | `CurvePoints3D` |
+| `BracketedGroup.bracketed_object_ids` | `BracketedObjectIDs` |
+| `CDXMLRoot.chem_prop_t_psa` | `ChemProptPSA` |
+| `Bond.crossing_bonds_text` | `CrossingBondss` |
+| `BioShape.immunoglobulin_width` | `ImmunoglobinWidth` |
+| `BioShape.immunoglobulin_height` | `ImmunoglobinHeight` |
+| `BioShapeType.IMMUNOGLOBULIN` | `Immunoglobin` |
 
-63 项新增功能包括替换后的枚举成员和 62 个资源解析属性（45 个颜色、17 个字体）。
-原有数值字段仍可使用。需要解析到资源时，可读取 `run.font_resource` 或 `run.color_resource`。
-作用域和默认值见[兼容性说明](compatibility.md)。
+`Bond.crossing_bonds` 是 `CrossingBonds` 引用列表。DTD 还单独声明了 `CrossingBondss`，
+它对应不透明字符串 `Bond.crossing_bonds_text`。两者按各自的原始拼写读写。
 
-差异工具只比较生成的 API。手写接口也有变化。将文档级 ID 赋值 `obj.id = new_id`
-改为 `document.rename_id(obj, new_id)`，以同步更新已建模引用。需要检查外部引用时用
-`document.delete(obj)` 删除对象。直接修改 XML 树结构、ID 或引用后，在索引查询前调用
-`document.reindex()`。处理验证结果时应兼容 `"info"` 级别，也可按 `issue.category` 分类。
+## 写入字段
+
+- 用 `document.rename_id(obj, new_id)` 统一更新文档 ID 和已建模的引用。
+  用 `document.delete(obj)` 检查删除是否会留下悬空引用。
+- `Node.bond_ordering` 和 `Bond.bond_circular_ordering` 中的 `None` 对应原始零值。
+  调整顺序时保留这些占位，用 `raw_reference_ids("bond_ordering")` 查看原始编号。
+- `Graphic.rectangle_type` 等字段接受整数编码或枚举成员。例如，
+  `graphic.rectangle_type = RectangleStyle.FILLED` 在 XML 中写入 `RectangleType="Filled"`。
+  其他枚举和缺失值规则见[绘图字段的 Python 类型](compatibility.md#绘图字段的-python-类型)。

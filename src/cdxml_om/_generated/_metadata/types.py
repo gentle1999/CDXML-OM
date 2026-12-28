@@ -101,3 +101,4 @@ class ObjectMetadata:
     children: tuple[ChildMetadata, ...]
     properties: Mapping[str, PropertyMetadata]
     content_model: ContentModel | None = None
+    chemdraw_tag: str | None = None

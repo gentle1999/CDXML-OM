@@ -7,23 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_4a78f20529b8c15e55dd,
-    P_5bca45f29d16c0fb737c,
-    P_21fc3d96af4cc5ed2849,
-    P_a667421f6a8bddf9d12f,
-    P_ab978974864179e0db65,
-    P_b32ceeb689fcf448323c,
-    P_d170ec64577ebe66c18e,
-)
-from ..provenance.sdk_page_fragment import (
-    P_024b4b96e6ffa1706101,
-    P_4b12f2e2063e24bf5e9b,
-    P_51a76461175ad7b03c4f,
-    P_ca0dafd0db14ab014690,
-    P_ccf08c339984076122f8,
-    P_e0e9bb1ffe2d62f1ba65,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -46,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_a667421f6a8bddf9d12f,
-                P_e0e9bb1ffe2d62f1ba65,
+                cite("revvity_dtd", "<!ATTLIST fragment Absolute>"),
+                cite("sdk_page_fragment", "table[2]/row[11]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -70,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_21fc3d96af4cc5ed2849,
-                P_4b12f2e2063e24bf5e9b,
+                cite("revvity_dtd", "<!ATTLIST fragment ConnectionOrder>"),
+                cite("sdk_page_fragment", "table[2]/row[23]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -94,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_ab978974864179e0db65,
-                P_ca0dafd0db14ab014690,
+                cite("revvity_dtd", "<!ATTLIST fragment Formula>"),
+                cite("sdk_page_fragment", "table[2]/row[17]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -118,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_4a78f20529b8c15e55dd,
-                P_51a76461175ad7b03c4f,
+                cite("revvity_dtd", "<!ATTLIST fragment Racemic>"),
+                cite("sdk_page_fragment", "table[2]/row[8]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -142,8 +126,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_d170ec64577ebe66c18e,
-                P_024b4b96e6ffa1706101,
+                cite("revvity_dtd", "<!ATTLIST fragment Relative>"),
+                cite("sdk_page_fragment", "table[2]/row[14]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -165,7 +149,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum="dtd.sequence_type.35f3b725",
             status="known",
-            provenance=(P_b32ceeb689fcf448323c,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST fragment SequenceType>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -187,8 +171,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_5bca45f29d16c0fb737c,
-                P_ccf08c339984076122f8,
+                cite("revvity_dtd", "<!ATTLIST fragment Weight>"),
+                cite("sdk_page_fragment", "table[2]/row[20]"),
             ),
             xml_aliases=(),
             resource_reference=None,

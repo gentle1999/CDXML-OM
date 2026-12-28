@@ -7,31 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_0b62460d62d8c61c0126,
-    P_0c6f8d16e6f482e77df7,
-    P_1ad4a84890349bae6a2c,
-    P_388bee59c10e30103b52,
-    P_409d4579216cd8471a09,
-    P_3729fbd393d6399fd52a,
-    P_67242c6b82a5f00690c4,
-    P_c274821abb39f3ffb913,
-    P_d4d52bc423eda5b140b2,
-    P_e6a411eba2f38076efa0,
-)
-from ..provenance.sdk_page_spectrum import (
-    P_0237bb4a8dd48837a889,
-    P_0728064a13812f7abe08,
-    P_3b881d3755003bd6770f,
-    P_5b797f4abe512c05b7d6,
-    P_6b0b2b9ed8d84b76c1c6,
-    P_8a669cf90ed1a67b6d81,
-    P_26efc89fc140f7bef2ae,
-    P_35bbdab4132e8f752a47,
-    P_93b93c3c5b37a6ab7856,
-    P_f4dfb777e998f5330bdf,
-)
-from ..provenance.sdk_spectrum_data_point import P_74ec0f479ffdb9ccad6e
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -54,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.class.3a799156",
             status="known",
             provenance=(
-                P_c274821abb39f3ffb913,
-                P_26efc89fc140f7bef2ae,
+                cite("revvity_dtd", "<!ATTLIST spectrum Class>"),
+                cite("sdk_page_spectrum", "table[2]/row[65]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -78,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_409d4579216cd8471a09,
-                P_0237bb4a8dd48837a889,
+                cite("revvity_dtd", "<!ATTLIST spectrum XAxisLabel>"),
+                cite("sdk_page_spectrum", "table[2]/row[56]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -102,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_0b62460d62d8c61c0126,
-                P_35bbdab4132e8f752a47,
+                cite("revvity_dtd", "<!ATTLIST spectrum XLow>"),
+                cite("sdk_page_spectrum", "table[2]/row[47]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -126,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_1ad4a84890349bae6a2c,
-                P_6b0b2b9ed8d84b76c1c6,
+                cite("revvity_dtd", "<!ATTLIST spectrum XSpacing>"),
+                cite("sdk_page_spectrum", "table[2]/row[44]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -150,8 +126,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.x_type.a4fb96d1",
             status="known",
             provenance=(
-                P_d4d52bc423eda5b140b2,
-                P_8a669cf90ed1a67b6d81,
+                cite("revvity_dtd", "<!ATTLIST spectrum XType>"),
+                cite("sdk_page_spectrum", "table[2]/row[50]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -174,8 +150,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_e6a411eba2f38076efa0,
-                P_f4dfb777e998f5330bdf,
+                cite("revvity_dtd", "<!ATTLIST spectrum YAxisLabel>"),
+                cite("sdk_page_spectrum", "table[2]/row[59]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -198,8 +174,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_3729fbd393d6399fd52a,
-                P_3b881d3755003bd6770f,
+                cite("revvity_dtd", "<!ATTLIST spectrum YLow>"),
+                cite("sdk_page_spectrum", "table[2]/row[68]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -222,8 +198,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_67242c6b82a5f00690c4,
-                P_93b93c3c5b37a6ab7856,
+                cite("revvity_dtd", "<!ATTLIST spectrum YScale>"),
+                cite("sdk_page_spectrum", "table[2]/row[71]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -246,8 +222,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.y_type.b80d81f1",
             status="known",
             provenance=(
-                P_0c6f8d16e6f482e77df7,
-                P_0728064a13812f7abe08,
+                cite("revvity_dtd", "<!ATTLIST spectrum YType>"),
+                cite("sdk_page_spectrum", "table[2]/row[53]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -259,8 +235,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="text",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="spectrum_data",
+            codec="spectrum_data",
             required=False,
             default="",
             cardinality="one",
@@ -270,9 +246,22 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_388bee59c10e30103b52,
-                P_5b797f4abe512c05b7d6,
-                P_74ec0f479ffdb9ccad6e,
+                cite("revvity_dtd", "<!ELEMENT spectrum (#PCDATA | objecttag | annotation)*>"),
+                cite(
+                    "sdk_page_spectrum",
+                    (
+                        "Spectrum data is represented as character data among objecttag "
+                        "and annotation children"
+                    ),
+                ),
+                cite("sdk_spectrum_data_point", "Spectrum_DataPoint is stored in CDXML"),
+                cite(
+                    "spectrum_numeric_probe",
+                    (
+                        "probe_spectrum_sdk_required_fields.cdxml: four samples in the "
+                        "optional numeric view"
+                    ),
+                ),
             ),
             xml_aliases=(),
             resource_reference=None,

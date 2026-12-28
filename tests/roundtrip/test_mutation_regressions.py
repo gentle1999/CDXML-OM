@@ -378,6 +378,22 @@ def test_mutation_preserves_unknown_content_comments_cdata_and_lexical_attribute
     assert restored_bond.end is restored.get(Node, 4)
 
 
+@pytest.mark.parametrize("dx", [-69.67, 1.2345, 69.67])
+@pytest.mark.parametrize("charge_first", [False, True])
+def test_label_at_half_centipoint_keeps_its_inset_after_translation_and_reload(dx, charge_first):
+    doc = CDXMLDocument.from_file(CORPUS_FIXTURES / "atom-query.cdxml")
+    node = doc.find(Node)[0]
+    if charge_first:
+        node.charge = 1
+    node.parent.geometry.translate(dx, 0)
+    if not charge_first:
+        node.charge = 1
+    for copy in (doc, CDXMLDocument.from_string(doc.to_string())):
+        anchor = copy.find(Node)[0]
+        assert anchor.position.x == pytest.approx(201.02 + dx, abs=1e-10)
+        assert anchor.position.x - anchor.parent.bounding_box.left == pytest.approx(5.74, abs=1e-10)
+
+
 @pytest.mark.parametrize("filename", ("atom-query.cdxml", "mol1.cdxml"))
 def test_known_corpus_mutation_preserves_fonts_colors_and_unknown_tables(filename: str) -> None:
     source = (CORPUS_FIXTURES / filename).read_bytes()
@@ -389,6 +405,21 @@ def test_known_corpus_mutation_preserves_fonts_colors_and_unknown_tables(filenam
     raw_node_id = node.raw_attributes["id"]
     old_charge = node.raw_attributes.get("Charge")
 
+    # A new implicit charge needs space on the left. Reversing the edit
+    # restores even the original coordinate spellings and XML subtrees.
+    initial = document.to_string()
+    # In both files the generated label starts 5.735 pt to the left of its
+    # anchor. Snap this offset once in local space, independent of the page.
+    left = {"atom-query.cdxml": 195.28, "mol1.cdxml": 125.61}[filename]
+    node.charge = 1
+    assert document.root.bounding_box.left == left
+    assert isinstance(node.parent, Fragment) and node.parent.bounding_box.left == left
+    assert node.position.x - node.parent.bounding_box.left == pytest.approx(5.74, abs=1e-10)
+    assert old_charge is None
+    node.charge = None
+    assert document.to_string() == initial
+
+    document.auto_layout = False
     node.charge = 1
     assert document.get(Node, node_id) is node
 

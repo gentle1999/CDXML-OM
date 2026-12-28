@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_b585abe89590250bb68e
-from ..provenance.sdk_page_t import P_44e7a80582322448e480
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -55,7 +54,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_b585abe89590250bb68e,
-        P_44e7a80582322448e480,
+        cite("revvity_dtd", "<!ATTLIST t Justification> enumeration"),
+        cite("sdk_page_t", "table[2]/row[29]"),
     ),
 )

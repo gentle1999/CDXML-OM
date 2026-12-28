@@ -14,8 +14,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b12",
+          "experiment-01-c12"
+        ]
       },
       "features": [
         "molecule",
@@ -54,8 +57,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "partial",
+        "evidence_ids": [
+          "experiment-01-b13",
+          "experiment-01-c13"
+        ]
       },
       "features": [
         "molecule",
@@ -96,8 +102,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b04",
+          "experiment-01-c04"
+        ]
       },
       "features": [
         "color-table",
@@ -133,8 +142,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b01",
+          "experiment-01-c01"
+        ]
       },
       "features": [
         "color-table",
@@ -181,8 +193,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b02",
+          "experiment-01-c02"
+        ]
       },
       "features": [
         "color-table",
@@ -252,8 +267,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b05",
+          "experiment-01-c05"
+        ]
       },
       "features": [
         "color-table",
@@ -456,8 +474,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b06",
+          "experiment-01-c06"
+        ]
       },
       "features": [
         "color-table",
@@ -513,8 +534,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b07",
+          "experiment-01-c07"
+        ]
       },
       "features": [
         "color-table",
@@ -618,8 +642,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b03",
+          "experiment-01-c03"
+        ]
       },
       "features": [
         "color-table",
@@ -698,8 +725,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b08",
+          "experiment-01-c08"
+        ]
       },
       "features": [
         "color-table",
@@ -737,8 +767,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b09",
+          "experiment-01-c09"
+        ]
       },
       "features": [
         "color-table",
@@ -830,8 +863,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b10",
+          "experiment-01-c10"
+        ]
       },
       "features": [
         "color-table",
@@ -926,8 +962,11 @@
         "independently_verified": false
       },
       "application_verification": {
-        "status": "not-verified",
-        "evidence_ids": []
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-01-b11",
+          "experiment-01-c11"
+        ]
       },
       "features": [
         "color-table",
@@ -982,6 +1021,2501 @@
         "license": "MIT",
         "notice_file": "LICENSE",
         "basis": "Contributor confirmed permission to include and distribute this self-created file with the project under its MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-wedge-bond",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-wedge-bond.cdxml",
+      "sha256": "1830956f0b8ac93849f988fb58c17862ee8434d42f1603246fe63b36e5b0c984",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b01",
+          "experiment-02-c01"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-wedge-bond"
+      ],
+      "feature_evidence": {
+        "stereo-wedge-bond": [
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "WedgeBegin",
+            "description": "C2 of butan-2-ol carries a solid wedge to O. BondOrdering has a zero in slot 3."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N01. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N01.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-hash-bond",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-hash-bond.cdxml",
+      "sha256": "c9e6c2a1a9e23489128d7cbd833b0d55b96f35ef6622fab130c3a881f1eebf5a",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b02",
+          "experiment-02-c02"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-hash-bond"
+      ],
+      "feature_evidence": {
+        "stereo-hash-bond": [
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "WedgedHashBegin",
+            "description": "C2 of butan-2-ol carries a hashed wedge to O. The zero slot moves to position 4."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N02. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N02.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-rs-labels",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-rs-labels.cdxml",
+      "sha256": "35e570ab15f3c954807d3e5e349868b649584f935a929e5b163ce152242efddf",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b03",
+          "experiment-02-c03"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-rs-labels"
+      ],
+      "feature_evidence": {
+        "stereo-rs-labels": [
+          {
+            "tag": "n",
+            "attribute": "AS",
+            "value": "R",
+            "description": "Show Stereochemistry generated (R) and (S) tags on the matching centers of the two enantiomers."
+          },
+          {
+            "tag": "n",
+            "attribute": "AS",
+            "value": "S",
+            "description": "Show Stereochemistry generated (R) and (S) tags on the matching centers of the two enantiomers."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N03. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N03.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-ez-double-bonds",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-ez-double-bonds.cdxml",
+      "sha256": "d9574284f5e16825071e3ad8dccfaaf7caa6886c21f79ad8ef340dafcd91307b",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b04",
+          "experiment-02-c04"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-ez-double-bonds"
+      ],
+      "feature_evidence": {
+        "stereo-ez-double-bonds": [
+          {
+            "tag": "b",
+            "attribute": "BS",
+            "value": "E",
+            "description": "ChemDraw assigned E and Z to separate but-2-ene double bonds and attached stereo labels."
+          },
+          {
+            "tag": "b",
+            "attribute": "BS",
+            "value": "Z",
+            "description": "ChemDraw assigned E and Z to separate but-2-ene double bonds and attached stereo labels."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N04. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N04.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-single-step",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-single-step.cdxml",
+      "sha256": "7fe2f0968ae3da5f7baed515dda397b42a47d03997e3806871ca567edeede65b",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b05",
+          "experiment-02-c05"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-single-step"
+      ],
+      "feature_evidence": {
+        "reaction-single-step": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepArrows",
+            "value": "14634",
+            "description": "One step refers to ethene and ethane through the application's arrow graphic."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N05. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N05.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-multiple-reactants-products",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-multiple-reactants-products.cdxml",
+      "sha256": "0583e8ae2ebbd14d16fa5196b605f32f1022d7d970b940c7165dac4dbf2219bf",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b06",
+          "experiment-02-c06"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-multiple-reactants-products"
+      ],
+      "feature_evidence": {
+        "reaction-multiple-reactants-products": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepReactants",
+            "value": "14632 14644",
+            "description": "Acetic acid and ethanol are reactants. Ethyl acetate and water are products. Reopen reports two plus symbols."
+          },
+          {
+            "tag": "step",
+            "attribute": "ReactionStepProducts",
+            "value": "14653 14669",
+            "description": "Acetic acid and ethanol are reactants. Ethyl acetate and water are products. Reopen reports two plus symbols."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N06. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N06.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-pluses-and-arrows",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-pluses-and-arrows.cdxml",
+      "sha256": "4bccec74ba08274c181f5c631a8e3dbf2640ea78fce84ef5523e4faa5483b617",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b07",
+          "experiment-02-c07"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-pluses-and-arrows"
+      ],
+      "feature_evidence": {
+        "reaction-pluses-and-arrows": [
+          {
+            "tag": "graphic",
+            "attribute": "SymbolType",
+            "value": "Plus",
+            "description": "Ethene plus hydrogen gives ethane. The reopened step reports one plus without an explicit ReactionStepPlusses attribute."
+          },
+          {
+            "tag": "step",
+            "attribute": "ReactionStepArrows",
+            "value": "14637",
+            "description": "Ethene plus hydrogen gives ethane. The reopened step reports one plus without an explicit ReactionStepPlusses attribute."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N07. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N07.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-multiple-pages",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-multiple-pages.cdxml",
+      "sha256": "4a2cfc9f90b5436a4f21c5f72cc5cc549761456fb469ad6c4fefc02445075a8c",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b08",
+          "experiment-02-c08"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "document-multiple-pages"
+      ],
+      "feature_evidence": {
+        "document-multiple-pages": [
+          {
+            "tag": "page",
+            "attribute": "WidthPages",
+            "value": "3",
+            "description": "One XML canvas spans three sheets. The ring, Page 2 text and ellipse occupy different sheets."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N08. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N08.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-nested-groups",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-nested-groups.cdxml",
+      "sha256": "1f3c7586702aeda6031a213c97d861a6c187445a75ba5149fc42240b25ea6de8",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b09",
+          "experiment-02-c09"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "document-nested-groups"
+      ],
+      "feature_evidence": {
+        "document-nested-groups": [
+          {
+            "tag": "group",
+            "attribute": null,
+            "value": null,
+            "description": "An outer group contains a rectangle and a nested group containing a three-membered ring and its label."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N09. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N09.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-rich-text-runs",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-rich-text-runs.cdxml",
+      "sha256": "5b8b7aec9fd22a3cda5f1b599d7beb87554ed6cf1f4f5819940cac79282118a4",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b10",
+          "experiment-02-c10"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "rich-text",
+        "document-rich-text-runs"
+      ],
+      "feature_evidence": {
+        "document-rich-text-runs": [
+          {
+            "tag": "s",
+            "attribute": "face",
+            "value": "32",
+            "description": "A single caption contains four runs, including the subscript 2 and bold italic Sample."
+          },
+          {
+            "tag": "s",
+            "attribute": "face",
+            "value": "3",
+            "description": "A single caption contains four runs, including the subscript 2 and bold italic Sample."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N10. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N10.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-font-table",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-font-table.cdxml",
+      "sha256": "2755367ca4462e7d58060bda2d3c4ef9b7f65b765f1d6c86e1cc6fe853915c7f",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b11",
+          "experiment-02-c11"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "rich-text",
+        "document-font-table"
+      ],
+      "feature_evidence": {
+        "document-font-table": [
+          {
+            "tag": "font",
+            "attribute": "name",
+            "value": "Arial",
+            "description": "Alpha and Beta reference different font table entries."
+          },
+          {
+            "tag": "font",
+            "attribute": "name",
+            "value": "Times New Roman",
+            "description": "Alpha and Beta reference different font table entries."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N11. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N11.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-color-table",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-color-table.cdxml",
+      "sha256": "0be337307c2514f3f0d781db4ec8f6c172549b57f6fedd404b5635a5bff36f95",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b12",
+          "experiment-02-c12"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "document-color-table"
+      ],
+      "feature_evidence": {
+        "document-color-table": [
+          {
+            "tag": "b",
+            "attribute": "color",
+            "value": "8",
+            "description": "The bond references blue and the Red caption references red."
+          },
+          {
+            "tag": "s",
+            "attribute": "color",
+            "value": "4",
+            "description": "The bond references blue and the Red caption references red."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N12. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N12.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-mol-query-bond-order",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/molecules/mol-query-bond-order.cdxml",
+      "sha256": "fafcbe0212c4764101c6b753e6d1a93db0a1344fe8e41ac889fdefdc89def1c8",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b13",
+          "experiment-02-c13"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "mol-query-bond-order"
+      ],
+      "feature_evidence": {
+        "mol-query-bond-order": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "1 2",
+            "description": "The first bond in a three-carbon fragment accepts single or double order. The third carbon avoids an isolated bond warning."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N13. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N13.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-mol-coordinate-ring-system",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/molecules/mol-coordinate-ring-system.cdxml",
+      "sha256": "0640bb3944fd6ceb2e86ae642058954197898ed0155123396665ca7a4d2d18dc",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b14",
+          "experiment-02-c14"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "mol-coordinate-ring-system"
+      ],
+      "feature_evidence": {
+        "mol-coordinate-ring-system": [
+          {
+            "tag": "fragment",
+            "attribute": null,
+            "value": null,
+            "description": "Two hexagons share a single edge and its two endpoint atoms."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N14. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N14.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-crossed-double-bond",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-crossed-double-bond.cdxml",
+      "sha256": "834c7f6428a6c521db3bbcba9d4044fa6ac5704dbca8cb891e69be1aa0ea5fbe",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b15",
+          "experiment-02-c15"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "stereo-crossed-double-bond"
+      ],
+      "feature_evidence": {
+        "stereo-crossed-double-bond": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "The double bond with opposite-side substituents appears crossed in the ChemDraw preview."
+          },
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "Wavy",
+            "description": "The double bond with opposite-side substituents appears crossed in the ChemDraw preview."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N15. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N15.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-enhanced-abs",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-abs.cdxml",
+      "sha256": "4f7e25f0e19184fbf36fca6222ebd6c9e168addf554e7d9eeecdad54da10ed2d",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b16",
+          "experiment-02-c16"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-enhanced-abs"
+      ],
+      "feature_evidence": {
+        "stereo-enhanced-abs": [
+          {
+            "tag": "n",
+            "attribute": "EnhancedStereoType",
+            "value": "Absolute",
+            "description": "One tetrahedral center carries an absolute enhanced stereo descriptor."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N16. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N16.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-enhanced-and",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-and.cdxml",
+      "sha256": "3d6b14b1560d2584f3694b803a2851fa0c111ca07ab04958f197353a705fad77",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b17",
+          "experiment-02-c17"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-enhanced-and"
+      ],
+      "feature_evidence": {
+        "stereo-enhanced-and": [
+          {
+            "tag": "n",
+            "attribute": "EnhancedStereoType",
+            "value": "And",
+            "description": "Two adjacent stereocenters belong to AND group 1."
+          },
+          {
+            "tag": "n",
+            "attribute": "EnhancedStereoGroupNum",
+            "value": "1",
+            "description": "Two adjacent stereocenters belong to AND group 1."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N17. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N17.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-enhanced-or",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-or.cdxml",
+      "sha256": "323352ef93c8fd7d24fa029eddd09bc34e13dcb605d6a1ad0ef7a961b9edd530",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b18",
+          "experiment-02-c18"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-enhanced-or"
+      ],
+      "feature_evidence": {
+        "stereo-enhanced-or": [
+          {
+            "tag": "n",
+            "attribute": "EnhancedStereoType",
+            "value": "Or",
+            "description": "Two adjacent stereocenters belong to OR group 1."
+          },
+          {
+            "tag": "n",
+            "attribute": "EnhancedStereoGroupNum",
+            "value": "1",
+            "description": "Two adjacent stereocenters belong to OR group 1."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N18. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N18.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-stereo-undefined-center",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-undefined-center.cdxml",
+      "sha256": "f34226346cbb68045871b0db514d669e8def45f2f9aca78ba435e63e4e2d83de",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b19",
+          "experiment-02-c19"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "stereo-undefined-center"
+      ],
+      "feature_evidence": {
+        "stereo-undefined-center": [
+          {
+            "tag": "n",
+            "attribute": "Element",
+            "value": "8",
+            "description": "Butan-2-ol has a potential stereocenter at C2 with no specified stereobond or CIP label."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N19. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N19.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-bond-single-double-triple",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/bonds/bond-single-double-triple.cdxml",
+      "sha256": "225e52915f6abb705d8d36b931dd0f9662590f1daa8897d588300a6bbf1c57c4",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b20",
+          "experiment-02-c20"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "bond-single-double-triple"
+      ],
+      "feature_evidence": {
+        "bond-single-double-triple": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "Three separate carbon pairs use implicit single, explicit double and explicit triple order."
+          },
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "3",
+            "description": "Three separate carbon pairs use implicit single, explicit double and explicit triple order."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N20. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N20.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-bond-dative",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/bonds/bond-dative.cdxml",
+      "sha256": "c66f9f90f9b204216d5b8100ad5278f6b575fb0632ca83e604fe9cb0c147a5ba",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b22",
+          "experiment-02-c22"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "bond-dative"
+      ],
+      "feature_evidence": {
+        "bond-dative": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "dative",
+            "description": "The dative bond points from ammonia nitrogen to boron in BF3."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N22. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N22.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-bond-wavy",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/bonds/bond-wavy.cdxml",
+      "sha256": "1e28233c602330cc80aa67c5d10991316c873c29b971ce24042ffb5130306de6",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b26",
+          "experiment-02-c26"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "bond-wavy"
+      ],
+      "feature_evidence": {
+        "bond-wavy": [
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "Wavy",
+            "description": "A wavy single bond joins the stereocenter to oxygen."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N26. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N26.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-bond-crossed",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/bonds/bond-crossed.cdxml",
+      "sha256": "ed1dfdb7a961852a77f853120a116b392263f13dbb37a71c646dc505e7e42121",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b27",
+          "experiment-02-c27"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "bond-crossed"
+      ],
+      "feature_evidence": {
+        "bond-crossed": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "2",
+            "description": "A crossed double bond has both substituents on the same side of the drawn bond."
+          },
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "Wavy",
+            "description": "A crossed double bond has both substituents on the same side of the drawn bond."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N27. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N27.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-multistep",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-multistep.cdxml",
+      "sha256": "c677dddfcbf77782df0aa0f4a074cb939fef2415ece7d8378cb322183c69e611",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b28",
+          "experiment-02-c28"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-multistep"
+      ],
+      "feature_evidence": {
+        "reaction-multistep": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepProducts",
+            "value": "14638",
+            "description": "Acetylene, ethene and ethane form two steps with a shared intermediate."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N28. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N28.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-arrow-types",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-arrow-types.cdxml",
+      "sha256": "ef594696777ebcc4fd734ab1fcdd354306b37ce85c3defb90a43f21bfa32ce23",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b29",
+          "experiment-02-c29"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "reaction-arrow-types"
+      ],
+      "feature_evidence": {
+        "reaction-arrow-types": [
+          {
+            "tag": "arrow",
+            "attribute": "ArrowheadTail",
+            "value": "Full",
+            "description": "Separate single and equilibrium arrows have different head and shaft configurations."
+          },
+          {
+            "tag": "arrow",
+            "attribute": "ArrowheadTail",
+            "value": "HalfLeft",
+            "description": "Separate single and equilibrium arrows have different head and shaft configurations."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N29. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N29.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-objects-above-below-arrow",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-objects-above-below-arrow.cdxml",
+      "sha256": "3ee33f12eb9f21204a96a313cfca17163a764477774ae96e422df2d5bbaf88ac",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b30",
+          "experiment-02-c30"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-objects-above-below-arrow"
+      ],
+      "feature_evidence": {
+        "reaction-objects-above-below-arrow": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepObjectsAboveArrow",
+            "value": "14640",
+            "description": "Step references resolve to A above the arrow and B below."
+          },
+          {
+            "tag": "step",
+            "attribute": "ReactionStepObjectsBelowArrow",
+            "value": "14641",
+            "description": "Step references resolve to A above the arrow and B below."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N30. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N30.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-atom-mapping",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-atom-mapping.cdxml",
+      "sha256": "a75da2a7d375ea61031f4a7ca264cd1707041e9a960d31f52ff0c92e5aedc6fc",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b31",
+          "experiment-02-c31"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-atom-mapping"
+      ],
+      "feature_evidence": {
+        "reaction-atom-mapping": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepAtomMap",
+            "value": "14629 14635 14631 14637",
+            "description": "Two mapped carbon pairs link ethene and ethane."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N31. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N31.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-branched-scheme",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-branched-scheme.cdxml",
+      "sha256": "8accfbd6b0b3234210c4dfb1de539446f42515767e6e673c7313ee03a6843249",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b32",
+          "experiment-02-c32"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-branched-scheme"
+      ],
+      "feature_evidence": {
+        "reaction-branched-scheme": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepReactants",
+            "value": "14632",
+            "description": "Two steps share the same ethene reactant and lead to different products."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N32. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N32.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-stereo-change",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-stereo-change.cdxml",
+      "sha256": "4a41b74c8fb5f1b4031d40d77f7981ee097163349d09f0aa0370502b16483ab1",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b33",
+          "experiment-02-c33"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-stereo-change"
+      ],
+      "feature_evidence": {
+        "reaction-stereo-change": [
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "WedgeBegin",
+            "description": "A single step connects the two butan-2-ol stereochemical drawings."
+          },
+          {
+            "tag": "b",
+            "attribute": "Display",
+            "value": "WedgedHashBegin",
+            "description": "A single step connects the two butan-2-ol stereochemical drawings."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N33. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N33.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-reaction-integrated-document",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-integrated-document.cdxml",
+      "sha256": "cd972d5fda1f331c04a2ec524183aa9e692836b1630bdaf668628711d9f35578",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b34",
+          "experiment-02-c34"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "reaction-integrated-document"
+      ],
+      "feature_evidence": {
+        "reaction-integrated-document": [
+          {
+            "tag": "step",
+            "attribute": "ReactionStepAtomMap",
+            "value": "14629 14639 14631 14641",
+            "description": "The two steps share ethene, map both carbons and have conditions A and B. H2 is a reactant in step one and a caption below the second arrow."
+          },
+          {
+            "tag": "graphic",
+            "attribute": "SymbolType",
+            "value": "Plus",
+            "description": "The two steps share ethene, map both carbons and have conditions A and B. H2 is a reactant in step one and a caption below the second arrow."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N34. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N34.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-graphics",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-graphics.cdxml",
+      "sha256": "a2af76fa8ee65705521ae1dcc52bf059c6ef48cec33f6d7bf36f9b6404ec833f",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b35",
+          "experiment-02-c35"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "document-graphics"
+      ],
+      "feature_evidence": {
+        "document-graphics": [
+          {
+            "tag": "graphic",
+            "attribute": "GraphicType",
+            "value": "Rectangle",
+            "description": "The page has separate native rectangle and oval graphics."
+          },
+          {
+            "tag": "graphic",
+            "attribute": "GraphicType",
+            "value": "Oval",
+            "description": "The page has separate native rectangle and oval graphics."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N35. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N35.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-curves",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-curves.cdxml",
+      "sha256": "b2b9ab02fd5cab2604c0af80bd3b051db7dcf1614f032d35cf705f338738e9b8",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b36",
+          "experiment-02-c36"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "document-curves"
+      ],
+      "feature_evidence": {
+        "document-curves": [
+          {
+            "tag": "curve",
+            "attribute": null,
+            "value": null,
+            "description": "Two native splines form an open S and a multi-segment loop with coincident endpoints."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N36. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N36.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-annotations",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-annotations.cdxml",
+      "sha256": "096e637ad6412b35da6ed82a899c1c32d3b0f337a87fc3e2079e97ab8c337f24",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b38",
+          "experiment-02-c38"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "document-annotations"
+      ],
+      "feature_evidence": {
+        "document-annotations": [
+          {
+            "tag": "annotation",
+            "attribute": "Content",
+            "value": "Ring A",
+            "description": "The annotation is a child of the six-membered ring fragment."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N38. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N38.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-object-tags",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-object-tags.cdxml",
+      "sha256": "dffc885eaaa8571ae056aae9e417c9e0f597cb21f6c90eac57c35860445d252a",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b39",
+          "experiment-02-c39"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "document-object-tags"
+      ],
+      "feature_evidence": {
+        "document-object-tags": [
+          {
+            "tag": "objecttag",
+            "attribute": "Name",
+            "value": "ring3",
+            "description": "Each ring owns a distinct persistent object tag."
+          },
+          {
+            "tag": "objecttag",
+            "attribute": "Name",
+            "value": "ring6",
+            "description": "Each ring owns a distinct persistent object tag."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N39. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N39.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-embedded-image",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-embedded-image.cdxml",
+      "sha256": "7070e73641298c2f3810e406d24b913bd0897bca7f01c91f5a7d6dbda84b826a",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b40",
+          "experiment-02-c40"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "document-embedded-image"
+      ],
+      "feature_evidence": {
+        "document-embedded-image": [
+          {
+            "tag": "embeddedobject",
+            "attribute": null,
+            "value": null,
+            "description": "ChemDraw imported the project tile PNG as an embedded image."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N40. Imported the project's local tile PNG using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N40.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-rotated-text",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-rotated-text.cdxml",
+      "sha256": "5ed06e4c244a98ed6b5d1ceb5f5ff09927b773f9d70b8c244c1cd4c68795c38e",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b41",
+          "experiment-02-c41"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "rich-text",
+        "document-rotated-text"
+      ],
+      "feature_evidence": {
+        "document-rotated-text": [
+          {
+            "tag": "t",
+            "attribute": "RotationAngle",
+            "value": "1966080",
+            "description": "Tilt has a nonzero rotation. Level remains horizontal."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N41. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N41.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-crossing-bonds",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-crossing-bonds.cdxml",
+      "sha256": "adde320b46f09358dc876866c19239e6acac1f8dd4f276eb30c9e3224cfacd61",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b42",
+          "experiment-02-c42"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "document-crossing-bonds"
+      ],
+      "feature_evidence": {
+        "document-crossing-bonds": [
+          {
+            "tag": "b",
+            "attribute": "CrossingBonds",
+            "value": "14638",
+            "description": "Two unconnected bonds have reciprocal crossing references, alongside four bonds meeting at one atom."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N42. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N42.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-molecule-reaction-integration",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-molecule-reaction-integration.cdxml",
+      "sha256": "1218df3355970336da72a5a77299e8b00a73361018b6253fb3609403e9099321",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b43",
+          "experiment-02-c43"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "document-molecule-reaction-integration"
+      ],
+      "feature_evidence": {
+        "document-molecule-reaction-integration": [
+          {
+            "tag": "annotation",
+            "attribute": "Content",
+            "value": "Ethane",
+            "description": "The step references a bold A label, with a rectangle around the reaction and an annotation on its product."
+          },
+          {
+            "tag": "step",
+            "attribute": "ReactionStepObjectsAboveArrow",
+            "value": "14640",
+            "description": "The step references a bold A label, with a rectangle around the reaction and an annotation on its product."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N43. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N43.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-multipage-resource-references",
+      "file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-multipage-resource-references.cdxml",
+      "sha256": "2ec4bfb42e3575fb88f9d8b0abc94553ff28eaa15d080cb91ee0b4b9b79ad5fe",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-02-b44",
+          "experiment-02-c44"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "document-multipage-resource-references"
+      ],
+      "feature_evidence": {
+        "document-multipage-resource-references": [
+          {
+            "tag": "page",
+            "attribute": "WidthPages",
+            "value": "2",
+            "description": "Both sheets reuse Arial, red text and blue bonds with valid endpoints in separate ring fragments."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project via ChemDraw_x64.Application",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "N44. Created in a new blank document using the Windows ChemDraw interface. Saved as CDXML, closed and reopened from disk.",
+        "confidence": "automated-export",
+        "reopen_record": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reopen/N44.json"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "The project owner explicitly authorized redistribution of the newly created ChemDraw samples under the project MIT license on 2026-12-23 (UTC+08)."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-bond-aromatic",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/bond-aromatic.cdxml",
+      "sha256": "a94bf5c70a512a87c6969d4bbfb60c35d40373db1d1cf44d46c3535337cb3806",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b21",
+          "experiment-03-c21"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "bond-aromatic"
+      ],
+      "feature_evidence": {
+        "bond-aromatic": [
+          {
+            "tag": "b",
+            "attribute": "Order",
+            "value": "1.5",
+            "description": "A six-membered ring with Order=\"1.5\" and both Dash display attributes on all six bonds."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N21. The operator recorded a disk reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-bond-multi-attachment",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/bond-three-center.cdxml",
+      "sha256": "f2e446feeb39af79b8bf908cbafb62d4d29d597036dd17d792499b17d1448433",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b25",
+          "experiment-03-c25"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "bond-multi-attachment"
+      ],
+      "feature_evidence": {
+        "bond-multi-attachment": [
+          {
+            "tag": "n",
+            "attribute": "NodeType",
+            "value": "MultiAttachment",
+            "description": "Node 40 references two boron atoms and is joined to H by a single bond. An additional B–B bond and three chemical warnings remain. No explicit threecenter bond was observed."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N25. The operator recorded a disk reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-document-table-atom-labels",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/document-tables.cdxml",
+      "sha256": "e0301fc051e0a02248368a434b86d1d516c405020e20026e9049dcf2699f3d69",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b37",
+          "experiment-03-c37"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "molecule",
+        "rich-text",
+        "document-table-atom-labels"
+      ],
+      "feature_evidence": {
+        "document-table-atom-labels": [
+          {
+            "tag": "table",
+            "attribute": null,
+            "value": null,
+            "description": "The four cell pages contain A, B, C and D as atom labels. B, C and D carry valence warnings."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N37. The operator recorded a disk reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-advanced-polymer-brackets",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-polymer-brackets.cdxml",
+      "sha256": "3100fa4e1d83320c8c7b4ceb599af47b1e0128e1f5f4761835dff5f124302a11",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b45",
+          "experiment-03-c45"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "molecule",
+        "rich-text",
+        "advanced-polymer-brackets"
+      ],
+      "feature_evidence": {
+        "advanced-polymer-brackets": [
+          {
+            "tag": "bracketedgroup",
+            "attribute": "BracketUsage",
+            "value": "SRU",
+            "description": "The SRU labelled n encloses two nodes and links two bracket graphics to separate crossing bonds."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N45. The target already existed and was left intact. The returned log records this task as blocked and does not attest to a reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-advanced-tlc-plate",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-tlc-plate.cdxml",
+      "sha256": "1947d1aa171cf070d7a74784625d4e3e455495650645f53f1980da7278abf7e5",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b46",
+          "experiment-03-c46"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "rich-text",
+        "advanced-tlc-plate"
+      ],
+      "feature_evidence": {
+        "advanced-tlc-plate": [
+          {
+            "tag": "tlcspot",
+            "attribute": "ShowRf",
+            "value": "yes",
+            "description": "Each of the two lanes contains one labelled spot. The Rf values are 0.589054 and 0.15."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N46. The operator recorded a disk reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-advanced-bio-shapes-with-arrow",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-bio-shape-pathway.cdxml",
+      "sha256": "479aa3cb74f4cb00c209bba5ca7726eb2000a76ec006a982185a7c8ce418cc65",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b48",
+          "experiment-03-c48"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "advanced-bio-shapes-with-arrow"
+      ],
+      "feature_evidence": {
+        "advanced-bio-shapes-with-arrow": [
+          {
+            "tag": "bioshape",
+            "attribute": "BioShapeType",
+            "value": "Receptor",
+            "description": "The diagram has two built-in shapes and an arrow specified by coordinates. No explicit shape endpoint references were observed."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N48. The operator recorded a disk reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
+      }
+    },
+    {
+      "id": "v25-5-0-5789-windows-x64-advanced-plasmid-map",
+      "file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml",
+      "sha256": "9fdfb396db91f2cbbb2c16fbc51a77bd3a837ba75f288239fcd04bb17e3c0f64",
+      "application": "ChemDraw",
+      "application_version": "25.5.0.5789",
+      "platform": "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+      "application_metadata": {
+        "basis": "embedded-metadata",
+        "field": "CreationProgram",
+        "independently_verified": false
+      },
+      "application_verification": {
+        "status": "chemdraw-verified",
+        "evidence_ids": [
+          "experiment-03-b49",
+          "experiment-03-c49"
+        ]
+      },
+      "features": [
+        "color-table",
+        "font-table",
+        "graphic",
+        "rich-text",
+        "advanced-plasmid-map"
+      ],
+      "feature_evidence": {
+        "advanced-plasmid-map": [
+          {
+            "tag": "plasmidregion",
+            "attribute": "RegionStart",
+            "value": "250000",
+            "description": "The diagram has a marker at 10000 and a region from 250000 to 400000. R1 is a map annotation. A separate Region R1 caption carries a warning."
+          }
+        ]
+      },
+      "provenance": {
+        "origin": "chemdraw-export",
+        "creator": "CDXML-OM project",
+        "exported_on": "2026-12-23",
+        "acquired_on": "2026-12-23",
+        "source_description": "Skydive experiment 03, N49. The operator recorded a disk reopen. The operator reported ChemDraw Professional 25.5.0.5709. The manifest version comes from CreationProgram.",
+        "confidence": "contributor-reported-export"
+      },
+      "redistribution": {
+        "status": "permitted-under-source-project-license",
+        "license": "MIT",
+        "notice_file": "LICENSE",
+        "basis": "On 2026-12-23 the owner confirmed all seven experiment 03 exports were created for CDXML-OM and explicitly authorized their distribution under the project MIT license."
       }
     }
   ]

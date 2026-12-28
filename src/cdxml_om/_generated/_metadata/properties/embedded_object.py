@@ -7,39 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_2f3a5a10df59aa6d08f9,
-    P_3c8281778c1b34810c64,
-    P_4bea68362c19a71f2d45,
-    P_7be239911b5be0501046,
-    P_9e5783a5fe2922c388ac,
-    P_55d8a17463bed60445eb,
-    P_110ef20a19dc78322ff0,
-    P_625ba18e24a0f6194533,
-    P_5254e1df31d0c5d3893d,
-    P_8164de5d97bed2077229,
-    P_a50b6aa94cf7337dc9f5,
-    P_bad9feea10cb83fad205,
-    P_d1763caf265ff93724e1,
-    P_db0297928a27ed5e4235,
-    P_e0e6e65df9f9934ac296,
-    P_ebcaacb8084f82406541,
-    P_fdcfa71c0f3ee61c9914,
-    P_ffda8423666b79e192cd,
-)
-from ..provenance.sdk_page_embeddedobject import (
-    P_1eed889be3368249b063,
-    P_5cecb5083fdba24bbe06,
-    P_7ad1c66137b72a09d176,
-    P_19f1022cfc840d3d7d70,
-    P_29d872c246b1f7485f61,
-    P_97d0739d4c49d49aa7ac,
-    P_70981d6085bbdbee1dcd,
-    P_ab3f7b98b9f80fd59c2b,
-    P_b2e3f5d252958b520443,
-    P_c56fb127ad5aa7c44867,
-    P_c618997f98277a7c8270,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -62,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_5254e1df31d0c5d3893d,
-                P_19f1022cfc840d3d7d70,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject BMP>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[50]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -85,7 +53,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_ebcaacb8084f82406541,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST embeddedobject CompressedEnhancedMetafile>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -106,7 +76,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_a50b6aa94cf7337dc9f5,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST embeddedobject CompressedOLEObject>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -127,7 +97,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_3c8281778c1b34810c64,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST embeddedobject CompressedWindowsMetafile>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -149,8 +121,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_4bea68362c19a71f2d45,
-                P_1eed889be3368249b063,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject Edition>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[20]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -173,8 +145,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_625ba18e24a0f6194533,
-                P_c56fb127ad5aa7c44867,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject EditionAlias>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[23]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -197,8 +169,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_110ef20a19dc78322ff0,
-                P_7ad1c66137b72a09d176,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject EnhancedMetafile>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[35]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -221,8 +193,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_8164de5d97bed2077229,
-                P_5cecb5083fdba24bbe06,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject GIF>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[38]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -245,8 +217,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_e0e6e65df9f9934ac296,
-                P_97d0739d4c49d49aa7ac,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject JPEG>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[47]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -269,8 +241,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_55d8a17463bed60445eb,
-                P_29d872c246b1f7485f61,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject MacPICT>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[26]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -293,8 +265,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_d1763caf265ff93724e1,
-                P_c618997f98277a7c8270,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject OLEObject>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[32]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -316,7 +288,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_ffda8423666b79e192cd,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST embeddedobject PDF>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -327,8 +299,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=2672,
             cdx_constant="kCDXProp_PNG",
-            datatype="string",
-            codec="string",
+            datatype="hex_bytes",
+            codec="hex_bytes",
             required=False,
             default=None,
             cardinality="one",
@@ -338,8 +310,15 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_bad9feea10cb83fad205,
-                P_70981d6085bbdbee1dcd,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject PNG>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[44]"),
+                cite(
+                    "chemdraw25_embedded_image",
+                    (
+                        "document-embedded-image.cdxml: embeddedobject id=2 PNG begins "
+                        "89504E470D0A1A0A"
+                    ),
+                ),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -362,8 +341,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_9e5783a5fe2922c388ac,
-                P_b2e3f5d252958b520443,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject TIFF>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[41]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -385,7 +364,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_db0297928a27ed5e4235,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST embeddedobject UncompressedEnhancedMetafileSize>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -406,7 +387,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_7be239911b5be0501046,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST embeddedobject UncompressedOLEObjectSize>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -427,7 +410,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_2f3a5a10df59aa6d08f9,),
+            provenance=(
+                cite("revvity_dtd", "<!ATTLIST embeddedobject UncompressedWindowsMetafileSize>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -449,8 +434,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_fdcfa71c0f3ee61c9914,
-                P_ab3f7b98b9f80fd59c2b,
+                cite("revvity_dtd", "<!ATTLIST embeddedobject WindowsMetafile>"),
+                cite("sdk_page_embeddedobject", "table[2]/row[29]"),
             ),
             xml_aliases=(),
             resource_reference=None,

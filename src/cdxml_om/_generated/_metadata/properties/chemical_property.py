@@ -7,18 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_2fce81cad22761d26b1b,
-    P_83b2b7b707c4453850bd,
-    P_623eec0f24b4fd627440,
-    P_107670a853dfa0a4834b,
-    P_ccc819cdca1c3043ddff,
-)
-from ..provenance.sdk_page_chemicalproperty import (
-    P_1c001f3047230cb97452,
-    P_783a310b77b6d03cd350,
-    P_df02b4a7a137dd774ddd,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -41,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_2fce81cad22761d26b1b,
-                P_1c001f3047230cb97452,
+                cite("revvity_dtd", "<!ATTLIST chemicalproperty ChemicalPropertyDisplayID>"),
+                cite("sdk_page_chemicalproperty", "table[1]/row[14]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -65,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_83b2b7b707c4453850bd,
-                P_df02b4a7a137dd774ddd,
+                cite("revvity_dtd", "<!ATTLIST chemicalproperty ChemicalPropertyIsActive>"),
+                cite("sdk_page_chemicalproperty", "table[1]/row[17]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -89,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_107670a853dfa0a4834b,
-                P_783a310b77b6d03cd350,
+                cite("revvity_dtd", "<!ATTLIST chemicalproperty ChemicalPropertyType>"),
+                cite("sdk_page_chemicalproperty", "table[1]/row[11]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -112,7 +101,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_ccc819cdca1c3043ddff,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST chemicalproperty ChemicallySignificant>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -133,7 +122,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_623eec0f24b4fd627440,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST chemicalproperty ExternalBonds>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

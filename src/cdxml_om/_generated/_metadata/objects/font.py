@@ -8,8 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_a2a3cd36107f37a47ccd
-from ..provenance.sdk_font import P_e2b47ddc4cde18d7ae1a
+from ..provenance import cite
 from ..types import ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -38,7 +37,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     content_model=_CONTENT_MODEL_0000,
     provenance=(
-        P_a2a3cd36107f37a47ccd,
-        P_e2b47ddc4cde18d7ae1a,
+        cite("revvity_dtd", "<!ELEMENT font> and declared attributes/children"),
+        cite("sdk_font", "Font properties and table-local identifier"),
     ),
 )

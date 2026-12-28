@@ -6,7 +6,7 @@
 
 [![Ruff lint and format](https://img.shields.io/badge/Ruff-lint%20%2B%20format%20configured-46a2f1)](pyproject.toml) [![Pytest suite](https://img.shields.io/badge/Tests-pytest%20configured-0a9edc)](tests/) [![CI and releases configured](https://img.shields.io/badge/CI%20%2B%20release-GitHub%20Actions%20configured-lightgrey)](.github/workflows/release.yml) [![Generated static models](https://img.shields.io/badge/Models-53%20static%20wrappers-2ea44f)](docs/architecture.md) [![CDXML XML model](https://img.shields.io/badge/XML-lxml%20tree%20preservation-00599c)](docs/compatibility.md)
 
-[![Pinned DTD scope](https://img.shields.io/badge/Pinned%20DTD-53%20elements%20%2F%20762%20pairs-2ea44f)](docs/feature-support.md) [![PCDATA and SDK extension scope](https://img.shields.io/badge/PCDATA%20%2B%20SDK-2%2F2%20%2B%2023%2F23%20round--trip-2ea44f)](docs/feature-support.md) [![Bilingual documentation](https://img.shields.io/badge/Docs-English%20%2B%20Simplified%20Chinese-blue)](docs/index.md) [![Runtime dependencies](https://img.shields.io/badge/Runtime-lxml%20only%20%2F%20no%20RDKit-blue)](pyproject.toml) [![ChemDraw application verification](https://img.shields.io/badge/ChemDraw%20app%20verification-none-lightgrey)](docs/feature-support.md)
+[![Pinned DTD scope](https://img.shields.io/badge/Pinned%20DTD-53%20elements%20%2F%20762%20pairs-2ea44f)](docs/feature-support.md) [![PCDATA and SDK extension scope](https://img.shields.io/badge/PCDATA%20%2B%20SDK-2%2F2%20%2B%2023%2F23%20round--trip-2ea44f)](docs/feature-support.md) [![Bilingual documentation](https://img.shields.io/badge/Docs-English%20%2B%20Simplified%20Chinese-blue)](docs/index.md) [![Runtime dependencies](https://img.shields.io/badge/Runtime-lxml%20%2B%20optional%20RDKit-blue)](pyproject.toml) [![ChemDraw paired fixtures](https://img.shields.io/badge/ChemDraw%20paired%20fixtures-58%2F59-blue)](docs/chemdraw-corpus.md)
 
 这 15 个徽章描述静态配置和已测来源范围，不代表实时 CI 状态、包索引发布状态或下载统计。固定来源范围内的测试计数
 不代表完整 DTD 文法符合性，也不代表通过了 ChemDraw 应用验证。
@@ -21,13 +21,21 @@ CDXML-OM 是用于读取、编辑、验证和写出 ChemDraw CDXML 文档的类�
 - 保留完整 `lxml` 树，包括未知标签、属性及顺序；每个底层 XML 元素对应稳定的
   Python wrapper 身份。
 - 安全解析本地 XML，不联网，也不加载外部实体。
+- 用 `obj.geometry` 编辑位置和端点，用 `doc.geometry(*items)` 一起平移、旋转或缩放。
+  [组合和移动图形](docs/zh-CN/geometry.md)演示如何沿分组的局部坐标轴编辑、换算绝对和相对坐标，以及保存分组。
+  局部原点确定后，移动组内成员不会改变它。默认旋转中心随内容变化。
+- [自动排版](docs/zh-CN/layout.md)按查询和导出所需的依赖关系求解，同一页上的独立组件也可以稍后计算。
+  在 `cdxml_om.geometry` 中，用 `coordinates_of(obj)` 查看当前坐标字段，用 [`resolve_page(page)`](docs/zh-CN/layout.md#查看实际绘制位置)
+  查询实际位置、连接关系和诊断。
+  用 `doc.update_atom()` 同时修改元素和氢数。只改指定字段时可设置 `doc.auto_layout = False`。
+- [导出 SVG](docs/zh-CN/svg.md) 时沿用图中的坐标、标签、键和图形，无需安装额外依赖。
 - 保留递归 DTD 内容规则；验证会检查已知子元素顺序和选择，类型化创建会在可能时插入到合法位置。
-- 特性测试覆盖类型化读取、写入、修改及序列化/重新加载。ChemDraw 应用验证是
-  独立声明；目前没有独立可复核的应用验证产物，以下用户报告不计作验证。
+- 特性测试覆盖类型化读写、修改和序列化往返。文件级应用验证单独统计。
 
-用户报告称，[人工样例集](examples/render_samples/README.zh-CN.md)中的六个文件曾在 Windows
-ChemDraw Professional 25.5.0.5789 中正常打开并渲染；较早的曲线载荷出现 “vector too long”。曲线候选
-之后已更新，等待复验。没有截图或独立应用验证产物，因此该报告不改变 `ChemDrawVerified=0` 的边界。
+[实验 01](docs/zh-CN/experiment-01.md)、[实验 02](docs/zh-CN/experiment-02.md) 和[实验 03](docs/zh-CN/experiment-03.md) 共验证了 59 份语料。
+其中 **58 份**在 Windows ChemDraw 25.5.0.5789 中通过零编辑和受控编辑两轮保存重开。
+原版 `mol1` 存在标签重叠和多出的 H 查询标签。[新版曲线](examples/render_samples/README.zh-CN.md)在
+100% 缩放下显示平滑，未再出现 “vector too long”。特性目录仍为 `ChemDrawVerified=0`。
 
 ## 从源码检出目录安装
 
@@ -41,7 +49,7 @@ uv sync
 python -m pip install -e .
 ```
 
-需要 Python 3.11 或更新版本。唯一必需的运行时依赖是 `lxml`；无需安装 RDKit。
+需要 Python 3.11 或更新版本。唯一必需的运行时依赖是 `lxml`。
 
 ## 版本与发布
 
@@ -81,6 +89,9 @@ assert reloaded_bond.end is reloaded_fragment.nodes[1]
 assert reloaded.validate().is_valid
 ```
 
+同时创建多个节点或多条键时，可调用父集合的 [`create_many()`](docs/zh-CN/user-guide.md#批量创建)。
+库会先检查所有记录，再一次性写入整批对象。
+
 字体和颜色链接提供解析属性，同时保留原始数值字段：`run.font_id` 仍是表内局部 ID，
 `run.font_resource` 返回对应的 `Font` 行。`run.color_resource` 返回 `Color` 行，或者表示
 保留/默认颜色的 `BuiltinColor` 值。`document.get_or_create_font(...)` 和
@@ -88,10 +99,22 @@ assert reloaded.validate().is_valid
 
 验证器会检查已知 schema 约束和已建模的直接 DTD 内容，不负责化学正确性，也不等同于完整 XML DTD 验证。
 未知扩展仍作为不透明内容保留，并从内容匹配中忽略。移除对象不会级联删除或改写它的引用。精确支持范围见
-[特性支持说明](docs/zh-CN/feature-support.md)。此代码用于演示对象 API，不是页面排版或 ChemDraw 渲染模板；
-独立的视觉检查候选见[人工样例](examples/render_samples/README.zh-CN.md)。可用
+[特性支持说明](docs/zh-CN/feature-support.md)。可用
 `document.references_to(node)` 查找指向对象的已建模字段。通过 `raw_element` 修改树结构、ID
-或引用后，应在索引查找或引用解析前调用 `document.reindex()`。
+或引用后，先调用 `document.reindex()`，再读取集合、按 ID 查找、解析引用或继续编辑。
+更换字体 ID、移动色行或删除资源时，使用 [`rename_font_id()`、`move_color()` 和
+`delete_resource()`](docs/zh-CN/user-guide.md#字体和颜色)同步更新已知引用。
+
+## 导出 SVG
+
+调用 `document.to_svg()` 可直接渲染当前文档。也可以在仓库根目录转换一份[人工样例](examples/render_samples/README.zh-CN.md)。
+
+```bash
+python -m cdxml_om.svg examples/render_samples/02_reaction_and_resources.cdxml -o reaction.svg
+```
+
+[SVG 指南](docs/zh-CN/svg.md)介绍了选页、查看诊断、已知限制和与 ChemDraw 导出 PNG 离线对照的方法。
+[渲染特性覆盖矩阵](docs/zh-CN/svg-coverage.md)列出了各项特性的样例、对照结果和已知偏差。
 
 ## 交互式 notebook
 
@@ -125,4 +148,4 @@ uv run --no-sync python -m tools.run_notebooks --check
 文档导航见[文档目录](docs/zh-CN/index.md)。项目采用
 [MIT License](LICENSE)。
 
-[公共 API 命名指南](docs/zh-CN/api-naming.md)列出了生成集合和字段名称，以及 V0.2 命名调整。
+[公共 API 命名指南](docs/zh-CN/api-naming.md)列出了子元素的集合名和常用字段对应的 XML 拼写。

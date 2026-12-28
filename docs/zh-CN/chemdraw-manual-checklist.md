@@ -2,13 +2,15 @@
 
 [English 语料说明](../chemdraw-corpus.md) | [简体中文语料说明](chemdraw-corpus.md)
 
-本清单列出需要人工创建的 ChemDraw 文档，不代表这些 fixture 已存在。每项都必须先由真实 ChemDraw 创建、保存并记录来源，之后才能登记到 manifest。目标是取得可追溯、可分享且确由 ChemDraw 保存的原始 CDXML。
+本清单列出 60 个采集选题。登记前先由真实 ChemDraw 创建、保存和重开，记录来源及实际观察到的 XML 结构。手工采集与原生接口采集分别归档。清单保留第一轮任务的原始要求，执行结果见下文。
 
-目前分子类别的 11 个已创建文件已登记；其余 49 项仍待采集，其中分子类缺少 `mol-query-bond-order` 和 `mol-coordinate-ring-system`。这 11 个文件尚无 ChemDraw 保存后重新打开的应用验证证据。
+已收录 **57 份**，其中[实验 01](experiment-01.md)验证了原有 11 份手工导出，[实验 02](experiment-02.md)新增 39 份，[实验 03](experiment-03.md)新增 7 份。首批 20 份均完成两种场景。N08 由应用保存为一个 `page` 上的三张打印页，未实现下表要求的三个独立 XML 页面。N07 的加号由应用根据图形与步骤恢复，文件中没有显式加号引用。
+
+[实验 03 补充包](skydive.md)保留第二轮结束时的十项。N23、N24、N47 缺少实机导出。N25 的多中心连接点、N37 的原子标签和 N48 的图形箭头仅证明文件中实际出现的表示。
 
 ## 目录和文件规则
 
-每个真实 ChemDraw 版本和平台使用独立目录。尖括号内容是待替换的占位符，不能原样作为实际采集目录：
+每个真实 ChemDraw 版本和平台使用独立目录。下例给出新手工采集的目录结构。尖括号中的占位符要替换为实际值。自动采集的结构见[原生采集记录](../../tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/acquisition-notes.md)。
 
 ```text
 tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
@@ -145,9 +147,9 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
    uv run --no-sync python -m tools.chemdraw_corpus validate
    ```
 
-5. 库生成候选是**另一项应用验证**：先从已登记的 fixture 生成零编辑和受控编辑两个候选，再让 ChemDraw 分别另存、关闭并重开输出。当前受控编辑只定位 `pages[0].fragments[0].nodes[0]`，且要求该节点有 `p` 坐标；它不会在文档中搜索其它节点或 group。纯文档/资源文件、只有 group 内分子、第一页没有直接 fragment，或首个节点无坐标的 fixture 不支持当前 hook。不要强迫这类文件使用它，也不要把“候选生成成功”当作 ChemDraw 已验证。
+5. 另行验证库生成的候选。先从已登记的 fixture 生成零编辑和受控编辑两个版本，再让 ChemDraw 分别另存、关闭并重开输出。默认在整个文档中查找有坐标的节点，包括组内节点。未找到时依次尝试独立文字、嵌入图片和对象颜色。可用 `--edit` 指定 `node-x`、`text`、`font`、`color` 或 `image-x`。没有合适的编辑对象时命令会报错。
 
-   当前真实示例 `mol1` 的命令是：
+   以下命令可复现 `mol1` 的候选文件。
 
    ```bash
    uv run --no-sync python -m tools.chemdraw_corpus prepare-candidates \

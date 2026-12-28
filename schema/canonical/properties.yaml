@@ -1,4 +1,4 @@
-version: 1
+version: 2
 properties:
 - id: common.id
   owners:
@@ -194,7 +194,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST coloredmoleculararea id>
 - id: node.element
-  owner: node
+  owners:
+  - node
   name: element
   xml_name: Element
   cdx_id: 1026
@@ -248,7 +249,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST rlogic p>
 - id: node.charge
-  owner: node
+  owners:
+  - node
   name: charge
   xml_name: Charge
   cdx_id: 1057
@@ -266,7 +268,8 @@ properties:
   - source: sdk_page_n
     locator: table[2]/row[47]
 - id: node.isotope
-  owner: node
+  owners:
+  - node
   name: isotope
   xml_name: Isotope
   cdx_id: 1056
@@ -284,7 +287,8 @@ properties:
   - source: sdk_page_n
     locator: table[2]/row[44]
 - id: bond.begin
-  owner: bond
+  owners:
+  - bond
   name: begin
   xml_name: B
   cdx_id: 1540
@@ -303,7 +307,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: bond.end
-  owner: bond
+  owners:
+  - bond
   name: end
   xml_name: E
   cdx_id: 1541
@@ -322,7 +327,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: bond.order
-  owner: bond
+  owners:
+  - bond
   name: order
   xml_name: Order
   cdx_id: 1536
@@ -342,7 +348,8 @@ properties:
   - source: sdk_page_b
     locator: table[2]/row[23]
 - id: bond.display
-  owner: bond
+  owners:
+  - bond
   name: display
   xml_name: Display
   cdx_id: 1537
@@ -451,7 +458,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST rlogic BoundingBox>
 - id: group.integral
-  owner: group
+  owners:
+  - group
   name: integral
   xml_name: Integral
   cdx_id: 4352
@@ -608,7 +616,8 @@ properties:
   - spectrum
   - text
 - id: text_run.content
-  owner: text_run
+  owners:
+  - text_run
   name: content
   xml_name: content
   storage: text
@@ -620,7 +629,8 @@ properties:
   - source: revvity_dtd
     locator: s element character data (#PCDATA)
 - id: text_run.font_id
-  owner: text_run
+  owners:
+  - text_run
   name: font_id
   xml_name: font
   datatype: local_id
@@ -642,7 +652,8 @@ properties:
     - source: sdk_page_font
       locator: font id is a table-local identifier
 - id: text_run.size
-  owner: text_run
+  owners:
+  - text_run
   name: size
   xml_name: size
   datatype: float
@@ -653,7 +664,8 @@ properties:
   - source: sdk_page_s
     locator: table[1]/row[8]
 - id: text_run.face
-  owner: text_run
+  owners:
+  - text_run
   name: face
   xml_name: face
   datatype: integer
@@ -791,7 +803,8 @@ properties:
   - tlc_plate
   - tlc_spot
 - id: text_run.alpha
-  owner: text_run
+  owners:
+  - text_run
   name: alpha
   xml_name: alpha
   datatype: float
@@ -799,8 +812,11 @@ properties:
   provenance:
   - source: revvity_dtd
     locator: s alpha CDATA formatting attribute
+  - source: revvity_dtd
+    locator: Shared alpha formatting attribute, following the numeric text-run alpha interface
 - id: graphic.graphic_type
-  owner: graphic
+  owners:
+  - graphic
   name: graphic_type
   xml_name: GraphicType
   cdx_id: 2560
@@ -958,7 +974,8 @@ properties:
   - curve
   - plasmid_region
 - id: reaction_step.reactants
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reactants
   xml_name: ReactionStepReactants
   cdx_id: 3073
@@ -977,7 +994,8 @@ properties:
   - source: sdk_page_step
     locator: table[1]/row[8]
 - id: reaction_step.products
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: products
   xml_name: ReactionStepProducts
   cdx_id: 3074
@@ -996,7 +1014,8 @@ properties:
   - source: sdk_page_step
     locator: table[1]/row[11]
 - id: reaction_step.arrows
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: arrows
   xml_name: ReactionStepArrows
   cdx_id: 3076
@@ -1015,7 +1034,8 @@ properties:
   - source: sdk_page_step
     locator: table[1]/row[17]
 - id: font.id
-  owner: font
+  owners:
+  - font
   name: id
   xml_name: id
   datatype: local_id
@@ -1029,7 +1049,8 @@ properties:
   - source: sdk_page_font
     locator: table[1]/row[8]
 - id: font.name
-  owner: font
+  owners:
+  - font
   name: name
   xml_name: name
   datatype: string
@@ -1043,7 +1064,8 @@ properties:
   - source: sdk_page_font
     locator: table[1]/row[2]
 - id: font.charset
-  owner: font
+  owners:
+  - font
   name: charset
   xml_name: charset
   datatype: string
@@ -1058,7 +1080,8 @@ properties:
   - source: sdk_page_font
     locator: 'Font page table row 5: INT16 is the binary storage type'
 - id: color.r
-  owner: color
+  owners:
+  - color
   name: r
   xml_name: r
   datatype: unit_interval
@@ -1072,7 +1095,8 @@ properties:
   - source: sdk_page_color
     locator: table[1]/row[8]
 - id: color.g
-  owner: color
+  owners:
+  - color
   name: g
   xml_name: g
   datatype: unit_interval
@@ -1086,7 +1110,8 @@ properties:
   - source: sdk_page_color
     locator: table[1]/row[5]
 - id: color.b
-  owner: color
+  owners:
+  - color
   name: b
   xml_name: b
   datatype: unit_interval
@@ -1102,7 +1127,7 @@ properties:
 - id: dtd.CDXML.alpha
   name: alpha
   xml_name: alpha
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
@@ -1153,6 +1178,8 @@ properties:
     locator: <!ATTLIST bioshape alpha>
   - source: revvity_dtd
     locator: <!ATTLIST rlogic alpha>
+  - source: revvity_dtd
+    locator: Shared alpha formatting attribute, following the numeric text-run alpha interface
   owners:
   - alt_group
   - arrow
@@ -1178,8 +1205,21 @@ properties:
   - text
   - tlc_plate
   - tlc_spot
+- id: chemdraw.CDXML.show_prime_labels
+  owners:
+  - cdxml_root
+  name: show_prime_labels
+  xml_name: ShowPrimeLabels
+  datatype: boolean
+  status: known
+  provenance:
+  - source: chemdraw25_f01
+    locator: "F01.cdxml: CDXML ShowPrimeLabels='no'"
+  - source: chemdraw25_feng_s27
+    locator: "FigS27.cdxml: CDXML ShowPrimeLabels='no'"
 - id: dtd.CDXML.show_residue_id
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: show_residue_id
   xml_name: ShowResidueID
   datatype: boolean
@@ -1189,7 +1229,8 @@ properties:
     locator: <!ATTLIST CDXML ShowResidueID>
   default: false
 - id: dtd.CDXML.rxn_autonumber_style
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: rxn_autonumber_style
   xml_name: RxnAutonumberStyle
   datatype: string
@@ -1198,16 +1239,20 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML RxnAutonumberStyle>
 - id: dtd.CDXML.rxn_autonumber_start
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: rxn_autonumber_start
   xml_name: RxnAutonumberStart
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML RxnAutonumberStart>
+  - source: chemdraw25_f01
+    locator: 'F01.cdxml: CDXML RxnAutonumberStart=''1'''
 - id: dtd.CDXML.rxn_autonumber_format
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: rxn_autonumber_format
   xml_name: RxnAutonumberFormat
   datatype: string
@@ -1216,34 +1261,44 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML RxnAutonumberFormat>
 - id: dtd.CDXML.rxn_autonumber_conditions
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: rxn_autonumber_conditions
   xml_name: RxnAutonumberConditions
-  datatype: string
+  datatype: boolean
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML RxnAutonumberConditions>
+  - source: chemdraw25_f01
+    locator: 'F01.cdxml: CDXML RxnAutonumberConditions=''no'''
 - id: dtd.CDXML.residue_wrap_count
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: residue_wrap_count
   xml_name: ResidueWrapCount
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ResidueWrapCount>
+  - source: chemdraw25_f01
+    locator: 'F01.cdxml: CDXML ResidueWrapCount=''40'''
 - id: dtd.CDXML.residue_block_count
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: residue_block_count
   xml_name: ResidueBlockCount
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ResidueBlockCount>
+  - source: chemdraw13_cyclic_peptide
+    locator: 'Cyclic Peptide.cdxml: CDXML ResidueBlockCount=''10'''
 - id: dtd.CDXML.chem_prop_p_ka
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_p_ka
   xml_name: ChemPropPKa
   datatype: string
@@ -1252,7 +1307,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropPKa>
 - id: dtd.CDXML.chem_prop_log_s
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_log_s
   xml_name: ChemPropLogS
   datatype: string
@@ -1261,7 +1317,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropLogS>
 - id: dtd.CDXML.chem_prop_fragment_label
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_fragment_label
   xml_name: ChemPropFragmentLabel
   datatype: string
@@ -1270,7 +1327,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropFragmentLabel>
 - id: dtd.CDXML.chem_prop_id
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_id
   xml_name: ChemPropID
   datatype: string
@@ -1279,7 +1337,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropID>
 - id: dtd.CDXML.win_print_info
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: win_print_info
   xml_name: WinPrintInfo
   datatype: string
@@ -1292,7 +1351,8 @@ properties:
   cdx_id: 2049
   cdx_constant: kCDXProp_WinPrintInfo
 - id: dtd.CDXML.window_size
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: window_size
   xml_name: WindowSize
   datatype: point_2d
@@ -1305,7 +1365,8 @@ properties:
   cdx_id: 2306
   cdx_constant: kCDXProp_Window_Size
 - id: dtd.CDXML.window_position
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: window_position
   xml_name: WindowPosition
   datatype: point_2d
@@ -1318,7 +1379,8 @@ properties:
   cdx_id: 2305
   cdx_constant: kCDXProp_Window_Position
 - id: dtd.CDXML.window_is_zoomed
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: window_is_zoomed
   xml_name: WindowIsZoomed
   datatype: boolean
@@ -1346,7 +1408,8 @@ properties:
   - cdxml_root
   - node
 - id: dtd.CDXML.show_sequence_unlinked_branches
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: show_sequence_unlinked_branches
   xml_name: ShowSequenceUnlinkedBranches
   datatype: boolean
@@ -1356,7 +1419,8 @@ properties:
     locator: <!ATTLIST CDXML ShowSequenceUnlinkedBranches>
   default: false
 - id: dtd.CDXML.show_sequence_termini
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: show_sequence_termini
   xml_name: ShowSequenceTermini
   datatype: boolean
@@ -1366,7 +1430,8 @@ properties:
     locator: <!ATTLIST CDXML ShowSequenceTermini>
   default: true
 - id: dtd.CDXML.show_sequence_bonds
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: show_sequence_bonds
   xml_name: ShowSequenceBonds
   datatype: boolean
@@ -1528,7 +1593,8 @@ properties:
   - cdxml_root
   - node
 - id: dtd.CDXML.print_margins
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: print_margins
   xml_name: PrintMargins
   datatype: bounding_box
@@ -1570,7 +1636,8 @@ properties:
   - constraint
   - geometry
 - id: dtd.CDXML.modification_user_name
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: modification_user_name
   xml_name: ModificationUserName
   datatype: string
@@ -1583,7 +1650,8 @@ properties:
   cdx_id: 4
   cdx_constant: kCDXProp_ModificationUserName
 - id: dtd.CDXML.modification_program
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: modification_program
   xml_name: ModificationProgram
   datatype: string
@@ -1596,7 +1664,8 @@ properties:
   cdx_id: 6
   cdx_constant: kCDXProp_ModificationProgram
 - id: dtd.CDXML.modification_date
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: modification_date
   xml_name: ModificationDate
   datatype: string
@@ -1650,7 +1719,8 @@ properties:
   - table
   - tlc_plate
 - id: dtd.CDXML.magnification
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: magnification
   xml_name: Magnification
   datatype: integer
@@ -1663,18 +1733,22 @@ properties:
   cdx_id: 2062
   cdx_constant: kCDXProp_Magnification
 - id: dtd.CDXML.mac_print_info
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: mac_print_info
   xml_name: MacPrintInfo
-  datatype: string
+  datatype: hex_bytes
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML MacPrintInfo>
   - source: sdk_document
     locator: table[2]/row[62]
+  - source: chemdraw25_f01
+    locator: 'F01.cdxml: CDXML MacPrintInfo contains 120 bytes in hexadecimal'
   cdx_id: 2048
   cdx_constant: kCDXProp_MacPrintInfo
+  codec: hex_bytes
 - id: dtd.CDXML.line_width
   name: line_width
   xml_name: LineWidth
@@ -2115,7 +2189,8 @@ properties:
   - graphic
   - tlc_plate
 - id: dtd.CDXML.fractional_widths
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: fractional_widths
   xml_name: FractionalWidths
   datatype: boolean
@@ -2129,7 +2204,8 @@ properties:
   cdx_constant: kCDXProp_FractionalWidths
   default: false
 - id: dtd.CDXML.fix_in_place_gap
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: fix_in_place_gap
   xml_name: FixInPlaceGap
   datatype: point_2d
@@ -2142,7 +2218,8 @@ properties:
   cdx_id: 2086
   cdx_constant: kCDXProp_FixInplaceGap
 - id: dtd.CDXML.fix_in_place_extent
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: fix_in_place_extent
   xml_name: FixInPlaceExtent
   datatype: point_2d
@@ -2155,7 +2232,8 @@ properties:
   cdx_id: 2084
   cdx_constant: kCDXProp_FixInplaceExtent
 - id: dtd.CDXML.creation_user_name
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: creation_user_name
   xml_name: CreationUserName
   datatype: string
@@ -2168,7 +2246,8 @@ properties:
   cdx_id: 1
   cdx_constant: kCDXProp_CreationUserName
 - id: dtd.CDXML.creation_program
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: creation_program
   xml_name: CreationProgram
   datatype: string
@@ -2181,7 +2260,8 @@ properties:
   cdx_id: 3
   cdx_constant: kCDXProp_CreationProgram
 - id: dtd.CDXML.creation_date
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: creation_date
   xml_name: CreationDate
   datatype: string
@@ -2194,7 +2274,8 @@ properties:
   cdx_id: 2
   cdx_constant: kCDXProp_CreationDate
 - id: dtd.CDXML.comment
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: comment
   xml_name: Comment
   datatype: string
@@ -2207,7 +2288,8 @@ properties:
   cdx_id: 9
   cdx_constant: kCDXProp_Comment
 - id: dtd.CDXML.chem_propt_psa
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_t_psa
   xml_name: ChemProptPSA
   datatype: string
@@ -2216,7 +2298,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemProptPSA>
 - id: dtd.CDXML.chem_prop_name
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_name
   xml_name: ChemPropName
   datatype: string
@@ -2225,7 +2308,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropName>
 - id: dtd.CDXML.chem_prop_mr
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_mr
   xml_name: ChemPropMR
   datatype: string
@@ -2234,7 +2318,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropMR>
 - id: dtd.CDXML.chem_prop_m_over_z
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_m_over_z
   xml_name: ChemPropMOverZ
   datatype: string
@@ -2243,7 +2328,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropMOverZ>
 - id: dtd.CDXML.chem_prop_mol_wt
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_mol_wt
   xml_name: ChemPropMolWt
   datatype: string
@@ -2252,7 +2338,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropMolWt>
 - id: dtd.CDXML.chem_prop_melting_pt
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_melting_pt
   xml_name: ChemPropMeltingPt
   datatype: string
@@ -2261,7 +2348,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropMeltingPt>
 - id: dtd.CDXML.chem_prop_log_p
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_log_p
   xml_name: ChemPropLogP
   datatype: string
@@ -2270,7 +2358,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropLogP>
 - id: dtd.CDXML.chem_prop_henry
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_henry
   xml_name: ChemPropHenry
   datatype: string
@@ -2279,7 +2368,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropHenry>
 - id: dtd.CDXML.chem_prop_gibbs
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_gibbs
   xml_name: ChemPropGibbs
   datatype: string
@@ -2288,7 +2378,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropGibbs>
 - id: dtd.CDXML.chem_prop_formula
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_formula
   xml_name: ChemPropFormula
   datatype: string
@@ -2297,7 +2388,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropFormula>
 - id: dtd.CDXML.chem_prop_exact_mass
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_exact_mass
   xml_name: ChemPropExactMass
   datatype: string
@@ -2306,7 +2398,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropExactMass>
 - id: dtd.CDXML.chem_prop_e_form
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_e_form
   xml_name: ChemPropEForm
   datatype: string
@@ -2315,7 +2408,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropEForm>
 - id: dtd.CDXML.chem_prop_crit_vol
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_crit_vol
   xml_name: ChemPropCritVol
   datatype: string
@@ -2324,7 +2418,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropCritVol>
 - id: dtd.CDXML.chem_prop_crit_temp
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_crit_temp
   xml_name: ChemPropCritTemp
   datatype: string
@@ -2333,7 +2428,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropCritTemp>
 - id: dtd.CDXML.chem_prop_crit_pres
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_crit_pres
   xml_name: ChemPropCritPres
   datatype: string
@@ -2342,7 +2438,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropCritPres>
 - id: dtd.CDXML.chem_prop_cmr
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_cmr
   xml_name: ChemPropCMR
   datatype: string
@@ -2351,7 +2448,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropCMR>
 - id: dtd.CDXML.chem_prop_c_log_p
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_c_log_p
   xml_name: ChemPropCLogP
   datatype: string
@@ -2360,7 +2458,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropCLogP>
 - id: dtd.CDXML.chem_prop_boiling_pt
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_boiling_pt
   xml_name: ChemPropBoilingPt
   datatype: string
@@ -2369,7 +2468,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropBoilingPt>
 - id: dtd.CDXML.chem_prop_analysis
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chem_prop_analysis
   xml_name: ChemPropAnalysis
   datatype: string
@@ -2378,10 +2478,11 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropAnalysis>
 - id: dtd.CDXML.chain_angle
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: chain_angle
   xml_name: ChainAngle
-  datatype: integer
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
@@ -2391,7 +2492,8 @@ properties:
   cdx_id: 2051
   cdx_constant: kCDXProp_ChainAngle
 - id: dtd.CDXML.cartridge_data
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: cartridge_data
   xml_name: CartridgeData
   datatype: string
@@ -2438,10 +2540,12 @@ properties:
 - id: dtd.CDXML.caption_line_height
   name: caption_line_height
   xml_name: CaptionLineHeight
-  datatype: line_height
-  codec: line_height
+  datatype: caption_line_height
+  codec: caption_line_height
   status: known
   provenance:
+  - source: chemdraw25_f01
+    locator: "tests/fixtures/chemdraw/experiments/01/saved/F01.cdxml: CaptionLineHeight='variable'"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML CaptionLineHeight>
   - source: sdk_document
@@ -2597,7 +2701,7 @@ properties:
 - id: dtd.CDXML.bond_spacing
   name: bond_spacing
   xml_name: BondSpacing
-  datatype: integer
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
@@ -2778,18 +2882,21 @@ properties:
 - id: dtd.CDXML.bgalpha
   name: bgalpha
   xml_name: bgalpha
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML bgalpha>
   - source: revvity_dtd
     locator: <!ATTLIST page bgalpha>
+  - source: revvity_dtd
+    locator: CDXML and page bgalpha use the same opacity convention as foreground alpha
   owners:
   - cdxml_root
   - page
 - id: dtd.CDXML.amino_acid_termini
-  owner: cdxml_root
+  owners:
+  - cdxml_root
   name: amino_acid_termini
   xml_name: AminoAcidTermini
   datatype: string
@@ -2946,7 +3053,8 @@ properties:
   - sg_component
   - tlc_spot
 - id: dtd.page.splitter_positions
-  owner: page
+  owners:
+  - page
   name: splitter_positions
   xml_name: SplitterPositions
   datatype: object_id
@@ -2963,7 +3071,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.page.print_trim_marks
-  owner: page
+  owners:
+  - page
   name: print_trim_marks
   xml_name: PrintTrimMarks
   datatype: boolean
@@ -2977,7 +3086,8 @@ properties:
   cdx_constant: kCDXProp_PrintTrimMarks
   default: false
 - id: dtd.page.page_overlap
-  owner: page
+  owners:
+  - page
   name: page_overlap
   xml_name: PageOverlap
   datatype: float
@@ -3011,7 +3121,8 @@ properties:
   - page
   - splitter
 - id: dtd.page.height_pages
-  owner: page
+  owners:
+  - page
   name: height_pages
   xml_name: HeightPages
   datatype: integer
@@ -3025,7 +3136,8 @@ properties:
   cdx_constant: kCDXProp_HeightPages
   default: 1
 - id: dtd.page.header_position
-  owner: page
+  owners:
+  - page
   name: header_position
   xml_name: HeaderPosition
   datatype: float
@@ -3038,7 +3150,8 @@ properties:
   cdx_id: 2070
   cdx_constant: kCDXProp_HeaderPosition
 - id: dtd.page.header
-  owner: page
+  owners:
+  - page
   name: header
   xml_name: Header
   datatype: string
@@ -3051,7 +3164,8 @@ properties:
   cdx_id: 2069
   cdx_constant: kCDXProp_Header
 - id: dtd.page.width_pages
-  owner: page
+  owners:
+  - page
   name: width_pages
   xml_name: WidthPages
   datatype: integer
@@ -3087,7 +3201,8 @@ properties:
   - page
   - tlc_spot
 - id: dtd.page.footer_position
-  owner: page
+  owners:
+  - page
   name: footer_position
   xml_name: FooterPosition
   datatype: float
@@ -3100,7 +3215,8 @@ properties:
   cdx_id: 2072
   cdx_constant: kCDXProp_FooterPosition
 - id: dtd.page.footer
-  owner: page
+  owners:
+  - page
   name: footer
   xml_name: Footer
   datatype: string
@@ -3113,7 +3229,8 @@ properties:
   cdx_id: 2071
   cdx_constant: kCDXProp_Footer
 - id: dtd.page.drawing_space
-  owner: page
+  owners:
+  - page
   name: drawing_space
   xml_name: DrawingSpace
   datatype: string
@@ -3128,7 +3245,8 @@ properties:
   default: pages
   enum: dtd.drawing_space.46069ac7
 - id: dtd.page.bounds_in_parent
-  owner: page
+  owners:
+  - page
   name: bounds_in_parent
   xml_name: BoundsInParent
   datatype: bounding_box
@@ -3141,7 +3259,8 @@ properties:
   cdx_id: 518
   cdx_constant: kCDXProp_BoundsInParent
 - id: dtd.fragment.absolute
-  owner: fragment
+  owners:
+  - fragment
   name: absolute
   xml_name: Absolute
   datatype: boolean
@@ -3155,7 +3274,8 @@ properties:
   cdx_constant: kCDXProp_Mole_Absolute
   default: false
 - id: dtd.fragment.weight
-  owner: fragment
+  owners:
+  - fragment
   name: weight
   xml_name: Weight
   datatype: float
@@ -3168,7 +3288,8 @@ properties:
   cdx_id: 1284
   cdx_constant: kCDXProp_Mole_Weight
 - id: dtd.fragment.sequence_type
-  owner: fragment
+  owners:
+  - fragment
   name: sequence_type
   xml_name: SequenceType
   datatype: string
@@ -3179,7 +3300,8 @@ properties:
   default: Unknown
   enum: dtd.sequence_type.35f3b725
 - id: dtd.fragment.racemic
-  owner: fragment
+  owners:
+  - fragment
   name: racemic
   xml_name: Racemic
   datatype: boolean
@@ -3193,7 +3315,8 @@ properties:
   cdx_constant: kCDXProp_Mole_Racemic
   default: false
 - id: dtd.fragment.relative
-  owner: fragment
+  owners:
+  - fragment
   name: relative
   xml_name: Relative
   datatype: boolean
@@ -3207,7 +3330,8 @@ properties:
   cdx_constant: kCDXProp_Mole_Relative
   default: false
 - id: dtd.fragment.formula
-  owner: fragment
+  owners:
+  - fragment
   name: formula
   xml_name: Formula
   datatype: string
@@ -3220,7 +3344,8 @@ properties:
   cdx_id: 1283
   cdx_constant: kCDXProp_Mole_Formula
 - id: dtd.fragment.connection_order
-  owner: fragment
+  owners:
+  - fragment
   name: connection_order
   xml_name: ConnectionOrder
   datatype: object_id
@@ -3237,7 +3362,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.t.word_wrap_width
-  owner: text
+  owners:
+  - text
   name: word_wrap_width
   xml_name: WordWrapWidth
   datatype: integer
@@ -3401,7 +3527,8 @@ properties:
   - rlogic
   - text
 - id: dtd.t.line_starts
-  owner: text
+  owners:
+  - text
   name: line_starts
   xml_name: LineStarts
   datatype: integer_list
@@ -3415,7 +3542,8 @@ properties:
   cdx_constant: kCDXProp_LineStarts
   codec: uint16_list
 - id: dtd.t.label_alignment
-  owner: text
+  owners:
+  - text
   name: label_alignment
   xml_name: LabelAlignment
   datatype: string
@@ -3430,7 +3558,8 @@ properties:
   default: Auto
   enum: dtd.label_justification.aa6f97a8
 - id: dtd.t.justification
-  owner: text
+  owners:
+  - text
   name: justification
   xml_name: Justification
   datatype: string
@@ -3445,7 +3574,8 @@ properties:
   default: Left
   enum: dtd.justification.8e038579
 - id: dtd.n.abnormal_valence
-  owner: node
+  owners:
+  - node
   name: abnormal_valence
   xml_name: AbnormalValence
   datatype: boolean
@@ -3476,7 +3606,8 @@ properties:
   - bio_shape
   - node
 - id: dtd.n.unsaturated_bonds
-  owner: node
+  owners:
+  - node
   name: unsaturated_bonds
   xml_name: UnsaturatedBonds
   datatype: string
@@ -3491,7 +3622,8 @@ properties:
   default: Unspecified
   enum: dtd.unsaturated_bonds.b4aa355d
 - id: dtd.n.translation
-  owner: node
+  owners:
+  - node
   name: translation
   xml_name: Translation
   datatype: string
@@ -3506,7 +3638,8 @@ properties:
   default: Equal
   enum: dtd.translation.24452af8
 - id: dtd.n.substituents_up_to
-  owner: node
+  owners:
+  - node
   name: substituents_up_to
   xml_name: SubstituentsUpTo
   datatype: integer
@@ -3519,7 +3652,8 @@ properties:
   cdx_id: 1077
   cdx_constant: kCDXProp_Atom_RestrictSubstituentsUpTo
 - id: dtd.n.substituents_exactly
-  owner: node
+  owners:
+  - node
   name: substituents_exactly
   xml_name: SubstituentsExactly
   datatype: integer
@@ -3532,7 +3666,8 @@ properties:
   cdx_id: 1078
   cdx_constant: kCDXProp_Atom_RestrictSubstituentsExactly
 - id: dtd.n.show_atom_id
-  owner: node
+  owners:
+  - node
   name: show_atom_id
   xml_name: ShowAtomID
   datatype: boolean
@@ -3542,7 +3677,8 @@ properties:
     locator: <!ATTLIST n ShowAtomID>
   default: false
 - id: dtd.n.rxn_stereo
-  owner: node
+  owners:
+  - node
   name: rxn_stereo
   xml_name: RxnStereo
   datatype: string
@@ -3557,7 +3693,8 @@ properties:
   default: Unspecified
   enum: dtd.rxn_stereo.65b93c38
 - id: dtd.n.rxn_change
-  owner: node
+  owners:
+  - node
   name: rxn_change
   xml_name: RxnChange
   datatype: boolean
@@ -3571,7 +3708,8 @@ properties:
   cdx_constant: kCDXProp_Atom_RestrictRxnChange
   default: false
 - id: dtd.n.ring_bond_count
-  owner: node
+  owners:
+  - node
   name: ring_bond_count
   xml_name: RingBondCount
   datatype: string
@@ -3586,7 +3724,8 @@ properties:
   default: Unspecified
   enum: dtd.ring_bond_count.d444e4df
 - id: dtd.n.radical
-  owner: node
+  owners:
+  - node
   name: radical
   xml_name: Radical
   datatype: string
@@ -3601,7 +3740,8 @@ properties:
   default: None
   enum: dtd.radical.6ba1138c
 - id: dtd.n.node_type
-  owner: node
+  owners:
+  - node
   name: node_type
   xml_name: NodeType
   datatype: string
@@ -3616,7 +3756,8 @@ properties:
   default: Element
   enum: dtd.node_type.18813628
 - id: dtd.n.num_hydrogens
-  owner: node
+  owners:
+  - node
   name: num_hydrogens
   xml_name: NumHydrogens
   datatype: integer
@@ -3629,7 +3770,8 @@ properties:
   cdx_id: 1067
   cdx_constant: kCDXProp_Atom_NumHydrogens
 - id: dtd.n.needs_clean
-  owner: node
+  owners:
+  - node
   name: needs_clean
   xml_name: NeedsClean
   datatype: boolean
@@ -3639,7 +3781,8 @@ properties:
     locator: <!ATTLIST n NeedsClean>
   default: false
 - id: dtd.n.link_count_low
-  owner: node
+  owners:
+  - node
   name: link_count_low
   xml_name: LinkCountLow
   datatype: integer
@@ -3652,7 +3795,8 @@ properties:
   cdx_id: 1085
   cdx_constant: kCDXProp_Atom_LinkCountLow
 - id: dtd.n.link_count_high
-  owner: node
+  owners:
+  - node
   name: link_count_high
   xml_name: LinkCountHigh
   datatype: integer
@@ -3665,7 +3809,8 @@ properties:
   cdx_id: 1086
   cdx_constant: kCDXProp_Atom_LinkCountHigh
 - id: dtd.n.label_display
-  owner: node
+  owners:
+  - node
   name: label_display
   xml_name: LabelDisplay
   datatype: string
@@ -3680,7 +3825,8 @@ properties:
   default: Auto
   enum: dtd.label_justification.aa6f97a8
 - id: dtd.n.isotopic_abundance
-  owner: node
+  owners:
+  - node
   name: isotopic_abundance
   xml_name: IsotopicAbundance
   datatype: string
@@ -3695,7 +3841,8 @@ properties:
   default: Unspecified
   enum: dtd.isotopic_abundance.6221caac
 - id: dtd.n.implicit_hydrogens
-  owner: node
+  owners:
+  - node
   name: implicit_hydrogens
   xml_name: ImplicitHydrogens
   datatype: boolean
@@ -3709,7 +3856,8 @@ properties:
   cdx_constant: kCDXProp_Atom_RestrictImplicitHydrogens
   default: false
 - id: dtd.n.h_dot
-  owner: node
+  owners:
+  - node
   name: h_dot
   xml_name: HDot
   datatype: boolean
@@ -3723,7 +3871,8 @@ properties:
   cdx_constant: kCDXProp_Atom_HDot
   default: false
 - id: dtd.n.h_dash
-  owner: node
+  owners:
+  - node
   name: h_dash
   xml_name: HDash
   datatype: boolean
@@ -3737,7 +3886,8 @@ properties:
   cdx_constant: kCDXProp_Atom_HDash
   default: false
 - id: dtd.n.generic_nickname
-  owner: node
+  owners:
+  - node
   name: generic_nickname
   xml_name: GenericNickname
   datatype: string
@@ -3750,7 +3900,8 @@ properties:
   cdx_id: 1075
   cdx_constant: kCDXProp_Atom_GenericNickname
 - id: dtd.n.generic_list
-  owner: node
+  owners:
+  - node
   name: generic_list
   xml_name: GenericList
   datatype: generic_list
@@ -3764,8 +3915,9 @@ properties:
   cdx_constant: kCDXProp_Atom_GenericList
   codec: generic_list
 - id: dtd.n.geometry
-  owner: node
-  name: geometry
+  owners:
+  - node
+  name: node_geometry
   xml_name: Geometry
   datatype: string
   status: known
@@ -3779,7 +3931,8 @@ properties:
   default: Unknown
   enum: dtd.node_geometry.8bcf7656
 - id: dtd.n.free_sites
-  owner: node
+  owners:
+  - node
   name: free_sites
   xml_name: FreeSites
   datatype: integer
@@ -3792,7 +3945,8 @@ properties:
   cdx_id: 1059
   cdx_constant: kCDXProp_Atom_RestrictFreeSites
 - id: dtd.n.formula
-  owner: node
+  owners:
+  - node
   name: formula
   xml_name: Formula
   datatype: string
@@ -3805,16 +3959,20 @@ properties:
   cdx_id: 1028
   cdx_constant: kCDXProp_Atom_Formula
 - id: dtd.n.external_connection_num
-  owner: node
+  owners:
+  - node
   name: external_connection_num
   xml_name: ExternalConnectionNum
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST n ExternalConnectionNum>
+  - source: chemdraw25_feng_s27
+    locator: 'FigS27.cdxml: n ExternalConnectionNum=''1'''
 - id: dtd.n.external_connection_type
-  owner: node
+  owners:
+  - node
   name: external_connection_type
   xml_name: ExternalConnectionType
   datatype: string
@@ -3829,20 +3987,29 @@ properties:
   default: Unspecified
   enum: dtd.external_connection_type.ade6bb36
 - id: dtd.n.enhanced_stereo_type
-  owner: node
+  owners:
+  - node
   name: enhanced_stereo_type
   xml_name: EnhancedStereoType
-  datatype: integer
+  datatype: enhanced_stereo_type
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST n EnhancedStereoType>
   - source: sdk_page_n
     locator: table[2]/row[140]
+  - source: chemdraw25_n16
+    locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-abs.cdxml: EnhancedStereoType='Absolute'"
+  - source: chemdraw25_n17
+    locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-and.cdxml: EnhancedStereoType='And'"
+  - source: chemdraw25_n18
+    locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-or.cdxml: EnhancedStereoType='Or'"
   cdx_id: 1094
   cdx_constant: kCDXProp_Atom_EnhancedStereoType
+  codec: enhanced_stereo_type
 - id: dtd.n.enhanced_stereo_group_num
-  owner: node
+  owners:
+  - node
   name: enhanced_stereo_group_num
   xml_name: EnhancedStereoGroupNum
   datatype: integer
@@ -3855,7 +4022,8 @@ properties:
   cdx_id: 1095
   cdx_constant: kCDXProp_Atom_EnhancedStereoGroupNum
 - id: dtd.n.element_list
-  owner: node
+  owners:
+  - node
   name: element_list
   xml_name: ElementList
   datatype: element_list
@@ -3869,7 +4037,8 @@ properties:
   cdx_constant: kCDXProp_Atom_ElementList
   codec: element_list
 - id: dtd.n.bond_ordering
-  owner: node
+  owners:
+  - node
   name: bond_ordering
   xml_name: BondOrdering
   datatype: object_id
@@ -3879,14 +4048,20 @@ properties:
     locator: <!ATTLIST n BondOrdering>
   - source: sdk_page_n
     locator: table[2]/row[86]
+  - source: chemdraw25_n01
+    locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-wedge-bond.cdxml: BondOrdering includes three incident bond IDs and one zero slot"
+  - source: chemdraw25_n02
+    locator: "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-hash-bond.cdxml: BondOrdering includes three incident bond IDs and one zero slot"
   cdx_id: 1073
   cdx_constant: kCDXProp_Atom_BondOrdering
-  reference: '*'
+  reference: bond
   reference_many: true
+  reference_null_sentinel: 0
   cardinality: many
   codec: object_id_list
 - id: dtd.n.attachments
-  owner: node
+  owners:
+  - node
   name: attachments
   xml_name: Attachments
   datatype: object_id
@@ -3903,7 +4078,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.n.atom_number
-  owner: node
+  owners:
+  - node
   name: atom_number
   xml_name: AtomNumber
   datatype: string
@@ -3916,16 +4092,20 @@ properties:
   cdx_id: 1081
   cdx_constant: kCDXProp_Atom_AtomNumber
 - id: dtd.n.atom_id
-  owner: node
+  owners:
+  - node
   name: atom_id
   xml_name: AtomID
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST n AtomID>
+  - source: chemdraw25_feng_s27
+    locator: 'FigS27.cdxml: n id=48251 has AtomID=''59'', a separate numeric label from the document ID'
 - id: dtd.n.as_value
-  owner: node
+  owners:
+  - node
   name: as_value
   xml_name: AS
   datatype: string
@@ -3940,7 +4120,8 @@ properties:
   default: U
   enum: dtd.as.a82c6cfb
 - id: dtd.n.alt_group_id
-  owner: node
+  owners:
+  - node
   name: alt_group_id
   xml_name: AltGroupID
   datatype: object_id
@@ -3956,7 +4137,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: dtd.b.topology
-  owner: bond
+  owners:
+  - bond
   name: topology
   xml_name: Topology
   datatype: string
@@ -3971,7 +4153,8 @@ properties:
   default: Unspecified
   enum: dtd.topology.62163c3d
 - id: dtd.b.rxn_participation
-  owner: bond
+  owners:
+  - bond
   name: rxn_participation
   xml_name: RxnParticipation
   datatype: string
@@ -3986,7 +4169,8 @@ properties:
   default: Unspecified
   enum: dtd.rxn_participation.71b2b5ce
 - id: dtd.b.end_external_num
-  owner: bond
+  owners:
+  - bond
   name: end_external_num
   xml_name: EndExternalNum
   datatype: string
@@ -3995,7 +4179,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST b EndExternalNum>
 - id: dtd.b.end_attach
-  owner: bond
+  owners:
+  - bond
   name: end_attach
   xml_name: EndAttach
   datatype: integer
@@ -4008,7 +4193,8 @@ properties:
   cdx_id: 1545
   cdx_constant: kCDXProp_Bond_EndAttach
 - id: dtd.b.double_position
-  owner: bond
+  owners:
+  - bond
   name: double_position
   xml_name: DoublePosition
   datatype: string
@@ -4022,7 +4208,8 @@ properties:
   cdx_constant: kCDXProp_Bond_DoublePosition
   enum: dtd.double_position.94c4e4b1
 - id: dtd.b.display2
-  owner: bond
+  owners:
+  - bond
   name: display2
   xml_name: Display2
   datatype: integer
@@ -4030,6 +4217,8 @@ properties:
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST b Display2>
+  - source: chemdraw25_h02
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/H02.cdxml: bond 10, Display2='DottedHydrogen'"
   - source: sdk_page_b
     locator: table[2]/row[29]
   cdx_id: 1538
@@ -4037,7 +4226,8 @@ properties:
   default: Solid
   enum: bond_display
 - id: dtd.b.crossing_bondss
-  owner: bond
+  owners:
+  - bond
   name: crossing_bonds_text
   xml_name: CrossingBondss
   datatype: string
@@ -4046,7 +4236,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST b CrossingBondss>
 - id: dtd.b.crossing_bonds
-  owner: bond
+  owners:
+  - bond
   name: crossing_bonds
   xml_name: CrossingBonds
   datatype: object_id
@@ -4063,7 +4254,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.b.connectivity
-  owner: bond
+  owners:
+  - bond
   name: connectivity
   xml_name: Connectivity
   datatype: string
@@ -4074,7 +4266,8 @@ properties:
   default: Unspecified
   enum: dtd.connectivity.086332b0
 - id: dtd.b.bs
-  owner: bond
+  owners:
+  - bond
   name: bs
   xml_name: BS
   datatype: string
@@ -4089,7 +4282,8 @@ properties:
   default: U
   enum: dtd.bs.c9410bb4
 - id: dtd.b.bond_circular_ordering
-  owner: bond
+  owners:
+  - bond
   name: bond_circular_ordering
   xml_name: BondCircularOrdering
   datatype: object_id
@@ -4107,7 +4301,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.b.begin_external_num
-  owner: bond
+  owners:
+  - bond
   name: begin_external_num
   xml_name: BeginExternalNum
   datatype: string
@@ -4116,7 +4311,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST b BeginExternalNum>
 - id: dtd.b.begin_attach
-  owner: bond
+  owners:
+  - bond
   name: begin_attach
   xml_name: BeginAttach
   datatype: integer
@@ -4129,7 +4325,8 @@ properties:
   cdx_id: 1544
   cdx_constant: kCDXProp_Bond_BeginAttach
 - id: dtd.graphic.symbol_type
-  owner: graphic
+  owners:
+  - graphic
   name: symbol_type
   xml_name: SymbolType
   datatype: string
@@ -4143,12 +4340,20 @@ properties:
   cdx_constant: kCDXProp_Symbol_Type
   enum: dtd.symbol_type.4aa0ee0c
 - id: dtd.graphic.rectangle_type
-  owner: graphic
+  owners:
+  - graphic
   name: rectangle_type
   xml_name: RectangleType
-  datatype: integer
+  datatype: rectangle_type
+  codec: rectangle_type
   status: known
   provenance:
+  - source: chemdraw25_f11
+    locator: "tests/fixtures/chemdraw/experiments/01/saved/F11.cdxml: RectangleType='Plain'"
+  - source: chemdraw25_r01
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R01.cdxml: RectangleType='Filled'"
+  - source: chemdraw25_r02
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R02.cdxml: RectangleType='RoundEdge', 'Dashed', 'RoundEdge Dashed'"
   - source: revvity_dtd
     locator: <!ATTLIST graphic RectangleType>
   - source: sdk_page_graphic
@@ -4156,7 +4361,8 @@ properties:
   cdx_id: 2563
   cdx_constant: kCDXProp_Rectangle_Type
 - id: dtd.graphic.shadow_size
-  owner: graphic
+  owners:
+  - graphic
   name: shadow_size
   xml_name: ShadowSize
   datatype: string
@@ -4205,12 +4411,18 @@ properties:
   - bracketed_group
   - graphic
 - id: dtd.graphic.oval_type
-  owner: graphic
+  owners:
+  - graphic
   name: oval_type
   xml_name: OvalType
-  datatype: integer
+  datatype: oval_type
+  codec: oval_type
   status: known
   provenance:
+  - source: chemdraw25_f12
+    locator: "tests/fixtures/chemdraw/experiments/01/saved/F12.cdxml: OvalType=''"
+  - source: chemdraw25_n49
+    locator: "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml: OvalType='Circle'"
   - source: revvity_dtd
     locator: <!ATTLIST graphic OvalType>
   - source: sdk_page_graphic
@@ -4218,7 +4430,8 @@ properties:
   cdx_id: 2564
   cdx_constant: kCDXProp_Oval_Type
 - id: dtd.graphic.orbital_type
-  owner: graphic
+  owners:
+  - graphic
   name: orbital_type
   xml_name: OrbitalType
   datatype: string
@@ -4232,7 +4445,8 @@ properties:
   cdx_constant: kCDXProp_Orbital_Type
   enum: dtd.orbital_type.7ae4dc1f
 - id: dtd.graphic.lip_size
-  owner: graphic
+  owners:
+  - graphic
   name: lip_size
   xml_name: LipSize
   datatype: integer
@@ -4277,7 +4491,8 @@ properties:
   - graphic
   - plasmid_region
 - id: dtd.graphic.frame_type
-  owner: graphic
+  owners:
+  - graphic
   name: frame_type
   xml_name: FrameType
   datatype: integer
@@ -4292,7 +4507,7 @@ properties:
 - id: dtd.graphic.fade_percent
   name: fade_percent
   xml_name: FadePercent
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
@@ -4305,6 +4520,10 @@ properties:
     locator: <!ATTLIST plasmidregion FadePercent>
   - source: revvity_dtd
     locator: <!ATTLIST bioshape FadePercent>
+  - source: chemdraw25_n48
+    locator: 'advanced-bio-shape-pathway.cdxml: bioshape id=36 FadePercent=''300'''
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 FadePercent=''300'''
   owners:
   - arrow
   - bio_shape
@@ -4312,7 +4531,8 @@ properties:
   - graphic
   - plasmid_region
 - id: dtd.graphic.corner_radius
-  owner: graphic
+  owners:
+  - graphic
   name: corner_radius
   xml_name: CornerRadius
   datatype: integer
@@ -4345,7 +4565,8 @@ properties:
   - bracketed_group
   - graphic
 - id: dtd.graphic.bracket_type
-  owner: graphic
+  owners:
+  - graphic
   name: bracket_type
   xml_name: BracketType
   datatype: string
@@ -4359,7 +4580,8 @@ properties:
   cdx_constant: kCDXProp_Bracket_Type
   enum: dtd.bracket_type.8269cca1
 - id: dtd.graphic.arrow_type
-  owner: graphic
+  owners:
+  - graphic
   name: arrow_type
   xml_name: ArrowType
   datatype: string
@@ -4375,9 +4597,12 @@ properties:
 - id: dtd.graphic.angular_size
   name: angular_size
   xml_name: AngularSize
-  datatype: integer
+  datatype: angular_size
+  codec: angular_size
   status: known
   provenance:
+  - source: chemdraw25_r02
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R02.cdxml: graphic and arrow AngularSize values include 90, 62.5 and -87.6"
   - source: revvity_dtd
     locator: <!ATTLIST graphic AngularSize>
   - source: sdk_page_graphic
@@ -4393,7 +4618,8 @@ properties:
   - graphic
   - plasmid_region
 - id: dtd.arrow.no_go
-  owner: arrow
+  owners:
+  - arrow
   name: no_go
   xml_name: NoGo
   datatype: string
@@ -4449,7 +4675,8 @@ properties:
   - graphic
   - plasmid_region
 - id: dtd.arrow.dipole
-  owner: arrow
+  owners:
+  - arrow
   name: dipole
   xml_name: Dipole
   datatype: boolean
@@ -4459,7 +4686,8 @@ properties:
     locator: <!ATTLIST arrow Dipole>
   default: false
 - id: dtd.arrow.arrow_target
-  owner: arrow
+  owners:
+  - arrow
   name: arrow_target
   xml_name: ArrowTarget
   datatype: string
@@ -4468,7 +4696,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowTarget>
 - id: dtd.arrow.arrow_source
-  owner: arrow
+  owners:
+  - arrow
   name: arrow_source
   xml_name: ArrowSource
   datatype: string
@@ -4479,40 +4708,50 @@ properties:
 - id: dtd.arrow.arrow_shaft_spacing
   name: arrow_shaft_spacing
   xml_name: ArrowShaftSpacing
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowShaftSpacing>
   - source: revvity_dtd
     locator: <!ATTLIST plasmidregion ArrowShaftSpacing>
+  - source: chemdraw25_arrow_types
+    locator: 'reaction-arrow-types.cdxml: arrow id=14634 ArrowShaftSpacing=''300'''
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 ArrowShaftSpacing=''600'''
   owners:
   - arrow
   - plasmid_region
 - id: dtd.arrow.arrowhead_center_size
   name: arrowhead_center_size
   xml_name: ArrowheadCenterSize
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowheadCenterSize>
   - source: revvity_dtd
     locator: <!ATTLIST plasmidregion ArrowheadCenterSize>
+  - source: chemdraw25_arrow_types
+    locator: 'reaction-arrow-types.cdxml: arrow id=14634 ArrowheadCenterSize=''1313'''
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 ArrowheadCenterSize=''600'''
   owners:
   - arrow
   - plasmid_region
 - id: dtd.arrow.arrow_equilibrium_ratio
-  owner: arrow
+  owners:
+  - arrow
   name: arrow_equilibrium_ratio
   xml_name: ArrowEquilibriumRatio
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowEquilibriumRatio>
 - id: dtd.curve.head_width
-  owner: curve
+  owners:
+  - curve
   name: head_width
   xml_name: HeadWidth
   datatype: integer
@@ -4525,7 +4764,8 @@ properties:
   cdx_id: 2609
   cdx_constant: kCDXProp_Arrowhead_Width
 - id: dtd.curve.head_center_size
-  owner: curve
+  owners:
+  - curve
   name: head_center_size
   xml_name: HeadCenterSize
   datatype: integer
@@ -4560,7 +4800,8 @@ properties:
   - gep_band
   - tlc_spot
 - id: dtd.curve.curve_spacing
-  owner: curve
+  owners:
+  - curve
   name: curve_spacing
   xml_name: CurveSpacing
   datatype: integer
@@ -4577,7 +4818,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST curve CurveSpacing> and <!ATTLIST curve Closed>
 - id: dtd.curve.curve_points3_d
-  owner: curve
+  owners:
+  - curve
   name: curve_points_3d
   xml_name: CurvePoints3D
   datatype: curve_points_3d
@@ -4591,7 +4833,8 @@ properties:
   cdx_constant: kCDXProp_Curve_Points3D
   codec: curve_points3d
 - id: dtd.curve.curve_points
-  owner: curve
+  owners:
+  - curve
   name: curve_points
   xml_name: CurvePoints
   datatype: curve_points_2d
@@ -4605,7 +4848,8 @@ properties:
   cdx_constant: kCDXProp_Curve_Points
   codec: curve_points2d
 - id: dtd.curve.closed
-  owner: curve
+  owners:
+  - curve
   name: closed
   xml_name: Closed
   datatype: boolean
@@ -4623,7 +4867,8 @@ properties:
     locator: <!ATTLIST curve CurveSpacing> and <!ATTLIST curve Closed>
   default: false
 - id: dtd.curve.arrowhead_type
-  owner: curve
+  owners:
+  - curve
   name: arrowhead_type
   xml_name: ArrowheadType
   datatype: string
@@ -4641,7 +4886,8 @@ properties:
   xml_aliases:
   - ArrowHeadType
 - id: dtd.curve.arrowhead_tail
-  owner: curve
+  owners:
+  - curve
   name: arrowhead_tail
   xml_name: ArrowheadTail
   datatype: string
@@ -4659,7 +4905,8 @@ properties:
   xml_aliases:
   - ArrowHeadTail
 - id: dtd.curve.arrowhead_head
-  owner: curve
+  owners:
+  - curve
   name: arrowhead_head
   xml_name: ArrowheadHead
   datatype: string
@@ -4677,7 +4924,8 @@ properties:
   xml_aliases:
   - ArrowHeadHead
 - id: dtd.altgroup.valence
-  owner: alt_group
+  owners:
+  - alt_group
   name: valence
   xml_name: Valence
   datatype: integer
@@ -4690,7 +4938,8 @@ properties:
   cdx_id: 2818
   cdx_constant: kCDXProp_NamedAlternativeGroup_Valence
 - id: dtd.altgroup.text_frame
-  owner: alt_group
+  owners:
+  - alt_group
   name: text_frame
   xml_name: TextFrame
   datatype: bounding_box
@@ -4703,7 +4952,8 @@ properties:
   cdx_id: 2816
   cdx_constant: kCDXProp_NamedAlternativeGroup_TextFrame
 - id: dtd.altgroup.group_frame
-  owner: alt_group
+  owners:
+  - alt_group
   name: group_frame
   xml_name: GroupFrame
   datatype: bounding_box
@@ -4716,7 +4966,8 @@ properties:
   cdx_id: 2817
   cdx_constant: kCDXProp_NamedAlternativeGroup_GroupFrame
 - id: dtd.step.reaction_step_plusses
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reaction_step_plusses
   xml_name: ReactionStepPlusses
   datatype: object_id
@@ -4733,7 +4984,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.step.reaction_step_objects_below_arrow
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reaction_step_objects_below_arrow
   xml_name: ReactionStepObjectsBelowArrow
   datatype: object_id
@@ -4750,7 +5002,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.step.reaction_step_objects_above_arrow
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reaction_step_objects_above_arrow
   xml_name: ReactionStepObjectsAboveArrow
   datatype: object_id
@@ -4767,7 +5020,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.step.reaction_step_atom_map_manual
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reaction_step_atom_map_manual
   xml_name: ReactionStepAtomMapManual
   datatype: object_id
@@ -4784,7 +5038,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.step.reaction_step_atom_map_auto
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reaction_step_atom_map_auto
   xml_name: ReactionStepAtomMapAuto
   datatype: object_id
@@ -4801,7 +5056,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.step.reaction_step_atom_map
-  owner: reaction_step
+  owners:
+  - reaction_step
   name: reaction_step_atom_map
   xml_name: ReactionStepAtomMap
   datatype: object_id
@@ -4818,7 +5074,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.geometry.relation_value
-  owner: geometry
+  owners:
+  - geometry
   name: relation_value
   xml_name: RelationValue
   datatype: float
@@ -4831,7 +5088,8 @@ properties:
   cdx_id: 2945
   cdx_constant: kCDXProp_RelationValue
 - id: dtd.geometry.geometric_feature
-  owner: geometry
+  owners:
+  - geometry
   name: geometric_feature
   xml_name: GeometricFeature
   datatype: string
@@ -4877,7 +5135,8 @@ properties:
   - geometry
   codec: object_id_list
 - id: dtd.constraint.point_is_directed
-  owner: constraint
+  owners:
+  - constraint
   name: point_is_directed
   xml_name: PointIsDirected
   datatype: boolean
@@ -4887,7 +5146,8 @@ properties:
     locator: <!ATTLIST constraint PointIsDirected>
   default: false
 - id: dtd.constraint.ignore_unconnected_atoms
-  owner: constraint
+  owners:
+  - constraint
   name: ignore_unconnected_atoms
   xml_name: IgnoreUnconnectedAtoms
   datatype: boolean
@@ -4901,7 +5161,8 @@ properties:
   cdx_constant: kCDXProp_IgnoreUnconnectedAtoms
   default: false
 - id: dtd.constraint.dihedral_is_chiral
-  owner: constraint
+  owners:
+  - constraint
   name: dihedral_is_chiral
   xml_name: DihedralIsChiral
   datatype: boolean
@@ -4915,7 +5176,8 @@ properties:
   cdx_constant: kCDXProp_DihedralIsChiral
   default: false
 - id: dtd.constraint.constraint_type
-  owner: constraint
+  owners:
+  - constraint
   name: constraint_type
   xml_name: ConstraintType
   datatype: string
@@ -4930,7 +5192,8 @@ properties:
   default: Unknown
   enum: dtd.constraint_type.eba13b7c
 - id: dtd.constraint.constraint_min
-  owner: constraint
+  owners:
+  - constraint
   name: constraint_min
   xml_name: ConstraintMin
   datatype: float
@@ -4943,7 +5206,8 @@ properties:
   cdx_id: 2948
   cdx_constant: kCDXProp_ConstraintMin
 - id: dtd.constraint.constraint_max
-  owner: constraint
+  owners:
+  - constraint
   name: constraint_max
   xml_name: ConstraintMax
   datatype: float
@@ -4956,7 +5220,8 @@ properties:
   cdx_id: 2949
   cdx_constant: kCDXProp_ConstraintMax
 - id: dtd.templategrid.extent
-  owner: template_grid
+  owners:
+  - template_grid
   name: extent
   xml_name: extent
   datatype: point_2d
@@ -4969,7 +5234,8 @@ properties:
   cdx_id: 514
   cdx_constant: kCDXProp_2DExtent
 - id: dtd.templategrid.pane_height
-  owner: template_grid
+  owners:
+  - template_grid
   name: pane_height
   xml_name: PaneHeight
   datatype: float
@@ -4982,7 +5248,8 @@ properties:
   cdx_id: 4096
   cdx_constant: kCDXProp_Template_PaneHeight
 - id: dtd.templategrid.num_rows
-  owner: template_grid
+  owners:
+  - template_grid
   name: num_rows
   xml_name: NumRows
   datatype: integer
@@ -4995,7 +5262,8 @@ properties:
   cdx_id: 4097
   cdx_constant: kCDXProp_Template_NumRows
 - id: dtd.templategrid.num_columns
-  owner: template_grid
+  owners:
+  - template_grid
   name: num_columns
   xml_name: NumColumns
   datatype: integer
@@ -5008,7 +5276,8 @@ properties:
   cdx_id: 4098
   cdx_constant: kCDXProp_Template_NumColumns
 - id: dtd.spectrum.y_type
-  owner: spectrum
+  owners:
+  - spectrum
   name: y_type
   xml_name: YType
   datatype: string
@@ -5023,7 +5292,8 @@ properties:
   default: Unknown
   enum: dtd.y_type.b80d81f1
 - id: dtd.spectrum.y_scale
-  owner: spectrum
+  owners:
+  - spectrum
   name: y_scale
   xml_name: YScale
   datatype: float
@@ -5037,7 +5307,8 @@ properties:
   cdx_constant: kCDXProp_Spectrum_YScale
   default: 1.0
 - id: dtd.spectrum.y_low
-  owner: spectrum
+  owners:
+  - spectrum
   name: y_low
   xml_name: YLow
   datatype: float
@@ -5051,7 +5322,8 @@ properties:
   cdx_constant: kCDXProp_Spectrum_YLow
   default: 0.0
 - id: dtd.spectrum.y_axis_label
-  owner: spectrum
+  owners:
+  - spectrum
   name: y_axis_label
   xml_name: YAxisLabel
   datatype: string
@@ -5064,7 +5336,8 @@ properties:
   cdx_id: 2693
   cdx_constant: kCDXProp_Spectrum_YAxisLabel
 - id: dtd.spectrum.x_type
-  owner: spectrum
+  owners:
+  - spectrum
   name: x_type
   xml_name: XType
   datatype: string
@@ -5079,7 +5352,8 @@ properties:
   default: Unknown
   enum: dtd.x_type.a4fb96d1
 - id: dtd.spectrum.x_spacing
-  owner: spectrum
+  owners:
+  - spectrum
   name: x_spacing
   xml_name: XSpacing
   datatype: float
@@ -5092,7 +5366,8 @@ properties:
   cdx_id: 2688
   cdx_constant: kCDXProp_Spectrum_XSpacing
 - id: dtd.spectrum.x_low
-  owner: spectrum
+  owners:
+  - spectrum
   name: x_low
   xml_name: XLow
   datatype: float
@@ -5105,7 +5380,8 @@ properties:
   cdx_id: 2689
   cdx_constant: kCDXProp_Spectrum_XLow
 - id: dtd.spectrum.x_axis_label
-  owner: spectrum
+  owners:
+  - spectrum
   name: x_axis_label
   xml_name: XAxisLabel
   datatype: string
@@ -5118,7 +5394,8 @@ properties:
   cdx_id: 2692
   cdx_constant: kCDXProp_Spectrum_XAxisLabel
 - id: dtd.spectrum.class_name
-  owner: spectrum
+  owners:
+  - spectrum
   name: class_name
   xml_name: Class
   datatype: string
@@ -5133,7 +5410,8 @@ properties:
   default: Unknown
   enum: dtd.class.3a799156
 - id: dtd.embeddedobject.windows_metafile
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: windows_metafile
   xml_name: WindowsMetafile
   datatype: string
@@ -5146,7 +5424,8 @@ properties:
   cdx_id: 2659
   cdx_constant: kCDXProp_WindowsMetafile
 - id: dtd.embeddedobject.uncompressed_windows_metafile_size
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: uncompressed_windows_metafile_size
   xml_name: UncompressedWindowsMetafileSize
   datatype: string
@@ -5155,7 +5434,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject UncompressedWindowsMetafileSize>
 - id: dtd.embeddedobject.uncompressed_ole_object_size
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: uncompressed_ole_object_size
   xml_name: UncompressedOLEObjectSize
   datatype: string
@@ -5164,7 +5444,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject UncompressedOLEObjectSize>
 - id: dtd.embeddedobject.uncompressed_enhanced_metafile_size
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: uncompressed_enhanced_metafile_size
   xml_name: UncompressedEnhancedMetafileSize
   datatype: string
@@ -5173,7 +5454,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject UncompressedEnhancedMetafileSize>
 - id: dtd.embeddedobject.tiff
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: tiff
   xml_name: TIFF
   datatype: string
@@ -5186,20 +5468,25 @@ properties:
   cdx_id: 2671
   cdx_constant: kCDXProp_TIFF
 - id: dtd.embeddedobject.png
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: png
   xml_name: PNG
-  datatype: string
+  datatype: hex_bytes
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject PNG>
   - source: sdk_page_embeddedobject
     locator: table[2]/row[44]
+  - source: chemdraw25_embedded_image
+    locator: 'document-embedded-image.cdxml: embeddedobject id=2 PNG begins 89504E470D0A1A0A'
   cdx_id: 2672
   cdx_constant: kCDXProp_PNG
+  codec: hex_bytes
 - id: dtd.embeddedobject.pdf
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: pdf
   xml_name: PDF
   datatype: string
@@ -5208,7 +5495,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject PDF>
 - id: dtd.embeddedobject.ole_object
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: ole_object
   xml_name: OLEObject
   datatype: string
@@ -5221,7 +5509,8 @@ properties:
   cdx_id: 2660
   cdx_constant: kCDXProp_OLEObject
 - id: dtd.embeddedobject.mac_pict
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: mac_pict
   xml_name: MacPICT
   datatype: string
@@ -5234,7 +5523,8 @@ properties:
   cdx_id: 2658
   cdx_constant: kCDXProp_MacPICT
 - id: dtd.embeddedobject.jpeg
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: jpeg
   xml_name: JPEG
   datatype: string
@@ -5247,7 +5537,8 @@ properties:
   cdx_id: 2673
   cdx_constant: kCDXProp_JPEG
 - id: dtd.embeddedobject.gif
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: gif
   xml_name: GIF
   datatype: string
@@ -5260,7 +5551,8 @@ properties:
   cdx_id: 2670
   cdx_constant: kCDXProp_GIF
 - id: dtd.embeddedobject.enhanced_metafile
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: enhanced_metafile
   xml_name: EnhancedMetafile
   datatype: string
@@ -5273,7 +5565,8 @@ properties:
   cdx_id: 2661
   cdx_constant: kCDXProp_EnhancedMetafile
 - id: dtd.embeddedobject.edition_alias
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: edition_alias
   xml_name: EditionAlias
   datatype: string
@@ -5286,7 +5579,8 @@ properties:
   cdx_id: 2657
   cdx_constant: kCDXProp_Picture_EditionAlias
 - id: dtd.embeddedobject.edition
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: edition
   xml_name: Edition
   datatype: string
@@ -5299,7 +5593,8 @@ properties:
   cdx_id: 2656
   cdx_constant: kCDXProp_Picture_Edition
 - id: dtd.embeddedobject.compressed_windows_metafile
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: compressed_windows_metafile
   xml_name: CompressedWindowsMetafile
   datatype: string
@@ -5308,7 +5603,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject CompressedWindowsMetafile>
 - id: dtd.embeddedobject.compressed_ole_object
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: compressed_ole_object
   xml_name: CompressedOLEObject
   datatype: string
@@ -5317,7 +5613,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject CompressedOLEObject>
 - id: dtd.embeddedobject.compressed_enhanced_metafile
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: compressed_enhanced_metafile
   xml_name: CompressedEnhancedMetafile
   datatype: string
@@ -5326,7 +5623,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST embeddedobject CompressedEnhancedMetafile>
 - id: dtd.embeddedobject.bmp
-  owner: embedded_object
+  owners:
+  - embedded_object
   name: bmp
   xml_name: BMP
   datatype: string
@@ -5339,7 +5637,8 @@ properties:
   cdx_id: 2674
   cdx_constant: kCDXProp_BMP
 - id: dtd.represent.attribute_id
-  owner: represent
+  owners:
+  - represent
   name: attribute_id
   xml_name: attribute
   datatype: represent_attribute
@@ -5354,7 +5653,8 @@ properties:
     locator: XML representation example for CDXRepresentsProperty
   required: true
 - id: dtd.represent.object_reference
-  owner: represent
+  owners:
+  - represent
   name: object_reference
   xml_name: object
   datatype: object_id
@@ -5409,7 +5709,8 @@ properties:
   - plasmid_marker
   default: 0
 - id: dtd.objecttag.tracking
-  owner: object_tag
+  owners:
+  - object_tag
   name: tracking
   xml_name: Tracking
   datatype: boolean
@@ -5457,6 +5758,8 @@ properties:
     locator: <!ATTLIST chemicalproperty PositioningType>
   - source: sdk_page_chemicalproperty
     locator: table[1]/row[20]
+  - source: chemdraw25_n49
+    locator: "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml: plasmidmarker PositioningType='offset'"
   cdx_id: 3334
   cdx_constant: kCDXProp_Positioning
   default: auto
@@ -5464,6 +5767,7 @@ properties:
   owners:
   - chemical_property
   - object_tag
+  - plasmid_marker
 - id: dtd.objecttag.positioning_offset
   name: positioning_offset
   xml_name: PositioningOffset
@@ -5478,11 +5782,14 @@ properties:
     locator: <!ATTLIST chemicalproperty PositioningOffset>
   - source: sdk_page_chemicalproperty
     locator: table[1]/row[26]
+  - source: chemdraw25_n49
+    locator: "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml: plasmidmarker PositioningOffset='9.49 -150.82'"
   cdx_id: 3336
   cdx_constant: kCDXProp_PositioningOffset
   owners:
   - chemical_property
   - object_tag
+  - plasmid_marker
 - id: dtd.objecttag.positioning_angle
   name: positioning_angle
   xml_name: PositioningAngle
@@ -5547,7 +5854,8 @@ properties:
   - object_tag
   - plasmid_marker
 - id: dtd.sequence.sequence_identifier
-  owner: sequence
+  owners:
+  - sequence
   name: sequence_identifier
   xml_name: SequenceIdentifier
   datatype: string
@@ -5561,7 +5869,8 @@ properties:
   cdx_constant: kCDXProp_Sequence_Identifier
   required: true
 - id: dtd.crossreference.cross_reference_container
-  owner: cross_reference
+  owners:
+  - cross_reference
   name: cross_reference_container
   xml_name: CrossReferenceContainer
   datatype: string
@@ -5574,7 +5883,8 @@ properties:
   cdx_id: 3840
   cdx_constant: kCDXProp_CrossReference_Container
 - id: dtd.crossreference.cross_reference_sequence
-  owner: cross_reference
+  owners:
+  - cross_reference
   name: cross_reference_sequence
   xml_name: CrossReferenceSequence
   datatype: string
@@ -5588,7 +5898,8 @@ properties:
   cdx_constant: kCDXProp_CrossReference_Sequence
   required: true
 - id: dtd.crossreference.cross_reference_identifier
-  owner: cross_reference
+  owners:
+  - cross_reference
   name: cross_reference_identifier
   xml_name: CrossReferenceIdentifier
   datatype: string
@@ -5602,7 +5913,8 @@ properties:
   cdx_constant: kCDXProp_CrossReference_Identifier
   required: true
 - id: dtd.crossreference.cross_reference_document
-  owner: cross_reference
+  owners:
+  - cross_reference
   name: cross_reference_document
   xml_name: CrossReferenceDocument
   datatype: string
@@ -5615,7 +5927,8 @@ properties:
   cdx_id: 3841
   cdx_constant: kCDXProp_CrossReference_Document
 - id: dtd.regnum.registry_number
-  owner: registry_number
+  owners:
+  - registry_number
   name: registry_number
   xml_name: RegistryNumber
   datatype: string
@@ -5629,7 +5942,8 @@ properties:
   cdx_constant: kCDXProp_RegistryNumber
   required: true
 - id: dtd.regnum.registry_authority
-  owner: registry_number
+  owners:
+  - registry_number
   name: registry_authority
   xml_name: RegistryAuthority
   datatype: string
@@ -5691,7 +6005,8 @@ properties:
   - gep_plate
   - tlc_plate
 - id: dtd.tlcplate.solvent_front_fraction
-  owner: tlc_plate
+  owners:
+  - tlc_plate
   name: solvent_front_fraction
   xml_name: SolventFrontFraction
   datatype: float
@@ -5704,7 +6019,8 @@ properties:
   cdx_id: 2721
   cdx_constant: kCDXProp_TLC_SolventFrontFraction
 - id: dtd.tlcplate.show_solvent_front
-  owner: tlc_plate
+  owners:
+  - tlc_plate
   name: show_solvent_front
   xml_name: ShowSolventFront
   datatype: boolean
@@ -5718,7 +6034,8 @@ properties:
   cdx_constant: kCDXProp_TLC_ShowSolventFront
   default: false
 - id: dtd.tlcplate.show_side_ticks
-  owner: tlc_plate
+  owners:
+  - tlc_plate
   name: show_side_ticks
   xml_name: ShowSideTicks
   datatype: boolean
@@ -5728,7 +6045,8 @@ properties:
     locator: <!ATTLIST tlcplate ShowSideTicks>
   default: false
 - id: dtd.tlcplate.show_origin
-  owner: tlc_plate
+  owners:
+  - tlc_plate
   name: show_origin
   xml_name: ShowOrigin
   datatype: boolean
@@ -5760,7 +6078,8 @@ properties:
   - gep_plate
   - tlc_plate
 - id: dtd.tlcplate.origin_fraction
-  owner: tlc_plate
+  owners:
+  - tlc_plate
   name: origin_fraction
   xml_name: OriginFraction
   datatype: float
@@ -5807,7 +6126,8 @@ properties:
   - gep_plate
   - tlc_plate
 - id: dtd.tlcspot.tail_value
-  owner: tlc_spot
+  owners:
+  - tlc_spot
   name: tail_value
   xml_name: Tail
   datatype: float
@@ -5820,7 +6140,8 @@ properties:
   cdx_id: 2737
   cdx_constant: kCDXProp_TLC_Tail
 - id: dtd.tlcspot.show_rf
-  owner: tlc_spot
+  owners:
+  - tlc_spot
   name: show_rf
   xml_name: ShowRf
   datatype: boolean
@@ -5834,7 +6155,8 @@ properties:
   cdx_constant: kCDXProp_TLC_ShowRf
   default: false
 - id: dtd.tlcspot.rf
-  owner: tlc_spot
+  owners:
+  - tlc_spot
   name: rf
   xml_name: Rf
   datatype: float
@@ -5847,7 +6169,8 @@ properties:
   cdx_id: 2736
   cdx_constant: kCDXProp_TLC_Rf
 - id: dtd.gepplate.axis_width
-  owner: gep_plate
+  owners:
+  - gep_plate
   name: axis_width
   xml_name: AxisWidth
   datatype: string
@@ -5856,7 +6179,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST gepplate AxisWidth>
 - id: dtd.gepplate.unit_id
-  owner: gep_plate
+  owners:
+  - gep_plate
   name: unit_id
   xml_name: UnitID
   datatype: string
@@ -5865,7 +6189,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST gepplate UnitID>
 - id: dtd.gepplate.start_range
-  owner: gep_plate
+  owners:
+  - gep_plate
   name: start_range
   xml_name: StartRange
   datatype: string
@@ -5874,7 +6199,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST gepplate StartRange>
 - id: dtd.gepplate.show_scale
-  owner: gep_plate
+  owners:
+  - gep_plate
   name: show_scale
   xml_name: ShowScale
   datatype: boolean
@@ -5897,7 +6223,8 @@ properties:
   - gep_lane
   - gep_plate
 - id: dtd.gepplate.labels_angle
-  owner: gep_plate
+  owners:
+  - gep_plate
   name: labels_angle
   xml_name: LabelsAngle
   datatype: string
@@ -5906,7 +6233,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST gepplate LabelsAngle>
 - id: dtd.gepplate.end_range
-  owner: gep_plate
+  owners:
+  - gep_plate
   name: end_range
   xml_name: EndRange
   datatype: string
@@ -5915,7 +6243,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST gepplate EndRange>
 - id: dtd.gepband.show_value
-  owner: gep_band
+  owners:
+  - gep_band
   name: show_value
   xml_name: ShowValue
   datatype: boolean
@@ -5925,7 +6254,8 @@ properties:
     locator: <!ATTLIST gepband ShowValue>
   default: false
 - id: dtd.gepband.band_value
-  owner: gep_band
+  owners:
+  - gep_band
   name: band_value
   xml_name: BandValue
   datatype: string
@@ -5936,13 +6266,15 @@ properties:
 - id: dtd.marker.marker_offset
   name: marker_offset
   xml_name: MarkerOffset
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST marker MarkerOffset>
   - source: revvity_dtd
     locator: <!ATTLIST plasmidmarker MarkerOffset>
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidmarker id=2 MarkerOffset=''1620'' in stored units'
   owners:
   - marker
   - plasmid_marker
@@ -5960,7 +6292,8 @@ properties:
   - marker
   - plasmid_marker
 - id: dtd.sgcomponent.component_is_header
-  owner: sg_component
+  owners:
+  - sg_component
   name: component_is_header
   xml_name: ComponentIsHeader
   datatype: boolean
@@ -5970,7 +6303,8 @@ properties:
     locator: <!ATTLIST sgcomponent ComponentIsHeader>
   default: false
 - id: dtd.sgcomponent.component_reference_id
-  owner: sg_component
+  owners:
+  - sg_component
   name: component_reference_id
   xml_name: ComponentReferenceID
   datatype: string
@@ -5979,7 +6313,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST sgcomponent ComponentReferenceID>
 - id: dtd.sgcomponent.component_is_reactant
-  owner: sg_component
+  owners:
+  - sg_component
   name: component_is_reactant
   xml_name: ComponentIsReactant
   datatype: boolean
@@ -5989,7 +6324,8 @@ properties:
     locator: <!ATTLIST sgcomponent ComponentIsReactant>
   default: false
 - id: dtd.sgdatum.sg_property_type
-  owner: sg_datum
+  owners:
+  - sg_datum
   name: sg_property_type
   xml_name: SGPropertyType
   datatype: string
@@ -5998,7 +6334,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST sgdatum SGPropertyType>
 - id: dtd.sgdatum.sg_data_value
-  owner: sg_datum
+  owners:
+  - sg_datum
   name: sg_data_value
   xml_name: SGDataValue
   datatype: string
@@ -6007,7 +6344,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST sgdatum SGDataValue>
 - id: dtd.sgdatum.sg_data_type
-  owner: sg_datum
+  owners:
+  - sg_datum
   name: sg_data_type
   xml_name: SGDataType
   datatype: string
@@ -6016,7 +6354,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST sgdatum SGDataType>
 - id: dtd.sgdatum.is_read_only
-  owner: sg_datum
+  owners:
+  - sg_datum
   name: is_read_only
   xml_name: IsReadOnly
   datatype: boolean
@@ -6026,7 +6365,8 @@ properties:
     locator: <!ATTLIST sgdatum IsReadOnly>
   default: false
 - id: dtd.sgdatum.is_hidden
-  owner: sg_datum
+  owners:
+  - sg_datum
   name: is_hidden
   xml_name: IsHidden
   datatype: boolean
@@ -6036,7 +6376,8 @@ properties:
     locator: <!ATTLIST sgdatum IsHidden>
   default: false
 - id: dtd.sgdatum.is_edited
-  owner: sg_datum
+  owners:
+  - sg_datum
   name: is_edited
   xml_name: IsEdited
   datatype: boolean
@@ -6046,50 +6387,65 @@ properties:
     locator: <!ATTLIST sgdatum IsEdited>
   default: false
 - id: dtd.plasmidmap.ring_radius
-  owner: plasmid_map
+  owners:
+  - plasmid_map
   name: ring_radius
   xml_name: RingRadius
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST plasmidmap RingRadius>
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidmap id=37 RingRadius=''6626755'' in stored units'
 - id: dtd.plasmidmap.number_base_pairs
-  owner: plasmid_map
+  owners:
+  - plasmid_map
   name: number_base_pairs
   xml_name: NumberBasePairs
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST plasmidmap NumberBasePairs>
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidmap id=37 NumberBasePairs=''1000000'''
 - id: dtd.plasmidregion.region_start
-  owner: plasmid_region
+  owners:
+  - plasmid_region
   name: region_start
   xml_name: RegionStart
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST plasmidregion RegionStart>
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 RegionStart=''250000'''
 - id: dtd.plasmidregion.region_offset
-  owner: plasmid_region
+  owners:
+  - plasmid_region
   name: region_offset
   xml_name: RegionOffset
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST plasmidregion RegionOffset>
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 RegionOffset=''0'' in stored units'
 - id: dtd.plasmidregion.region_end
-  owner: plasmid_region
+  owners:
+  - plasmid_region
   name: region_end
   xml_name: RegionEnd
-  datatype: string
+  datatype: integer
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST plasmidregion RegionEnd>
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 RegionEnd=''400000'''
 - id: dtd.plasmidregion.center3_d
   name: center_3d
   xml_name: Center3D
@@ -6113,7 +6469,7 @@ properties:
 - id: dtd.plasmidregion.arrowhead_width
   name: arrowhead_width
   xml_name: ArrowheadWidth
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
@@ -6124,11 +6480,16 @@ properties:
     locator: arrow ArrowheadWidth CDATA attribute
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowheadWidth>
+  - source: chemdraw25_arrow_types
+    locator: 'reaction-arrow-types.cdxml: arrow id=14634 ArrowheadWidth=''375'''
+  - source: chemdraw25_n49
+    locator: 'advanced-plasmid-map.cdxml: plasmidregion id=3 ArrowheadWidth=''150'''
   owners:
   - arrow
   - plasmid_region
 - id: dtd.bracketedgroup.bracketed_object_i_ds
-  owner: bracketed_group
+  owners:
+  - bracketed_group
   name: bracketed_object_ids
   xml_name: BracketedObjectIDs
   datatype: object_id
@@ -6145,7 +6506,8 @@ properties:
   cardinality: many
   codec: object_id_list
 - id: dtd.bracketedgroup.sru_label
-  owner: bracketed_group
+  owners:
+  - bracketed_group
   name: sru_label
   xml_name: SRULabel
   datatype: string
@@ -6158,7 +6520,8 @@ properties:
   cdx_id: 2602
   cdx_constant: kCDXProp_Bracket_SRULabel
 - id: dtd.bracketedgroup.repeat_count
-  owner: bracketed_group
+  owners:
+  - bracketed_group
   name: repeat_count
   xml_name: RepeatCount
   datatype: float
@@ -6171,7 +6534,8 @@ properties:
   cdx_id: 2600
   cdx_constant: kCDXProp_Bracket_RepeatCount
 - id: dtd.bracketedgroup.component_order
-  owner: bracketed_group
+  owners:
+  - bracketed_group
   name: component_order
   xml_name: ComponentOrder
   datatype: integer
@@ -6184,7 +6548,8 @@ properties:
   cdx_id: 2601
   cdx_constant: kCDXProp_Bracket_ComponentOrder
 - id: dtd.bracketattachment.graphic_id
-  owner: bracket_attachment
+  owners:
+  - bracket_attachment
   name: graphic_id
   xml_name: GraphicID
   datatype: object_id
@@ -6200,7 +6565,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: dtd.crossingbond.bond_id
-  owner: crossing_bond
+  owners:
+  - crossing_bond
   name: bond_id
   xml_name: BondID
   datatype: object_id
@@ -6217,7 +6583,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: dtd.crossingbond.inner_atom_id
-  owner: crossing_bond
+  owners:
+  - crossing_bond
   name: inner_atom_id
   xml_name: InnerAtomID
   datatype: object_id
@@ -6234,7 +6601,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: dtd.border.side
-  owner: border
+  owners:
+  - border
   name: side
   xml_name: Side
   datatype: string
@@ -6249,7 +6617,8 @@ properties:
   required: true
   enum: dtd.side.5dd5ccc4
 - id: dtd.chemicalproperty.external_bonds
-  owner: chemical_property
+  owners:
+  - chemical_property
   name: external_bonds
   xml_name: ExternalBonds
   datatype: string
@@ -6258,7 +6627,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST chemicalproperty ExternalBonds>
 - id: dtd.chemicalproperty.chemical_property_type
-  owner: chemical_property
+  owners:
+  - chemical_property
   name: chemical_property_type
   xml_name: ChemicalPropertyType
   datatype: integer
@@ -6271,7 +6641,8 @@ properties:
   cdx_id: 2992
   cdx_constant: kCDXProp_ChemicalPropertyType
 - id: dtd.chemicalproperty.chemically_significant
-  owner: chemical_property
+  owners:
+  - chemical_property
   name: chemically_significant
   xml_name: ChemicallySignificant
   datatype: boolean
@@ -6281,7 +6652,8 @@ properties:
     locator: <!ATTLIST chemicalproperty ChemicallySignificant>
   default: false
 - id: dtd.chemicalproperty.chemical_property_is_active
-  owner: chemical_property
+  owners:
+  - chemical_property
   name: chemical_property_is_active
   xml_name: ChemicalPropertyIsActive
   datatype: boolean
@@ -6295,7 +6667,8 @@ properties:
   cdx_constant: kCDXProp_ChemicalPropertyIsActive
   default: false
 - id: dtd.chemicalproperty.chemical_property_display_id
-  owner: chemical_property
+  owners:
+  - chemical_property
   name: chemical_property_display_id
   xml_name: ChemicalPropertyDisplayID
   datatype: object_id
@@ -6311,7 +6684,8 @@ properties:
   reference_many: false
   cardinality: one
 - id: dtd.bioshape.pipe_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: pipe_width
   xml_name: PipeWidth
   datatype: string
@@ -6320,16 +6694,20 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape PipeWidth>
 - id: dtd.bioshape.neck_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: neck_width
   xml_name: NeckWidth
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape NeckWidth>
+  - source: chemdraw25_n48
+    locator: 'advanced-bio-shape-pathway.cdxml: bioshape id=37 NeckWidth=''25'''
 - id: dtd.bioshape.neck_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: neck_height
   xml_name: NeckHeight
   datatype: string
@@ -6338,7 +6716,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape NeckHeight>
 - id: dtd.bioshape.membrane_start_angle
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: membrane_start_angle
   xml_name: MembraneStartAngle
   datatype: string
@@ -6347,7 +6726,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape MembraneStartAngle>
 - id: dtd.bioshape.membrane_minor_axis_size
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: membrane_minor_axis_size
   xml_name: MembraneMinorAxisSize
   datatype: string
@@ -6356,7 +6736,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape MembraneMinorAxisSize>
 - id: dtd.bioshape.membrane_major_axis_size
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: membrane_major_axis_size
   xml_name: MembraneMajorAxisSize
   datatype: string
@@ -6365,7 +6746,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape MembraneMajorAxisSize>
 - id: dtd.bioshape.membrane_end_angle
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: membrane_end_angle
   xml_name: MembraneEndAngle
   datatype: string
@@ -6374,7 +6756,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape MembraneEndAngle>
 - id: dtd.bioshape.membrane_element_size
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: membrane_element_size
   xml_name: MembraneElementSize
   datatype: string
@@ -6383,7 +6766,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape MembraneElementSize>
 - id: dtd.bioshape.immunoglobin_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: immunoglobulin_width
   xml_name: ImmunoglobinWidth
   datatype: string
@@ -6392,7 +6776,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape ImmunoglobinWidth>
 - id: dtd.bioshape.immunoglobin_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: immunoglobulin_height
   xml_name: ImmunoglobinHeight
   datatype: string
@@ -6401,7 +6786,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape ImmunoglobinHeight>
 - id: dtd.bioshape.helix_protein_extra
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: helix_protein_extra
   xml_name: HelixProteinExtra
   datatype: string
@@ -6410,7 +6796,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape HelixProteinExtra>
 - id: dtd.bioshape.golgi_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: golgi_width
   xml_name: GolgiWidth
   datatype: string
@@ -6419,7 +6806,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape GolgiWidth>
 - id: dtd.bioshape.golgi_length
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: golgi_length
   xml_name: GolgiLength
   datatype: string
@@ -6428,7 +6816,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape GolgiLength>
 - id: dtd.bioshape.golgi_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: golgi_height
   xml_name: GolgiHeight
   datatype: string
@@ -6437,7 +6826,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape GolgiHeight>
 - id: dtd.bioshape.gprotein_upper_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: gprotein_upper_height
   xml_name: GproteinUpperHeight
   datatype: string
@@ -6446,7 +6836,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape GproteinUpperHeight>
 - id: dtd.bioshape.gprotein_lower_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: gprotein_lower_height
   xml_name: GproteinLowerHeight
   datatype: string
@@ -6455,7 +6846,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape GproteinLowerHeight>
 - id: dtd.bioshape.enzyme_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: enzyme_width
   xml_name: EnzymeWidth
   datatype: string
@@ -6464,16 +6856,20 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape EnzymeWidth>
 - id: dtd.bioshape.enzyme_receptor_size
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: enzyme_receptor_size
   xml_name: EnzymeReceptorSize
-  datatype: string
+  datatype: float
   status: known
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape EnzymeReceptorSize>
+  - source: chemdraw25_n48
+    locator: 'advanced-bio-shape-pathway.cdxml: bioshape id=36 EnzymeReceptorSize=''25'''
 - id: dtd.bioshape.enzyme_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: enzyme_height
   xml_name: EnzymeHeight
   datatype: string
@@ -6482,7 +6878,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape EnzymeHeight>
 - id: dtd.bioshape.dna_wave_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: dna_wave_width
   xml_name: DNAWaveWidth
   datatype: string
@@ -6491,7 +6888,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape DNAWaveWidth>
 - id: dtd.bioshape.dna_wave_offset
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: dna_wave_offset
   xml_name: DNAWaveOffset
   datatype: string
@@ -6500,7 +6898,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape DNAWaveOffset>
 - id: dtd.bioshape.dna_wave_length
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: dna_wave_length
   xml_name: DNAWaveLength
   datatype: string
@@ -6509,7 +6908,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape DNAWaveLength>
 - id: dtd.bioshape.dna_wave_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: dna_wave_height
   xml_name: DNAWaveHeight
   datatype: string
@@ -6518,7 +6918,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape DNAWaveHeight>
 - id: dtd.bioshape.cylinder_width
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: cylinder_width
   xml_name: CylinderWidth
   datatype: string
@@ -6527,7 +6928,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape CylinderWidth>
 - id: dtd.bioshape.cylinder_height
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: cylinder_height
   xml_name: CylinderHeight
   datatype: string
@@ -6536,7 +6938,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape CylinderHeight>
 - id: dtd.bioshape.cylinder_distance
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: cylinder_distance
   xml_name: CylinderDistance
   datatype: string
@@ -6545,7 +6948,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST bioshape CylinderDistance>
 - id: dtd.bioshape.bio_shape_type
-  owner: bio_shape
+  owners:
+  - bio_shape
   name: bio_shape_type
   xml_name: BioShapeType
   datatype: string
@@ -6555,7 +6959,8 @@ properties:
     locator: <!ATTLIST bioshape BioShapeType>
   enum: dtd.bio_shape_type.5423fc35
 - id: dtd.annotation.content
-  owner: annotation
+  owners:
+  - annotation
   name: content
   xml_name: Content
   datatype: string
@@ -6564,7 +6969,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST annotation Content>
 - id: dtd.annotation.keyword
-  owner: annotation
+  owners:
+  - annotation
   name: keyword
   xml_name: Keyword
   datatype: string
@@ -6573,7 +6979,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST annotation Keyword>
 - id: dtd.rlogicitem.r_logic_rest_h
-  owner: rlogic_item
+  owners:
+  - rlogic_item
   name: r_logic_rest_h
   xml_name: RLogicRestH
   datatype: boolean
@@ -6583,7 +6990,8 @@ properties:
     locator: <!ATTLIST rlogicitem RLogicRestH>
   default: false
 - id: dtd.rlogicitem.r_logic_occurrence
-  owner: rlogic_item
+  owners:
+  - rlogic_item
   name: r_logic_occurrence
   xml_name: RLogicOccurrence
   datatype: string
@@ -6592,7 +7000,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST rlogicitem RLogicOccurrence>
 - id: dtd.rlogicitem.r_logic_if_then_group
-  owner: rlogic_item
+  owners:
+  - rlogic_item
   name: r_logic_if_then_group
   xml_name: RLogicIfThenGroup
   datatype: string
@@ -6601,7 +7010,8 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST rlogicitem RLogicIfThenGroup>
 - id: dtd.rlogicitem.r_logic_group
-  owner: rlogic_item
+  owners:
+  - rlogic_item
   name: r_logic_group
   xml_name: RLogicGroup
   datatype: string
@@ -6610,11 +7020,12 @@ properties:
   - source: revvity_dtd
     locator: <!ATTLIST rlogicitem RLogicGroup>
 - id: spectrum.data
-  owner: spectrum
+  owners:
+  - spectrum
   name: data
   xml_name: data
   storage: text
-  datatype: string
+  datatype: spectrum_data
   default: ''
   status: known
   provenance:
@@ -6623,10 +7034,12 @@ properties:
   - source: sdk_page_spectrum
     locator: Spectrum data is represented as character data among objecttag and annotation children
   - source: sdk_spectrum_data_point
-    locator: 'Spectrum_DataPoint is stored in CDXML #PCDATA; this model exposes the lexical text without
-      sample interpretation'
+    locator: Spectrum_DataPoint is stored in CDXML #PCDATA
+  - source: spectrum_numeric_probe
+    locator: "probe_spectrum_sdk_required_fields.cdxml: four samples in the optional numeric view"
 - id: sdk.geometry.point_is_directed
-  owner: geometry
+  owners:
+  - geometry
   name: point_is_directed
   xml_name: PointIsDirected
   datatype: boolean

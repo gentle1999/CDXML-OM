@@ -7,19 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_78fcede0de017bc4cc8e,
-    P_365a31f59db2770a82ba,
-    P_b787ad9a61839496f7f1,
-    P_bf0aad37dd400cf20054,
-    P_ea42b21c0bdae0b0c6df,
-)
-from ..provenance.sdk_page_tlcplate import (
-    P_01db9f3edc6052e39991,
-    P_96fc5ce1d9b54a2e9a39,
-    P_100b4ee09f11cbc0e760,
-    P_756d80cf8ce60dc010a2,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -42,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_b787ad9a61839496f7f1,
-                P_100b4ee09f11cbc0e760,
+                cite("revvity_dtd", "<!ATTLIST tlcplate OriginFraction>"),
+                cite("sdk_page_tlcplate", "table[2]/row[50]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -66,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_78fcede0de017bc4cc8e,
-                P_96fc5ce1d9b54a2e9a39,
+                cite("revvity_dtd", "<!ATTLIST tlcplate ShowOrigin>"),
+                cite("sdk_page_tlcplate", "table[2]/row[56]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -89,7 +77,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_ea42b21c0bdae0b0c6df,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST tlcplate ShowSideTicks>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -111,8 +99,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_365a31f59db2770a82ba,
-                P_756d80cf8ce60dc010a2,
+                cite("revvity_dtd", "<!ATTLIST tlcplate ShowSolventFront>"),
+                cite("sdk_page_tlcplate", "table[2]/row[59]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -135,8 +123,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_bf0aad37dd400cf20054,
-                P_01db9f3edc6052e39991,
+                cite("revvity_dtd", "<!ATTLIST tlcplate SolventFrontFraction>"),
+                cite("sdk_page_tlcplate", "table[2]/row[53]"),
             ),
             xml_aliases=(),
             resource_reference=None,

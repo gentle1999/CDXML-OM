@@ -8,7 +8,14 @@ from cdxml_om.core.errors import (
     ParseError,
     ReferenceResolutionError,
 )
-from cdxml_om.core.fields import ChildCollection, ElementCollection, Field, RefField
+from cdxml_om.core.fields import (
+    ChildCollection,
+    CollectionView,
+    ElementCollection,
+    Field,
+    ReadOnlyField,
+    RefField,
+)
 from cdxml_om.core.geometry import BoundingBox, Point2D, Point3D
 from cdxml_om.core.models import CDXMLElement, UnknownElement
 
@@ -18,6 +25,7 @@ __all__ = [
     "CDXMLError",
     "ChildCollection",
     "CodecError",
+    "CollectionView",
     "ElementCollection",
     "Field",
     "IDAllocationError",
@@ -25,6 +33,7 @@ __all__ = [
     "ParseError",
     "Point2D",
     "Point3D",
+    "ReadOnlyField",
     "RefField",
     "ReferenceResolutionError",
     "UnknownElement",

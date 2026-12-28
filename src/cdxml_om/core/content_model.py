@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
-from itertools import chain
+from itertools import chain, repeat
 from typing import Literal
 
 ContentKind = Literal["element", "seq", "or", "pcdata", "empty", "any"]
@@ -57,13 +57,23 @@ class ContentModel:
 
     def accepts(self, tokens: Iterable[str]) -> bool:
         """Return whether tokens are a complete ordered match for this model."""
+        return self.accepting_states(tokens) is not None
+
+    def accepting_states(
+        self, tokens: Iterable[str], initial: frozenset[int] | None = None
+    ) -> frozenset[int] | None:
+        """Continue a known parent prefix, returning a reusable accepting state."""
         automaton = _compile(self)
-        states = _closure(automaton, (automaton.start,), allow_skips=False)
+        states = (
+            initial
+            if initial is not None
+            else _closure(automaton, (automaton.start,), allow_skips=False)
+        )
         for token in tokens:
             states = _step(automaton, states, token, allow_skips=False)
             if not states:
-                return False
-        return automaton.end in states
+                return None
+        return states if automaton.end in states else None
 
     def is_viable(self, tokens: Iterable[str]) -> bool:
         """Return whether tokens preserve order in some valid model sequence.
@@ -80,7 +90,9 @@ class ContentModel:
                 return False
         return automaton.end in states
 
-    def choose_insertion_gap(self, tokens: Iterable[str], child: str) -> int | None:
+    def choose_insertion_gap(
+        self, tokens: Iterable[str], child: str, *, count: int = 1
+    ) -> int | None:
         """Choose the latest legal child insertion gap, preferring full matches.
 
         A returned gap is an index from ``0`` through ``len(tokens)``. The
@@ -90,26 +102,30 @@ class ContentModel:
         Prefix and suffix automaton states are computed once, so all candidate
         gaps take O(n) matcher steps for a fixed content model.
         """
+        if count < 1:
+            raise ValueError("insertion count must be positive")
         sequence = tuple(tokens)
         append_gap = len(sequence)
-        if self.accepts(chain(sequence, (child,))):
+        if self.accepts(chain(sequence, repeat(child, count))):
             return append_gap
 
         automaton = _compile(self)
-        prefix_full = _prefix_states(automaton, sequence, allow_skips=False)
-        suffix_full = _suffix_states(automaton, sequence, allow_skips=False)
-
-        for gap in range(len(sequence), -1, -1):
-            after_child = _step(automaton, prefix_full[gap], child, allow_skips=False)
-            if after_child.intersection(suffix_full[gap]):
-                return gap
-
-        prefix_viable = _prefix_states(automaton, sequence, allow_skips=True)
-        suffix_viable = _suffix_states(automaton, sequence, allow_skips=True)
-        for gap in range(len(sequence), -1, -1):
-            after_child = _step(automaton, prefix_viable[gap], child, allow_skips=True)
-            if after_child.intersection(suffix_viable[gap]):
-                return gap
+        for allow_skips in (False, True):
+            prefixes = _prefix_states(automaton, sequence, allow_skips=allow_skips)
+            suffixes = _suffix_states(automaton, sequence, allow_skips=allow_skips)
+            # Repeated gaps often share a state. Advance each through the batch once.
+            transitions: dict[frozenset[int], frozenset[int]] = {}
+            for gap in range(len(sequence), -1, -1):
+                prefix = prefixes[gap]
+                if prefix not in transitions:
+                    states = prefix
+                    for _ in range(count):
+                        states = _step(automaton, states, child, allow_skips=allow_skips)
+                        if not states:
+                            break
+                    transitions[prefix] = states
+                if transitions[prefix].intersection(suffixes[gap]):
+                    return gap
         return None
 
 

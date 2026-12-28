@@ -7,11 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_1ae12c2e8e2113117c7c,
-    P_24fdf1c75c445a2fa685,
-    P_5512c082a3c2529475eb,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -33,7 +29,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_1ae12c2e8e2113117c7c,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgcomponent ComponentIsHeader>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -54,7 +50,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_5512c082a3c2529475eb,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgcomponent ComponentIsReactant>"),),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -75,7 +71,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(P_24fdf1c75c445a2fa685,),
+            provenance=(cite("revvity_dtd", "<!ATTLIST sgcomponent ComponentReferenceID>"),),
             xml_aliases=(),
             resource_reference=None,
         ),

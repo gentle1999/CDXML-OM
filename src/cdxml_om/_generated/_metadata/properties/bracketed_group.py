@@ -7,18 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_76f02b5e1f18a78b51bf,
-    P_106c8a8bf1d00ed9cc79,
-    P_a679e8757f967ae517c8,
-    P_dce65cfc2ad17d5333ee,
-)
-from ..provenance.sdk_page_bracketedgroup import (
-    P_5adadf6580671e58ff3c,
-    P_87e9a50d278962079dec,
-    P_7181200b7682edef9009,
-    P_f1fde384686371fddf9e,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -41,8 +30,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_a679e8757f967ae517c8,
-                P_5adadf6580671e58ff3c,
+                cite("revvity_dtd", "<!ATTLIST bracketedgroup BracketedObjectIDs>"),
+                cite("sdk_page_bracketedgroup", "table[2]/row[14]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -65,8 +54,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_106c8a8bf1d00ed9cc79,
-                P_87e9a50d278962079dec,
+                cite("revvity_dtd", "<!ATTLIST bracketedgroup ComponentOrder>"),
+                cite("sdk_page_bracketedgroup", "table[2]/row[20]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -89,8 +78,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_76f02b5e1f18a78b51bf,
-                P_f1fde384686371fddf9e,
+                cite("revvity_dtd", "<!ATTLIST bracketedgroup RepeatCount>"),
+                cite("sdk_page_bracketedgroup", "table[2]/row[17]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -113,8 +102,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_dce65cfc2ad17d5333ee,
-                P_7181200b7682edef9009,
+                cite("revvity_dtd", "<!ATTLIST bracketedgroup SRULabel>"),
+                cite("sdk_page_bracketedgroup", "table[2]/row[23]"),
             ),
             xml_aliases=(),
             resource_reference=None,

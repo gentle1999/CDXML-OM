@@ -61,7 +61,7 @@ from cdxml_om import (
     Translation,
     UnsaturatedBonds,
 )
-from cdxml_om._generated.schema_metadata import OBJECT_METADATA
+from cdxml_om._generated._metadata import OBJECT_METADATA
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parents[1]
@@ -79,19 +79,39 @@ ASSERTIONS = [
     "unknown_content_and_order_preserved",
 ]
 
-# These type distinctions are stated by the cited SDK XML evidence, not inferred
-# from a binary datatype alone. See the corresponding focused-properties rows.
+# XML rules come from the SDK, reviewed ChemDraw files and drawing probes.
+# Keep this contract independent of the generated property metadata.
 XML_TYPE_OVERRIDES_BY_OWNER_ATTRIBUTE: dict[tuple[str, str], str] = {
     ("font", "charset"): "str",
     ("color", "r"): "float",
     ("color", "g"): "float",
     ("color", "b"): "float",
     ("s", "size"): "float",
-    # Text-run alpha is a numeric CDXML formatting scalar, despite the DTD's
-    # generic CDATA declaration for this application-level field.
-    ("s", "alpha"): "float",
 }
 XML_TYPE_OVERRIDES_BY_ATTRIBUTE: dict[str, str] = {
+    "RxnAutonumberStart": "int",
+    "RxnAutonumberConditions": "bool",
+    "ResidueWrapCount": "int",
+    "ResidueBlockCount": "int",
+    "MacPrintInfo": "bytes",
+    "PNG": "bytes",
+    "AtomID": "int",
+    "ExternalConnectionNum": "int",
+    "NumberBasePairs": "int",
+    "RingRadius": "float",
+    "RegionStart": "int",
+    "RegionEnd": "int",
+    "RegionOffset": "float",
+    "MarkerOffset": "float",
+    "alpha": "float",
+    "bgalpha": "float",
+    "ArrowheadCenterSize": "float",
+    "ArrowEquilibriumRatio": "float",
+    "ArrowheadWidth": "float",
+    "ArrowShaftSpacing": "float",
+    "FadePercent": "float",
+    "NeckWidth": "float",
+    "EnzymeReceptorSize": "float",
     "LabelSize": "float",
     "CaptionSize": "float",
     "RotationAngle": "float",
@@ -202,6 +222,8 @@ REFERENCE_MODEL_BY_PAIR: dict[tuple[str, str], str] = {
     ("crossingbond", "BondID"): "Bond",
     ("crossingbond", "InnerAtomID"): "Node",
     ("n", "Attachments"): "Node",
+    ("n", "BondOrdering"): "Bond",
+    ("b", "BondCircularOrdering"): "Bond",
     ("represent", "object"): "Node",
     ("bracketattachment", "GraphicID"): "Graphic",
     ("step", "ReactionStepReactants"): "Fragment",
@@ -438,8 +460,16 @@ def _recipe_values(
             _scalar_spec("int", mutation_value),
             {},
         )
+    if family == "bytes":
+        return (
+            "00aF 80",
+            {"type": "bytes", "octets": [0, 175, 128]},
+            "FF1000",
+            {"type": "bytes", "octets": [255, 16, 0]},
+            {},
+        )
     if family == "float":
-        if owner == "s" and attribute.name == "alpha":
+        if attribute.name in {"alpha", "bgalpha"}:
             return (
                 "0.25",
                 _scalar_spec("float", 0.25),

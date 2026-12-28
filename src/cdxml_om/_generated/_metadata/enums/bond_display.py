@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.sdk_bond_display import P_d3d93e8025fcfb8bb7c4
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -86,7 +86,28 @@ ENUM_METADATA_ENTRY = EnumMetadata(
             xml_value="DashDot",
             cdx_value=14,
         ),
+        EnumValueMetadata(
+            name="DOTTED_HYDROGEN",
+            xml_value="DottedHydrogen",
+            cdx_value=19,
+        ),
     ),
     status="known",
-    provenance=(P_d3d93e8025fcfb8bb7c4,),
+    provenance=(
+        cite("sdk_bond_display", "Bond_Display enumerated values"),
+        cite(
+            "chemdraw25_h02",
+            (
+                "tests/fixtures/chemdraw/experiments/03/controls/saved/"
+                "H02.cdxml: bond 10, Display2='DottedHydrogen'"
+            ),
+        ),
+        cite(
+            "chemdraw25_h02_binary",
+            (
+                "tests/fixtures/chemdraw/experiments/03/controls/binary/H02.cdx: "
+                "bond 10, property 0x0602 at byte 1594 has value 19"
+            ),
+        ),
+    ),
 )

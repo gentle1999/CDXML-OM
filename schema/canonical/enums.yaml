@@ -1,4 +1,4 @@
-version: 1
+version: 2
 enums:
 - id: bond_order
   python_name: BondOrder
@@ -70,6 +70,10 @@ enums:
   provenance:
   - source: sdk_bond_display
     locator: Bond_Display enumerated values
+  - source: chemdraw25_h02
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/H02.cdxml: bond 10, Display2='DottedHydrogen'"
+  - source: chemdraw25_h02_binary
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/binary/H02.cdx: bond 10, property 0x0602 at byte 1594 has value 19"
   values:
   - name: SOLID
     xml_value: Solid
@@ -116,6 +120,9 @@ enums:
   - name: DASH_DOT
     xml_value: DashDot
     cdx_value: 14
+  - name: DOTTED_HYDROGEN
+    xml_value: DottedHydrogen
+    cdx_value: 19
 - id: graphic_type
   python_name: GraphicType
   underlying_datatype: string
@@ -256,6 +263,8 @@ enums:
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST fragment SequenceType> enumeration
+  - source: chemdraw13_cyclic_peptide
+    locator: "Samples/Cyclic Peptide.cdxml, first fragment, SequenceType='Biopolymer'"
   values:
   - name: UNKNOWN
     xml_value: Unknown
@@ -269,6 +278,8 @@ enums:
     xml_value: DNA
   - name: RNA
     xml_value: RNA
+  - name: BIOPOLYMER
+    xml_value: Biopolymer
 - id: dtd.label_alignment.aa6f97a8
   python_name: LabelAlignment
   underlying_datatype: string

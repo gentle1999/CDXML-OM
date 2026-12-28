@@ -7,34 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_1a0406342ed0705fa4aa,
-    P_6f474cd8929dc9e505cc,
-    P_7a05306a4381bb396a3b,
-    P_9b901214800c1e5bb1bf,
-    P_65d6197a0b39fb423b73,
-    P_982a47874ee660701a08,
-    P_85096c472dc3c6a348de,
-    P_e9b94bd3d59b4f8bdcf0,
-    P_f8d564fac3b913d55a13,
-    P_f94cc317a39ea27e73fb,
-)
-from ..provenance.sdk_page_curve import (
-    P_2b54873853e6b9405eca,
-    P_4c40acefa3d8d5a829a3,
-    P_6bfd9d228307ad8439f6,
-    P_6ebcca9feec33d1c2dcc,
-    P_275f1a89d7feee2089c2,
-    P_395f9805895344722de8,
-    P_728df83572f91aabb667,
-    P_752d9f72957b0d812ec0,
-    P_87497ef2e08324728e94,
-    P_467458618f12215ecdde,
-    P_a54ce4e803504f7049f0,
-    P_b6f175806c6fcdea3dd0,
-    P_c00451bb8cd97e6e9660,
-    P_cf9998d7736259a2f294,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -57,9 +30,15 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.arrowhead_side.ee4d6e99",
             status="known",
             provenance=(
-                P_1a0406342ed0705fa4aa,
-                P_a54ce4e803504f7049f0,
-                P_752d9f72957b0d812ec0,
+                cite("revvity_dtd", "<!ATTLIST curve ArrowheadHead>"),
+                cite("sdk_page_curve", "table[2]/row[47]"),
+                cite(
+                    "sdk_page_curve",
+                    (
+                        "table[2]/row[47]: ArrowHeadHead / kCDXProp_Arrow_ArrowHead_Head "
+                        "/ 0x0A35 (INT16)"
+                    ),
+                ),
             ),
             xml_aliases=("ArrowHeadHead",),
             resource_reference=None,
@@ -82,9 +61,15 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.arrowhead_side.ee4d6e99",
             status="known",
             provenance=(
-                P_982a47874ee660701a08,
-                P_2b54873853e6b9405eca,
-                P_6ebcca9feec33d1c2dcc,
+                cite("revvity_dtd", "<!ATTLIST curve ArrowheadTail>"),
+                cite("sdk_page_curve", "table[2]/row[50]"),
+                cite(
+                    "sdk_page_curve",
+                    (
+                        "table[2]/row[50]: ArrowHeadTail / kCDXProp_Arrow_ArrowHead_Tail "
+                        "/ 0x0A36 (INT16)"
+                    ),
+                ),
             ),
             xml_aliases=("ArrowHeadTail",),
             resource_reference=None,
@@ -107,9 +92,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum="dtd.arrowhead_type.7f4897fa",
             status="known",
             provenance=(
-                P_e9b94bd3d59b4f8bdcf0,
-                P_395f9805895344722de8,
-                P_4c40acefa3d8d5a829a3,
+                cite("revvity_dtd", "<!ATTLIST curve ArrowheadType>"),
+                cite("sdk_page_curve", "table[2]/row[38]"),
+                cite(
+                    "sdk_page_curve",
+                    ("table[2]/row[38]: ArrowHeadType / kCDXProp_Arrowhead_Type / 0x0A2F (INT16)"),
+                ),
             ),
             xml_aliases=("ArrowHeadType",),
             resource_reference=None,
@@ -132,11 +120,11 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f8d564fac3b913d55a13,
-                P_467458618f12215ecdde,
-                P_6bfd9d228307ad8439f6,
-                P_275f1a89d7feee2089c2,
-                P_85096c472dc3c6a348de,
+                cite("revvity_dtd", "<!ATTLIST curve Closed>"),
+                cite("sdk_page_curve", "table[2]/row[56]"),
+                cite("sdk_page_curve", "table[2]/row[59]: Curve_Spacing / UINT16 / 0x0A38"),
+                cite("sdk_page_curve", "table[2]/row[56]: Closed / CDXBoolean / 0x0A38"),
+                cite("revvity_dtd", "<!ATTLIST curve CurveSpacing> and <!ATTLIST curve Closed>"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -159,8 +147,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_6f474cd8929dc9e505cc,
-                P_728df83572f91aabb667,
+                cite("revvity_dtd", "<!ATTLIST curve CurvePoints>"),
+                cite("sdk_page_curve", "table[2]/row[32]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -183,8 +171,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_65d6197a0b39fb423b73,
-                P_b6f175806c6fcdea3dd0,
+                cite("revvity_dtd", "<!ATTLIST curve CurvePoints3D>"),
+                cite("sdk_page_curve", "table[2]/row[35]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -207,11 +195,11 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_9b901214800c1e5bb1bf,
-                P_c00451bb8cd97e6e9660,
-                P_6bfd9d228307ad8439f6,
-                P_275f1a89d7feee2089c2,
-                P_85096c472dc3c6a348de,
+                cite("revvity_dtd", "<!ATTLIST curve CurveSpacing>"),
+                cite("sdk_page_curve", "table[2]/row[59]"),
+                cite("sdk_page_curve", "table[2]/row[59]: Curve_Spacing / UINT16 / 0x0A38"),
+                cite("sdk_page_curve", "table[2]/row[56]: Closed / CDXBoolean / 0x0A38"),
+                cite("revvity_dtd", "<!ATTLIST curve CurveSpacing> and <!ATTLIST curve Closed>"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -234,8 +222,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_7a05306a4381bb396a3b,
-                P_cf9998d7736259a2f294,
+                cite("revvity_dtd", "<!ATTLIST curve HeadCenterSize>"),
+                cite("sdk_page_curve", "table[2]/row[41]"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -258,8 +246,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_f94cc317a39ea27e73fb,
-                P_87497ef2e08324728e94,
+                cite("revvity_dtd", "<!ATTLIST curve HeadWidth>"),
+                cite("sdk_page_curve", "table[2]/row[44]"),
             ),
             xml_aliases=(),
             resource_reference=None,

@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TypeAlias
 
+MAX_CONTENT_MODEL_DEPTH = 64
+
 Scalar: TypeAlias = str | int | float | bool | None
 
 
@@ -119,6 +121,7 @@ class ObjectSpec:
     status: str
     provenance: tuple[SourceRef, ...]
     content_model: ContentModelSpec | None = None
+    chemdraw_tag: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from tools.schema_compiler.errors import SchemaError
+from tools.schema_compiler.errors import GenerationError, SchemaError
 from tools.schema_compiler.generate import compare_outputs, compile_outputs, write_outputs
 from tools.schema_compiler.ir import Schema
 from tools.schema_compiler.loader import load_schema
@@ -26,7 +26,7 @@ def _load_validated() -> Schema | None:
 
 
 def _coverage(schema: Schema, *, output_format: str, test_run: str | None) -> int:
-    from tools.schema_compiler.coverage import (
+    from tools.schema_coverage import (
         CoverageError,
         build_coverage_report,
         report_json,
@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "coverage":
             return _coverage(schema, output_format=args.format, test_run=args.test_run)
         if args.command == "test-features":
-            from tools.schema_compiler.coverage import CoverageError, run_feature_tests
+            from tools.schema_coverage import CoverageError, run_feature_tests
 
             pytest_args = args.pytest_args
             if pytest_args and pytest_args[0] == "--":
@@ -96,8 +96,8 @@ def main(argv: list[str] | None = None) -> int:
         outputs = compile_outputs(schema, PROJECT_ROOT)
         if args.command == "build":
             write_outputs(outputs, PROJECT_ROOT)
-            generated_count = sum(path.startswith("src/cdxml_om/_generated/") for path in outputs)
-            print(f"Generated {generated_count} Python files and updated schema lock.")
+            generated_count = sum(path.endswith(".py") for path in outputs)
+            print(f"Generated {generated_count} Python files. Schema lock is current.")
             return 0
         differences = compare_outputs(outputs, PROJECT_ROOT)
         if differences:
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print("Schema valid; generated files and schema lock are current.")
         return 0
-    except SchemaError as exc:
+    except (GenerationError, SchemaError) as exc:
         print(exc, file=sys.stderr)
         return 1
 

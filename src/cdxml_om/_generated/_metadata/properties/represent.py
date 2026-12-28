@@ -7,15 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Final
 
-from ..provenance.revvity_dtd import (
-    P_6d2ecec6555e2ba327e6,
-    P_922c573e28eaa3b69f58,
-)
-from ..provenance.sdk_cdxml_represents_property import P_020640a39dfa87c9a6de
-from ..provenance.sdk_page_represent import (
-    P_8245ba4f95380798abb1,
-    P_dc02755c7a5dc3079e9b,
-)
+from ..provenance import cite
 from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
@@ -38,9 +30,12 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_922c573e28eaa3b69f58,
-                P_8245ba4f95380798abb1,
-                P_020640a39dfa87c9a6de,
+                cite("revvity_dtd", "<!ATTLIST represent attribute>"),
+                cite("sdk_page_represent", "table[1]/row[5]"),
+                cite(
+                    "sdk_cdxml_represents_property",
+                    "XML representation example for CDXRepresentsProperty",
+                ),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -63,8 +58,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
-                P_6d2ecec6555e2ba327e6,
-                P_dc02755c7a5dc3079e9b,
+                cite("revvity_dtd", "<!ATTLIST represent object>"),
+                cite("sdk_page_represent", "table[1]/row[2]"),
             ),
             xml_aliases=(),
             resource_reference=None,

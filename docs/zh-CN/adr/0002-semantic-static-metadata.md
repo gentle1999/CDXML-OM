@@ -12,24 +12,26 @@
 
 ## 决策
 
-编译器在 `cdxml_om._generated._metadata/` 下生成并保存普通 Python 模块，按 schema 语义组织：
+编译器在 `cdxml_om._generated._metadata/` 下生成静态 Python 模块。每个对象和枚举各有一个模块。
+属性按所属对象分组，多个对象共用的属性只定义一次。冻结的元数据类型、数据类型定义和来源 URI
+分别存放在独立模块中。
 
-- 冻结的元数据类型及共享来源/数据类型常量放在专用模块；
-- 每个对象和枚举各有按规范 schema ID 命名的模块；
-- 属性按逻辑所属方分组，公共属性只生成一次并由相关对象导入；
-- 来源常量按来源 ID 分组，符号名由来源 URI 与 locator 的稳定内容哈希派生。
+生成器把出处直接写在元数据定义里。例如，化学键的显示属性引用了
+`cite("revvity_dtd", "b Display enumeration; default Solid")`。
+`provenance.py` 中的私有函数 `cite` 根据来源 ID 查询 `sources.py` 中的只读映射 `SOURCE_URIS`，
+再按 URI 和定位文字缓存 `ProvenanceMetadata`。同一来源的不同别名指向相同位置时，共用一条记录。
 
-`schema_metadata.py` 是保持向后兼容的轻量导出 facade。生成 wrapper、注册表、枚举和元数据
-通过静态 Python import 使用；运行时不解析 JSON/YAML schema 文件，不动态解释 schema，也
-不通过 `exec`/`eval`/JIT 构造模型。Python 会正常导入已保存的静态模块。编译器确定性地
-排序 import 并格式化输出。它递归检查生成目录，发现意外文件会报错；只会清理带有生成文件
-声明的过期 Python 文件。
+`_generated._metadata` 提供四张只读表。记录类型定义在 `_generated._metadata.types`。
+Python 直接导入生成的模型类、注册表、枚举和元数据。
+运行时无需解析 JSON 或 YAML 规范文件，也无需通过 `exec`、`eval` 或 JIT 构造模型。
+编译器按固定规则排序导入语句并格式化输出。检查时会递归扫描生成目录并报告意外文件。
+重新生成时只会清理带有自动生成声明的过期 Python 文件。
 
 ## 结果
 
-审查者可按对象、枚举、属性所属方/共享组或来源定位元数据，而不是在编号切片中查找。共享
-属性元数据保持单一对象身份；增加无关来源引用不会导致既有来源符号重新编号。模块更多，
-但组织方式符合规范 schema，安装后的运行时仍只导入 Python 模块。
+审查者可以直接在定义旁看到来源 ID 和定位文字。编译器按 schema 中的顺序生成每组出处，
+对 URI 和定位文字都相同的引用只保留第一次出现的写法。调用方可在元数据表中
+查看记录，例如 `PROPERTY_METADATA["bond.display"].provenance`。
 
 此布局是实现组织方式，不代表完整 DTD 文法或 ChemDraw 行为。覆盖率由独立的、绑定来源的
 特性证据系统报告。

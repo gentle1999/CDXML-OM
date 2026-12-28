@@ -8,8 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_6b31a5ccca8524c49ed5
-from ..provenance.sdk_color import P_82ed03ba20bb4747fecd
+from ..provenance import cite
 from ..types import ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -38,7 +37,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     content_model=_CONTENT_MODEL_0000,
     provenance=(
-        P_6b31a5ccca8524c49ed5,
-        P_82ed03ba20bb4747fecd,
+        cite("revvity_dtd", "<!ELEMENT color> and declared attributes/children"),
+        cite("sdk_color", "Color RGB components are fractional values from 0 through 1"),
     ),
 )

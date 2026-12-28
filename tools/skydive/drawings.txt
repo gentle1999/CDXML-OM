@@ -1,0 +1,49 @@
+stereo-wedge-bond 用 2-丁醇，在第 2 个碳与 OH 之间放实楔键。
+stereo-hash-bond 从头画 2-丁醇，在第 2 个碳与 OH 之间放虚楔键。
+stereo-rs-labels 并排画两个 2-丁醇对映体，让应用标出 R 和 S。
+stereo-ez-double-bonds 并排画两种 2-丁烯，使甲基分别位于双键异侧和同侧。
+reaction-single-step 画乙烯指向乙烷的一步示意，检查箭头关联的两端。
+reaction-multiple-reactants-products 画乙酸和乙醇指向乙酸乙酯和水，左右各两个片段。
+reaction-pluses-and-arrows 画乙烯与氢气指向乙烷，在两个反应物之间放反应加号。
+document-multiple-pages 第 1 页放六元环，第 2 页放文字 Page 2，第 3 页放椭圆。
+document-nested-groups 先把三元环和标签 Inner 成组，再与外侧矩形组成外组。
+document-rich-text-runs 在同一文本框写 H2O Sample，将 2 设为下标，Sample 设为粗斜体。
+document-font-table 将 Alpha 设为 Arial，将 Beta 设为 Times New Roman，保留两个文本框。
+document-color-table 画蓝色单键，在旁边放红色文字 Red，保留其他对象的默认色。
+mol-query-bond-order 把两碳间的查询条件设为允许单键或双键。
+mol-coordinate-ring-system 画共用一条边的两个六元环，检查共边和两个交接点。
+stereo-crossed-double-bond 在 2-丁烯中间的双键上设置交叉双键表示。
+stereo-enhanced-abs 以 2-丁醇为例，将立体中心加入 ABS 组。
+stereo-enhanced-and 画 2-氯-3-氟戊烷，把两个相邻立体中心加入同一个 AND 组。
+stereo-enhanced-or 画 2-氯-3-氟戊烷，把两个相邻立体中心加入同一个 OR 组。
+stereo-undefined-center 画 2-丁醇，不为第 2 个碳指定构型。
+bond-single-double-triple 并排画乙烷、乙烯、乙炔，分别核对中间的键。
+bond-aromatic 以苯环为例，检查应用是否提供明确的芳香键类型。
+bond-dative 画氨与三氟化硼的加合物，检查 N 到 B 的配位方向。
+bond-ionic 以 Na 和 Cl 为例，尝试在二者间使用离子键对象。
+bond-hydrogen 画两个水分子，尝试为一个氢与另一个氧指定氢键。
+bond-three-center 以 B–H–B 桥为例，检查能否指定三中心键。
+bond-wavy 在 2-丁醇中将指向 OH 的键设为波浪键。
+bond-crossed 在一个四碳片段中尝试为中央键设置交叉键类型。
+reaction-multistep 画乙炔指向乙烯，再由同一乙烯指向乙烷。
+reaction-arrow-types 上下两行分别放单向反应箭头和平衡箭头。
+reaction-objects-above-below-arrow 用乙烯指向乙烷，箭头上方标 A，下方标 B，检查条件对象归属。
+reaction-atom-mapping 用乙烯指向乙烷，分别映射左右两个碳原子。
+reaction-branched-scheme 以同一个乙烯片段为起点，分别画箭头指向乙烷和乙醇。
+reaction-stereo-change 以两个 2-丁醇对映体为示意，左实楔、右虚楔，关联为一步反应。
+reaction-integrated-document 画乙炔到乙烯再到乙烷，两步都标氢气、加号、碳映射和条件 A 或 B。
+document-graphics 在左侧放空心矩形，右侧放椭圆，保持两者分离。
+document-curves 画一条开放的 S 形曲线，再画一条闭合曲线。
+document-tables 建立 2 行 2 列的表格，四个单元格依次填 A、B、C、D。
+document-annotations 在六元环上添加内容为 Ring A 的对象注释。
+document-object-tags 给三元环和六元环分别添加 ring3 与 ring6 两个对象标签。
+document-embedded-image 使用包内 assets\tile.png，检查左红右蓝的色块。
+document-rotated-text 把文字 Tilt 旋转 30 度，旁边放未旋转的 Level 对照。
+document-crossing-bonds 左侧画两条相交但不连接的键，右侧画四条键共用一个中心碳。
+document-molecule-reaction-integration 画乙烯指向乙烷，附带粗体条件 A、矩形和与产物关联的注释。
+document-multipage-resource-references 第 1 页画三元环，第 2 页画六元环，两页都用蓝色键和红色 Arial 标签。
+advanced-polymer-brackets 为 –CH₂–CH₂– 重复单元添加聚合物括号和重复标记 n。
+advanced-tlc-plate 在原生薄层板上创建两条泳道，各放一个不同高度的斑点。
+advanced-spectrum 若可录入示意数据，使用横坐标 1 至 5、纵坐标依次 0、2、0、1、0 的双峰。
+advanced-bio-shape-pathway 选两种内置生物形状，添加一条连接关系，记录所用形状名称。
+advanced-plasmid-map 使用空白环形图，添加一个标记 M1 和一个区段 R1。

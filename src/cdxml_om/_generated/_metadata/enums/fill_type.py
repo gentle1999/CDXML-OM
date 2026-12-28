@@ -3,8 +3,7 @@
 
 from __future__ import annotations
 
-from ..provenance.revvity_dtd import P_8e9a34a9de3a050b8509
-from ..provenance.sdk_page_curve import P_ccca058d0f616be8c766
+from ..provenance import cite
 from ..types import EnumMetadata, EnumValueMetadata
 
 ENUM_METADATA_ENTRY = EnumMetadata(
@@ -35,7 +34,7 @@ ENUM_METADATA_ENTRY = EnumMetadata(
     ),
     status="known",
     provenance=(
-        P_8e9a34a9de3a050b8509,
-        P_ccca058d0f616be8c766,
+        cite("revvity_dtd", "<!ATTLIST arrow FillType> enumeration"),
+        cite("sdk_page_curve", "table[2]/row[53]"),
     ),
 )

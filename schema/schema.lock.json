@@ -1,13 +1,13 @@
 {
-  "generator_version": "0.2.0",
+  "generator_version": "0.6.0",
   "input_hashes": {
-    "schema/canonical/datatypes.yaml": "afeda0b66c8eb4630a25584665c5b644436f004792e7a5ae20f1d3d47829fc5e",
-    "schema/canonical/enums.yaml": "e5c5f8f8993036429dc0863950e6d63e2ade66b359287de3284b470c7037f9eb",
-    "schema/canonical/objects.yaml": "7638cbb2b092b1b2b2012609cb48cec2f280e6b807d413596e65cd3e84bd136e",
-    "schema/canonical/properties.yaml": "2b84155ca1b09a596d49850a152f6350000d21541d26766b6e000c47dde75725"
+    "schema/canonical/datatypes.yaml": "886bb1e68fd4cbc3567804a2d7e8c077f196dd92ce104daa8fdba76ac8818bac",
+    "schema/canonical/enums.yaml": "f6dc54642f848cec43e10c6214ec2d819a2aef28d25dc0049b354a1efec938a1",
+    "schema/canonical/objects.yaml": "52faf85a74a728f611befb740c7fe44793a8b5656d6f13134dad70ac523f9ab7",
+    "schema/canonical/properties.yaml": "4159f623e3154309e3c039bdae5ac90f315486a88a3ee4b972add3c582eba73e"
   },
-  "schema_hash": "71cc42a9d3637b39cd7d12a1110b78138440394c6573b7ddce07d24cf9951f5d",
-  "schema_version": 1,
+  "schema_hash": "9ae7fd9b61409e6c525866b507e07cb98448a78b12ee297332b693757f447439",
+  "schema_version": 2,
   "source_hashes": {
     "schema/sources/revvity-CDXML.dtd": "5311978e514ffe154108540c3634c314dc66031a4f3c877a681fc6dca8e128c2",
     "schema/sources/sdk/evidence.json": "6b72e03de5dab0cdbad29d915f0524e7b10c19449e2618a2926c487a054b381c",

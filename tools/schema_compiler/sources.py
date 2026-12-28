@@ -91,6 +91,86 @@ SOURCES = {
     "revvity_dtd": Source(
         "revvity_dtd", "https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd"
     ),
+    "chemdraw25_f01": Source(
+        "chemdraw25_f01",
+        "urn:sha256:0a6d81d5ce327664cf220588d8cc947933bc150fddb0a3e091b3315bf5dcd992",
+    ),
+    "chemdraw25_f11": Source(
+        "chemdraw25_f11",
+        "urn:sha256:f8af24b84600f312951468a81b04da51f8a904286e8702b9347c47a8f3f0d31d",
+    ),
+    "chemdraw25_f12": Source(
+        "chemdraw25_f12",
+        "urn:sha256:3c7d19e5845640ae73aeb17221adab238e75587d67d8f57a379ac81f704ad4a1",
+    ),
+    "chemdraw25_n01": Source(
+        "chemdraw25_n01",
+        "urn:sha256:1830956f0b8ac93849f988fb58c17862ee8434d42f1603246fe63b36e5b0c984",
+    ),
+    "chemdraw13_cyclic_peptide": Source(
+        "chemdraw13_cyclic_peptide",
+        "urn:sha256:a6e9bf0776e7f8f0f742d6adc1b52a1494b7a2457bc00e5cf17cd2dffa24eef5",
+    ),
+    "chemdraw13_human_insulin": Source(
+        "chemdraw13_human_insulin",
+        "urn:sha256:111115d0883007266be899340ffda875cbcc25fe71ad7297b627f4c441885373",
+    ),
+    "chemdraw25_n02": Source(
+        "chemdraw25_n02",
+        "urn:sha256:c9e6c2a1a9e23489128d7cbd833b0d55b96f35ef6622fab130c3a881f1eebf5a",
+    ),
+    "chemdraw25_h02": Source(
+        "chemdraw25_h02",
+        "urn:sha256:d9a912f39451d32319872397f9ee8ac82af1466e902b3e5927dc78434f4feca6",
+    ),
+    "chemdraw25_h02_binary": Source(
+        "chemdraw25_h02_binary",
+        "urn:sha256:fbffb63dab7645b6df8767c8d6808becd3bcf2604d967fd5a702baec6cd359fc",
+    ),
+    "chemdraw25_n16": Source(
+        "chemdraw25_n16",
+        "urn:sha256:4f7e25f0e19184fbf36fca6222ebd6c9e168addf554e7d9eeecdad54da10ed2d",
+    ),
+    "chemdraw25_n17": Source(
+        "chemdraw25_n17",
+        "urn:sha256:3d6b14b1560d2584f3694b803a2851fa0c111ca07ab04958f197353a705fad77",
+    ),
+    "chemdraw25_n18": Source(
+        "chemdraw25_n18",
+        "urn:sha256:323352ef93c8fd7d24fa029eddd09bc34e13dcb605d6a1ad0ef7a961b9edd530",
+    ),
+    "spectrum_numeric_probe": Source(
+        "spectrum_numeric_probe",
+        "urn:sha256:8495b38484ca2545555cfd21569eada5f5555ec333a74e2168cb3647bf59e8d8",
+    ),
+    "chemdraw25_arrow_types": Source(
+        "chemdraw25_arrow_types",
+        "urn:sha256:ef594696777ebcc4fd734ab1fcdd354306b37ce85c3defb90a43f21bfa32ce23",
+    ),
+    "chemdraw25_embedded_image": Source(
+        "chemdraw25_embedded_image",
+        "urn:sha256:7070e73641298c2f3810e406d24b913bd0897bca7f01c91f5a7d6dbda84b826a",
+    ),
+    "chemdraw25_n48": Source(
+        "chemdraw25_n48",
+        "urn:sha256:479aa3cb74f4cb00c209bba5ca7726eb2000a76ec006a982185a7c8ce418cc65",
+    ),
+    "chemdraw25_n49": Source(
+        "chemdraw25_n49",
+        "urn:sha256:9fdfb396db91f2cbbb2c16fbc51a77bd3a837ba75f288239fcd04bb17e3c0f64",
+    ),
+    "chemdraw25_r01": Source(
+        "chemdraw25_r01",
+        "urn:sha256:11690fde4d4e327ca50be88da7e7dcd3bd0211d066806133cdafcf5661cf6ef1",
+    ),
+    "chemdraw25_r02": Source(
+        "chemdraw25_r02",
+        "urn:sha256:e1ec2c8cec0369de268a5e4d662f11802fab2a2545c1f5d3e741de4339f8be8f",
+    ),
+    "chemdraw25_feng_s27": Source(
+        "chemdraw25_feng_s27",
+        "urn:sha256:84ae68d326d4834797ffc1e6cc9ab3eaeca5297273864feb8d91d7e5ffb9cb2b",
+    ),
     "chemdraw25_mol_salt": Source(
         "chemdraw25_mol_salt",
         "urn:sha256:f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9",

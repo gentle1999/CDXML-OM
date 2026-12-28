@@ -8,7 +8,7 @@ from types import MappingProxyType
 from cdxml_om.core.content_model import ContentModel
 
 from ..properties import PROPERTY_METADATA
-from ..provenance.revvity_dtd import P_3f4a0fdb9e9d93eccd4e
+from ..provenance import cite
 from ..types import ChildMetadata, ObjectMetadata
 
 _CONTENT_MODEL_0000: ContentModel = ContentModel(
@@ -79,5 +79,5 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
         }
     ),
     content_model=_CONTENT_MODEL_0000,
-    provenance=(P_3f4a0fdb9e9d93eccd4e,),
+    provenance=(cite("revvity_dtd", "<!ELEMENT objecttag> and declared attributes/children"),),
 )

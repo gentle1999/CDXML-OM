@@ -8,14 +8,15 @@
 再分发许可文件、应用元数据和生成索引。
 本批已收到文件的只读检查结果见[人工采集审查报告](../../tests/fixtures/chemdraw/manual/intake-review.md)。
 
-当前语料有 13 个登记文件：两个固定版本的 RDKit 来源文件，以及
-`tests/fixtures/chemdraw/manual/molecules/` 中 11 个贡献者报告的 ChemDraw 导出文件。RDKit 文件声明
-`CreationProgram="ChemDraw 6.0.1"`；新文件声明 `CreationProgram="ChemDraw 25.5.0.5789"`，贡献者报告这些文件在
-Windows 上创建。manifest 直接引用原文件，不复制文件。
+59 份语料中，11 份来自贡献者手工导出，39 份由 Windows ChemDraw 原生接口创建，7 份由 Skydive 回传。
+这 57 份文件均已获准按项目 MIT 许可分发。手工导出批次的原始保存日期未知，`exported_on` 仍为 `null`。
+另有 2 份固定版本的 RDKit 样例，文件内的 `CreationProgram` 指向 ChemDraw 6.0.1。
+这两份旧文件单列，不计入 V0.2 的 50 份目标。
 
-贡献者确认这 11 个文件由本人创建，并授权按项目 MIT 许可随项目分发。原始保存日期未知，因此 manifest 将
-`exported_on` 记录为 `null`，并将实际获取日期记录为 `acquired_on`。嵌入的 `CreationProgram` 仍只是源文件元数据，不是独立的
-应用验证。目前没有 ChemDraw 应用证据记录；全部 13 个 fixture 仍为 `not-verified`。
+[实验 01](experiment-01.md) 在 13 份文件上执行 26 次成对检查，[实验 02](experiment-02.md) 新增 39 份文件和 78 次检查。
+[实验 03](experiment-03.md)新增 7 份文件和 14 次检查。部分样例记录实际导出与目标语义的差异。
+[118 条应用证据](../../tests/fixtures/chemdraw/application-evidence.json)中有 116 条通过。
+58 份文件通过了零编辑和受控编辑两种场景。`mol1` 两次均有标签重叠和新增 H 查询标签，状态保留为 `partial`。
 
 版本和特性索引从清单生成。编辑清单后先重新生成索引，再检查整个语料：
 
@@ -28,6 +29,26 @@ uv run --no-sync python -m tools.chemdraw_corpus validate
 登记的应用证据。特性标签只说明 XML 文件实际包含的结构，不表示 CDXML-OM 已为其提供类型或化学解释。验证器会检查少量内置
 结构探针的标签；新标签可通过 `feature_evidence` 记录匹配的 XML 标签或属性及来源观察，不受当前探针列表限制。
 
+## 大型反应能量图
+
+[图 S27 和 S31](../../tests/fixtures/literature/feng-2026/README.md)来自 Feng 等人的论文补充材料。
+这两份文件按 CC BY 4.0 单独署名，未计入上面的 59 份应用语料。
+[回归测试](../../tests/roundtrip/test_feng_energy_diagrams.py)可以离线运行，无需安装 ChemDraw。
+
+```bash
+uv run --no-sync pytest -q tests/roundtrip/test_feng_energy_diagrams.py
+```
+
+测试对照原件检查两次读写及定点编辑后的完整 XML，核对 939 条键、18 个能量标签，
+并从反应步骤经兼容图形追踪到对应的箭头。测试还会读取 S27 的两块 `ColoredMolecularArea`，
+逐一核对 16 条键的正向和反向引用，验证键 ID 更新、删除保护和填充颜色修改。
+
+在 Windows x64 上用 ChemDraw 25.5.0.5789 另存并重开 S27 副本时，原拼写的两块区域都保留了。
+只改一处为全小写，另存后剩一块。两处都改为全小写，另存后两块都消失了。
+[转换标签](compatibility.md#分子着色区域)后，两份副本都保留了两块区域、对应颜色和全部 16 条键引用。
+ChemDraw 另存时可能重新分配区域 ID 或调整 `BasisObjects` 的顺序，
+因此实机对照按区域所属片段、颜色和键集合核对。
+
 ## 添加来源文件
 
 需要从真实 ChemDraw 人工创建新语料时，按[人工采集目录与创建清单](chemdraw-manual-checklist.md)逐项保存；该清单不是现有 fixture，也不会自动登记 manifest。
@@ -37,31 +58,31 @@ uv run --no-sync python -m tools.chemdraw_corpus validate
 
 - `upstream-repository` 要求固定提交、来源路径和 URL、获取日期；允许再分发时还要提供来源项目许可文件。
 - `chemdraw-export` 记录贡献者、导出和获取日期以及来源说明。贡献者报告的导出日期未知时写 `null`；获取日期仍为必填。
-  贡献者报告与独立 ChemDraw 验证仍是不同证据。
+  人工导出使用 `contributor-reported-export`。原生自动采集使用 `automated-export`，另附 `reopen_record`。
+  检查器按输出名、哈希、版本和带时区的采集时间核对原始记录。采集时的首次重开不计入成对应用验证。
 - `user-authored` 记录创作者、创作和获取日期、来源说明，以及已知的权利人和权利依据。未知创作日期可写 `null`。
 
 未知值保持为 null；不要仅凭 XML 属性推断生成应用。已有文件保留原路径，并在清单中引用它们；不要复制到版本或特性
 目录。`versions/index.json` 和 `features/index.json` 是生成索引，不是额外的 fixture 副本。
 
-当前清单有 13 个文件，其中 11 个是贡献者报告的 ChemDraw 导出；这仍少于 V0.2 至少 50 个真实 ChemDraw 生成文档的目标。
-剩余应用检查还需要在外部 ChemDraw 环境中执行。
+[60 项清单](chemdraw-manual-checklist.md)的采集进度如下。
 
-清单中的结构特性标签反映了当前证据边界：
-
-| 类别 | 源 fixture 中已有 | 此语料尚未覆盖 |
-| --- | --- | --- |
-| 分子 | 单链和支链拓扑、非零 `Charge`、一个 `Isotope`、一个 `Radical` 值、nickname node、元素列表 query、`GenericNickname` 值、多个 page-level fragment 元素、显式氢元素 | query-bond 语义、更多 query 形式、电荷/同位素/自由基和氢表示组合 |
-| 立体化学 | 未识别到 | 楔形/虚线键、R/S、E/Z、交叉键、ABS/AND/OR、未定义立体化学 |
-| 键 | `Order` 未显式给出以及 `Order="2"` 属性的键 | 三键、芳香键、配位键、离子键、氢键、三中心键、波浪键、交叉键、query bond |
-| 反应 | 无 | 反应步骤、箭头、加号、原子映射、多步和多组分情形 |
-| 文档 | 单页、富文本、字体/颜色表、部分文件中的 graphic、annotation/represent 对象 | 多页、组、曲线、表格、object tag、嵌入对象 |
-| 高级对象 | 无 | 聚合物、TLC、光谱、生物和质粒对象 |
+| 类别 | 已收集 | 已观察的结构和余项 |
+| --- | ---: | --- |
+| 分子 | 13/13 | 电荷、同位素、查询键、稠合环、缩写、多片段 |
+| 立体化学 | 9/9 | 实楔、虚楔、R/S、E/Z、交叉双键、增强立体组和未指定构型 |
+| 键 | 4/8 | 已有单、双、三键组合及配位、波浪、交叉键。芳香、离子、氢键和三中心键仍待采集 |
+| 反应 | 10/10 | 角色引用、加号、条件、映射、分支和多步反应 |
+| 文档 | 14/15 | 多页布局、嵌套组、富文本、资源、曲线、注释、标签、交叉键及嵌入 PNG。仍需可读的表格 |
+| 高级对象 | 0/5 | 聚合物括号、TLC、光谱、生物形状、质粒图均待采集 |
 
 以上仅是 fixture 中观察到的结构，不代表类型化支持或兼容性声明。
 特性索引中的 fragment 数量只统计 page 的直接子 `fragment` 元素；nickname 展开结构中的嵌套 fragment 不算作单独的页面片段，也不据此断言它是独立分子。
 文件名为 `mol-query-atom-wildcard.cdxml` 的源文件实际记录了 `NodeType="GenericNickname"` 和包括 `X` 在内的 `GenericNickname` 值；manifest 只登记这些原始属性，不据此断言存在 wildcard-query 语义。同样，`NumHydrogens` 属性本身不能证明隐式氢行为。
 
 ## 准备 ChemDraw 候选文件
+
+批量检查现有语料时，可使用 [ChemDraw 实机任务包](skydive.md)。其中 B、C 两组由下面的候选生成器生成，输入文件使用短文件名，配对清单同步记录该文件名和原始哈希。
 
 为一个 fixture 准备无编辑序列化文件和一个受控类型化编辑文件：
 
@@ -70,11 +91,14 @@ uv run --no-sync python -m tools.chemdraw_corpus prepare-candidates \
   --fixture mol1 --output-dir /tmp/cdxml-om-mol1-candidates
 ```
 
-受控候选会将第一个节点沿 x 正方向移动 1.0 个 CDXML 坐标单位。命令会写出两个候选文件及 JSON sidecar，其中包含来源和
+默认的 `--edit auto` 将第一个有坐标的节点沿 x 正方向移动 1 个单位。没有合适节点时，依次尝试页面或组内文字、嵌入图片、现有颜色。
+可指定 `node-x`、`text`、`font`、`image-x` 或 `color`，目标缺失时会报错。
+`font` 将首个有字体的文本段改用表中另一种字体，`color` 选择色表中已有的不同非灰色条目。
+命令会写出两个候选文件及 JSON sidecar，其中包含来源和
 候选文件哈希。sidecar 会明确标记这些文件只是候选，不是应用证据。若目标文件已存在，命令会拒绝覆盖，除非指定
 `--force`。
 
-在 ChemDraw 中打开每个候选文件，另存为独立输出文件，关闭后重新打开保存的输出。对受控编辑文件，确认预期节点移动仍在
+在 ChemDraw 中打开每个候选文件，另存为独立输出文件，关闭后重新打开保存的输出。对受控编辑文件，确认预期的坐标、文字或资源改动仍在
 且文档可正常打开。将候选输入、ChemDraw 保存的输出、sidecar 和可选截图或导出证据放在仓库相对路径下，再登记应用证据。
 验证器允许候选输入哈希不同于源 fixture 哈希；它分别检查来源链接、sidecar 候选记录、输入哈希和保存输出哈希。
 
@@ -92,4 +116,5 @@ uv run --no-sync python -m tools.chemdraw_corpus validate-evidence
 `not-verified` 或 `partial`。样例说明中的用户报告视觉观察缺少本语料要求的成对
 保存/重开记录，因此不计入这里。
 
-当前仓库环境没有 ChemDraw 应用。证据格式和检查工具已就绪；实际应用验证仍需在外部运行 ChemDraw。
+核对回传文件时可以离线运行验证器。复现实机操作需要 ChemDraw。
+原始观察表的 build 为 5709，保存文件和已安装程序均为 5789。证据按写出版本登记，同时保留差异说明。

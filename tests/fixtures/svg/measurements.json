@@ -1,0 +1,3596 @@
+{
+  "algorithms": {
+    "measure.js": "b363dd7b436655ac38b431ce2ded889f707e080fadafb2fb204feaf88b68109f",
+    "metrics.js": "cee594be0cc97b91fa73a87fe1e81841698c821168993b3a1d454d2363e126d9"
+  },
+  "chromium": "149.0.7827.55",
+  "pages": {
+    "A12": {
+      "cdxml": "b376d890aaed192a3314c97b3b8f562b3878fca89923a42ec712c6ed21acee8b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19132,
+        "shared": 17677,
+        "svg": 18435
+      },
+      "png": "d5fecf9f41059d3ef04c5dd20dbcd7fe6bd43709985e1ee508419efc468b7afd",
+      "regions": {
+        "bond-aromatic-inner": {
+          "box": [
+            170,
+            410,
+            374,
+            441
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 376,
+            "missed": 430,
+            "ref": 1013,
+            "shared": 454,
+            "svg": 864
+          },
+          "control_svg": "b5d3b16738bbcdb76cd7295f6b1c316ef4a8c8c42e94ae1d5a7f6356c2dc5bff",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1013,
+            "shared": 886,
+            "svg": 896
+          }
+        }
+      },
+      "svg": "45f87894e9480b0081ec21fa6020050e721fb6c65e61e659de582a752f40a82e"
+    },
+    "A13": {
+      "cdxml": "77833d003c634b2d6f6bf0680138406901214fe13787472604ce8e4ce4df8993",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 13372,
+        "shared": 12297,
+        "svg": 12877
+      },
+      "png": "017ff0d01a390cf95c8ad4383fef58f87af1e8a96915ee95da77c47af5a4549e",
+      "regions": {
+        "bond-aromatic-both": {
+          "box": [
+            170,
+            410,
+            374,
+            470
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 800,
+            "missed": 915,
+            "ref": 1847,
+            "shared": 700,
+            "svg": 1600
+          },
+          "control_svg": "ab134a742fbfb99bb8ee85d6fefd07c67898e3dada9e257f77ada116358a1a27",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1847,
+            "shared": 1620,
+            "svg": 1648
+          }
+        }
+      },
+      "svg": "ffe7bf8160d6e284964dc4e96b0064a74475e940e6aa95641efecd97106e8bfe"
+    },
+    "B01": {
+      "cdxml": "3537ca4ae86afdfa58b5d5d08ead4c85ebdd7c2fe4c98389ddae912c81253304",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 10222,
+        "shared": 9932,
+        "svg": 10223
+      },
+      "png": "da682b2d682756e93d0969c9d630bc2d166ed2a5213aa6e918aee873f16ab9e8",
+      "regions": {
+        "stereo-wedge-bond": {
+          "box": [
+            130,
+            97,
+            198,
+            215
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 649,
+            "ref": 2326,
+            "shared": 1253,
+            "svg": 1253
+          },
+          "control_svg": "3f8485d9c13460de22ce143e9f08a6b85b9ab7616557572e84e186f82618da5d",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2326,
+            "shared": 2315,
+            "svg": 2329
+          }
+        }
+      },
+      "svg": "930d6cb21ae4ffcbba86d4c3f745cc833f3cb77a22d3673af284ba2d8d0bc81c"
+    },
+    "B02": {
+      "cdxml": "af5d4b7525b02c0aa325e91d5b20366d243145b1e013eedf4c7ef0c9edd09afd",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 8976,
+        "shared": 8683,
+        "svg": 8981
+      },
+      "png": "bd0355855530e2cc697590c0848cb8b4981457e515888234733e9170058ff6b7",
+      "regions": {
+        "stereo-hash-bond": {
+          "box": [
+            130,
+            97,
+            198,
+            215
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 440,
+            "missed": 307,
+            "ref": 1113,
+            "shared": 615,
+            "svg": 1253
+          },
+          "control_svg": "3f8485d9c13460de22ce143e9f08a6b85b9ab7616557572e84e186f82618da5d",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1113,
+            "shared": 1098,
+            "svg": 1112
+          }
+        }
+      },
+      "svg": "c4c4dc8e729df6ff935098865ea7f29850d4ab3f78e5b59614327b416d65930d"
+    },
+    "B03": {
+      "cdxml": "21e03b71b6c641bc986260ef39b06e8b9cd96a97258668194e23b1b9d810b4bc",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 21663,
+        "shared": 20536,
+        "svg": 21649
+      },
+      "png": "699f95759b7cc4fae240b15cb4901d46a1e5bf39239e00deff5b951f20069f04",
+      "regions": {
+        "stereo-rs-labels": {
+          "box": [
+            112,
+            233,
+            1100,
+            317
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 2465,
+            "ref": 8145,
+            "shared": 5466,
+            "svg": 5694
+          },
+          "control_svg": "d6c41c9b03b61ae8905e79aa592fa767d7da75210bf41bc2d9d0da778791eed7",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 8145,
+            "shared": 7575,
+            "svg": 8234
+          }
+        }
+      },
+      "svg": "eba39ce8468028b019c74ac4611f8550c651f37dffa083db001d6011da052d79"
+    },
+    "B04": {
+      "cdxml": "014b6de8fd065945784f61b795b81d8b80ef4b96b39f7aa3deb6f3390ca0a8fa",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 16256,
+        "shared": 15880,
+        "svg": 17078
+      },
+      "png": "0fd75639aec598db233101be4accadf2e5334ed6d0969b1ea6860ed256ea4a0c",
+      "regions": {
+        "stereo-ez-double-bonds": {
+          "box": [
+            135,
+            42,
+            1118,
+            263
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 2249,
+            "ref": 10876,
+            "shared": 8561,
+            "svg": 9149
+          },
+          "control_svg": "2d51963e4d47b05523769c7a259b923aeb08dbebe31218ec058c2651924d7ed4",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 10876,
+            "shared": 10573,
+            "svg": 11585
+          }
+        }
+      },
+      "svg": "5aafacc72bab22f54b1cd1389a177cb68d0b537886966f66bac4a56b53e5f8d6"
+    },
+    "B05": {
+      "cdxml": "3654f2163ff09dbd0892da8ca59fd160ba0d9a055a6c8c8701044f212d476a2c",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19773,
+        "shared": 19175,
+        "svg": 19767
+      },
+      "png": "8bf578346a1749e971433bc0573c201267b0e357c4437d3573d15ae6c1f76580",
+      "regions": {
+        "reaction-single-step": {
+          "box": [
+            339,
+            9,
+            820,
+            109
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 3803,
+            "missed": 3816,
+            "ref": 9641,
+            "shared": 5272,
+            "svg": 9630
+          },
+          "control_svg": "699612d1159079cb54b351c734692297699e51182775ece4710835b0c754bb35",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 9641,
+            "shared": 9552,
+            "svg": 9628
+          }
+        }
+      },
+      "svg": "48aaaf9a6ba8db2ce0d7819c936cbf118e56426fe81c1246322ceea5243476bf"
+    },
+    "B06": {
+      "cdxml": "0cdaa57792b67a5bede9f82fd0170d554deebd15d0d585b8a1f1a0cfc25c99db",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 41405,
+        "shared": 39900,
+        "svg": 40678
+      },
+      "png": "fd7362f45f0d95480e99cfa9d2c5adb94d0997db1691a758eefacf8b92501014",
+      "regions": {
+        "reaction-multiple-reactants-products": {
+          "box": [
+            2760,
+            193,
+            2840,
+            269
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 906,
+            "ref": 906,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "3da70fba147f9092e9d500fe1d63500baf345b5faa4dec86cc56c9a589aa65d0",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 906,
+            "shared": 863,
+            "svg": 871
+          }
+        }
+      },
+      "svg": "2609f75993621beaa4669d2dfefa7c53ba9547f0d6d1c7ce6a9174d3c5219921"
+    },
+    "B07": {
+      "cdxml": "2230e62937359c518fc1f2e6015f66698210fdf61f24859ca2b9747a22cddd7e",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 22408,
+        "shared": 21696,
+        "svg": 22378
+      },
+      "png": "5b481a0591c64bfcc1177498030e827e1fd30cdaa467947f90fed01dc3882f62",
+      "regions": {
+        "reaction-pluses-and-arrows": {
+          "box": [
+            319,
+            5,
+            398,
+            84
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 906,
+            "ref": 906,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "cd5303717b03ecfa2aa801bdcb2660143b3002b82e045b75531d7658ecad055c",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 906,
+            "shared": 863,
+            "svg": 872
+          }
+        }
+      },
+      "svg": "c8062254287b3cc654a2cfc44b361491c40f0d9f3b4b8faaba9a60d08c9f86ca"
+    },
+    "B08": {
+      "cdxml": "46aaf0b738f0a6b86162a820c1271f4ab5a05840a3b7a7614939f2b9e32d9fe8",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 35350,
+        "shared": 34367,
+        "svg": 35027
+      },
+      "png": "2d3ee09f38b6fec309525b184a0733badccabb51c0ce75125bba4d4116d817aa",
+      "regions": {
+        "document-multiple-pages": {
+          "box": [
+            8815,
+            5,
+            9520,
+            408
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 18341,
+            "ref": 18341,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "24a147949a1c001fc8c932e4cd508eae228e565b2168760675eb381c7291740b",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 18341,
+            "shared": 17845,
+            "svg": 18299
+          }
+        }
+      },
+      "svg": "ccb6cef722ad4b1af01062bd840d8f59a2e89d1cadb347e1b7190d2e2cf109ae"
+    },
+    "B09": {
+      "cdxml": "16ed499f2f7ee623dff87cf1cf6df82563a849e86fd8229aa47aa392a2894958",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 47901,
+        "shared": 45079,
+        "svg": 45411
+      },
+      "png": "fc40a1251e32e135c8ec4ac64a38d723e866e51cc2e2043734ccb40d3020e4e8",
+      "regions": {
+        "document-nested-groups": {
+          "box": [
+            64,
+            4,
+            784,
+            50
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 8640,
+            "ref": 8640,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "88ddb25ed405847b5d7ff2ef4ae20de309205c89680ee1b27632b3207bf50383",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 8640,
+            "shared": 7920,
+            "svg": 7920
+          }
+        }
+      },
+      "svg": "80de2c487d2ca4a59bd75469910fa721a5ea06b4854754d6a1f2447ac19dfb33"
+    },
+    "B10": {
+      "cdxml": "d4f1927382bfc798754a14c514cadc09630efd0a11fafe894960d481d465ef8a",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 14991,
+        "shared": 14407,
+        "svg": 15151
+      },
+      "png": "b5145d5c7cf968465099610277e44594de19076acfc46fb13056639a0fa7e524",
+      "regions": {
+        "document-rich-text-runs": {
+          "box": [
+            9,
+            13,
+            596,
+            156
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 4239,
+            "missed": 5819,
+            "ref": 14991,
+            "shared": 6536,
+            "svg": 12603
+          },
+          "control_svg": "fbbea6efd11f2d365dfbf14ec4e8ebdb7a5929e3f06299d80db19622e7bc418b",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 14991,
+            "shared": 14407,
+            "svg": 15151
+          }
+        }
+      },
+      "svg": "9100416f3d1a9141639fdcdf16c42a13b4c8a8ddd82ff5fb100d11affc969aae"
+    },
+    "B11": {
+      "cdxml": "3182fdf055391f482ec9d3ff75e884e14dbf60f5514814bda72705896ba213e0",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 8247,
+        "shared": 7544,
+        "svg": 8286
+      },
+      "png": "8c6b3771ba91cdd942c9820cfc024a418e2e80a81a0d3593267907035337fb6f",
+      "regions": {},
+      "svg": "1346348a39b0ce5286c89d2c8a105eb20ccac2fa64cbea562a41952b552a2017"
+    },
+    "B12": {
+      "cdxml": "35590ccd1b86d1a5c1ba063487299f938eb0cf519d9c2744f46eb8ee5fe0c15e",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 10403,
+        "shared": 9875,
+        "svg": 10525
+      },
+      "png": "9f3614e02a4b5e44bc544d2cd14b376f4da8ccdf7efdb59e26a76306e121832a",
+      "regions": {},
+      "svg": "7c801f4ad782a884e1a035e8d424ff7ce198893ea76f06952387f10dcb2c588a"
+    },
+    "B13": {
+      "cdxml": "0b0fae0bfa0c2e0e45ea208d7858e100b0ab29c5ea1d228aef2166c084fdb29b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 5133,
+        "shared": 4940,
+        "svg": 5267
+      },
+      "png": "9754f5303ce99ad3ceaa2342b4105f812f331d12e4be3c687ccce04a0a60a19a",
+      "regions": {
+        "mol-query-bond-order": {
+          "box": [
+            125,
+            174,
+            257,
+            256
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 849,
+            "ref": 1488,
+            "shared": 574,
+            "svg": 672
+          },
+          "control_svg": "d1f913a56bbb20cb5554f0625a28f82058bb8b5076e687c6ed4349dab356d801",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1488,
+            "shared": 1313,
+            "svg": 1596
+          }
+        }
+      },
+      "svg": "afaa49a258e25114a35684c12e45f3961864d92cf6fa946ebdddfe2202dadd6e"
+    },
+    "B14": {
+      "cdxml": "c44a3ad0e778b95adf0c967673d078350fc4f823982cd0fbc7f3dd609c55f389",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19867,
+        "shared": 19331,
+        "svg": 19601
+      },
+      "png": "a795a0e24327900a4b316987a043b72777c904ccb3721d23582ff9cb7ef72039",
+      "regions": {
+        "mol-coordinate-ring-system": {
+          "box": [
+            290,
+            113,
+            333,
+            267
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 1694,
+            "ref": 1694,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "03be9a5f76e8d2810c4df64eefafaa723577111757501c4ded587131933148c7",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1694,
+            "shared": 1540,
+            "svg": 1540
+          }
+        }
+      },
+      "svg": "6a7f0e48693bb38078a43b9704837f47cb46a3b3fb99b4b9a0baf7de715ecfbe"
+    },
+    "B15": {
+      "cdxml": "43eea04e724adda0d832b117e8f309411684a7aa35682dcac7c76cc767a15d63",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6809,
+        "shared": 6690,
+        "svg": 6791
+      },
+      "png": "73f2abf154e5590b10ddccc50091295c7b79b7a9081e42cc578239bf23d09ec9",
+      "regions": {
+        "stereo-crossed-double-bond": {
+          "box": [
+            130,
+            113,
+            247,
+            181
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1727,
+            "missed": 1281,
+            "ref": 2283,
+            "shared": 637,
+            "svg": 2808
+          },
+          "control_svg": "ea24ca8e5fcf5675b63ac06612373e9f06cb552fb74048c9890dc866d1ebcfe2",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2283,
+            "shared": 2250,
+            "svg": 2254
+          }
+        }
+      },
+      "svg": "9c21b537f649fe2cdce45232f125069868f846eb8ca637662117e00602e2cc13"
+    },
+    "B16": {
+      "cdxml": "96837a4f348d5d5765a26f39ef2d15fb57a4cb55a1f2316bfac020309a5bbd17",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 11734,
+        "shared": 11332,
+        "svg": 11735
+      },
+      "png": "b920f5015669f0fb12e3dd4e39a7c2f6fee2301755e02d8ae0166b7e39e1f971",
+      "regions": {
+        "stereo-enhanced-abs": {
+          "box": [
+            105,
+            232,
+            225,
+            317
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 1512,
+            "ref": 2593,
+            "shared": 1061,
+            "svg": 1095
+          },
+          "control_svg": "930d6cb21ae4ffcbba86d4c3f745cc833f3cb77a22d3673af284ba2d8d0bc81c",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2593,
+            "shared": 2461,
+            "svg": 2607
+          }
+        }
+      },
+      "svg": "ea01a5b5aa90273c4a8cebaec8554ac535457d9917fe47b4e1d4dbd85efc1961"
+    },
+    "B17": {
+      "cdxml": "bf54141a607f2660607ad6408745bac67e5c20966b2fafd8e5c79fd5f1a6f666",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15242,
+        "shared": 14769,
+        "svg": 15238
+      },
+      "png": "9aaaa029a814fa2a5efa3a4a2225e6fb1866c7508fe027362a1a6d1d64821fd9",
+      "regions": {
+        "stereo-enhanced-and": {
+          "box": [
+            110,
+            215,
+            363,
+            315
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 965,
+            "missed": 1027,
+            "ref": 5287,
+            "shared": 3812,
+            "svg": 5201
+          },
+          "control_svg": "0bec43002a854fd576e7fc56086d82f115b1a39095d3db2977eb464764180e79",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 5287,
+            "shared": 5026,
+            "svg": 5339
+          }
+        }
+      },
+      "svg": "6f723745fd59bbeec64c9532244f8632ea33955881014984c5c02d20f234b3c4"
+    },
+    "B18": {
+      "cdxml": "b0a9f95ce001da050abf83d2b39b40c39157652522eb8e085dae8a33cc3a3eb2",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15186,
+        "shared": 14720,
+        "svg": 15200
+      },
+      "png": "a2dda4f90bcaa751c2272d52cbd7516f124aa1a46c3ff9f6b8985b219543b3fa",
+      "regions": {
+        "stereo-enhanced-or": {
+          "box": [
+            110,
+            215,
+            363,
+            315
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1014,
+            "missed": 1001,
+            "ref": 5231,
+            "shared": 3830,
+            "svg": 5339
+          },
+          "control_svg": "d88c253406fbc120c6612d198b7d9826f257bd69d3795d5aae8f3350a97eb749",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 5231,
+            "shared": 4977,
+            "svg": 5301
+          }
+        }
+      },
+      "svg": "98291d47b86a694fdad8af2499dd76d39f8808795d0fdab92edbeeeab5d2c0aa"
+    },
+    "B19": {
+      "cdxml": "af0b5cd7ff4cfa3177e5985fd5546d1b6716ef1be8c6945076f016f0a74d6a2a",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 9141,
+        "shared": 8866,
+        "svg": 9143
+      },
+      "png": "3218ccd76f66b88ab80c0da667eab518c9fbdff60e2bd82ec688d85ae7cf4a56",
+      "regions": {
+        "stereo-undefined-center": {
+          "box": [
+            130,
+            97,
+            198,
+            215
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 650,
+            "missed": 0,
+            "ref": 1253,
+            "shared": 1253,
+            "svg": 2329
+          },
+          "control_svg": "930d6cb21ae4ffcbba86d4c3f745cc833f3cb77a22d3673af284ba2d8d0bc81c",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1253,
+            "shared": 1253,
+            "svg": 1253
+          }
+        }
+      },
+      "svg": "3f8485d9c13460de22ce143e9f08a6b85b9ab7616557572e84e186f82618da5d"
+    },
+    "B20": {
+      "cdxml": "59874aedf5588c7621d64c8ae65533dc164c9e635a1847f4cd9024c8f9c5d38f",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15613,
+        "shared": 14558,
+        "svg": 15715
+      },
+      "png": "22a8f35b203c498d0e575507b31d5c57e6e90aeacf1fe6a33078d7b9ec6b54cd",
+      "regions": {
+        "bond-single-double-triple": {
+          "box": [
+            890,
+            15,
+            1660,
+            97
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1836,
+            "missed": 7324,
+            "ref": 9150,
+            "shared": 1660,
+            "svg": 3673
+          },
+          "control_svg": "e105025ed7ab44417c84efdcb889463178ac2ffe623962863c3b2f512070143c",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 9150,
+            "shared": 8652,
+            "svg": 9349
+          }
+        }
+      },
+      "svg": "f53220b15ee1368add4e4a665cde52c775866df8f398b2e59d86c4e3a58036aa"
+    },
+    "B22": {
+      "cdxml": "54ea49557cbef57120b207cfecfd4fb9fd382a0cd98109ca93ec6eb8388f2e98",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 12991,
+        "shared": 12128,
+        "svg": 12831
+      },
+      "png": "f5bdb9feee5096122ce44cbaac43a81745506323937f2d662f91361e059e8cfb",
+      "regions": {
+        "bond-dative": {
+          "box": [
+            174,
+            181,
+            337,
+            254
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 40,
+            "missed": 1094,
+            "ref": 2865,
+            "shared": 1453,
+            "svg": 1639
+          },
+          "control_svg": "b1559c92e7a3c6f6302dafddd043f513f5d44c3d80ed53cc69660739fea14bbc",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2865,
+            "shared": 2746,
+            "svg": 2820
+          }
+        }
+      },
+      "svg": "88fa018a6bd9304fa57fa61b6756788e4607457ced0ab546a554226682be37a3"
+    },
+    "B26": {
+      "cdxml": "272ce9287f77c41a0452048796bab31e1ad04d711732d60289c44a1e5a27448e",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 9865,
+        "shared": 9552,
+        "svg": 9838
+      },
+      "png": "345be6df168db98da718e915536793dc827c501ea74d305ec8d6f10d7c51fb58",
+      "regions": {
+        "bond-wavy": {
+          "box": [
+            130,
+            97,
+            198,
+            215
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 154,
+            "missed": 815,
+            "ref": 1940,
+            "shared": 811,
+            "svg": 1253
+          },
+          "control_svg": "3f8485d9c13460de22ce143e9f08a6b85b9ab7616557572e84e186f82618da5d",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1940,
+            "shared": 1902,
+            "svg": 1906
+          }
+        }
+      },
+      "svg": "2ca70c2e644d793578aa435973bd35f828ac1fed27d714fac5e4230b3dc986ba"
+    },
+    "B27": {
+      "cdxml": "26e4b7ab8c227b1da9be2245c927fcb0899b895fddb06bec1b9fd20b365ac784",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6635,
+        "shared": 6576,
+        "svg": 6669
+      },
+      "png": "a37337916643eec3f020986778ee4a17c784408538f08c772b40598b8364f32a",
+      "regions": {
+        "bond-crossed": {
+          "box": [
+            102,
+            119,
+            275,
+            178
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1541,
+            "missed": 1356,
+            "ref": 3153,
+            "shared": 1350,
+            "svg": 3430
+          },
+          "control_svg": "7f682cddf400ffac77fb9f5164d185799d11f3e6838f7e78ac5875edc8b01af8",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 3153,
+            "shared": 3147,
+            "svg": 3173
+          }
+        }
+      },
+      "svg": "443058e2c70cfb3a597184d898ddb6b3c4b705dcdd6fde7dc6f30e4d56d572fb"
+    },
+    "B28": {
+      "cdxml": "b76973e432ae0747661804c0f0875872e540b6cb58578fd10f5210b34d96dea6",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 33725,
+        "shared": 32777,
+        "svg": 33853
+      },
+      "png": "2b0931da575f7ecf5e5e4ba9dac75ef5a7627183a487205b92b13830ae82ffaf",
+      "regions": {
+        "reaction-multistep": {
+          "box": [
+            1195,
+            9,
+            1630,
+            109
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 3800,
+            "missed": 3822,
+            "ref": 9041,
+            "shared": 4664,
+            "svg": 9019
+          },
+          "control_svg": "3e2e293d5031a38766af2f31cfb81fc746b56844be5617af753e916c5dcfde02",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 9041,
+            "shared": 8944,
+            "svg": 9016
+          }
+        }
+      },
+      "svg": "c561e5da6d9a5120cb2f96a40a281d1630791efd583f97c4a57328fe7595ebdc"
+    },
+    "B29": {
+      "cdxml": "3424eb56b1d6be55108c11b2b22e3b27c3d2cc4d198e8e4edc055684b8acedbe",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 31663,
+        "shared": 31518,
+        "svg": 31558
+      },
+      "png": "9432ba58118ebf3fd19a8fc53fedb48ff48e3fbfdee62becbccfcf40b30a8616",
+      "regions": {
+        "reaction-arrow-types": {
+          "box": [
+            0,
+            510,
+            776,
+            674
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 9266,
+            "missed": 9073,
+            "ref": 19569,
+            "shared": 7501,
+            "svg": 19780
+          },
+          "control_svg": "b6ebdee36ae1616c78319edb85bd72f73a9c86b51ab57d7cc76d78b28928ea2c",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 19569,
+            "shared": 19542,
+            "svg": 19556
+          }
+        },
+        "reaction-equilibrium-left": {
+          "box": [
+            0,
+            600,
+            210,
+            674
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 58,
+            "missed": 1486,
+            "ref": 3918,
+            "shared": 2114,
+            "svg": 2199
+          },
+          "control_svg": "2e5b50a0f88c2f9c23b1d9f1f6e1f97e0aa1a15b960b1ebf323f405928808be3",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 3918,
+            "shared": 3891,
+            "svg": 3894
+          }
+        },
+        "reaction-equilibrium-right": {
+          "box": [
+            566,
+            510,
+            776,
+            600
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 68,
+            "missed": 1493,
+            "ref": 3947,
+            "shared": 2135,
+            "svg": 2242
+          },
+          "control_svg": "2e5b50a0f88c2f9c23b1d9f1f6e1f97e0aa1a15b960b1ebf323f405928808be3",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 3947,
+            "shared": 3947,
+            "svg": 3958
+          }
+        }
+      },
+      "svg": "401f85b13ef226fafe612d05c9cc146c7f2cc1eeaeef198d53da95b240d87ec1"
+    },
+    "B30": {
+      "cdxml": "1876fb34ac64e23818375ee1a529a5a3d8f094177592a797d529906771bf0eab",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 22819,
+        "shared": 21471,
+        "svg": 22498
+      },
+      "png": "9bae0a72fc00ba4b40d423425b457f3512eb8d553cbfe54f698104f2ae063c06",
+      "regions": {
+        "reaction-objects-above-below-arrow": {
+          "box": [
+            529,
+            15,
+            632,
+            375
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1378,
+            "missed": 1370,
+            "ref": 4282,
+            "shared": 2301,
+            "svg": 4177
+          },
+          "control_svg": "f1d549e3fef1bad43b002597e3ae44a91d33a84377dca89aa9e8d3891d029978",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 4282,
+            "shared": 4004,
+            "svg": 4177
+          }
+        }
+      },
+      "svg": "98e0303586066aa61e243632a4d2360fa3f4fa733a71afaa917340a8bd8ac2ed"
+    },
+    "B31": {
+      "cdxml": "517488ca18d9f47c4a3f623fadca75d3088ca86c4f98ced4f6831972779485cf",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19757,
+        "shared": 19160,
+        "svg": 19775
+      },
+      "png": "9feb8defeaedde5f4654ea129f10b39fed03566cc538e77cfec16f7651f0364f",
+      "regions": {
+        "reaction-atom-mapping": {
+          "box": [
+            8,
+            61,
+            225,
+            125
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 544,
+            "missed": 0,
+            "ref": 1826,
+            "shared": 1825,
+            "svg": 2379
+          },
+          "control_svg": "f0d23ba52492ed32792e7bb2ef1f1a23d9054350761783bdb893eacc9a4a07cb",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1826,
+            "shared": 1825,
+            "svg": 1835
+          }
+        }
+      },
+      "svg": "0e1bbf090beab43be3886df29e43eabf821135ab03b2e0beba7660dc10e824b4"
+    },
+    "B32": {
+      "cdxml": "7e735a265185283e5d2b89443c883db80ccac134ea9dcac47efac0f645b28a03",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 37840,
+        "shared": 36298,
+        "svg": 37521
+      },
+      "png": "6c18de5980c3e1e08a04ccfb2309c842f5861742dd77ab8ed493a349591faff4",
+      "regions": {
+        "reaction-branched-scheme": {
+          "box": [
+            336,
+            587,
+            916,
+            896
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 3691,
+            "missed": 3728,
+            "ref": 11068,
+            "shared": 6342,
+            "svg": 10896
+          },
+          "control_svg": "cfa773db132d60fba428f68102084e414c9923ea1d34a85473c7a6c212e90f92",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 11068,
+            "shared": 10541,
+            "svg": 11018
+          }
+        }
+      },
+      "svg": "1288643c64f5f79bd9d37e3f3d4d2a814890a2aa7f1e00714d27c623af16d36c"
+    },
+    "B33": {
+      "cdxml": "668c9d1c6b269f6929616ea44daea20aebb72f370821268dfff883521eee7ca5",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 29344,
+        "shared": 27985,
+        "svg": 28822
+      },
+      "png": "eec9259250ee477e0b0224a3e3d5833d37fd0d14a5460405f96e55a8abd2e366",
+      "regions": {
+        "reaction-stereo-change": {
+          "box": [
+            1429,
+            98,
+            1485,
+            219
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 751,
+            "missed": 0,
+            "ref": 1129,
+            "shared": 1127,
+            "svg": 2372
+          },
+          "control_svg": "f89719d4bdd52ecf2f45d506e45643069c5792b54ea96b1763f77135fcf72006",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1129,
+            "shared": 1103,
+            "svg": 1134
+          }
+        }
+      },
+      "svg": "d840a9067aaf9a91e816e0ec03917f25382da577492f1fcfd83b10afd5af77ad"
+    },
+    "B34": {
+      "cdxml": "2e3d16bab9ca96ee72855e7970fb81133e82eec1b729c0960759f24613291d39",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 44206,
+        "shared": 42450,
+        "svg": 43037
+      },
+      "png": "bf9a3ae20206abdfb7b60f940cb0bb01eaff2a31f1223ec7d6310a9757b12566",
+      "regions": {
+        "reaction-integrated-document": {
+          "box": [
+            2068,
+            11,
+            2219,
+            389
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 4357,
+            "ref": 6169,
+            "shared": 1661,
+            "svg": 1661
+          },
+          "control_svg": "fe8e5c3c0365cf5b6da087aa1b9146d9214087a437abaea5f3f81f9f97163b48",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 6169,
+            "shared": 5758,
+            "svg": 5895
+          }
+        }
+      },
+      "svg": "c84043862ff2ccd148073bccec0cb65c91cfd560443a6a77a017a37a45b636d3"
+    },
+    "B35": {
+      "cdxml": "95f09fbb3c2ee02a85ea3f1d00cf4400810dc5ec7383276efa18098c170f0e28",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 38278,
+        "shared": 37948,
+        "svg": 38156
+      },
+      "png": "eb159a75da88d4dfd50c0a374be26e2cb4f6f32f9c030d3a5a1a17d40960a00b",
+      "regions": {
+        "document-graphics": {
+          "box": [
+            0,
+            0,
+            700,
+            430
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 21305,
+            "ref": 21305,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "c84746d6367dbd6dbd3d3ecfec5118aa5c4cca553886c78dd622b4ed6448c95e",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 21305,
+            "shared": 21295,
+            "svg": 21299
+          }
+        }
+      },
+      "svg": "10f6f35f4d408702cda9f4cf96c957da0a22a25a2e34949fddf717c860a5fc1f"
+    },
+    "B36": {
+      "cdxml": "5b1ed94f9e21c8ab6a160a5e4c34d4504d1a0cfff9d7e56dca941cb46bf1974f",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 24713,
+        "shared": 24286,
+        "svg": 24640
+      },
+      "png": "e7823e448082489df6e88c488aa156ba2d58b1aa6d95d39bd3073a668df61dd8",
+      "regions": {
+        "document-curves": {
+          "box": [
+            13,
+            8,
+            576,
+            377
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 2315,
+            "missed": 4550,
+            "ref": 10156,
+            "shared": 5444,
+            "svg": 7899
+          },
+          "control_svg": "9e87b833938fb60d7c6bd4ed39a234dc533a9301a363fe3fd21a802c812ee129",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 10156,
+            "shared": 9985,
+            "svg": 10088
+          }
+        }
+      },
+      "svg": "8b23f96cdfc4407b29c702fe1839feebfef7dcc0d1a84b54507b1a1a829bd6d1"
+    },
+    "B38": {
+      "cdxml": "f2b6b73a875821d6ed4a9acce407aa0ed6b9f8ebd49af2daaf6b471420f8f2a8",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 10908,
+        "shared": 10639,
+        "svg": 10823
+      },
+      "png": "408e6f80018f0ea5ffd387f4660b8945edaf0a802dd6aaef450be6748b82613f",
+      "regions": {
+        "document-annotations": {
+          "box": [
+            12,
+            140,
+            321,
+            235
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1687,
+            "missed": 0,
+            "ref": 2090,
+            "shared": 2090,
+            "svg": 3777
+          },
+          "control_svg": "de83135598a525c468d565dbfa0f9ddbf17fdd149bb793e62b46789eefaa806c",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2090,
+            "shared": 2090,
+            "svg": 2090
+          }
+        }
+      },
+      "svg": "57891c91e6aec0eaafa8f46d787806112d9a90e31c58c6fad39e6ffdb12c965b"
+    },
+    "B39": {
+      "cdxml": "b0b36d9b9a56fe724d38dc42b1ab38c53f3e1b7aba072bc0ac4548877b4a18f7",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 16367,
+        "shared": 16005,
+        "svg": 16310
+      },
+      "png": "0539de67caa6336afdf3fe426511c85eeaee541d81b1b5ad2d700970228c05db",
+      "regions": {
+        "document-object-tags": {
+          "box": [
+            752,
+            140,
+            1069,
+            235
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1333,
+            "missed": 0,
+            "ref": 2090,
+            "shared": 2090,
+            "svg": 3423
+          },
+          "control_svg": "43a342f5991aa7faccee83524cfa50ef655bf1193a2719df41cce16400b62eb5",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2090,
+            "shared": 2090,
+            "svg": 2090
+          }
+        }
+      },
+      "svg": "9f6c3e24b482c2b8931de388be23283e3680c271c0c7b114fb272196e0e3c0e2"
+    },
+    "B40": {
+      "cdxml": "22dec56cd6ffbfb28d731ea44311d5fa7682453167dc45cf9bf6c995d8997820",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 35908,
+        "shared": 35908,
+        "svg": 35912
+      },
+      "png": "9dc1169eeabccad18b1fd2127863b35fba1e477ec13c92342db669c22dd09834",
+      "regions": {},
+      "svg": "7b06872fb672c1337f64c48d9c1547e38ac850b8ffcb0abfd84717794820d100"
+    },
+    "B41": {
+      "cdxml": "930eed964e7e2f8110bb343f42e685af4fa35250fd22e7a60d93b9558717b568",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6854,
+        "shared": 6335,
+        "svg": 6710
+      },
+      "png": "8b1cbe1e8a60c39cc985cec4bfe6b8bb6bbe08e26f72b025e03fe70388d80ca7",
+      "regions": {
+        "document-rotated-text": {
+          "box": [
+            5,
+            14,
+            185,
+            190
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 2042,
+            "missed": 2190,
+            "ref": 2536,
+            "shared": 202,
+            "svg": 2499
+          },
+          "control_svg": "9d57c9c49b7728fd907b363ec05663888bb7a2aab009dfe3a5071946bf26c5a1",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2536,
+            "shared": 2294,
+            "svg": 2534
+          }
+        }
+      },
+      "svg": "afef5eac369ee26bac2be892ac7391f58be7b6feeefe9aea216665a650674293"
+    },
+    "B42": {
+      "cdxml": "3a7715b055fd3183967f85fb91ac57ba9a1725510e4e8b5edcd3992b620f175f",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 29289,
+        "shared": 27851,
+        "svg": 28885
+      },
+      "png": "9e871044d852c7726beaa0990c18ccaaf45ccba5b9a10655aad6b8a44619a1a5",
+      "regions": {
+        "document-crossing-bonds": {
+          "box": [
+            292,
+            197,
+            317,
+            221
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 85,
+            "missed": 0,
+            "ref": 175,
+            "shared": 167,
+            "svg": 307
+          },
+          "control_svg": "0c6328f126f6f1dd127c4eb461f75e0ae88264f2c3f1358ea631af7a0c8c8b8b",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 175,
+            "shared": 167,
+            "svg": 167
+          }
+        }
+      },
+      "svg": "06586672caf2669621c52ca9cc36017de027699059433d436c3b5b8790190e7a"
+    },
+    "B43": {
+      "cdxml": "01f7d189a2495ab4b9ed3cae1db2a6b9914bf8b425641cab58bfa161f8063530",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 80792,
+        "shared": 79697,
+        "svg": 80313
+      },
+      "png": "8e839d0b6b13ab6e5e413531cfba3f450cf14f8c80b3634c916eaa04716318b0",
+      "regions": {
+        "document-molecule-reaction-integration": {
+          "box": [
+            80,
+            0,
+            1950,
+            50
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 20570,
+            "ref": 20570,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "a55d060197376424f5256d96e1bc932a1e97ef226314b7b1f696f724533e113d",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 20570,
+            "shared": 20570,
+            "svg": 20570
+          }
+        }
+      },
+      "svg": "a37fbba6d4b47ea8850babd284b9b0bd793d52561cfee907b00fa9f4414530f8"
+    },
+    "B44": {
+      "cdxml": "a639e609b5e2b2b248e93bb565e8f14d06c228da5c30818ddf66ce1f4b6ba5d9",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 27657,
+        "shared": 26596,
+        "svg": 27578
+      },
+      "png": "45be6c59d8adc0d26c3e36351072c51eaca45992e69e2ee1eb14d38fe237803c",
+      "regions": {},
+      "svg": "78b22a3658a018bc8ca14cb2247d3cbc2c000095d22561f986dc10fbd1fbc2ac"
+    },
+    "C01": {
+      "cdxml": "033b4c2f40c5af7197923b6a88306bbdfe9b0471abee3602924912ff683f2119",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 10138,
+        "shared": 9858,
+        "svg": 10142
+      },
+      "png": "8f3a356f9eaa533cfffccc5bf0ee7eb29e655f7691010d077066f9fa03419fce",
+      "regions": {},
+      "svg": "b5135361a3f627d1ec7e510d0ae404b39578bc6103975286874e4154e14e684c"
+    },
+    "C02": {
+      "cdxml": "f5a058035fd1f1c0c4244206c4e86def9aa842d1a61802d86517a94ae6948bc9",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 8885,
+        "shared": 8607,
+        "svg": 8906
+      },
+      "png": "5c867d0d1f2e8d143c362be1df0a150a22cc1032cd18b663a3bddf06c20d30ae",
+      "regions": {},
+      "svg": "d8800960c61f730ca2e8ba0b874c30a17e2b0bf11944d0c387a17251138f2076"
+    },
+    "C03": {
+      "cdxml": "1f7ecfb6e4b45495e6da4a7be1b3f6fcf4803ab9adac478d4f6893c1e263bd66",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 21556,
+        "shared": 20438,
+        "svg": 21622
+      },
+      "png": "aa689576fc4a2bf4a5c5a5f586e6f7d7d5ee88568bff69e11954c3630baf70d8",
+      "regions": {},
+      "svg": "015c94c2750daa307407932bf73c21afea3d91d8e8809552b5aaf7e97c3d05d8"
+    },
+    "C04": {
+      "cdxml": "ba64ee472b861c0cd1d783a55e5f3b81e4c15b1550129d82e5bb0c5e0f2a8c89",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 16224,
+        "shared": 15774,
+        "svg": 16294
+      },
+      "png": "80d37045e145837438c85de05043f1eded28704ca1c034cd30dd41729fa85720",
+      "regions": {},
+      "svg": "cffe619f677d8ea5ae3d43640f00e022ade5bb21d36ad3591d4be2bd382097d6"
+    },
+    "C05": {
+      "cdxml": "f642a897c43a544c51043a3e722a356e9c6977ae6c3bb6ce38f31895d5f26742",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19597,
+        "shared": 19118,
+        "svg": 19564
+      },
+      "png": "98305861d71958f29cb3f27e2aed1e7cd2aea8f5d69ae925ed7164da38c08d94",
+      "regions": {},
+      "svg": "5238b17dfcaa71920d5a7459ea8e7ac3775811ee8274e37c054870c6f4cdc668"
+    },
+    "C06": {
+      "cdxml": "72b1a6ba4fcafea40be5d0376d0abec3b6f96621302c1de72ceadb8adc6e74a5",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 41381,
+        "shared": 39516,
+        "svg": 40743
+      },
+      "png": "c3469a3abda8f6627893b1418fc7a67d96ae153d8218cb2fbcd06a6f973d9b82",
+      "regions": {},
+      "svg": "193cb8a22a45cff49998dd2ee9cf7f85024d8bbaf4867a7fa95869827a324924"
+    },
+    "C07": {
+      "cdxml": "1416cd372b8f453d3800b8a3d769a871df63aa39a72002812c65bfad4ac16447",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 22212,
+        "shared": 21584,
+        "svg": 22134
+      },
+      "png": "955cb77720dd887fc04ae7b97109fb4a111906bf6bbed48d362085e59382c837",
+      "regions": {},
+      "svg": "f677aedacefc9469ce1fc5de5d29131784cc4cb9749dc6463f2537cb6b97adb1"
+    },
+    "C08": {
+      "cdxml": "75166d96f90d2a7071dfb98b68b5507fcbbab22d2961f8eb25e52d92baa2ab78",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 35356,
+        "shared": 34358,
+        "svg": 35004
+      },
+      "png": "ad9a6f99ccd8590cd8cf4d3a18024e52bf197800c9d7174a2871ea6521668b4d",
+      "regions": {},
+      "svg": "6feb74da6ebde723fc33ece122873deb44e421db51730be5b7f3878dd3f9ce0f"
+    },
+    "C09": {
+      "cdxml": "079db3f4fe1c54ad79fd76b0a0d00c580b8b62e160519beb9094b31d8a1e1638",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 47912,
+        "shared": 45101,
+        "svg": 45434
+      },
+      "png": "8ee1e3fea13dd07fe436bbe2b2cf6b092d2d2e90b10385e38e6f7976af6f59bb",
+      "regions": {},
+      "svg": "23e1cf271bc7421e90a3e1f7366e26a2a3c5afe3b8b723ad8f50bf6ce6a49917"
+    },
+    "C10": {
+      "cdxml": "b6ba86d89d0a4800d5e79b25e7f6c3b29f3ca61cf59f31d69ee267e08eb3c96b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15799,
+        "shared": 14921,
+        "svg": 16032
+      },
+      "png": "4a77c4ef07f44b31d869d09f75045e8902224f5484660037a66c261b5f054e36",
+      "regions": {},
+      "svg": "d3a5aa47628d81ab5be83673f4b0be3b77401986ae45106e0433d6f7d2fb916a"
+    },
+    "C11": {
+      "cdxml": "908a4fb28c49b0562dec16870adb0d905e3f0ef87147bac8d569fd7e060233f5",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 7120,
+        "shared": 6212,
+        "svg": 7112
+      },
+      "png": "13b5f027847d44ae06223b3e68e1d4eed45418f1e83fd39db3664d837114c88a",
+      "regions": {
+        "document-font-table": {
+          "box": [
+            5,
+            15,
+            261,
+            130
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 2068,
+            "missed": 1420,
+            "ref": 4055,
+            "shared": 1836,
+            "svg": 5135
+          },
+          "control_svg": "1346348a39b0ce5286c89d2c8a105eb20ccac2fa64cbea562a41952b552a2017",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 4055,
+            "shared": 3480,
+            "svg": 3961
+          }
+        }
+      },
+      "svg": "73ee786085b95095b217325813827d967940e8bad5387ed8f9f4abab9711154c"
+    },
+    "C12": {
+      "cdxml": "86a9dbb3c32fd2501d74683f42730abffacd89085c9965a33093a92e7555c21f",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 10403,
+        "shared": 9875,
+        "svg": 10525
+      },
+      "png": "aecba633cd1c233157d564aa7aad7dff48fcaf1f2d1158c237512e79a9df24da",
+      "regions": {
+        "document-color-table": {
+          "box": [
+            178,
+            49,
+            278,
+            83
+          ],
+          "control": {
+            "changed": 1022,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1033,
+            "shared": 1022,
+            "svg": 1136
+          },
+          "control_svg": "7c801f4ad782a884e1a035e8d424ff7ce198893ea76f06952387f10dcb2c588a",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1033,
+            "shared": 1022,
+            "svg": 1136
+          }
+        }
+      },
+      "svg": "ab45bd8f4e695d8ac7caa7c3ccce682a7943725bc21ddc9661f995cae9bb7638"
+    },
+    "C13": {
+      "cdxml": "b053813ecea5760d0277f48b76b394184b5ec98afa5c4b84f1e8ec6e76f1f9a5",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 5118,
+        "shared": 4937,
+        "svg": 5210
+      },
+      "png": "56ceb7bf20925bbd147d55bddf13e53dfae0b9bc2a389dc6cc8270e27fb70c03",
+      "regions": {},
+      "svg": "671f4aa5437a5c24c22ff87291b45c04d37224d2d420edb286fc35d8d7ea7db9"
+    },
+    "C14": {
+      "cdxml": "0c7a621fda922c96ceb5a286f3316217ccadf9b85982ebabc3c8a9051a13f091",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19873,
+        "shared": 19482,
+        "svg": 19770
+      },
+      "png": "9140a64349db85b896b884fe3e0144f23bd6865a90403833750447c41651d2cd",
+      "regions": {},
+      "svg": "d4d4a05691866f6dba2503c0217fe249887a75e7f2ba07c85f8c3e82a2149434"
+    },
+    "C15": {
+      "cdxml": "aa1754735318ac137cb5fa83992d43b0c93d829bacbdbe93f86002ebfb9f56e5",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6671,
+        "shared": 6595,
+        "svg": 6711
+      },
+      "png": "88011f26e277c5520bddf9217b3bd333a27b1b27392a6690219195c6aaa26d7f",
+      "regions": {},
+      "svg": "63a52baa94c937612e39d1c89807b491031d76740b9c70cb875f4687929e8beb"
+    },
+    "C16": {
+      "cdxml": "5314f7315e0dc8e71fe170fee3f37a1c43465989e8c2befde967d7147637a011",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 11642,
+        "shared": 11228,
+        "svg": 11630
+      },
+      "png": "40fd22fec5d963973f0c55c33c7422d91f96bd2d09a64d64218e54655e925acf",
+      "regions": {},
+      "svg": "0d5791485d92cf02ff684efea0dd810ed40eb78762a3bf3288c5c716c6ff158c"
+    },
+    "C17": {
+      "cdxml": "b28e0a461f919c9665244fc8aef5780ba3164f98a70d1fd2f7f3f896c2bf1496",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15126,
+        "shared": 14629,
+        "svg": 15020
+      },
+      "png": "c47f4a80c95b4c22c1b53678fac783f237a14ad22c6c22ee714c563a03249890",
+      "regions": {},
+      "svg": "432c59c9475622a73de8a94082f7dc1b7df83d55bd3e8b164bf24cb47b635000"
+    },
+    "C18": {
+      "cdxml": "7e786de590175ee0bcd1d911fb1db6383774ed6fe7ce159d9cd9511b584b3dbe",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15087,
+        "shared": 14554,
+        "svg": 15005
+      },
+      "png": "1d09e5feeb91224659915924bab7994687145657353b6496aa7eee1d1b1f2bc7",
+      "regions": {},
+      "svg": "e13846e83881244fceb9142e8a54b420da8cd96caea712ed140e3ad5b6195522"
+    },
+    "C19": {
+      "cdxml": "2ac1ccb572905cac2f3ba0a50747a8372950c36a7fda356533350b1931df015d",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 9055,
+        "shared": 8670,
+        "svg": 8946
+      },
+      "png": "18dc1b38953ddedf05bfaae6f7cd385edbdb572747cbe1dd4a40c63b40a08b6b",
+      "regions": {},
+      "svg": "89e7d9a22c348715d0ab6723262b76bc1db4ced5e406ad1ea665e0f72b2d2bc1"
+    },
+    "C20": {
+      "cdxml": "54a5ced940092ac8ff694624b2fb27c546d1f780e87de032ffbbac9a470bfd22",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 15531,
+        "shared": 14181,
+        "svg": 15629
+      },
+      "png": "8895fb157a8bfaf0a2830c06756bdc9f63c36a9ecd645bf96d5ef87cd27420b0",
+      "regions": {},
+      "svg": "019ab65520f2d227602f572d6feb16eab8def4902ad85fb359d3c546e0657075"
+    },
+    "C22": {
+      "cdxml": "9bf3c529c8cc90f48b80f4e815fd16ce9c45542936a6c75bcf82d39bf67c457e",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 12771,
+        "shared": 11770,
+        "svg": 12544
+      },
+      "png": "e237418b392a725947f6e84d71a6fa7ed5110ab7234e513c7e2a902fcc5b3f32",
+      "regions": {},
+      "svg": "9e2e50dbfc7e5971b49467e5825a05e79dff574ace1d9e0c4111309603b31d5c"
+    },
+    "C26": {
+      "cdxml": "b029dd64ff3fba633334af3345011113a8db70ecd96cc8307db119bd1d1095c7",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 9774,
+        "shared": 9473,
+        "svg": 9763
+      },
+      "png": "f662802ed1e7c06e900cc900226585becc053e6c1716fa4e32eeef9f1ff96bfb",
+      "regions": {},
+      "svg": "ca1a9af01ad4e45c48c8a2f56a6eaa669a205b022924484ac955590017a6fa73"
+    },
+    "C27": {
+      "cdxml": "5b5cd8ba8e7ccca6191dba34541e0efeca3c75fbecf575249355b6177050bd46",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6492,
+        "shared": 6400,
+        "svg": 6513
+      },
+      "png": "036d0a70a5cfb8b7ff052fc620bf8f0c8f13cb5c414968cb9b0e8001e86ead43",
+      "regions": {},
+      "svg": "cb8ab3313cea305b72b25340b15b025ba0216581d19419bd7a76c78dd6a082e9"
+    },
+    "C28": {
+      "cdxml": "facba5d1c1390064666d0c4e511d057727cfe0e9d19c83f6cc7344a7fe2cda1e",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 33431,
+        "shared": 32604,
+        "svg": 33567
+      },
+      "png": "76d648b8ecbb9ac953cd957ca109b2e8df6253618b8433e116864467ac423efe",
+      "regions": {},
+      "svg": "197d1ac9c84a720d3c9824aac93523fb1b6a077337a660a03d7a3baa2b4aebd7"
+    },
+    "C29": {
+      "cdxml": "43b48ac5f8968c4c24520aadca75fa88e4806b6a7f35e5d8493ff30f7a15120b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 31663,
+        "shared": 31518,
+        "svg": 31558
+      },
+      "png": "1d5c651e3f6b93a96b9b1eaca7a21b14d4787e8e0a004c0012606becd697c525",
+      "regions": {},
+      "svg": "e286b2cc70fabb60fd8b8707e26fc6594c0496e259c767969081cfadc455ae33"
+    },
+    "C30": {
+      "cdxml": "afc091808400d680fa08ecf5af5000a56f1ddeffd652d618c1e0a9b902574699",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 22643,
+        "shared": 21600,
+        "svg": 22155
+      },
+      "png": "597540f1f306ea18f3c65ce36219dea330e282862420a187d6b6df2e80e87d99",
+      "regions": {},
+      "svg": "341833a0638a36c607102822d30b4be0466f7e2364b5e6ee2c88d71ade902d2b"
+    },
+    "C31": {
+      "cdxml": "26962cda4cdd32e565569536153704e1114b73871c58c22a789a4940ba99b9ff",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 19581,
+        "shared": 19097,
+        "svg": 19624
+      },
+      "png": "d0fed6bfffe8ef538fab5dc80bb5d458e7c4e58b5455c1d11b6dd5ca7d2e9ae6",
+      "regions": {},
+      "svg": "a41e1c98f2fbc695573f26660e16d5f21212926606cf86d18fa39a91e40115b2"
+    },
+    "C32": {
+      "cdxml": "e1ebec1f62138dc25b5da2071d311fd7a9781c9ca1f57b6c0f62e67e433ad8dc",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 37664,
+        "shared": 36234,
+        "svg": 37368
+      },
+      "png": "d33a51f273504458bbca62ba7ecfafb984c3566604218821b2ba3c5f331cfc8a",
+      "regions": {},
+      "svg": "7eacf7df727dcb887208d8617ba22ba9c5dd192d795d9a5ac766464849eef4cd"
+    },
+    "C33": {
+      "cdxml": "bab9fad4c516fd79f0d3f0d4d324d0056876e3935bc5191e5bc8fe8aea4f01cb",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 29255,
+        "shared": 28074,
+        "svg": 28775
+      },
+      "png": "37fc1738dcbcafad0e36186fb8d9f70efffd76c02e7fe8b53c04ffa3da8bb02a",
+      "regions": {},
+      "svg": "6a578e871e881bd2eca66f5f458d7900c7aea7d411b7935d372bb9f060065ad6"
+    },
+    "C34": {
+      "cdxml": "9acfad256158c011895641186bd57cc702bef48cc48975f068c4218ad6843a24",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 43912,
+        "shared": 42081,
+        "svg": 42736
+      },
+      "png": "feb829d71715699585225963e1f866dedaacc92396a47ec25ce1ca3ae4de18b4",
+      "regions": {},
+      "svg": "d524f0ffeb007962914a2b9959dfd26747f4003f8eecdc2698bb68737dd09f3e"
+    },
+    "C35": {
+      "cdxml": "2dde6d70e414d72899a9656e7f35dc6b2400736f037c6e9b84a0ab25bcb81d1e",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 38278,
+        "shared": 37948,
+        "svg": 38156
+      },
+      "png": "d645215d0866ec6945a321eba6a4b893ee9f4873714c5449b652e6f614d98893",
+      "regions": {},
+      "svg": "a86e12b9a8eb67c5c4f6784f67cde8098386246cd40c5f9ed7769f1eb6c31615"
+    },
+    "C36": {
+      "cdxml": "2ac526a07a5296ab6c20535ec0a848a4f227dd3150f5602bd16d18c2dadd4447",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 24713,
+        "shared": 24286,
+        "svg": 24640
+      },
+      "png": "95206e48b14de333f6322c0738a7676ebc9b5c8bc09f793663e2d81a178a6dde",
+      "regions": {},
+      "svg": "9ec665a2646b5a163c5346eba49bd8e2ce22dd3b92ceb655a17758d49280bb91"
+    },
+    "C38": {
+      "cdxml": "89bb0106679c58da9c38a8e5a22caf9b73510a71e65f97d308ba965dbf49f41f",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 10914,
+        "shared": 10664,
+        "svg": 10873
+      },
+      "png": "8656aceec7af0cb84eb268c34e085573966e5f38fbe10eabb6dea99872840dca",
+      "regions": {},
+      "svg": "2cf7b25d9721f3be6ff206f2786c467bddde4a738240fef7f6476ff9a7744054"
+    },
+    "C39": {
+      "cdxml": "37aa9325d250b649c71395c34e4c515c34be9241ebca581668e5739ca458f2d3",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 16378,
+        "shared": 15934,
+        "svg": 16165
+      },
+      "png": "badb768d7907a69c98bc0749ab436908ddc1a86387ad505d82195df78bbfdcc9",
+      "regions": {},
+      "svg": "eb7307bc6697f4b473a7137e26d5f8d789047f1e8d83a5ad6cb52c951d064b83"
+    },
+    "C40": {
+      "cdxml": "70c2cccd5762ce4e2a327138a3a67497f9748b6e6f77a2be97ccfe01c6590383",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 35774,
+        "shared": 35774,
+        "svg": 35778
+      },
+      "png": "b01a4b07a99c8c9d355367777a36cc3e168e809179baad02ae4c2f86ab8a3521",
+      "regions": {
+        "document-embedded-image": {
+          "box": [
+            265,
+            10,
+            299,
+            158
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 802,
+            "ref": 2544,
+            "shared": 1474,
+            "svg": 1474
+          },
+          "control_svg": "49c9e25eb9bd931f65de7801b7ce55fb7410cbe78f3b6e235f6a0879321335e7",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2544,
+            "shared": 2544,
+            "svg": 2546
+          }
+        }
+      },
+      "svg": "1b12dc109bcb686ab9d5d3a399aa48c3844d2a6a527efb02786567a69c3e3dc7"
+    },
+    "C41": {
+      "cdxml": "d17c01e7627f0a797ba71b909de4cca471c4400d53ce37a6ebbeab5e832744fb",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 7347,
+        "shared": 6864,
+        "svg": 7277
+      },
+      "png": "4a3d2eb8c1208520a4ef25519aa12566052f31ea045f78b0e6df89a689786fb5",
+      "regions": {},
+      "svg": "37f7e0eb209d5f2ca6fd823d91e6b8c2c137add93fb7dd06a675bc5846a26ee9"
+    },
+    "C42": {
+      "cdxml": "f6d8382ccbe3e7a8f48dd0a53685e3c5c8bcc08a36957942ff099b52aea9b767",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 28667,
+        "shared": 27417,
+        "svg": 28480
+      },
+      "png": "8a396cc44c54de9abe0746e2d2d9559d2458698d825ae8374d90fa6d62f52bae",
+      "regions": {},
+      "svg": "ef187f825c6c24315549fcf2cc62f2c012f218e6eab894050be6a4cc5e4fee4c"
+    },
+    "C43": {
+      "cdxml": "a616336dc19aa0c4f10a5836138ef7fe2bc3c89269f863e5905a9b7c9a2fa777",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 80616,
+        "shared": 79521,
+        "svg": 79805
+      },
+      "png": "e75b43057dced1467cfc8aad900eda38096bef8427ddfb3da5995027a4f6c383",
+      "regions": {},
+      "svg": "af0d899c641f3c05de0ef6ea14e6676f3ee54b18b3e41b5b248c54736d6eb4a2"
+    },
+    "C44": {
+      "cdxml": "b873f4e0ade5438f904254eceec8883c48e94a383b918318517c3bc00c9e7cca",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 27668,
+        "shared": 26605,
+        "svg": 27607
+      },
+      "png": "7871c9eadc60f40a1a7edb6d51d000f5eecf1fa52ce406b663d9a55d92de4d09",
+      "regions": {
+        "document-multipage-resource-references": {
+          "box": [
+            4455,
+            8,
+            4780,
+            375
+          ],
+          "control": {
+            "changed": 10704,
+            "extra": 0,
+            "missed": 0,
+            "ref": 10908,
+            "shared": 10704,
+            "svg": 10819
+          },
+          "control_svg": "a9c7d07ab32fc3305c393f06a55ead52cdbfc1903896dd941a7221e65af12c3b",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 10908,
+            "shared": 10704,
+            "svg": 10819
+          }
+        }
+      },
+      "svg": "6a1453b11cf21436edb41fa97d30f2b8e0a14e60f14454f7d7c0cb06d49a5196"
+    },
+    "D82": {
+      "cdxml": "4192abdd7690851436103ff4cc68c20b57869f7fab7aae68ac6c2e994fa9094b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6031,
+        "shared": 5574,
+        "svg": 5958
+      },
+      "png": "05c2e95add056065a8a41fbc92a06f31d44afdeb05fdcc5af2b9f4e765c48553",
+      "regions": {
+        "bond-ionic-dashed": {
+          "box": [
+            163,
+            40,
+            568,
+            90
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1386,
+            "missed": 0,
+            "ref": 1883,
+            "shared": 1875,
+            "svg": 3501
+          },
+          "control_svg": "b1ff89113d88743e4c17c4094d73e0baec30d8b21f6521ffcb37075746037e42",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1883,
+            "shared": 1785,
+            "svg": 1875
+          }
+        }
+      },
+      "svg": "c52dc78ca02334e0755a4a0dc5799e0bf587a4d890265f8c5602788905646bbb"
+    },
+    "D84": {
+      "cdxml": "33546b6786a42faf7c86c1d29fd46aef6f0acf123d29a45be20851667deb84fa",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 6170,
+        "shared": 5652,
+        "svg": 6126
+      },
+      "png": "5dd79507fb7e23fa9f74e244f8ae4a4434382f8b60d42e68c5e8ad62cc5c6a31",
+      "regions": {
+        "bond-three-center-dashed": {
+          "box": [
+            70,
+            90,
+            516,
+            279
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1302,
+            "missed": 0,
+            "ref": 2111,
+            "shared": 2062,
+            "svg": 3670
+          },
+          "control_svg": "450ecdfa2cda9d90041cb6b189ed95b6f048403aa3e5e2be5ea410fe8d5447ee",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2111,
+            "shared": 2058,
+            "svg": 2103
+          }
+        }
+      },
+      "svg": "16212fe341d3f35dcb5382db7ced41ee14aafc8067ef850b0ae1664132572789"
+    },
+    "E82": {
+      "cdxml": "93970e105eff5a7930dd83e2035dfade20c3f1957304164aaa5dc946e3ed928a",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 7639,
+        "shared": 7272,
+        "svg": 7584
+      },
+      "png": "5e0e0d7e28118e71d08a587a461533a7e4b50971c12ea1271923d34f35731fd1",
+      "regions": {
+        "bond-ionic": {
+          "box": [
+            163,
+            40,
+            568,
+            90
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 1404,
+            "ref": 3491,
+            "shared": 1857,
+            "svg": 1875
+          },
+          "control_svg": "c52dc78ca02334e0755a4a0dc5799e0bf587a4d890265f8c5602788905646bbb",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 3491,
+            "shared": 3483,
+            "svg": 3501
+          }
+        }
+      },
+      "svg": "b1ff89113d88743e4c17c4094d73e0baec30d8b21f6521ffcb37075746037e42"
+    },
+    "E83": {
+      "cdxml": "965b93cbdfcc6f99d2c1a85b8e868748353d53ce9d77112cee7bcd333e5ccae0",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 11177,
+        "shared": 10339,
+        "svg": 10946
+      },
+      "png": "87f930c289e3d777b8861e2c67329151e3e34ee0892b562a0b19682025f564b5",
+      "regions": {
+        "bond-hydrogen": {
+          "box": [
+            392,
+            37,
+            747,
+            77
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 1206,
+            "ref": 3058,
+            "shared": 1656,
+            "svg": 1664
+          },
+          "control_svg": "7c52f1619c77a51a1a9480c3b0c1d441ba68519a3cb7ce0b4f677f4b2ac796b8",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 3058,
+            "shared": 3050,
+            "svg": 3058
+          }
+        }
+      },
+      "svg": "e40fa3fa3237da74c5580a23d2d03a0ac7bc1498eac1eb968ba92c4076ed8ee0"
+    },
+    "E84": {
+      "cdxml": "380a9925046d300fd6a5548c9d7fa70fffbec206387ae688e884ab4d2200295b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 7782,
+        "shared": 7226,
+        "svg": 7693
+      },
+      "png": "0859c1cfaeb7398454ff9a806ffa157f70194c8353f8d9a485163fc7335b689d",
+      "regions": {
+        "bond-three-center": {
+          "box": [
+            70,
+            90,
+            516,
+            279
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 1845,
+            "ref": 3723,
+            "shared": 1844,
+            "svg": 1877
+          },
+          "control_svg": "31e96ffb67eec10de8505ea91fad41c87625cc17a45a3ed5131d6a539b044286",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 3723,
+            "shared": 3632,
+            "svg": 3670
+          }
+        }
+      },
+      "svg": "450ecdfa2cda9d90041cb6b189ed95b6f048403aa3e5e2be5ea410fe8d5447ee"
+    },
+    "FigS27": {
+      "cdxml": "84ae68d326d4834797ffc1e6cc9ab3eaeca5297273864feb8d91d7e5ffb9cb2b",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 775392,
+        "shared": 742095,
+        "svg": 771987
+      },
+      "png": "bab16187684acb9f967bddebee3005a528b89bf33d24229a9c9c42a78dfdc5e3",
+      "regions": {
+        "energy-arc": {
+          "box": [
+            970,
+            1780,
+            1180,
+            1867
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 488,
+            "missed": 1069,
+            "ref": 1701,
+            "shared": 516,
+            "svg": 1054
+          },
+          "control_svg": "14c9f25cea8a98fec0fc7d2676a71f3348ff9bbba6d36b5e66f5cdf43b79d516",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1701,
+            "shared": 1481,
+            "svg": 1658
+          }
+        },
+        "energy-colored-area": {
+          "box": [
+            1380,
+            510,
+            1880,
+            868
+          ],
+          "control": {
+            "changed": 893,
+            "extra": 0,
+            "missed": 85980,
+            "ref": 103098,
+            "shared": 12366,
+            "svg": 12645
+          },
+          "control_svg": "3df8dd55e853505838fecd175dce29c762b8e598f057b1aebf673b9e8ee397b8",
+          "pixels": {
+            "changed": 1774,
+            "extra": 0,
+            "missed": 0,
+            "ref": 103098,
+            "shared": 102614,
+            "svg": 103027
+          }
+        },
+        "energy-dashed-bond": {
+          "box": [
+            4910,
+            327,
+            4957,
+            470
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 157,
+            "missed": 162,
+            "ref": 416,
+            "shared": 188,
+            "svg": 392
+          },
+          "control_svg": "cc68bc88497b16f2bc60cb6ca0e7c08c0d85f8269547c3be24dd66554cd55901",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 416,
+            "shared": 368,
+            "svg": 414
+          }
+        },
+        "energy-double-dagger": {
+          "box": [
+            5255,
+            17,
+            5298,
+            87
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 478,
+            "ref": 478,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "e533cc6074aac470eee2af8ce1c5a6c2e3662ca876dee39c1e3025dd8e308783",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 478,
+            "shared": 424,
+            "svg": 427
+          }
+        },
+        "energy-ring-spacing": {
+          "box": [
+            2515,
+            3165,
+            2608,
+            3206
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 350,
+            "missed": 339,
+            "ref": 875,
+            "shared": 458,
+            "svg": 810
+          },
+          "control_svg": "238dbfc983d380a6d16f0121c10ef184a9509c2debb5b6a4f8e1761d1b34188f",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 875,
+            "shared": 793,
+            "svg": 795
+          }
+        },
+        "energy-superseded": {
+          "box": [
+            13,
+            62,
+            62,
+            146
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 284,
+            "ref": 743,
+            "shared": 325,
+            "svg": 344
+          },
+          "control_svg": "1e842830608075f7a61d22e137bf0b3c11ac1ba7754c341d37fc8955acd09b54",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 743,
+            "shared": 700,
+            "svg": 713
+          }
+        }
+      },
+      "svg": "053306ab621b0ace9764d428b92af4ab3a29f90231de0eeb1a60668a5e422d36"
+    },
+    "FigS31": {
+      "cdxml": "c3c920757a2321ffd2eb52e4302d7c1d35ad78a26f2c65e8d1323f7038157004",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 651817,
+        "shared": 631243,
+        "svg": 647394
+      },
+      "png": "36125360650cee5c4f2dfaebf0da5abb9617a1cfc3325582f8ca637c4c806de2",
+      "regions": {
+        "energy-conjugation": {
+          "box": [
+            1814,
+            2705,
+            1896,
+            2748
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 3,
+            "missed": 284,
+            "ref": 1083,
+            "shared": 783,
+            "svg": 793
+          },
+          "control_svg": "97b6a55166055b2fc15fb5eb747331cc3ddfd3f0ebbc4fb59eafd9a298261804",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1083,
+            "shared": 1058,
+            "svg": 1073
+          }
+        },
+        "energy-crossing": {
+          "box": [
+            3400,
+            882,
+            3486,
+            990
+          ],
+          "control": {
+            "changed": 15,
+            "extra": 268,
+            "missed": 0,
+            "ref": 704,
+            "shared": 686,
+            "svg": 1127
+          },
+          "control_svg": "a44d94b7819afabf5d6ee50a9c6ad2a066c1829dc0880d99fee78ae906cc5b49",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 704,
+            "shared": 682,
+            "svg": 713
+          }
+        },
+        "energy-dashed-crossing": {
+          "box": [
+            4158,
+            2738,
+            4178,
+            2754
+          ],
+          "control": {
+            "changed": 4,
+            "extra": 31,
+            "missed": 0,
+            "ref": 45,
+            "shared": 41,
+            "svg": 86
+          },
+          "control_svg": "7ade50c666b8660bcf3a80b59e16ca9b811f50846b20ce3f7b624dfcd8a7e56e",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 45,
+            "shared": 41,
+            "svg": 41
+          }
+        },
+        "energy-dashed-frame": {
+          "box": [
+            181,
+            825,
+            864,
+            858
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 747,
+            "missed": 786,
+            "ref": 1709,
+            "shared": 760,
+            "svg": 1669
+          },
+          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1709,
+            "shared": 1645,
+            "svg": 1713
+          }
+        },
+        "energy-dashed-frame-right": {
+          "box": [
+            918,
+            420,
+            942,
+            796
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 570,
+            "missed": 620,
+            "ref": 945,
+            "shared": 230,
+            "svg": 895
+          },
+          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 945,
+            "shared": 945,
+            "svg": 945
+          }
+        },
+        "energy-dashed-frame-side": {
+          "box": [
+            92,
+            420,
+            120,
+            796
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 352,
+            "missed": 360,
+            "ref": 945,
+            "shared": 486,
+            "svg": 918
+          },
+          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 945,
+            "shared": 936,
+            "svg": 968
+          }
+        },
+        "energy-dashed-frame-top": {
+          "box": [
+            181,
+            358,
+            864,
+            380
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 485,
+            "missed": 624,
+            "ref": 2050,
+            "shared": 1049,
+            "svg": 1685
+          },
+          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2050,
+            "shared": 1719,
+            "svg": 1735
+          }
+        },
+        "energy-labels": {
+          "box": [
+            102,
+            111,
+            214,
+            213
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1042,
+            "missed": 820,
+            "ref": 1837,
+            "shared": 609,
+            "svg": 2143
+          },
+          "control_svg": "4f48c1c53d80a46ba390c7010aa81839f2f645c8dbdf031730477975746fc612",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1837,
+            "shared": 1669,
+            "svg": 1795
+          }
+        }
+      },
+      "svg": "7de79ceddd19be967f5a0421a1f79138c4ec5e79e6cd1410d7c6936081321107"
+    },
+    "H02": {
+      "cdxml": "d9a912f39451d32319872397f9ee8ac82af1466e902b3e5927dc78434f4feca6",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 9158,
+        "shared": 8680,
+        "svg": 8962
+      },
+      "png": "f856cc2baef38405940275d069ae85188035a3a055d12c8fd3703ad874628309",
+      "regions": {
+        "bond-dotted-hydrogen": {
+          "box": [
+            409,
+            38,
+            627,
+            73
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 297,
+            "missed": 376,
+            "ref": 870,
+            "shared": 406,
+            "svg": 960
+          },
+          "control_svg": "f41f4855a29ba8c346f30684a3bf14803251dced618aaa7b5d65d6fad04532e0",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 870,
+            "shared": 837,
+            "svg": 847
+          }
+        }
+      },
+      "svg": "a8080bb036932e6e78a30816a4fa95b10ee9676656bdcddc62e49d9b5c501373"
+    },
+    "N21": {
+      "cdxml": "a94bf5c70a512a87c6969d4bbfb60c35d40373db1d1cf44d46c3535337cb3806",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 8494,
+        "shared": 8217,
+        "svg": 8458
+      },
+      "png": "c575cdbe1b619e6306120b40dedd4e5f366dfd50699299f0f38e1fefb60547f3",
+      "regions": {
+        "bond-aromatic": {
+          "box": [
+            12,
+            115,
+            60,
+            170
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 460,
+            "missed": 384,
+            "ref": 548,
+            "shared": 98,
+            "svg": 603
+          },
+          "control_svg": "b4d360300ea13f5ec432b26e31ed4350e053223f77399be5015aecf967d41360",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 548,
+            "shared": 547,
+            "svg": 559
+          }
+        }
+      },
+      "svg": "a50227d981c02a730a82e6f175fd0df1dda87b4665dc2accd86afc89c6216a9c"
+    },
+    "N25": {
+      "cdxml": "f2e446feeb39af79b8bf908cbafb62d4d29d597036dd17d792499b17d1448433",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 5788,
+        "shared": 5635,
+        "svg": 5746
+      },
+      "png": "aaf1b24ccdb192493ab63d1872180b90913be6758448be33c59ad1bc1edd3311",
+      "regions": {
+        "bond-multi-attachment": {
+          "box": [
+            70,
+            263,
+            89,
+            280
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 25,
+            "ref": 25,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "830537fa46786644f1489bc7f938ccbcada098d93fcb0065e77291a922b7c1f7",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 25,
+            "shared": 23,
+            "svg": 27
+          }
+        }
+      },
+      "svg": "25861813f2864be227233f2c95f1a8105829b502d17bcc88cc1dfe3db5a92079"
+    },
+    "N37": {
+      "cdxml": "e0301fc051e0a02248368a434b86d1d516c405020e20026e9049dcf2699f3d69",
+      "on_white": true,
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 169060,
+        "shared": 163256,
+        "svg": 173497
+      },
+      "png": "331605f4a80a335f919736ba118e17321d1e253ecdae014668c651141201937b",
+      "regions": {
+        "document-table-grid": {
+          "box": [
+            1100,
+            695,
+            2150,
+            1110
+          ],
+          "control": {
+            "changed": 506,
+            "extra": 0,
+            "missed": 7240,
+            "ref": 16556,
+            "shared": 3457,
+            "svg": 3470
+          },
+          "control_svg": "9c9f22a946f158f07e028f5f67c237dead347f3c782ee9363f6d0ff6cce3f7b8",
+          "pixels": {
+            "changed": 1536,
+            "extra": 0,
+            "missed": 0,
+            "ref": 16556,
+            "shared": 16122,
+            "svg": 17577
+          }
+        },
+        "document-tables": {
+          "box": [
+            1860,
+            1040,
+            2100,
+            1200
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 396,
+            "missed": 1588,
+            "ref": 1588,
+            "shared": 0,
+            "svg": 396
+          },
+          "control_svg": "7baa53de96fd13f2648ebd98d1d710d186869dd5270e02880ea2d59320c0d479",
+          "pixels": {
+            "changed": 239,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1588,
+            "shared": 1499,
+            "svg": 1526
+          }
+        }
+      },
+      "svg": "c4ae331cba68b197fca0f2e957eda723845255fa8dce34630b1711f7bdb09567"
+    },
+    "N45": {
+      "cdxml": "3100fa4e1d83320c8c7b4ceb599af47b1e0128e1f5f4761835dff5f124302a11",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 8761,
+        "shared": 8608,
+        "svg": 8749
+      },
+      "png": "133e3371e14699724009369e35ae2facfc714d03726f53a60136729f9a24bb15",
+      "regions": {
+        "advanced-polymer-brackets": {
+          "box": [
+            218,
+            8,
+            310,
+            37
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 92,
+            "missed": 85,
+            "ref": 283,
+            "shared": 164,
+            "svg": 288
+          },
+          "control_svg": "6790952dd04c0f99a85e982b0764b097c6bc30f5af03efd402b973cf0fb0e835",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 283,
+            "shared": 283,
+            "svg": 283
+          }
+        }
+      },
+      "svg": "4a70592def7129594d1b4c9184548e769c6a06fa11680e68322ad8ea09fe0c2d"
+    },
+    "N46": {
+      "cdxml": "1947d1aa171cf070d7a74784625d4e3e455495650645f53f1980da7278abf7e5",
+      "on_white": true,
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 40915,
+        "shared": 39833,
+        "svg": 40970
+      },
+      "png": "4caf8a05bd703740240a97b8b673e6ac4852a766e17b8e06ff8de72bc8f729ba",
+      "regions": {
+        "advanced-tlc-plate": {
+          "box": [
+            65,
+            315,
+            272,
+            707
+          ],
+          "control": {
+            "changed": 8,
+            "extra": 7879,
+            "missed": 7465,
+            "ref": 7520,
+            "shared": 14,
+            "svg": 7934
+          },
+          "control_svg": "b852897c4c47577b68471f81ad39b984e0d15824eda368e01aea733b6608fa2e",
+          "pixels": {
+            "changed": 309,
+            "extra": 0,
+            "missed": 0,
+            "ref": 7520,
+            "shared": 7423,
+            "svg": 7518
+          }
+        }
+      },
+      "svg": "d03ab5ae65c7f9d540b0d1196a4937e8daf86d3f32ea14a5f27162e588148f0b"
+    },
+    "N48": {
+      "cdxml": "479aa3cb74f4cb00c209bba5ca7726eb2000a76ec006a982185a7c8ce418cc65",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 46646,
+        "shared": 46187,
+        "svg": 47773
+      },
+      "png": "54496fbe1914245b616e66a8cb5e90824e94757814d35b39f9eb30f7822083af",
+      "regions": {
+        "advanced-bio-receptor": {
+          "box": [
+            1717,
+            2,
+            1857,
+            162
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 7615,
+            "ref": 7615,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "66c97136d0ab9e6dc0fa5625c9ce9824020d1aa22bff352843894e57bccf9749",
+          "pixels": {
+            "changed": 397,
+            "extra": 0,
+            "missed": 0,
+            "ref": 7615,
+            "shared": 7478,
+            "svg": 7581
+          }
+        },
+        "advanced-bio-shape-pathway": {
+          "box": [
+            1,
+            4,
+            148,
+            161
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 11234,
+            "ref": 11234,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "a8ad66bbf01359188d7a0d935dc25ac6569199eb5346eec3cb6b4acef112f4ce",
+          "pixels": {
+            "changed": 366,
+            "extra": 0,
+            "missed": 0,
+            "ref": 11234,
+            "shared": 11144,
+            "svg": 11205
+          }
+        }
+      },
+      "svg": "765d5644ed34d83abc688720c07861125f200bc5b35e5f4c55fd438b56e2c638"
+    },
+    "N49": {
+      "cdxml": "9fdfb396db91f2cbbb2c16fbc51a77bd3a837ba75f288239fcd04bb17e3c0f64",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 138025,
+        "shared": 133303,
+        "svg": 136260
+      },
+      "png": "bd267207af4fd4a0464048647bcaeb531bd83163169228cd704a936090f0c908",
+      "regions": {
+        "advanced-plasmid-map": {
+          "box": [
+            1330,
+            1260,
+            1840,
+            2110
+          ],
+          "control": {
+            "changed": 7498,
+            "extra": 1420,
+            "missed": 32942,
+            "ref": 62822,
+            "shared": 26583,
+            "svg": 28355
+          },
+          "control_svg": "3dda63de484ec7b49ea7c43c2a040c2563c9fbae27d86b590e5570dbdaf4f0e6",
+          "pixels": {
+            "changed": 2407,
+            "extra": 0,
+            "missed": 0,
+            "ref": 62822,
+            "shared": 62115,
+            "svg": 62777
+          }
+        },
+        "advanced-plasmid-marker": {
+          "box": [
+            839,
+            18,
+            1060,
+            531
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 6953,
+            "ref": 9724,
+            "shared": 2645,
+            "svg": 2705
+          },
+          "control_svg": "411140f8be93962fc463a0df87709b43d4833a51c5b052f29afd660348de1249",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 9724,
+            "shared": 9336,
+            "svg": 9506
+          }
+        }
+      },
+      "svg": "33bd460f9ae4dc604eae623b0d501cafdc22f4d17dfc167b5a29955b0a32ceef"
+    },
+    "SDK": {
+      "cdxml": "8495b38484ca2545555cfd21569eada5f5555ec333a74e2168cb3647bf59e8d8",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 165754,
+        "shared": 159775,
+        "svg": 168778
+      },
+      "png": "7b23b53ad5eb7e4eb1d96d9769230e586ca88d17cab24943727a573dfaadf6bb",
+      "regions": {
+        "advanced-spectrum": {
+          "box": [
+            441,
+            387,
+            2645,
+            829
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 15436,
+            "missed": 18492,
+            "ref": 31929,
+            "shared": 13349,
+            "svg": 28865
+          },
+          "control_svg": "640dec55192b4ddedfd069fb44ebe1b649307618f71b4567464e28acd057a103",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 31929,
+            "shared": 31920,
+            "svg": 32743
+          }
+        }
+      },
+      "svg": "a2fa85f7b782e0a5cea5cc229bf2351f07c6d238c0298e9b7c5566c9f27e38ad"
+    },
+    "mol-basic-branched": {
+      "cdxml": "093ce1dfdbb20cef939b6606b87ed038db54a12f2ca98278fab78be0ba726ea1",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 25949,
+        "shared": 25582,
+        "svg": 25636
+      },
+      "png": "840a8b021ba862f5708403044538bbb07af22f7a2e6dd926c80b2922306b6e35",
+      "regions": {
+        "mol-basic-branched": {
+          "box": [
+            312,
+            215,
+            350,
+            330
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 258,
+            "missed": 996,
+            "ref": 1122,
+            "shared": 75,
+            "svg": 361
+          },
+          "control_svg": "2e562073480175dcc61594c9ff17452b59ff6067e3f4dd9299abf1c8db719176",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1122,
+            "shared": 1122,
+            "svg": 1122
+          }
+        }
+      },
+      "svg": "23f752db2fa7aa914a3066b099dec68234bd61a50cf25c926d07aa25564aee02"
+    },
+    "mol-basic-linear": {
+      "cdxml": "68050e86dcc835afbf81630e33188cf89601ac66b42bc61adb53a17c3efc7568",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 3238,
+        "shared": 3102,
+        "svg": 3256
+      },
+      "png": "e48d4d4e2578dd7f96decc5ee44b2cf39611aacfc42f23bd9a27bd3256429c50",
+      "regions": {
+        "mol-basic-linear": {
+          "box": [
+            90,
+            20,
+            220,
+            100
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 1176,
+            "ref": 2426,
+            "shared": 1097,
+            "svg": 1252
+          },
+          "control_svg": "82d6ef891e95587220f89291a04db9b868679856f1c8553a80c5c614154b1909",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2426,
+            "shared": 2302,
+            "svg": 2436
+          }
+        }
+      },
+      "svg": "0893517eefa6b0bbd046cbc842e59723ed11fc426c6c8b9b9c44d635e3fd90e8"
+    },
+    "mol-formal-charge-zwitterion": {
+      "cdxml": "ba1cb40ba75f5a1e9d7328564de4183b9d8904b9be5f705484a950d65d60cebf",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 14775,
+        "shared": 13823,
+        "svg": 14639
+      },
+      "png": "03edb7e0349f0c6c5029864f4da9158aa0755a81669a171f86eca89e61fccb07",
+      "regions": {
+        "mol-formal-charge-zwitterion": {
+          "box": [
+            98,
+            42,
+            190,
+            137
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 2469,
+            "ref": 2469,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "2af2838acddf4fd8eca24b71145cbffac931e66d8022ba57b4419d41758b8d4e",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2469,
+            "shared": 2245,
+            "svg": 2381
+          }
+        }
+      },
+      "svg": "c7134ed1b3754b3ae645e5aa82e3d35cef6e73a80fdc75008d8bf9ecbf99c113"
+    },
+    "mol-hydrogen-modes": {
+      "cdxml": "c84a71ec761885f50dff5a15f11a490e3e30d9cf50e626b05765ed1b3ea0622a",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 39083,
+        "shared": 37638,
+        "svg": 38626
+      },
+      "png": "fe2cbd3a88f173029840b202cf6f7601a53068539cda4236100f9b6912753e75",
+      "regions": {
+        "mol-hydrogen-modes": {
+          "box": [
+            1105,
+            406,
+            1180,
+            486
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 351,
+            "missed": 1045,
+            "ref": 1177,
+            "shared": 47,
+            "svg": 459
+          },
+          "control_svg": "4330daddf361135cc502a30053fe6a7ea17c06bae7a02f0f0f2181a11f47f9bb",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1177,
+            "shared": 1128,
+            "svg": 1175
+          }
+        }
+      },
+      "svg": "b7322b23a1af1a1710642922e6383f49a5601949163be1741fe5e750d7382eb5"
+    },
+    "mol-isotope-13c": {
+      "cdxml": "87bef14904be23e3b6916c2ffaf3b651d73f66024ab13784ef013de914d4a213",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 9712,
+        "shared": 9107,
+        "svg": 9635
+      },
+      "png": "0e1565652d35ba2e066e139503d4bcad35ae04682f943b8d399b3b4661d5b7e0",
+      "regions": {
+        "mol-isotope-13c": {
+          "box": [
+            130,
+            34,
+            202,
+            93
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 536,
+            "missed": 587,
+            "ref": 783,
+            "shared": 93,
+            "svg": 747
+          },
+          "control_svg": "c21e1f67ed0308425feca57d7804b4ec37a07fb3c97cabd58b4113476d68bff7",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 783,
+            "shared": 678,
+            "svg": 791
+          }
+        }
+      },
+      "svg": "64d271a22a76feba222560f78ab28d2402ce278e1d7e9a414e8ea3cffa927c2e"
+    },
+    "mol-nickname-ethyl": {
+      "cdxml": "cbdfcd8cc0aaaacecd4b1aee464855e0acb702e2ed7757b78604609d02671387",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 16775,
+        "shared": 15934,
+        "svg": 16621
+      },
+      "png": "db4c962eedbc59a7151bbeba8fb870b4904b752cd9b08a19b913197cd65d9ecd",
+      "regions": {
+        "mol-nickname-ethyl": {
+          "box": [
+            304,
+            141,
+            391,
+            222
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 1062,
+            "missed": 741,
+            "ref": 1765,
+            "shared": 735,
+            "svg": 2074
+          },
+          "control_svg": "99d76887ba2cf47edd1e3df293cabcd216206c0b0ee8fe477d8a8978835edd5b",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 1765,
+            "shared": 1534,
+            "svg": 1731
+          }
+        }
+      },
+      "svg": "b2235db92553a562974e0a5fa4f9cda26bde4a070c564c9d908781bd77719bcb"
+    },
+    "mol-organic-multi-fragment": {
+      "cdxml": "506b8a3cd5ea76f42391452ea78bd68efa471bdeb655f2ae6e325e5049ffe65d",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 29202,
+        "shared": 28291,
+        "svg": 29292
+      },
+      "png": "6aa2f759821ad51729fb2bf7e46597fe79e65e5a2b797e10904de8829ba71fb3",
+      "regions": {
+        "mol-organic-multi-fragment": {
+          "box": [
+            12,
+            108,
+            62,
+            204
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 979,
+            "ref": 2035,
+            "shared": 1056,
+            "svg": 1056
+          },
+          "control_svg": "6c934fc5b7e8aac65fb65826e272fc5e33a4facd53a882cade1e9fd28fc92ef5",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2035,
+            "shared": 2034,
+            "svg": 2044
+          }
+        }
+      },
+      "svg": "b6767690595a2938ddfb4c8dfd927ac01c4f71ed9a1dccc8bd0a5aa297a3e5f4"
+    },
+    "mol-query-atom-element-list": {
+      "cdxml": "095a70a9b83b3ac13c611bef5e40b9f6e290a878a542d62477c64b61dcb18a9c",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 23505,
+        "shared": 21748,
+        "svg": 23058
+      },
+      "png": "02556c594ef25ca164767caba14c61a42c845dc73188ab1097bdf1730d1c90a3",
+      "regions": {
+        "mol-query-atom-element-list": {
+          "box": [
+            116,
+            500,
+            600,
+            596
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 2396,
+            "missed": 5811,
+            "ref": 8798,
+            "shared": 2373,
+            "svg": 5253
+          },
+          "control_svg": "9ad0aeb85999c427b1eb90b3bbecdc57aaa107ad82a0185cf285175ebd736c75",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 8798,
+            "shared": 7631,
+            "svg": 8563
+          }
+        }
+      },
+      "svg": "13c9c7391aab3e48d346172a432be0ddd6d9c2e65191991360c76ac36ad9d9a1"
+    },
+    "mol-query-atom-wildcard": {
+      "cdxml": "bd362eca34c9f1d6f181dc184c6354f2983b2b5cc92e4c7065078a2b4ceda199",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 14058,
+        "shared": 13524,
+        "svg": 14013
+      },
+      "png": "ac1a9e21c7842762d1fc44124c5f007bce889c63009f3bf74ec32b25d3fbb0b1",
+      "regions": {
+        "mol-query-atom-wildcard": {
+          "box": [
+            10,
+            137,
+            194,
+            221
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 645,
+            "missed": 2461,
+            "ref": 2872,
+            "shared": 234,
+            "svg": 1050
+          },
+          "control_svg": "51c08c3605bfdd4692097f85131f21e93074d2e18c41ae92dcf232f38d6d0556",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 2872,
+            "shared": 2636,
+            "svg": 2859
+          }
+        }
+      },
+      "svg": "12c0ce7a84bab987984ebc51d2d28a3d381d5d799c6eae171a1a5ccf0dbf8aaf"
+    },
+    "mol-radical-methyl": {
+      "cdxml": "c82b8ef602feaa226e2babab4b48203fb1a471a7813a357be69640f839576573",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 5841,
+        "shared": 5433,
+        "svg": 5800
+      },
+      "png": "64f666bd70942f7523b27491b9f5096079299be78feea56fb4d92d983f4a5a18",
+      "regions": {
+        "mol-radical-methyl": {
+          "box": [
+            180,
+            132,
+            210,
+            188
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 452,
+            "missed": 248,
+            "ref": 248,
+            "shared": 0,
+            "svg": 452
+          },
+          "control_svg": "667c1c15b816b37edba6fa91b556e121668fd2288303c174427941b131616534",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 248,
+            "shared": 234,
+            "svg": 251
+          }
+        }
+      },
+      "svg": "7cedb6f9de9208436b100b2b5769a9316a903998d8a6cee49169bc21214d6f90"
+    },
+    "mol-salt-multi-fragment": {
+      "cdxml": "f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9",
+      "pixels": {
+        "extra": 0,
+        "missed": 0,
+        "ref": 5541,
+        "shared": 5370,
+        "svg": 5474
+      },
+      "png": "83071795647815ed69ba2cae772e5d33526aa5ff061fc9880dec85138116692a",
+      "regions": {
+        "mol-salt-multi-fragment": {
+          "box": [
+            116,
+            10,
+            170,
+            65
+          ],
+          "control": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 640,
+            "ref": 640,
+            "shared": 0,
+            "svg": 0
+          },
+          "control_svg": "2dcbf80dc51488d840e00263cf1f714becfc04b1eb4b932c3e581d50a0e6c769",
+          "pixels": {
+            "changed": 0,
+            "extra": 0,
+            "missed": 0,
+            "ref": 640,
+            "shared": 610,
+            "svg": 619
+          }
+        }
+      },
+      "svg": "a29c3115ebe4ad330f64404ad5acbe222977f02ebd36684f2fa967768fb0ce7a"
+    }
+  },
+  "schema_version": 1
+}

@@ -1,4 +1,4 @@
-version: 1
+version: 2
 objects:
 - id: cdxml_root
   python_name: CDXMLRoot
@@ -50,6 +50,7 @@ objects:
   properties:
   - dtd.CDXML.alpha
   - dtd.CDXML.show_residue_id
+  - chemdraw.CDXML.show_prime_labels
   - dtd.CDXML.rxn_autonumber_style
   - dtd.CDXML.rxn_autonumber_start
   - dtd.CDXML.rxn_autonumber_format
@@ -561,6 +562,9 @@ objects:
     children:
     - kind: element
       occurrence: once
+      name: b
+    - kind: element
+      occurrence: once
       name: t
     - kind: or
       occurrence: once
@@ -652,6 +656,10 @@ objects:
   - group
   - alt_group
   children:
+  - object_type: bond
+    collection_name: bonds
+    min_occurs: 0
+    max_occurs: null
   - object_type: text
     collection_name: texts
     min_occurs: 0
@@ -721,6 +729,8 @@ objects:
   provenance:
   - source: revvity_dtd
     locator: <!ELEMENT group> and declared attributes/children
+  - source: chemdraw25_h02
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/H02.cdxml: group/b links two fragments"
 - id: fragment
   python_name: Fragment
   xml_tag: fragment
@@ -1080,6 +1090,7 @@ objects:
   id_scope: document
   allowed_parents:
   - fragment
+  - group
   children:
   - object_type: object_tag
     collection_name: object_tags
@@ -1133,6 +1144,8 @@ objects:
   provenance:
   - source: revvity_dtd
     locator: <!ELEMENT b> and declared attributes/children
+  - source: chemdraw25_h02
+    locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/H02.cdxml: group/b links two fragments"
 - id: graphic
   python_name: Graphic
   xml_tag: graphic
@@ -1249,6 +1262,8 @@ objects:
   allowed_parents:
   - page
   - group
+  - marker
+  - plasmid_marker
   children:
   - object_type: object_tag
     collection_name: object_tags
@@ -1299,6 +1314,10 @@ objects:
   provenance:
   - source: revvity_dtd
     locator: <!ELEMENT arrow> and declared attributes/children
+  - source: chemdraw25_n49
+    locator: "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml: plasmidmarker/arrow"
+  - source: chemdraw13_human_insulin
+    locator: "Human Insulin.cdxml: gepplate/geplane/gepband/marker/arrow"
 - id: curve
   python_name: Curve
   xml_tag: curve
@@ -2328,6 +2347,9 @@ objects:
     children:
     - kind: element
       occurrence: once
+      name: arrow
+    - kind: element
+      occurrence: once
       name: annotation
     - kind: or
       occurrence: once
@@ -2357,6 +2379,10 @@ objects:
     collection_name: curves
     min_occurs: 0
     max_occurs: null
+  - object_type: arrow
+    collection_name: arrows
+    min_occurs: 0
+    max_occurs: null
   properties:
   - dtd.CDXML.caption_justification
   - dtd.objecttag.value
@@ -2372,6 +2398,8 @@ objects:
   provenance:
   - source: revvity_dtd
     locator: <!ELEMENT marker> and declared attributes/children
+  - source: chemdraw13_human_insulin
+    locator: "Human Insulin.cdxml: gepplate/geplane/gepband/marker/arrow"
 - id: stoichiometry_grid
   python_name: StoichiometryGrid
   xml_tag: stoichiometrygrid
@@ -2675,6 +2703,9 @@ objects:
     children:
     - kind: element
       occurrence: once
+      name: arrow
+    - kind: element
+      occurrence: once
       name: objecttag
     - kind: or
       occurrence: once
@@ -2715,6 +2746,10 @@ objects:
     collection_name: curves
     min_occurs: 0
     max_occurs: null
+  - object_type: arrow
+    collection_name: arrows
+    min_occurs: 0
+    max_occurs: null
   properties:
   - dtd.CDXML.caption_justification
   - dtd.objecttag.value
@@ -2723,6 +2758,8 @@ objects:
   - dtd.objecttag.name
   - dtd.marker.marker_offset
   - dtd.marker.marker_angle
+  - dtd.objecttag.positioning_type
+  - dtd.objecttag.positioning_offset
   - common.id
   - dtd.objecttag.display_name
   - text_run.color
@@ -2730,6 +2767,8 @@ objects:
   provenance:
   - source: revvity_dtd
     locator: <!ELEMENT plasmidmarker> and declared attributes/children
+  - source: chemdraw25_n49
+    locator: "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml: plasmidmarker/arrow"
 - id: bracketed_group
   python_name: BracketedGroup
   xml_tag: bracketedgroup
@@ -3073,6 +3112,7 @@ objects:
 - id: colored_molecular_area
   python_name: ColoredMolecularArea
   xml_tag: coloredmoleculararea
+  chemdraw_tag: ColoredMolecularArea
   content_model:
     kind: empty
     occurrence: once
@@ -3091,6 +3131,8 @@ objects:
   provenance:
   - source: revvity_dtd
     locator: <!ELEMENT coloredmoleculararea> and declared attributes/children
+  - source: chemdraw25_feng_s27
+    locator: FigS27.cdxml, fragment/ColoredMolecularArea objects 104198 and 104205
 exceptions:
 - id: alias_document_and_object_tag_name_dtd_cdxml_name
   rule: duplicate_property_cdx_id

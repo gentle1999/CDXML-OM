@@ -2,7 +2,8 @@
 
 [完整人工创建清单](../../../../docs/zh-CN/chemdraw-manual-checklist.md)
 
-`molecules/` 目录目前收到 11 个原始 CDXML 文件，其他类别仍待采集。贡献者报告本人使用 ChemDraw 25.5.0.5789 在 Windows 上创建并保存这些文件；根元素中的 `CreationProgram` 与该版本声明一致，但尚无 ChemDraw 重开验证记录。
+`molecules/` 目录目前收到 11 个原始 CDXML 文件，自动采集样例见[实验 02](../../../../docs/zh-CN/experiment-02.md)。贡献者报告本人使用 ChemDraw 25.5.0.5789 在 Windows 上创建并保存这些文件；根元素中的 `CreationProgram` 与该版本声明一致，入库时尚无重开验证记录。
+[实验 01](../../../../docs/zh-CN/experiment-01.md) 随后补齐这 11 份文件的 22 条通过记录。
 
 这批文件首次收到日期为 2026-10-06（上海时区），该日期只作为获取日期，不表示 ChemDraw 保存日期。
 

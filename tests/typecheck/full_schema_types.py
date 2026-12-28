@@ -53,11 +53,20 @@ from cdxml_om import (
     TLCPlate,
     TLCSpot,
 )
-from cdxml_om.core.fields import ChildCollection, ElementCollection, Field, RefListField
+from cdxml_om.core.fields import ChildCollection, ElementCollection, Field, InputField, RefListField
 
 
 def expanded_document_types(document: CDXMLDocument, root: CDXMLRoot) -> None:
+    assert_type(CDXMLDocument.new(), CDXMLDocument)
+    assert_type(root.mac_print_info, bytes | None)
+    assert_type(root.rxn_autonumber_conditions, bool | None)
+    assert_type(root.show_prime_labels, bool | None)
+    assert_type(root.rxn_autonumber_start, int | None)
+    assert_type(root.residue_wrap_count, int | None)
+    assert_type(root.bgalpha, float | None)
     assert_type(document.root, CDXMLRoot)
+    assert_type(document.normalize_chemdraw_tags(), int)
+    assert_type(document.find(ColoredMolecularArea), list[ColoredMolecularArea])
     assert_type(root.color_tables, ElementCollection[ColorTable])
     assert_type(root.font_tables, ElementCollection[FontTable])
     assert_type(root.pages, ElementCollection[Page])
@@ -126,6 +135,13 @@ def reviewed_collection_types(
     assert_type(plasmid_map.plasmid_markers, ElementCollection[PlasmidMarker])
     assert_type(plasmid_region.plasmid_markers, ElementCollection[PlasmidMarker])
     assert_type(plasmid_marker.object_tags, ElementCollection[ObjectTag])
+    assert_type(plasmid_marker.numeric_value, int | float)
+    assert_type(plasmid_marker.positioning_offset, Point2D | None)
+    assert_type(plasmid_map.ring_radius, float | None)
+    assert_type(plasmid_map.number_base_pairs, int | None)
+    assert_type(plasmid_region.region_start, int | None)
+    assert_type(plasmid_region.region_end, int | None)
+    assert_type(plasmid_region.region_offset, float | None)
     assert_type(grid.sg_components, ElementCollection[SGComponent])
     assert_type(component.sg_data, ElementCollection[SGDatum])
     assert_type(logic.r_logic_items, ElementCollection[RLogicItem])
@@ -158,6 +174,13 @@ def expanded_geometry_types(
     assert_type(arrow.center_3d, Point3D | None)
     assert_type(arrow.head_3d, Point3D | None)
     assert_type(arrow.tail_3d, Point3D | None)
+    assert_type(arrow.arrow_equilibrium_ratio, float | None)
+    assert_type(arrow.arrowhead_width, float | None)
+    assert_type(arrow.arrowhead_center_size, float | None)
+    assert_type(arrow.arrow_shaft_spacing, float | None)
+    assert_type(arrow.alpha, float | None)
+    assert_type(node.atom_id, int | None)
+    assert_type(node.is_explicit(Node.element), bool)
     assert_type(bio_shape.major_axis_end_3d, Point3D | None)
     assert_type(bio_shape.minor_axis_end_3d, Point3D | None)
     assert_type(curve.curve_points, tuple[Point2D, ...] | None)
@@ -179,9 +202,13 @@ def expanded_irregular_value_types(node: Node) -> None:
 
 def expanded_spectrum_and_value_types(spectrum: Spectrum, object_tag: ObjectTag) -> None:
     assert_type(spectrum.data, str)
-    assert_type(Spectrum.data, Field[str])
+    assert_type(Spectrum.data, InputField[str, tuple[float, ...] | list[float] | None])
+    assert_type(spectrum.samples, tuple[float, ...])
+    spectrum.samples = [1.0, 2.5, 3.0]
+    assert_type(spectrum.samples, tuple[float, ...])
     assert_type(object_tag.value, int | float | str)
-    assert_type(ObjectTag.value, Field[int | float | str])
+    assert_type(object_tag.numeric_value, int | float)
+    assert_type(ObjectTag.value, InputField[int | float | str, None])
 
 
 def sdk_extension_types(

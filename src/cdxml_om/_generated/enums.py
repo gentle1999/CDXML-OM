@@ -39,6 +39,7 @@ class BondDisplay(IntEnum):
     WAVY_WEDGE_END = 12
     DOT = 13
     DASH_DOT = 14
+    DOTTED_HYDROGEN = 19
 
 
 class GraphicType(StrEnum):
@@ -101,6 +102,7 @@ class SequenceType(StrEnum):
     PEPTIDE3 = "Peptide3"
     DNA = "DNA"
     RNA = "RNA"
+    BIOPOLYMER = "Biopolymer"
 
 
 class LabelAlignment(StrEnum):

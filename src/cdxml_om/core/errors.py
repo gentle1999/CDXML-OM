@@ -13,7 +13,7 @@ class CDXMLError(Exception):
 
 
 class ParseError(CDXMLError):
-    """The input is malformed XML or is not a CDXML document."""
+    """A document or style sheet cannot be parsed in the requested format."""
 
 
 class CodecError(CDXMLError):
@@ -34,10 +34,10 @@ class CodecError(CDXMLError):
 
 
 class ReferenceResolutionError(CDXMLError):
-    """A typed object-ID reference is missing, invalid, or ambiguous."""
+    """A typed reference is missing, invalid, or ambiguous."""
 
 
-class ResourceResolutionError(CDXMLError):
+class ResourceResolutionError(ReferenceResolutionError):
     """A typed font/color link is missing, invalid, or ambiguous in its scope."""
 
     def __init__(
@@ -78,7 +78,7 @@ class ObjectDeletionError(MutationError):
 
 
 class IDAllocationError(MutationError):
-    """No unused positive uint32 object ID remains in the document."""
+    """A requested number is unavailable or its scope has run out of positive IDs."""
 
 
 __all__ = [
