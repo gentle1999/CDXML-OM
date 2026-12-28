@@ -1,0 +1,192 @@
+{
+    "code":  "B15",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:07:40.2632500+08:00",
+    "input_sha256":  "9e820e97c541ecd4da5c791fddaf00be876f7ac5bf9f480529124ff7ee7721bf",
+    "output_sha256":  "43eea04e724adda0d832b117e8f309411684a7aa35682dcac7c76cc767a15d63",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+                                 {
+                                     "id":  14629,
+                                     "x":  120,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14631,
+                                     "x":  140,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14634,
+                                     "x":  110,
+                                     "y":  102.67999267578125,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14637,
+                                     "x":  150,
+                                     "y":  137.31999206542969,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 }
+                             ],
+                   "bonds":  [
+                                 {
+                                     "id":  14633,
+                                     "begin":  14629,
+                                     "end":  14631,
+                                     "order":  2,
+                                     "display":  8,
+                                     "stereo":  1,
+                                     "color":  0
+                                 },
+                                 {
+                                     "id":  14636,
+                                     "begin":  14629,
+                                     "end":  14634,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  0
+                                 },
+                                 {
+                                     "id":  14639,
+                                     "begin":  14631,
+                                     "end":  14637,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  0
+                                 }
+                             ],
+                   "captions":  [
+
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  1,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+                                {
+                                    "id":  14629,
+                                    "x":  120,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14631,
+                                    "x":  140,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14634,
+                                    "x":  110,
+                                    "y":  102.67999267578125,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14637,
+                                    "x":  150,
+                                    "y":  137.31999206542969,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                }
+                            ],
+                  "bonds":  [
+                                {
+                                    "id":  14633,
+                                    "begin":  14629,
+                                    "end":  14631,
+                                    "order":  2,
+                                    "display":  8,
+                                    "stereo":  1,
+                                    "color":  0
+                                },
+                                {
+                                    "id":  14636,
+                                    "begin":  14629,
+                                    "end":  14634,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  0
+                                },
+                                {
+                                    "id":  14639,
+                                    "begin":  14631,
+                                    "end":  14637,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  0
+                                }
+                            ],
+                  "captions":  [
+
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  1,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

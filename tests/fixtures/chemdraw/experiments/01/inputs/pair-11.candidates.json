@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B11.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "17db5d1225200f3020cd74ccf8c3c0497b8b78241f0c0002db2e70fc19a5fbb7"
+    },
+    {
+      "file": "C11.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "02f30011bd386798938acacf18b0b3f8cb057a4486eee0937524df45e112f4e5"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-salt-multi-fragment",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-salt-multi-fragment.cdxml",
+  "source_sha256": "f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9"
+}

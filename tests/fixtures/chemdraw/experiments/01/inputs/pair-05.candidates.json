@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B05.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "a8e0ad2bb5e547d029253d59bddb478686c37498a7294b631bc1d322f36b28b2"
+    },
+    {
+      "file": "C05.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "f62fd9930a069998ea970ae60aa93e7c3ac2b1acc728f598e605adae9eb747c3"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-hydrogen-modes",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-hydrogen-modes.cdxml",
+  "source_sha256": "c84a71ec761885f50dff5a15f11a490e3e30d9cf50e626b05765ed1b3ea0622a"
+}

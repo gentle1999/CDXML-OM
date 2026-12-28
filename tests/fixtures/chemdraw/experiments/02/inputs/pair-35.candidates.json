@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B35.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "d6f5755e4b6c75f0abb49f0ea7eeaa18ba7e47bd7fe20473c00215af27d45bfc"
+    },
+    {
+      "file": "C35.cdxml",
+      "operation": "Set graphic 14629 to existing color 4 (RGB 1, 0, 0).",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "2a4fdd92e85b95a9de8e93ce43fb8bac6bfa2b7c0d02ed194286b570b53d705d"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-graphics",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-graphics.cdxml",
+  "source_sha256": "a2af76fa8ee65705521ae1dcc52bf059c6ef48cec33f6d7bf36f9b6404ec833f"
+}

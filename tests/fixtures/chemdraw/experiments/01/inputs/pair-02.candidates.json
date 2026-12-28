@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B02.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "4e409ad497f5491561f0d1ec7df4e7b2a53ef9d9c276dccd1dfc587cd942367e"
+    },
+    {
+      "file": "C02.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "e7a57219f0fa9b95cbe877715b5830966fd8e6825dbaf385fa96864d41faa6e7"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-formal-charge-zwitterion",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-formal-charge-zwitterion.cdxml",
+  "source_sha256": "ba1cb40ba75f5a1e9d7328564de4183b9d8904b9be5f705484a950d65d60cebf"
+}

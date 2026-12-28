@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B13.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "d8b163279c43c765987eec0192396341d05c5cd6e8599157e618a73473202d91"
+    },
+    {
+      "file": "C13.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "ba435eb9a22c657bb689cf2721553e516b723499bd8444bd222763bfefec992f"
+    }
+  ],
+  "fixture_id": "mol1",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/corpus/mol1.cdxml",
+  "source_sha256": "064b031c9e25bc05fa3f021a7a2d48a1cf596ae6ff55cfa67a21d237f5604817"
+}

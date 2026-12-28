@@ -1,0 +1,15 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0
+build=5709 (64-bit)
+platform=Windows 11 Pro 26H2 build 26300.10075
+
+
+# 编号 | 状态 | 实际操作和观察
+G09 | reopened | 输入 100%，左 C-O、右 C-C；矩形选取工具双击左侧后两个片段作为整体选中。另存 saved\G09.cdxml，关闭并从磁盘重开，外观相同，再次双击可整体选中，打开和保存无警告。重开后曾误用工具弹出输入对话框，已取消，原文未记；未保存该误操作。XML 待核对。
+G10 | reopened | 输入 100%，左 C-O、右 C-N，标签周围细红框；另存 saved\G10.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。嵌套层级待 XML 核对。
+G11 | reopened | 输入 100%，左 C-O、右 C-N；另存 saved\G11.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。重开后用矩形选取工具分别双击左右键，各仅选中对应片段；组引用待 XML 核对。
+G12 | reopened | 输入 100%，左侧 In group 与 C-O、右侧 Outside；另存 saved\G12.cdxml，关闭重开外观相同，无警告。重开后双击 C-O，左侧文字与结构整体选中，Outside 未选中；XML 待核对。
+G13 | reopened | 输入 100%，可见 Page 2 与 C–O，标签周围细红框；用户指出 Page 1 和 Page 2 叠在一起。另存 saved\G13.cdxml 后关闭重开，仍可见 Page 2 与 C–O，未见弹窗；无法从画面确认分页和各页内容，XML 待核对。
+G14 | reopened | 100%，可辨 Page 3 和带红框的键，页码及结构似重叠。另存重开外观相同，无弹窗；上下滚动未见独立 Page 1/2，无法判定合并或丢页；XML 待核对。
+G15 | reopened | 输入 100%，可见红色 Page 字样和蓝色 C-O 键，页码似重叠；上下滚动未见独立两页，字体及跨页共用情况待核对。另存 saved\G15.cdxml 后关闭重开，外观相同，无弹窗；XML 待核对。

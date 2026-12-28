@@ -1,0 +1,16 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2 (OS build 26300.10075)
+
+
+# 编号 | 状态 | 实际操作和观察
+F01 | reopened | 输入打开、另存 saved\F01.cdxml，关闭后重开；100%，同一行 Regular 常规体、Sample 粗体，重开外观同输入，无弹窗；XML 待复核。
+F02 | reopened | 输入打开、另存并关闭重开；100%，Regular 常规、Sample 斜体，外观同输入，无弹窗；XML 待复核。
+F03 | reopened | 输入打开、另存并关闭重开；100%，Regular 常规、Sample 下划线，外观同输入，无弹窗；XML 待复核。
+F04 | reopened | 输入打开、另存并关闭重开；100%，Regular 常规、Sample 粗斜体，外观同输入，无弹窗；XML 待复核。
+F05 | reopened | 输入打开、另存并关闭重开；100%，H₂O 的 2 为下标，O 回到基线，外观同输入，无弹窗；XML 待复核。
+F06 | reopened | 输入打开、另存并关闭重开；100%，Ca 右上角上标 2+，外观同输入，无弹窗；XML 待复核。
+F07 | reopened | 输入打开，另存并关闭重开；100%，同一行 Arial 和 Times New Roman，外观同输入，无弹窗；XML 待复核。
+F08 | reopened | 输入打开，另存并关闭重开；100%，Small 明显小于 Large，外观同输入，无弹窗；XML 待复核。

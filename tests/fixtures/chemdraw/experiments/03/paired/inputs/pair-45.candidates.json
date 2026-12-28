@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B45.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "1b9a346d6050d713efb933667332654becb7d4477825a728865b29f3b156c46c"
+    },
+    {
+      "file": "C45.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "f761b90cf7420475fbeb819c105a443d3f01b0b46d549fc092906f7e2bf39613"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-advanced-polymer-brackets",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-polymer-brackets.cdxml",
+  "source_sha256": "3100fa4e1d83320c8c7b4ceb599af47b1e0128e1f5f4761835dff5f124302a11"
+}

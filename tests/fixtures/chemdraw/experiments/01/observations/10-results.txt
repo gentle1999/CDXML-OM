@@ -1,0 +1,14 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2 (OS build 26300.10075)
+
+# 编号 | 状态 | 实际操作和观察
+F09 | reopened | 100%；输入及重开均见 Red、Green、Blue 分别为红、绿、蓝，外观相同；另存 saved\F09.cdxml，关闭并从磁盘重开；无弹窗或警告。XML 引用待复核。
+F10 | reopened | 100%；输入和重开均见 C—O、C 黑色、O 红色，外观相同；重开时两个标签周围有细红框，键色太细未能确认。另存 saved\F10.cdxml、关闭并从磁盘重开；无弹窗或警告。XML 引用待核对。
+F11 | reopened | 100%；输入与重开均见单个横向矩形，边界闭合，比例外观相同；另存 saved\F11.cdxml、关闭并从磁盘重开，无弹窗或警告。XML 待核对。
+F12 | reopened | 100%；输入与重开均见单个斜椭圆，边界闭合、比例外观相同；另存 saved\F12.cdxml 后关闭并从磁盘重开，无弹窗或警告。XML 待核对。
+F13 | reopened | 100%；输入与重开均见单个斜线，长度、方向和外观相同；另存 saved\F13.cdxml 后关闭并从磁盘重开；无弹窗或警告。XML 待核对。
+F14 | reopened | 100%；输入与重开均见蓝紫色水平箭头，箭头向右且完整，外观相同；另存 saved\F14.cdxml 后关闭并从磁盘重开；无弹窗或警告。XML 待核对。
+F15 | reopened | 100%；输入与重开均见红色矩形完整包围黑色 Frame & Label，& 可见，外观相同；另存 saved\F15.cdxml 后关闭并从磁盘重开；无弹窗或警告。XML 待核对。

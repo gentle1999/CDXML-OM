@@ -1,0 +1,15 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2 (OS build 26300.10075)
+
+
+# 编号 | 状态 | 实际操作和观察
+D01 | opened | 100%；BEFORE 下方 C-C、AFTER 下方 C=C-O 可见，中间右向箭头及两侧标题可见；无警告。XML 待复核。
+D02 | opened | 100%；黑色粗体标题和红色斜体文字、左侧 C-C、右向箭头、右侧 C=C 及下方矩形文字可见；用户确认没有裁切。无警告；XML 待复核。
+D03 | opened | 100%；C-O 单键与标题可见；打开时无扩展内容提示或警告，XML 待复核。
+D05 | opened | 100%；标题下显示 C-O 单键，未见展开的列表文字；无警告。列表内容及 XML 待复核。
+D06 | opened | 100%；页面左上出现空矩形框，未见光谱曲线；标题可见，无错误或警告。XML 待复核。
+D07 | opened | 100%；标题下矩形光谱框内有折线和刻度；与 D06 的空框不同。无警告，XML 待复核。
+D04 | opened | 100%；标题下可见平滑曲线；无警告，未见“vector too long”；XML 待复核。

@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B21.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "6521bbc920ebeac8b8b69641de76f3690ee8a29430f0b015c75a18a1ae5079d9"
+    },
+    {
+      "file": "C21.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "8302d886059645949f272065367ad70dd71977d75fd91bcd0bdfbf5b0b918980"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-bond-aromatic",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/bond-aromatic.cdxml",
+  "source_sha256": "a94bf5c70a512a87c6969d4bbfb60c35d40373db1d1cf44d46c3535337cb3806"
+}

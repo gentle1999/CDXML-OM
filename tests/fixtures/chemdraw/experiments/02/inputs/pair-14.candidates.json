@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B14.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "d52dc38189652439e605b51934a4437be0e98ab29671c5a3e9dc453147d36c58"
+    },
+    {
+      "file": "C14.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "f108527bb25fcb7e1a3cabc049da9136cfa19577a86ed7f91f7e2edc8a03b5be"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-mol-coordinate-ring-system",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/molecules/mol-coordinate-ring-system.cdxml",
+  "source_sha256": "0640bb3944fd6ceb2e86ae642058954197898ed0155123396665ca7a4d2d18dc"
+}

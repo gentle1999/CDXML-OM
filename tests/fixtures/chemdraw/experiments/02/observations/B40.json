@@ -1,0 +1,80 @@
+{
+    "code":  "B40",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:07:03.7934885+08:00",
+    "input_sha256":  "47419e0045b0d98dee4057be824d10e10b9bd9bba549170a8353c0b5fc560394",
+    "output_sha256":  "22dec56cd6ffbfb28d731ea44311d5fa7682453167dc45cf9bf6c995d8997820",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+
+                             ],
+                   "bonds":  [
+
+                             ],
+                   "captions":  [
+
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+                                    {
+                                        "left":  254,
+                                        "top":  352,
+                                        "right":  286,
+                                        "bottom":  368
+                                    }
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  0,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+
+                            ],
+                  "bonds":  [
+
+                            ],
+                  "captions":  [
+
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+                                   {
+                                       "left":  254,
+                                       "top":  352,
+                                       "right":  286,
+                                       "bottom":  368
+                                   }
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  0,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

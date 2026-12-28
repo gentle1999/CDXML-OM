@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B36.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "6302a33aba0d91271211dee099ae6b4e751d0836061b304b67309e228aa9a7bc"
+    },
+    {
+      "file": "C36.cdxml",
+      "operation": "Set curve 14629 to existing color 4 (RGB 1, 0, 0).",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "960bb9208055caa6363f13c4b29ee101938a3a544a4f76c87c20695578852939"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-curves",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-curves.cdxml",
+  "source_sha256": "b2b9ab02fd5cab2604c0af80bd3b051db7dcf1614f032d35cf705f338738e9b8"
+}

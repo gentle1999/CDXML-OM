@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B37.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "0127796114352624576c9a0d85ff5f6a7624ca60ec1158a6aee81d336d38cb89"
+    },
+    {
+      "file": "C37.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "a5c019fd49ba5e96db475749c25d99a9c57692c4e85fa534f5d3ae00ebdf6dd9"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-table-atom-labels",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/document-tables.cdxml",
+  "source_sha256": "e0301fc051e0a02248368a434b86d1d516c405020e20026e9049dcf2699f3d69"
+}

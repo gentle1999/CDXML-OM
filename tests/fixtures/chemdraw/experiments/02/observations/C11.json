@@ -1,0 +1,120 @@
+{
+    "code":  "C11",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:07:04.9981662+08:00",
+    "input_sha256":  "c026ad30d43a912e858dbcc12231579d9f04b83c4e51e11ece6df27ac301e11a",
+    "output_sha256":  "908a4fb28c49b0562dec16870adb0d905e3f0ef87147bac8d569fd7e060233f5",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+
+                             ],
+                   "bonds":  [
+
+                             ],
+                   "captions":  [
+                                    {
+                                        "id":  14629,
+                                        "text":  "Alpha",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Times New Roman",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    },
+                                    {
+                                        "id":  14630,
+                                        "text":  "Beta",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Times New Roman",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    }
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  0,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+
+                            ],
+                  "bonds":  [
+
+                            ],
+                  "captions":  [
+                                   {
+                                       "id":  14629,
+                                       "text":  "Alpha",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Times New Roman",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   },
+                                   {
+                                       "id":  14630,
+                                       "text":  "Beta",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Times New Roman",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   }
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  0,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

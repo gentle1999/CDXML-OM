@@ -1,0 +1,16 @@
+﻿date=2026-12-23
+application=ChemDraw Professional
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2, OS build 26300.10075
+
+creator=null
+rights=unknown
+rights_basis=
+
+# 编号 | 状态 | 实际操作和观察
+N45 | blocked | 保存对话框中发现目标 collected\advanced-polymer-brackets.cdxml 已存在；取消保存，未覆盖。另在未保存的新文档中绘制三键链，括号含两个内部碳，标 n；右键 Bracket Usage 显示 SRU (n) 已选。未保存或重开该尝试，已有目标未检查。
+N46 | reopened | 用 TLC 工具创建两泳道板，各放一个不同高度的斑点并显示 Rf；保存 collected\advanced-tlc-plate.cdxml，关闭重开后左侧斑点 Rf=0.59、右侧斑点 Rf=0.15，位置和标记保留。只读 XML 显示 tlcplate 内嵌两个 tlclane，各含 tlcspot；斑点下有 rf objecttag，第二个 spot 的 Rf=0.15、ShowRf=yes。
+N47 | blocked | 空白文档中未找到直接录入示例数值的 spectrum 入口；Edit > Insert File 提供 Galactic 和 JCAMP spectra 文件格式，Insert Object 是外部 OLE 类型。未导入外部数据、未以普通曲线冒充 spectrum，未生成目标文件。
+N48 | reopened | 用 BioDraw 放置 Enzyme 和 Receptor，以 Thin Arrow 从前者指向后者；保存 collected\advanced-bio-shape-pathway.cdxml，关闭并重开后两形状和箭头可见，端点接近形状。只读 XML：bioshape 36 的 BioShapeType=1SubstrateEnzyme，bioshape 37 的 BioShapeType=Receptor；graphic 40 被 arrow 43 替代，arrow 记录 Head3D、Tail3D 坐标，未见指向两个 bioshape 的端点引用，因此这里只能确认图形关系，不能确认结构化连接。
+N49 | reopened | 用 Plasmid Map 工具创建圆形图，添加标记 M1 和区域，并以独立文本标注 Region R1；保存 collected\advanced-plasmid-map.cdxml，关闭并重开后圆图、M1、区域箭头及文本可见。只读 XML：plasmidmap 的 NumberBasePairs=1000000；plasmidmarker 的 Value=10000、MarkerOffset=1620，包含名称 M1；plasmidregion 的 RegionStart=250000、RegionEnd=400000。Name=R1 的 annotation 位于 plasmidmap 下而非 region 下；Region R1 是独立 t，带 “Chemical interpretation is not possible for this label” 警告，未确认区域名称与文本的结构化关联。

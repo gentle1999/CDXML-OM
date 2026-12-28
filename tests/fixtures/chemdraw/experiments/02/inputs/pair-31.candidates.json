@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B31.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "2de73d9d10c3f78e1f3e2bc2cf7d0db19b0f95249a66b0a3fea588cc87144ad8"
+    },
+    {
+      "file": "C31.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "45097f5e21f8848b03439fb854d9dc201b5611ef80c08671e3685ed9a9bcd1a0"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-reaction-atom-mapping",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-atom-mapping.cdxml",
+  "source_sha256": "a75da2a7d375ea61031f4a7ca264cd1707041e9a960d31f52ff0c92e5aedc6fc"
+}

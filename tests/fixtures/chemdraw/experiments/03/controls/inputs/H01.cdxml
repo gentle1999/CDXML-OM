@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CDXML WindowIsZoomed="no" FractionalWidths="yes" LabelFont="3" LabelSize="10.0" LabelFace="96" CaptionFont="4" CaptionSize="12.0" HashSpacing="2.7" MarginWidth="2" LineWidth="1" BoldWidth="4" BondLength="30.0" BondSpacing="12" ChainAngle="120">
+  <colortable>
+<color r="1" g="1" b="1"/>
+<color r="0" g="0" b="0"/>
+<color r="1" g="0" b="0"/>
+<color r="1" g="1" b="0"/>
+<color r="0" g="1" b="0"/>
+<color r="0" g="1" b="1"/>
+<color r="0" g="0" b="1"/>
+<color r="1" g="0" b="1"/>
+</colortable>
+  <fonttable>
+<font id="3" charset="iso-8859-1" name="Arial"/>
+<font id="4" charset="iso-8859-1" name="Times New Roman"/>
+</fonttable>
+  <page id="1" BoundingBox="60.0 150.0 560.0 390.0" WidthPages="1" HeightPages="1">
+    <fragment id="2">
+      <n Element="8" p="194.0 260.0" id="3" NumHydrogens="1">
+        <t p="191.0 254.0" id="4">
+          <s font="3" size="10.0" color="3" face="96">OH</s>
+        </t>
+      </n>
+      <n Element="1" p="224.0 260.0" id="5" NumHydrogens="0">
+        <t p="221.0 254.0" id="6">
+          <s font="3" size="10.0" color="3" face="96">H</s>
+        </t>
+      </n>
+      <n Element="8" p="275.0 260.0" id="7" NumHydrogens="2">
+        <t p="272.0 254.0" id="8">
+          <s font="3" size="10.0" color="3" face="96">OH2</s>
+        </t>
+      </n>
+      <b B="3" E="5" Order="1" id="9"/>
+      <b B="5" E="7" Order="hydrogen" id="10" Display="Dash" Display2="DottedHydrogen"/>
+    </fragment>
+  </page>
+</CDXML>

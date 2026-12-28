@@ -1,0 +1,130 @@
+{
+    "code":  "B10",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:07:03.1192931+08:00",
+    "input_sha256":  "2ea5cf7b389703ee94c4d498d0e7232043240b09b2654b459f362de305fe880a",
+    "output_sha256":  "d4f1927382bfc798754a14c514cadc09630efd0a11fafe894960d481d465ef8a",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+
+                             ],
+                   "bonds":  [
+
+                             ],
+                   "captions":  [
+                                    {
+                                        "id":  14629,
+                                        "text":  "H2O Sample",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       },
+                                                       {
+                                                           "face":  32,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  1
+                                                       },
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  2
+                                                       },
+                                                       {
+                                                           "face":  3,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  4
+                                                       }
+                                                   ]
+                                    }
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  0,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+
+                            ],
+                  "bonds":  [
+
+                            ],
+                  "captions":  [
+                                   {
+                                       "id":  14629,
+                                       "text":  "H2O Sample",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      },
+                                                      {
+                                                          "face":  32,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  1
+                                                      },
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  2
+                                                      },
+                                                      {
+                                                          "face":  3,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  4
+                                                      }
+                                                  ]
+                                   }
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  0,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

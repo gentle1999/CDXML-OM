@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B25.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "e675029595ba21d07cee44787821604610dfad04a213cb3b09ff5cb30722acac"
+    },
+    {
+      "file": "C25.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "8a39938ba758ee15c7ee3435e13a7e71ddf2b7d6daa603246a220382d013cc07"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-bond-multi-attachment",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/bond-three-center.cdxml",
+  "source_sha256": "f2e446feeb39af79b8bf908cbafb62d4d29d597036dd17d792499b17d1448433"
+}

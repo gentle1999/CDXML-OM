@@ -1,0 +1,362 @@
+{
+    "code":  "B34",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:07:44.6859946+08:00",
+    "input_sha256":  "6aa396c50d9d274025ca89d63cb25cc99495d9d0f8cf86af072a3811a9ce5f2c",
+    "output_sha256":  "2e3d16bab9ca96ee72855e7970fb81133e82eec1b729c0960759f24613291d39",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+                                 {
+                                     "id":  14629,
+                                     "x":  40,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14631,
+                                     "x":  60,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14635,
+                                     "x":  103,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14639,
+                                     "x":  215,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14641,
+                                     "x":  235,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14647,
+                                     "x":  350,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14649,
+                                     "x":  370,
+                                     "y":  120,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 }
+                             ],
+                   "bonds":  [
+                                 {
+                                     "id":  14633,
+                                     "begin":  14629,
+                                     "end":  14631,
+                                     "order":  4,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  0
+                                 },
+                                 {
+                                     "id":  14643,
+                                     "begin":  14639,
+                                     "end":  14641,
+                                     "order":  2,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  0
+                                 },
+                                 {
+                                     "id":  14651,
+                                     "begin":  14647,
+                                     "end":  14649,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  0
+                                 }
+                             ],
+                   "captions":  [
+                                    {
+                                        "id":  14638,
+                                        "text":  "A",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    },
+                                    {
+                                        "id":  14645,
+                                        "text":  "B",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    },
+                                    {
+                                        "id":  14646,
+                                        "text":  "H2",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    }
+                                ],
+                   "steps":  [
+                                 {
+                                     "reactants":  2,
+                                     "products":  1,
+                                     "pluses":  1,
+                                     "above":  1,
+                                     "below":  0
+                                 },
+                                 {
+                                     "reactants":  1,
+                                     "products":  1,
+                                     "pluses":  0,
+                                     "above":  1,
+                                     "below":  1
+                                 }
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+                                  {
+                                      "id":  14657,
+                                      "color":  0
+                                  },
+                                  {
+                                      "id":  14658,
+                                      "color":  0
+                                  }
+                              ],
+                   "groups":  4,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+                                {
+                                    "id":  14629,
+                                    "x":  40,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14631,
+                                    "x":  60,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14635,
+                                    "x":  103,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14639,
+                                    "x":  215,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14641,
+                                    "x":  235,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14647,
+                                    "x":  350,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14649,
+                                    "x":  370,
+                                    "y":  120,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                }
+                            ],
+                  "bonds":  [
+                                {
+                                    "id":  14633,
+                                    "begin":  14629,
+                                    "end":  14631,
+                                    "order":  4,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  0
+                                },
+                                {
+                                    "id":  14643,
+                                    "begin":  14639,
+                                    "end":  14641,
+                                    "order":  2,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  0
+                                },
+                                {
+                                    "id":  14651,
+                                    "begin":  14647,
+                                    "end":  14649,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  0
+                                }
+                            ],
+                  "captions":  [
+                                   {
+                                       "id":  14638,
+                                       "text":  "A",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   },
+                                   {
+                                       "id":  14645,
+                                       "text":  "B",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   },
+                                   {
+                                       "id":  14646,
+                                       "text":  "H2",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   }
+                               ],
+                  "steps":  [
+                                {
+                                    "reactants":  2,
+                                    "products":  1,
+                                    "pluses":  1,
+                                    "above":  1,
+                                    "below":  0
+                                },
+                                {
+                                    "reactants":  1,
+                                    "products":  1,
+                                    "pluses":  0,
+                                    "above":  1,
+                                    "below":  1
+                                }
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+                                 {
+                                     "id":  14662,
+                                     "color":  0
+                                 },
+                                 {
+                                     "id":  14663,
+                                     "color":  0
+                                 }
+                             ],
+                  "groups":  4,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

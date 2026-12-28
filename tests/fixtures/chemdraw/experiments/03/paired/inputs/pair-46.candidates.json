@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B46.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "468ca6f0e7233cbfdd47aa9180c32be1480f335989a2453a268cc502c207cd41"
+    },
+    {
+      "file": "C46.cdxml",
+      "operation": "Set tlcspot 41 to existing color 4 (RGB 1, 0, 0).",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "0cb850a9ac60fc69c40b80988670858ba69b45ce3d3003d65a1b9aa98b191a96"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-advanced-tlc-plate",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-tlc-plate.cdxml",
+  "source_sha256": "1947d1aa171cf070d7a74784625d4e3e455495650645f53f1980da7278abf7e5"
+}

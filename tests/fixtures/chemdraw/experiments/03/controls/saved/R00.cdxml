@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE CDXML SYSTEM "https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd" >
+<CDXML
+ CreationProgram="ChemDraw 25.5.0.5789"
+ Name="R00-saved.cdxml"
+ BoundingBox="14.37 14.37 135.63 149.33"
+ WindowPosition="-2147483648 0"
+ WindowSize="-2147483648 -2147483648"
+ FractionalWidths="yes"
+ InterpretChemically="no"
+ ShowAtomQuery="yes"
+ ShowAtomStereo="no"
+ ShowAtomEnhancedStereo="yes"
+ ShowAtomNumber="no"
+ ShowResidueID="no"
+ ShowBondQuery="yes"
+ ShowBondRxn="yes"
+ ShowBondStereo="no"
+ ShowTerminalCarbonLabels="no"
+ ShowNonTerminalCarbonLabels="no"
+ HideImplicitHydrogens="no"
+ LabelFont="3"
+ LabelSize="8"
+ LabelFace="96"
+ CaptionFont="3"
+ CaptionSize="10"
+ HashSpacing="2.40"
+ MarginWidth="1.30"
+ LineWidth="0.66"
+ BoldWidth="2.20"
+ BondLength="13"
+ BondSpacing="16"
+ ChainAngle="120"
+ LabelJustification="Auto"
+ CaptionJustification="Left"
+ AminoAcidTermini="HOH"
+ ShowSequenceTermini="yes"
+ ShowSequenceBonds="yes"
+ ShowSequenceUnlinkedBranches="no"
+ ShowPrimeLabels="no"
+ ResidueWrapCount="40"
+ PrintMargins="18 18 18 18"
+ MacPrintInfo="0003000001200120000000000B6608A0FF84FF880BE309180367052703FC0002000001200120000000000B6608A0000100000064000000010001010100000001270F000100010000000000000000000000000002001901900000000000600000000000000000000100000000000000000000000000000000"
+ ChemPropName=""
+ ChemPropFormula="Chemical Formula: "
+ ChemPropExactMass="Exact Mass: "
+ ChemPropMolWt="Molecular Weight: "
+ ChemPropMOverZ="m/z: "
+ ChemPropAnalysis="Elemental Analysis: "
+ ChemPropBoilingPt="Boiling Point: "
+ ChemPropMeltingPt="Melting Point: "
+ ChemPropCritTemp="Critical Temp: "
+ ChemPropCritPres="Critical Pres: "
+ ChemPropCritVol="Critical Vol: "
+ ChemPropGibbs="Gibbs Energy: "
+ ChemPropLogP="Log P: "
+ ChemPropMR="MR: "
+ ChemPropHenry="Henry&apos;s Law: "
+ ChemPropEForm="Heat of Form: "
+ ChemProptPSA="tPSA: "
+ ChemPropCLogP="CLogP: "
+ ChemPropCMR="CMR: "
+ ChemPropLogS="LogS: "
+ ChemPropPKa="pKa: "
+ ChemPropID=""
+ ChemPropFragmentLabel=""
+ color="0"
+ bgcolor="1"
+ RxnAutonumberStart="1"
+ RxnAutonumberConditions="no"
+ RxnAutonumberStyle="Roman"
+ RxnAutonumberFormat="(#)"
+><colortable>
+<color r="1" g="1" b="1"/>
+<color r="0" g="0" b="0"/>
+<color r="0.0863" g="0.1608" b="0.2510"/>
+<color r="0.2510" g="0.3451" b="0.4392"/>
+<color r="0.0039" g="0.4235" b="0.4078"/>
+<color r="0.6039" g="0.2941" b="0.1490"/>
+<color r="0.8196" g="0.8667" b="0.8745"/>
+<color r="0.9020" g="0.9294" b="0.9373"/>
+<color r="0.1412" g="0.3961" b="0.6824"/>
+<color r="0.7098" g="0.2588" b="0.2588"/>
+<color r="0.9882" g="0.9804" b="0.9647"/>
+<color r="0.0863" g="0.1686" b="0.3176"/>
+<color r="0.0941" g="0.2745" b="0.4235"/>
+<color r="0.0667" g="0.3804" b="0.4824"/>
+<color r="0.0667" g="0.4824" b="0.5216"/>
+<color r="0.1961" g="0.5843" b="0.5255"/>
+<color r="0.3765" g="0.6706" b="0.5294"/>
+<color r="0.5490" g="0.7451" b="0.5216"/>
+<color r="0.7255" g="0.8118" b="0.5098"/>
+<color r="0.8745" g="0.8706" b="0.5294"/>
+<color r="1" g="0.9294" b="0.6078"/>
+</colortable><fonttable>
+<font id="3" charset="iso-8859-1" name="Arial"/>
+</fonttable><page
+ id="8"
+ BoundingBox="0 0 576 755.75"
+ HeaderPosition="36"
+ FooterPosition="36"
+ PrintTrimMarks="yes"
+ HeightPages="1"
+ WidthPages="1"
+><t
+ id="3"
+ p="75 45"
+ BoundingBox="59.33 34.97 90.67 45.15"
+ Z="7"
+ color="1"
+ CaptionJustification="Center"
+ CaptionLineHeight="variable"
+ Justification="Center"
+><s font="3" size="12" color="1" face="1">Filled</s></t><t
+ id="5"
+ p="75 112"
+ BoundingBox="52.38 102.84 97.62 112.15"
+ Z="9"
+ color="4"
+ CaptionJustification="Center"
+ CaptionLineHeight="variable"
+ Justification="Center"
+><s font="3" size="11" color="4">Plain text</s></t><graphic
+ id="2"
+ BoundingBox="135 67 15 15"
+ Z="6"
+ color="14"
+ LineWidth="0.26"
+ GraphicType="Rectangle"
+ RectangleType="Plain"
+ Center3D="75 41 0"
+ MajorAxisEnd3D="135 41 0"
+ MinorAxisEnd3D="75 67 0"
+/><graphic
+ id="4"
+ BoundingBox="135 134 15 82"
+ Z="8"
+ color="21"
+ LineWidth="0.26"
+ GraphicType="Rectangle"
+ RectangleType="Plain"
+ Center3D="75 108 0"
+ MajorAxisEnd3D="135 108 0"
+ MinorAxisEnd3D="75 134 0"
+/><graphic
+ id="6"
+ SupersededBy="9"
+ BoundingBox="135 149 15 149"
+ Z="10"
+ color="10"
+ GraphicType="Line"
+/><arrow
+ id="9"
+ BoundingBox="15 148.67 135 149.33"
+ Z="10"
+ color="10"
+ FillType="None"
+ ArrowheadType="Solid"
+ Head3D="135 149 0"
+ Tail3D="15 149 0"
+ Center3D="75 149 0"
+ MajorAxisEnd3D="195 149 0"
+ MinorAxisEnd3D="75 269 0"
+/></page></CDXML>

@@ -1,0 +1,120 @@
+{
+    "code":  "C41",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:08:16.8579390+08:00",
+    "input_sha256":  "4fbf6dc60a2afd99c28bd1e024d07606d0b6d6ce7ab3e8115b74d5edf5d49f5b",
+    "output_sha256":  "d17c01e7627f0a797ba71b909de4cca471c4400d53ce37a6ebbeab5e832744fb",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+
+                             ],
+                   "bonds":  [
+
+                             ],
+                   "captions":  [
+                                    {
+                                        "id":  14629,
+                                        "text":  "Tilt!",
+                                        "angle":  30,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    },
+                                    {
+                                        "id":  14630,
+                                        "text":  "Level",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  0,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    }
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  0,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+
+                            ],
+                  "bonds":  [
+
+                            ],
+                  "captions":  [
+                                   {
+                                       "id":  14629,
+                                       "text":  "Tilt!",
+                                       "angle":  30,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   },
+                                   {
+                                       "id":  14630,
+                                       "text":  "Level",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  0,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   }
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  0,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

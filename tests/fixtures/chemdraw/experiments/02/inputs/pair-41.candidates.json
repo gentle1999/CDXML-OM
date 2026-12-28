@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B41.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "de137ad5382cd920164423a1c4b09846bbef79b3053589fa98ed639fab1dc0e5"
+    },
+    {
+      "file": "C41.cdxml",
+      "operation": "Append ! to the last run of text 14629, preserving styles.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "4fbf6dc60a2afd99c28bd1e024d07606d0b6d6ce7ab3e8115b74d5edf5d49f5b"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-rotated-text",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-rotated-text.cdxml",
+  "source_sha256": "5ed06e4c244a98ed6b5d1ceb5f5ff09927b773f9d70b8c244c1cd4c68795c38e"
+}

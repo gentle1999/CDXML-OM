@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B29.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "aa1e05e844f78d55626b1416cb238cfc55fcc6f971cb0aa8b852a22f36385758"
+    },
+    {
+      "file": "C29.cdxml",
+      "operation": "Set arrow 14633 to existing color 4 (RGB 1, 0, 0).",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "aa0707258ace9d525d1f2c1d88b03b346c97d474fe12810d728b41c6a2c165fd"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-reaction-arrow-types",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/reactions/reaction-arrow-types.cdxml",
+  "source_sha256": "ef594696777ebcc4fd734ab1fcdd354306b37ce85c3defb90a43f21bfa32ce23"
+}

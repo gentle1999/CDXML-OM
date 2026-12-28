@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B12.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "6fd459fa19dea843e5172d7dffe6a778fbbf99ec74a591e0194653dce827d57f"
+    },
+    {
+      "file": "C12.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "d38832564bc2c718da99976e030d39b497180cb3c142140bd5557bf61edf982d"
+    }
+  ],
+  "fixture_id": "atom-query",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/corpus/atom-query.cdxml",
+  "source_sha256": "714a012f09e77f7d9adafe90450829e327ddff35ccecc1464eed813eea021f47"
+}

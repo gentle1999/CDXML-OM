@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B08.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "2821ea1119d2a57ae0540d062e0f74a4e118f573bfcb42adb9d461e9e06afdb7"
+    },
+    {
+      "file": "C08.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "4fea29529ee676ebeb436e2244d467e3bcf5fe316641de4b510fc3eee1bee7d2"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-query-atom-element-list",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-query-atom-element-list.cdxml",
+  "source_sha256": "095a70a9b83b3ac13c611bef5e40b9f6e290a878a542d62477c64b61dcb18a9c"
+}

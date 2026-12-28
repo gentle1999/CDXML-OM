@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B40.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "47419e0045b0d98dee4057be824d10e10b9bd9bba549170a8353c0b5fc560394"
+    },
+    {
+      "file": "C40.cdxml",
+      "operation": "Move embedded object 2 1.0 unit along +x without changing its data.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "0048d9347bdffc6154fcaf19f213f0b6471193009e40dc98fb1586716f54e167"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-embedded-image",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-embedded-image.cdxml",
+  "source_sha256": "7070e73641298c2f3810e406d24b913bd0897bca7f01c91f5a7d6dbda84b826a"
+}

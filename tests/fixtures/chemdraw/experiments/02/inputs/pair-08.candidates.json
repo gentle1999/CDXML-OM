@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B08.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "c493a6cc6c11e7abbc813d10de8de2574a1d9d7bd0159d5fe4e4b87c5debef1f"
+    },
+    {
+      "file": "C08.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "480e17983c58eaa0e16febcc6a723c3787ee1701a790ec32413fc23ab4359d5f"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-multiple-pages",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-multiple-pages.cdxml",
+  "source_sha256": "4a2cfc9f90b5436a4f21c5f72cc5cc549761456fb469ad6c4fefc02445075a8c"
+}

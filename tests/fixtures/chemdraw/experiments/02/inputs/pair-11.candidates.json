@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B11.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "9d36224e1d0851717177b8d49c3bab51bd31cc3497300912db92b2ff3ec342fd"
+    },
+    {
+      "file": "C11.cdxml",
+      "operation": "Change the first run of text 14629 from Arial to Times New Roman.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "c026ad30d43a912e858dbcc12231579d9f04b83c4e51e11ece6df27ac301e11a"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-font-table",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-font-table.cdxml",
+  "source_sha256": "2755367ca4462e7d58060bda2d3c4ef9b7f65b765f1d6c86e1cc6fe853915c7f"
+}

@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B49.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "acfff5e104f6438174948b7f6fde4d2a6482996f6d77656553743793af24934d"
+    },
+    {
+      "file": "C49.cdxml",
+      "operation": "Append ! to the last run of text 44, preserving styles.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "067cbaff2e384fd3ac7246dc4d48d40d800c114aac6a6aa0ef7ed6566f4354b0"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-advanced-plasmid-map",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml",
+  "source_sha256": "9fdfb396db91f2cbbb2c16fbc51a77bd3a837ba75f288239fcd04bb17e3c0f64"
+}

@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B06.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "f4a407418bf9cfcb9c2b4ea2677992d8c00680cea67c1a1bcebe54e60929760d"
+    },
+    {
+      "file": "C06.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "7016e14ea0d7cb05cb06c1417423b397b81b7602a16ea8fae6cb461498987024"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-isotope-13c",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-isotope-13c.cdxml",
+  "source_sha256": "87bef14904be23e3b6916c2ffaf3b651d73f66024ab13784ef013de914d4a213"
+}

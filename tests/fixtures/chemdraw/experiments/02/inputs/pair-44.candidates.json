@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B44.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "6a7d90306c72d3f8d7934d6b63dc098d6644ce2af30dfbfb9e1efccc244baa81"
+    },
+    {
+      "file": "C44.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "61572863e60491c794dd4b8b19704e4c32126f76024ed675e677afff7b334a19"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-multipage-resource-references",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-multipage-resource-references.cdxml",
+  "source_sha256": "2ec4bfb42e3575fb88f9d8b0abc94553ff28eaa15d080cb91ee0b4b9b79ad5fe"
+}

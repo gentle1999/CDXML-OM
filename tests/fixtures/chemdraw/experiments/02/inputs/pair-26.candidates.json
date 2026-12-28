@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B26.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "2d237b2db9c735b24011e85a75f92fa9925c6f2ba2ec9d9e2b898c833080dedf"
+    },
+    {
+      "file": "C26.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "2b971e94fa887ef005e8451e0be77c43db11191366d5124e90bf74dac7c1a096"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-bond-wavy",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/bonds/bond-wavy.cdxml",
+  "source_sha256": "1e28233c602330cc80aa67c5d10991316c873c29b971ce24042ffb5130306de6"
+}

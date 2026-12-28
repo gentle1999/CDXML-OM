@@ -1,0 +1,14 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2 (OS build 26300.10075)
+
+
+# 编号 | 状态 | 实际操作和观察
+B01 | reopened | 打开 inputs\B01.cdxml，另存为 saved\B01.cdxml，关闭并重开。可见一条单键和右端 OH，外观与输入相同；未见警告。节点和 XML 引用待核对。
+C01 | reopened | 打开 inputs\C01.cdxml，另存为 saved\C01.cdxml，关闭并重开。可见一条单键和右端 OH，外观与输入相同；未见警告。位移 +1 和 XML 引用待核对。
+B02 | reopened | 打开 inputs\B02.cdxml，另存为 saved\B02.cdxml，关闭并重开。可见 H3N 正电标注、羰基 O 与带负电 O；外观与输入相同；未见警告；XML 引用待核对。
+C02 | reopened | 打开 inputs\C02.cdxml，另存 saved\C02.cdxml，关闭并重开。H3N 正电及 O 负电标注可见，外观与输入相同；未见警告；位移 +1 和 XML 引用待核对。
+B03 | reopened | 打开 inputs\B03.cdxml，另存为 saved\B03.cdxml，关闭并重开。可见三个分离的环，左侧环有双键；外观与输入相同；未见警告；XML 引用待核对。
+C03 | reopened | 打开 inputs\C03.cdxml，另存 saved\C03.cdxml，关闭并重开。三个分离的环可见，左侧有双键；外观同输入，未见警告；位移 +1 和 XML 引用待核对。

@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B27.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "edaa67080b4f6120df58a03e11a53c336fdcba8b6e62e6f730ef1d01bdbdeaab"
+    },
+    {
+      "file": "C27.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "4a712c814299a565a249d73ba24bb1536d1d8325e2d78702c5a331be20dfae92"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-bond-crossed",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/bonds/bond-crossed.cdxml",
+  "source_sha256": "ed1dfdb7a961852a77f853120a116b392263f13dbb37a71c646dc505e7e42121"
+}

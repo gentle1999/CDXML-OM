@@ -1,0 +1,16 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0
+build=5709 (64-bit)
+platform=Windows 11 Pro 26H2 build 26300.10075
+
+
+# 编号 | 状态 | 实际操作和观察
+G01 | reopened | 输入 100%，左侧 C-C、右侧 C=C，中间水平向右箭头；另存 saved\G01.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。XML 引用待核对。
+G02 | reopened | 输入 100%，上方左 C-C、右 C=C 和右箭头，下方左 C-N、右 C-O；另存 saved\G02.cdxml，关闭重开外观同输入，无弹窗或警告。XML 待核对。
+G03 | reopened | 输入 100%，左侧上下两个片段之间有加号，向右箭头至右侧片段；另存 saved\G03.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。XML 引用待核对。
+G04 | reopened | 输入 100%，左 C-C、右 C=C，向右箭头上方 heat、下方 1 h；另存 saved\G04.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。XML 引用待核对。
+G05 | reopened | 输入 100%，左 C-C 指向右 C=C，四个 C 周围有细红框，未见映射编号；另存 saved\G05.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。映射引用待 XML 核对。
+G06 | reopened | 输入 100%，左 C-C 经向右箭头到中间 C=C，再经向右箭头到右 C≡C，六个 C 周围有细红框；另存 saved\G06.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。中间片段的步骤引用待 XML 核对。
+G07 | reopened | 输入 100%，左 C-C、右 C-O，相互分离，原子周围有细红框；另存 saved\G07.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。XML 待核对。
+G08 | reopened | 输入 100%，从左到右 C-C、C-O、C-N 三个分离片段，原子周围有细红框；另存 saved\G08.cdxml，关闭并从磁盘重开，外观相同，无弹窗或警告。XML 待核对。

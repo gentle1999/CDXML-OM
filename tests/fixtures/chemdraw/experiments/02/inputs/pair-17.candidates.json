@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B17.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "c0dae6d2c484e01b4480c15068313bfc3a44c885551b65f797d8f3b13e0d9786"
+    },
+    {
+      "file": "C17.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "b3e822141396227df31bd3ed2c701950757e7a994e218f5aea48e5cec772fd73"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-stereo-enhanced-and",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/stereo/stereo-enhanced-and.cdxml",
+  "source_sha256": "3d6b14b1560d2584f3694b803a2851fa0c111ca07ab04958f197353a705fad77"
+}

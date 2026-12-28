@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE CDXML>
+<CDXML WindowIsZoomed="no" FractionalWidths="yes" LabelFont="3" LabelSize="10.0" LabelFace="96" CaptionFont="4" CaptionSize="12.0" HashSpacing="2.7" MarginWidth="2" LineWidth="1" BoldWidth="4" BondLength="30.0" BondSpacing="12" ChainAngle="120">
+  <colortable>
+<color r="1" g="1" b="1"/>
+<color r="0" g="0" b="0"/>
+<color r="1" g="0" b="0"/>
+<color r="1" g="1" b="0"/>
+<color r="0" g="1" b="0"/>
+<color r="0" g="1" b="1"/>
+<color r="0" g="0" b="1"/>
+<color r="1" g="0" b="1"/>
+</colortable>
+  <fonttable>
+<font id="3" charset="iso-8859-1" name="Arial"/>
+<font id="4" charset="iso-8859-1" name="Times New Roman"/>
+</fonttable>
+  <page id="1" BoundingBox="0.0 0.0 540.0 719.75" WidthPages="1" HeightPages="1">
+    <t p="190.0 215.0" id="2" InterpretChemically="no">
+      <s font="3" size="14.0" color="3">Page 1</s>
+    </t>
+    <fragment id="3">
+      <n Element="6" p="195.0 260.0" id="4" NumHydrogens="3">
+        <t p="192.0 254.0" id="5">
+          <s font="3" size="10.0" color="3" face="96">CH3</s>
+        </t>
+      </n>
+      <n Element="6" p="225.0 260.0" id="6" NumHydrogens="3">
+        <t p="222.0 254.0" id="7">
+          <s font="3" size="10.0" color="3" face="96">CH3</s>
+        </t>
+      </n>
+      <b B="4" E="6" Order="1" id="8"/>
+    </fragment>
+  </page>
+  <page BoundingBox="540.0 0.0 1080.0 719.75" WidthPages="1" HeightPages="1" id="9">
+    <t p="730.0 215.0" id="10" InterpretChemically="no">
+      <s font="3" size="14.0" color="3">Page 2</s>
+    </t>
+    <fragment id="11">
+      <n Element="6" p="735.0 260.0" id="12" NumHydrogens="3">
+        <t p="732.0 254.0" id="13">
+          <s font="3" size="10.0" color="3" face="96">CH3</s>
+        </t>
+      </n>
+      <n Element="8" p="765.0 260.0" id="14" NumHydrogens="1">
+        <t p="762.0 254.0" id="15">
+          <s font="3" size="10.0" color="3" face="96">OH</s>
+        </t>
+      </n>
+      <b B="12" E="14" Order="1" id="16"/>
+    </fragment>
+  </page>
+  <page BoundingBox="1080.0 0.0 1620.0 719.75" WidthPages="1" HeightPages="1" id="17">
+    <t p="1270.0 215.0" id="18" InterpretChemically="no">
+      <s font="3" size="14.0" color="3">Page 3</s>
+    </t>
+    <fragment id="19">
+      <n Element="6" p="1275.0 260.0" id="20" NumHydrogens="3">
+        <t p="1272.0 254.0" id="21">
+          <s font="3" size="10.0" color="3" face="96">CH3</s>
+        </t>
+      </n>
+      <n Element="7" p="1305.0 260.0" id="36" NumHydrogens="2">
+        <t p="1302.0 254.0" id="37">
+          <s font="3" size="10.0" color="3" face="96">NH2</s>
+        </t>
+      </n>
+      <b B="20" E="36" Order="1" id="38"/>
+    </fragment>
+  </page>
+</CDXML>

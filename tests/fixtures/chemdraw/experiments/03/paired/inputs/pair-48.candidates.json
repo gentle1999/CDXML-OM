@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B48.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "1d79e0ce2d43100278f5c29a5d3ccdee583ba58969ebeaa7634985915dc1991b"
+    },
+    {
+      "file": "C48.cdxml",
+      "operation": "Set arrow 43 to existing color 4 (RGB 1, 0, 0).",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "ab69eba4d674296d196fe09b54a44d558c7fb5b3516c71e8ad7038072390ebbf"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-advanced-bio-shapes-with-arrow",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/experiments/03/collected/advanced-bio-shape-pathway.cdxml",
+  "source_sha256": "479aa3cb74f4cb00c209bba5ca7726eb2000a76ec006a982185a7c8ce418cc65"
+}

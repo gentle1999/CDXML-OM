@@ -1,0 +1,14 @@
+﻿date=2026-12-23
+application=ChemDraw Professional
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2, OS build 26300.10075
+creator=null
+rights=unknown
+rights_basis=
+
+# 编号 | 状态 | 实际操作和观察
+N21 | reopened | 空白文档用苯环工具绘制环；全选后在 Bond > Bond Properties 将 Bond Type 设为 Aromatic。保存 collected\bond-aromatic.cdxml，关闭后从磁盘重开；100% 下环可见，全选检查 Bond Properties 显示 Aromatic。
+N23 | blocked | 空白文档绘制单键并检查右键 Bond Properties 的 Bond Type 列表，未见 Ionic；未找到可确认的离子键类型，尚未标 Na/Cl。未用普通单键或分离离子替代，未保存目标文件；按说明停止。
+N24 | blocked | 空白文档尝试绘制 O/H 测试结构；检查键的 Bond Properties 的 Bond Type 列表，未见 Hydrogen。测试结构尚未完成，右侧 H 出现红框；未指定可确认的 H–O 氢键，未以普通虚线替代，也未保存 bond-hydrogen.cdxml。按说明标记 blocked。
+N25 | reopened | 空白文档中使用 Structure > Add Multi-Center Attachment 选择两个 B，再从 H 以单键连接多中心点；存在额外的 B–B 普通键。保存 collected\bond-three-center.cdxml，关闭并从磁盘重开；400% 下 B、H 可见，两个 B 有红框。Explain This Warning 对多中心附件提示 “This Multi-Center Attachment may have been intended to be a Variable Attachment.”；两 B 节点另有 “An atom in this label has an invalid valence.”。右键 H–多中心线的 Bond Properties 灰色。只读 XML：节点40 为 MultiAttachment，Attachments=36 38（均 Element=5），氢节点43 Element=1；键39 B=36 E=38、键48 B=43 E=40，两键互列 CrossingBonds。结果含额外普通键及警告，需复核。

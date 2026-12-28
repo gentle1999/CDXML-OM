@@ -1,0 +1,12 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0
+build=5709 (64-bit)
+platform=Windows 11 Pro 26H2 build 26300.10075
+
+# 编号 | 状态 | 实际操作和观察
+H01 | reopened | 输入 100%，C-O 结构可见，标签周围细红框，无弹窗。另存 saved\H01.cdxml，关闭并从磁盘重开，外观相同，无弹窗；根未知属性是否保留待 XML 比对。
+H02 | reopened | 输入 100%，C-O 结构可见，标签周围细红框，无弹窗；另存 saved\H02.cdxml，关闭并从磁盘重开，外观相同，无弹窗；页未知属性是否保留待 XML 比对。
+H03 | reopened | 输入 100%，C-O 可见，标签细红框，无弹窗；另存 saved\H03.cdxml，关闭重开外观相同，无弹窗；片段未知属性待 XML 比对。
+H04 | reopened | 输入 100%，C-O 可见，标签细红框，无弹窗；另存 saved\H04.cdxml，关闭并从磁盘重开，外观相同，无弹窗；原子未知属性待 XML 比对。
+H05 | reopened | 输入 100%，C-O 可见，标签细红框，无弹窗；另存 saved\H05.cdxml，关闭并从磁盘重开，外观相同，无弹窗；键未知属性待 XML 比对。

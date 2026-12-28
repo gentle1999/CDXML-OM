@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE CDXML SYSTEM "https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd">
+<CDXML CreationProgram="ChemDraw 25.5.0.5789" Name="N37.cdxml" BoundingBox="148.04 168.04 152.08 172.08" WindowPosition="-2147483648 0" WindowSize="-2147483648 -2147483648" FractionalWidths="yes" InterpretChemically="yes" ShowAtomQuery="yes" ShowAtomStereo="no" ShowAtomEnhancedStereo="yes" ShowAtomNumber="no" ShowResidueID="no" ShowBondQuery="yes" ShowBondRxn="yes" ShowBondStereo="no" ShowTerminalCarbonLabels="no" ShowNonTerminalCarbonLabels="no" HideImplicitHydrogens="no" LabelFont="3" LabelSize="10" LabelFace="96" CaptionFont="3" CaptionSize="11" HashSpacing="2.49" MarginWidth="1.59" LineWidth="1.30" BoldWidth="2.30" BondLength="14.40" BondSpacing="18" ChainAngle="120" LabelJustification="Auto" CaptionJustification="Left" AminoAcidTermini="HOH" ShowSequenceTermini="yes" ShowSequenceBonds="yes" ShowSequenceUnlinkedBranches="no" ShowPrimeLabels="no" ResidueWrapCount="40" PrintMargins="36 36 36 36" MacPrintInfo="0003000001200120000000000B6608A0FF84FF880BE309180367052703FC0002000001200120000000000B6608A0000100000064000000010001010100000001270F000100010000000000000000000000000002001901900000000000600000000000000000000100000000000000000000000000000000" ChemPropName="" ChemPropFormula="Chemical Formula: " ChemPropExactMass="Exact Mass: " ChemPropMolWt="Molecular Weight: " ChemPropMOverZ="m/z: " ChemPropAnalysis="Elemental Analysis: " ChemPropBoilingPt="Boiling Point: " ChemPropMeltingPt="Melting Point: " ChemPropCritTemp="Critical Temp: " ChemPropCritPres="Critical Pres: " ChemPropCritVol="Critical Vol: " ChemPropGibbs="Gibbs Energy: " ChemPropLogP="Log P: " ChemPropMR="MR: " ChemPropHenry="Henry's Law: " ChemPropEForm="Heat of Form: " ChemProptPSA="tPSA: " ChemPropCLogP="CLogP: " ChemPropCMR="CMR: " ChemPropLogS="LogS: " ChemPropPKa="pKa: " ChemPropID="" ChemPropFragmentLabel="" color="0" bgcolor="1" RxnAutonumberStart="1" RxnAutonumberConditions="no" RxnAutonumberStyle="Roman" RxnAutonumberFormat="(#)">
+  <colortable>
+<color r="1" g="1" b="1"/>
+<color r="0" g="0" b="0"/>
+<color r="1" g="0" b="0"/>
+<color r="1" g="1" b="0"/>
+<color r="0" g="1" b="0"/>
+<color r="0" g="1" b="1"/>
+<color r="0" g="0" b="1"/>
+<color r="1" g="0" b="1"/>
+</colortable>
+  <fonttable>
+<font id="3" charset="iso-8859-1" name="Arial"/>
+</fonttable>
+  <page id="14636" BoundingBox="0 0 540 719.75" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="1">
+    <table id="14630" BoundingBox="148.0 168.0 296.0 244.0" Z="1">
+      <page id="14637" BoundingBox="150.0 170.0 222.0 206.0" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="1" BoundsInParent="150.0 170.0 222.0 206.0">
+        <t id="14631" p="10 20" BoundingBox="10 10.15 17.34 22.70" Z="1" InterpretChemically="no" LineHeight="auto">
+          <s font="3" size="11" color="0">A</s>
+        </t>
+      </page>
+      <page id="14638" BoundingBox="222.0 170.0 294.0 206.0" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="1" BoundsInParent="222.0 170.0 294.0 206.0">
+        <t id="14632" p="10 20" BoundingBox="10 10.15 17.34 22.70" Z="1" InterpretChemically="no" LineHeight="auto">
+          <s font="3" size="11" color="0">B</s>
+        </t>
+      </page>
+      <page id="14639" BoundingBox="150.0 206.0 222.0 242.0" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="1" BoundsInParent="150.0 206.0 222.0 242.0">
+        <t id="14633" p="10 20" BoundingBox="10 10.15 17.94 22.70" Z="1" InterpretChemically="no" LineHeight="auto">
+          <s font="3" size="11" color="0">C</s>
+        </t>
+      </page>
+      <page id="14640" BoundingBox="222.0 206.0 294.0 242.0" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="1" BoundsInParent="222.0 206.0 294.0 242.0">
+        <t id="14634" p="10 20" BoundingBox="10 10.15 17.94 22.70" Z="1" InterpretChemically="no" LineHeight="auto">
+          <s font="3" size="11" color="0">D</s>
+        </t>
+      </page>
+    </table>
+  </page>
+</CDXML>

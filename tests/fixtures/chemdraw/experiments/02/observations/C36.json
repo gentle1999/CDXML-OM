@@ -1,0 +1,88 @@
+{
+    "code":  "C36",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:08:16.0350934+08:00",
+    "input_sha256":  "960bb9208055caa6363f13c4b29ee101938a3a544a4f76c87c20695578852939",
+    "output_sha256":  "2ac526a07a5296ab6c20535ec0a848a4f227dd3150f5602bd16d18c2dadd4447",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+
+                             ],
+                   "bonds":  [
+
+                             ],
+                   "captions":  [
+
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+                                  {
+                                      "id":  14629,
+                                      "color":  255,
+                                      "points":  9
+                                  },
+                                  {
+                                      "id":  14630,
+                                      "color":  0,
+                                      "points":  15
+                                  }
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  0,
+                   "warnings":  0,
+                   "width_pages":  1,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+
+                            ],
+                  "bonds":  [
+
+                            ],
+                  "captions":  [
+
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+                                 {
+                                     "id":  14629,
+                                     "color":  255,
+                                     "points":  9
+                                 },
+                                 {
+                                     "id":  14630,
+                                     "color":  0,
+                                     "points":  15
+                                 }
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  0,
+                  "warnings":  0,
+                  "width_pages":  1,
+                  "height_pages":  1
+              }
+}

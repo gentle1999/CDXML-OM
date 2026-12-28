@@ -1,0 +1,11 @@
+﻿date=2026-12-23
+application=ChemDraw Professional
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2, OS build 26300.10075
+creator=null
+rights=unknown
+rights_basis=
+
+# 编号 | 状态 | 实际操作和观察
+N37 | reopened | 空白文档中用原生 Table 工具创建大 2×2 表格；误插入的小表格已撤销。用文本工具在四格内分别放置 A、B、C、D；保存为 collected\document-tables.cdxml，关闭并从磁盘重开。100% 下四格和四个字母均完整可见，未见弹窗。重开后 B、C、D 周围可见细小框线及粉红色边缘，原因未确认。文字是否作为表格单元格内容存储待复核。只读核对输出 XML：table 内各单元格页面包含 fragment/n 节点；A 为 GenericNickname，B 为 Element=5，D 为 Element=1、Isotope=2。B、C、D 节点均带 Warning="An atom in this label has an invalid valence."，文字被识别为化学节点而非普通文本；细框及粉红边与该警告相符。原输出未改动。

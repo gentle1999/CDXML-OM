@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B10.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "d5beb9546d777d9e4cb10e84cf4fb29fc7bf2a52fca7140e789e6837d6a5acfb"
+    },
+    {
+      "file": "C10.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "18ab490f5509bc36ed19dba7b548954bcbd8d87bcde5505046eb2800b198a503"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-radical-methyl",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-radical-methyl.cdxml",
+  "source_sha256": "c82b8ef602feaa226e2babab4b48203fb1a471a7813a357be69640f839576573"
+}

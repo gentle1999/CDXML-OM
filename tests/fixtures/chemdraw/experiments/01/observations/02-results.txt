@@ -1,0 +1,14 @@
+﻿date=2026-12-23
+application=ChemDraw
+version=25.5.0.5709 (64-bit)
+build=5709
+platform=Windows 11 Pro 26H2 (OS build 26300.10075)
+
+# 编号 | 状态 | 实际操作和观察
+A01 | opened | 打开 inputs\A01.cdxml，可见斜单键和右端 OH，未见警告；关闭未保存。节点和 XML 引用待核对。 缩放未记录。
+A02 | opened | 打开 inputs\A02.cdxml，可见 H3N 正电、羰基 O 和带负电的 O；未见警告，关闭未保存。XML 引用待核对。 缩放未记录。
+A03 | opened | 打开 inputs\A03.cdxml，可见三个分离的环，左侧含双键；未见警告，关闭未保存。XML 引用待核对。 缩放 100%。
+A04 | opened | 100%；长链和三个支链可见，未见断裂或警告；关闭未保存。XML 待核对。
+A05 | opened | 100%；左侧六环无显式 H，右侧六环周围 H 标签和键线可见；无警告，关闭未保存。XML 待核对。
+A06 | opened | 200%；六环右上 CH2 前可见上标 13；未见警告，关闭未保存。XML 待核对。
+A07 | opened | 100%；上方 O 与 Et 缩写相连，下方对应 O 后为展开的折线；无警告，关闭未保存。XML 待核对。

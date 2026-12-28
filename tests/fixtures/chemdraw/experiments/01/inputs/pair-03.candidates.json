@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B03.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "be34924bb6b934c13bdfae46dd347b17ef02b713346ea1161c62fc25d1790e0c"
+    },
+    {
+      "file": "C03.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "521300057dfc4d8e7d2cca29242513bc00e4a5423e57c633fc14c8c02e4c5fed"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-organic-multi-fragment",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-organic-multi-fragment.cdxml",
+  "source_sha256": "506b8a3cd5ea76f42391452ea78bd68efa471bdeb655f2ae6e325e5049ffe65d"
+}

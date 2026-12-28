@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B09.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "e1625325cbe1cf8f444bd26531dd7a2acf79cdd9af3400d5f8de11552e2265ed"
+    },
+    {
+      "file": "C09.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "04a5941c31afb40e3d497d7e792206780fa2918c7bd8f2c068d15a308fc390fb"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-x64-document-nested-groups",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-nested-groups.cdxml",
+  "source_sha256": "1f3c7586702aeda6031a213c97d861a6c187445a75ba5149fc42240b25ea6de8"
+}

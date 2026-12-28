@@ -1,0 +1,21 @@
+{
+  "application_evidence": false,
+  "candidates": [
+    {
+      "file": "B07.cdxml",
+      "operation": "Parse with CDXML-OM and serialize without typed edits.",
+      "scenario": "zero-edit-save-reopen",
+      "sha256": "5f1b14bd045f2fabaab554bfdc3a94cd04ed49ed62bfa919c203644335a22746"
+    },
+    {
+      "file": "C07.cdxml",
+      "operation": "Move the first node 1.0 CDXML coordinate unit along +x.",
+      "scenario": "controlled-edit-save-reopen",
+      "sha256": "0c3cdba227a107d9b61331df7e6518f0ed8a2642e402cedf06f2fd840bcf6291"
+    }
+  ],
+  "fixture_id": "v25-5-0-5789-windows-mol-nickname-ethyl",
+  "schema_version": 1,
+  "source_file": "tests/fixtures/chemdraw/manual/molecules/mol-nickname-ethyl.cdxml",
+  "source_sha256": "cbdfcd8cc0aaaacecd4b1aee464855e0acb702e2ed7757b78604609d02671387"
+}

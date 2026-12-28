@@ -1,0 +1,440 @@
+{
+    "code":  "C44",
+    "application":  "ChemDraw",
+    "version":  "25.5.0.5789",
+    "platform":  "Windows 11 Pro 26H2 (OS build 26300.10075), x64",
+    "observed_at":  "2026-12-23T03:08:17.6334200+08:00",
+    "input_sha256":  "61572863e60491c794dd4b8b19704e4c32126f76024ed675e677afff7b334a19",
+    "output_sha256":  "b873f4e0ade5438f904254eceec8883c48e94a383b918318517c3bc00c9e7cca",
+    "reopened":  true,
+    "before":  {
+                   "atoms":  [
+                                 {
+                                     "id":  14629,
+                                     "x":  121,
+                                     "y":  108.44999694824219,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14631,
+                                     "x":  130,
+                                     "y":  125.76998901367188,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14633,
+                                     "x":  110,
+                                     "y":  125.76998901367188,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14639,
+                                     "x":  660,
+                                     "y":  100,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14641,
+                                     "x":  677.31999206542969,
+                                     "y":  110,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14643,
+                                     "x":  677.31999206542969,
+                                     "y":  130,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14645,
+                                     "x":  660,
+                                     "y":  140,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14647,
+                                     "x":  642.67999267578125,
+                                     "y":  130,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 },
+                                 {
+                                     "id":  14649,
+                                     "x":  642.67999267578125,
+                                     "y":  110,
+                                     "element":  6,
+                                     "charge":  0,
+                                     "stereo":  0,
+                                     "enhanced":  0
+                                 }
+                             ],
+                   "bonds":  [
+                                 {
+                                     "id":  14635,
+                                     "begin":  14629,
+                                     "end":  14631,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14636,
+                                     "begin":  14631,
+                                     "end":  14633,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14637,
+                                     "begin":  14633,
+                                     "end":  14629,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14651,
+                                     "begin":  14639,
+                                     "end":  14641,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14652,
+                                     "begin":  14641,
+                                     "end":  14643,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14653,
+                                     "begin":  14643,
+                                     "end":  14645,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14654,
+                                     "begin":  14645,
+                                     "end":  14647,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14655,
+                                     "begin":  14647,
+                                     "end":  14649,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 },
+                                 {
+                                     "id":  14656,
+                                     "begin":  14649,
+                                     "end":  14639,
+                                     "order":  1,
+                                     "display":  0,
+                                     "stereo":  0,
+                                     "color":  16711680
+                                 }
+                             ],
+                   "captions":  [
+                                    {
+                                        "id":  14638,
+                                        "text":  "Ring 3",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  255,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    },
+                                    {
+                                        "id":  14657,
+                                        "text":  "Ring 6",
+                                        "angle":  0,
+                                        "styles":  [
+                                                       {
+                                                           "face":  0,
+                                                           "color":  255,
+                                                           "family":  "Arial",
+                                                           "start":  0
+                                                       }
+                                                   ]
+                                    }
+                                ],
+                   "steps":  [
+
+                             ],
+                   "pictures":  [
+
+                                ],
+                   "graphics":  [
+
+                                ],
+                   "curves":  [
+
+                              ],
+                   "arrows":  [
+
+                              ],
+                   "groups":  2,
+                   "warnings":  0,
+                   "width_pages":  2,
+                   "height_pages":  1
+               },
+    "after":  {
+                  "atoms":  [
+                                {
+                                    "id":  14629,
+                                    "x":  121,
+                                    "y":  108.44999694824219,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14631,
+                                    "x":  130,
+                                    "y":  125.76998901367188,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14633,
+                                    "x":  110,
+                                    "y":  125.76998901367188,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14639,
+                                    "x":  660,
+                                    "y":  100,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14641,
+                                    "x":  677.31999206542969,
+                                    "y":  110,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14643,
+                                    "x":  677.31999206542969,
+                                    "y":  130,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14645,
+                                    "x":  660,
+                                    "y":  140,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14647,
+                                    "x":  642.67999267578125,
+                                    "y":  130,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                },
+                                {
+                                    "id":  14649,
+                                    "x":  642.67999267578125,
+                                    "y":  110,
+                                    "element":  6,
+                                    "charge":  0,
+                                    "stereo":  0,
+                                    "enhanced":  0
+                                }
+                            ],
+                  "bonds":  [
+                                {
+                                    "id":  14635,
+                                    "begin":  14629,
+                                    "end":  14631,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14636,
+                                    "begin":  14631,
+                                    "end":  14633,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14637,
+                                    "begin":  14633,
+                                    "end":  14629,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14651,
+                                    "begin":  14639,
+                                    "end":  14641,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14652,
+                                    "begin":  14641,
+                                    "end":  14643,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14653,
+                                    "begin":  14643,
+                                    "end":  14645,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14654,
+                                    "begin":  14645,
+                                    "end":  14647,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14655,
+                                    "begin":  14647,
+                                    "end":  14649,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                },
+                                {
+                                    "id":  14656,
+                                    "begin":  14649,
+                                    "end":  14639,
+                                    "order":  1,
+                                    "display":  0,
+                                    "stereo":  0,
+                                    "color":  16711680
+                                }
+                            ],
+                  "captions":  [
+                                   {
+                                       "id":  14638,
+                                       "text":  "Ring 3",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  255,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   },
+                                   {
+                                       "id":  14657,
+                                       "text":  "Ring 6",
+                                       "angle":  0,
+                                       "styles":  [
+                                                      {
+                                                          "face":  0,
+                                                          "color":  255,
+                                                          "family":  "Arial",
+                                                          "start":  0
+                                                      }
+                                                  ]
+                                   }
+                               ],
+                  "steps":  [
+
+                            ],
+                  "pictures":  [
+
+                               ],
+                  "graphics":  [
+
+                               ],
+                  "curves":  [
+
+                             ],
+                  "arrows":  [
+
+                             ],
+                  "groups":  2,
+                  "warnings":  0,
+                  "width_pages":  2,
+                  "height_pages":  1
+              }
+}
