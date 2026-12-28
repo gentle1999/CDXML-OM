@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CDXML BondLength="18" ChainAngle="120" BondSpacing="16"
+    LineWidth="0.95" BoldWidth="3" HashSpacing="2.5" MarginWidth="1.9"
+    LabelFont="7" LabelSize="11" LabelFace="97" CaptionFont="8" CaptionSize="11"
+    color="4" LabelColor="5" CaptionColor="4">
+  <colortable>
+    <color r="1" g="1" b="1"/>
+    <color r="0" g="0" b="0"/>
+    <color r="0.09" g="0.17" b="0.26"/>
+    <color r="0.01" g="0.43" b="0.43"/>
+  </colortable>
+  <fonttable>
+    <font id="7" name="Arial" charset="iso-8859-1"/>
+    <font id="8" name="Times New Roman" charset="iso-8859-1"/>
+  </fonttable>
+  <page id="1" BoundingBox="0 0 540 270"/>
+</CDXML>

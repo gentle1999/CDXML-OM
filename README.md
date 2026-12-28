@@ -19,6 +19,22 @@ separately measured set of SDK-documented XML extensions.
 
 ## Features
 
+- Draw on a new [canvas](docs/canvas.md) or open CDXML with `Canvas.from_file()`.
+  Edit levels, molecules and arrows in centimetres and export both CDXML and SVG.
+  `canvas.layout()` preserves source extensions. `canvas.rebuild()` constructs
+  a fresh drawing from the logical objects.
+  [Draw S31](examples/feng_s31/draw.py) or [move an intermediate and its labels](examples/feng_s31/edit.py).
+- Start from a [ChemDraw style sheet](docs/stylesheets.md) with
+  `Canvas.from_file("journal.cds")` or reuse the settings of a CDXML template. With the optional RDKit
+  extra, create editable molecules and reactions from RDKit objects, SMILES, MOL
+  blocks, InChI or RXN blocks. [Draw the same scene in two styles](examples/rdkit_drawing/draw.py).
+- [Clean up structures, reactions and contracted sequences](docs/stylesheets.md#automatic-and-manual-cleanup).
+  New drawings use automatic layout. Opening CDXML preserves the original arrangement.
+  Use `clean_up=False` to keep a supplied 2D pose when creating an object.
+- Preview a group of edits with `tx.flush()`. A
+  [canvas transaction](docs/canvas.md#preview-and-commit-a-group-of-edits)
+  or [document transaction](docs/layout.md#native-document-transactions)
+  commits on normal exit and rolls back if an exception leaves the block.
 - Typed models, fields, enums, and live child collections generated from a
   reviewed canonical schema.
 - Retains the complete `lxml` tree, including unknown tags, attributes, and
@@ -64,7 +80,9 @@ python -m pip install -e .
 ```
 
 Python 3.11 or newer is required. The only required runtime dependency is
-`lxml`.
+`lxml`. To run the molecular and reaction input example from the repository root,
+use `uv run --extra rdkit python examples/rdkit_drawing/draw.py` or install the
+extra with `python -m pip install -e '.[rdkit]'`.
 
 ## Versioning and releases
 

@@ -2,6 +2,61 @@
 
 English | [简体中文](zh-CN/performance.md)
 
+## Geometry after an edit
+
+Run the [geometry workload checks](../tests/unit/geometry/test_sparse_geometry.py)
+in the development environment. They check the work done at a read boundary,
+independent of CPU speed.
+
+```sh
+python -m pytest -q tests/unit/geometry/test_sparse_geometry.py
+```
+
+- Translate a group of 1, 100 or 500 two-atom fragments. Reading one point
+  requires one parent transform and no per-atom overrides. A saved group
+  frame can also update the document crop without visiting the other fragments.
+- Queue 1,000 movements on one page and render a second independent page.
+  The render leaves those requests queued without scanning them.
+- Measure FigS27 and FigS31, move one atom by `(5, 2)` points and read its
+  position. The tests forbid a full traversal or copy of the cached graph,
+  marks and frame tables. The first measurement and the cost of writing
+  the full SVG are separate from this check.
+
+[Automatic layout](layout.md) describes edits that require a wider update.
+
+## Collection and resource benchmarks
+
+Run [the registry benchmark](../tools/benchmark_registry.py) with
+`--include-runtime` to measure collection and resource operations. The JSON `runtime` section
+reports the median of three runs in seconds, excluding parsing and fixture
+creation.
+
+```sh
+uv run --no-sync python -m tools.benchmark_registry \
+  --sizes 1000 10000 50000 --include-runtime
+```
+
+| Measurement | What the benchmark exercises |
+| --- | --- |
+| `indexed_node_reads_seconds` | Read every `fragment.nodes[i]` from a fresh collection of 500, 1,000 or 2,000 nodes. Confirm the endpoint objects match ID lookup. |
+| `create_node_seconds` | Create 400, 800 or 1,600 carbon nodes individually on the same fragment. |
+| `create_many_nodes_seconds` | Create the same nodes in a single call with prepared records. Verify XML order, wrapper identity and the validation result after timing. |
+| `read_1000_font_links_seconds_by_rows` | Resolve 1,000 text runs against tables with 1, 16, 128 or 256 distinct font IDs. |
+| `validation_seconds_by_text_runs` | Validate 1,000 or 4,000 text runs, each with a link to one of 128 fonts and one of 128 color rows. |
+
+The first workload includes the initial membership scan. Repeated indexing
+shares that sequence until an edit changes that membership or `reindex()`
+clears the cache. Appending to a valid parent can reuse the content model's
+accepting state. A batch checks a single insertion gap for all records.
+Font reads use the live table-local ID index. Each validation builds its
+own view of IDs and resource tables.
+[Lifecycle tests](../tests/unit/runtime/test_runtime_lifecycle.py) also check that
+length queries create no wrappers and that deleted subtrees can be collected.
+[Batch tests](../tests/unit/editing/test_batch_edits.py) count content scans on
+consecutive appends and check selective invalidation. These tests have no timing thresholds.
+
+## Original registry baseline
+
 The registry benchmark measures deterministic synthetic documents with exactly
 1,000, 10,000, and 50,000 document-scoped objects. Each contains one Page, one
 Fragment, and a near-even split of Nodes and Bonds; every Bond references two

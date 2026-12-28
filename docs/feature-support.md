@@ -22,15 +22,11 @@ The pinned Revvity DTD SHA-256 is
 percentages mean 100% of the explicitly enumerated pinned-source feature scope
 has a typed implementation and passing feature-level read/write/mutation and
 serialize/reload evidence. They do **not** mean 100% DTD grammar conformance or
-ChemDraw interoperability. `ChemDrawVerified` remains **0**: no independently
-captured ChemDraw application verification artifact and observation were
-available for the accepted run.
-
-Separate from that source-bound coverage snapshot, the user reports that six
-current visual samples opened normally in Windows ChemDraw Professional
-25.5.0.5789, while an earlier curve payload produced “vector too long”. The
-curve candidate has since changed and awaits retest; these observations do not
-change `ChemDrawVerified=0`. See the [manual sample log](../examples/render_samples/README.md).
+ChemDraw interoperability. The feature catalog still reports
+`ChemDrawVerified=0`. [Three experiments](chemdraw-corpus.md) verified
+both file-level scenarios for **58 of 59** fixtures. The [visual log](../examples/render_samples/README.md)
+records a successful retest of the revised curve. Neither result establishes
+interoperability for individual feature cases.
 
 The DTD has 53 declarations including the `CDXML` root. `UnknownElement` is a
 generic fallback for undeclared XML tags and is not a 54th DTD model.
@@ -253,9 +249,9 @@ See the [coverage methodology](coverage.md) for how current test evidence is cou
   over modeled document objects rather than fixed chemical roles; dangling or
   ambiguous links are reported and not guessed.
 - **Rich text and spectrum text:** `TextRun.content` edits are rejected when
-  child nodes are present, protecting opaque mixed content. `Spectrum.data` is
-  raw direct PCDATA (`element.text` plus direct child tails), not a parsed
-  numeric spectrum array. `Text.plain_text` is a convenience concatenation of
+  child nodes are present, protecting opaque mixed content. `Spectrum.data`
+  exposes direct PCDATA (`element.text` plus direct child tails). `Spectrum.samples`
+  reads and replaces a whitespace-separated numeric series. `Text.plain_text` is a convenience concatenation of
   descendant text-run content.
 - **Font and color tables:** document helpers expose/create the optional root
   tables, and table-owned collections expose `Font` and `Color` rows. Font IDs
@@ -282,11 +278,14 @@ source evidence establish an XML contract.
 - `validate()` is not a chemical correctness validator. No bond, structure,
   reaction, or spectrum meaning is inferred beyond the documented typed XML
   contract.
-- Spectrum PCDATA is lexical text; no numeric sample token grammar is claimed.
+- `Spectrum.samples` supports whitespace-separated finite numbers. Use `Spectrum.data` for other encodings.
 - Unknown XML is retained, not upgraded into a typed model. In particular the
   undeclared `bracket` token does not create a model class.
-- There is no binary CDX reader/writer, automatic reference cascade, automatic
-  font/color index resolution/remapping, or ChemDraw application verification.
+- [Resource edits](user-guide.md#fonts-and-colors) update declared, explicit
+  font and color links. Raw XML edits and collection removal bypass those checks.
+  The library does not infer unknown links or cascade deletions.
+- Binary CDX input and output and ChemDraw application verification are outside
+  this coverage report.
 - XML structure is retained, but output bytes and all lexical formatting are
   not guaranteed to match the input byte-for-byte.
 

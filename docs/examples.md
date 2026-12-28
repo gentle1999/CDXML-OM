@@ -15,6 +15,13 @@ complete DTD/ChemDraw conformance tests.
   unknown XML preservation, structured validation findings, and safe handling
   of an external entity reference.
 
+## A complete free-energy diagram
+
+The [Feng S31 example](../examples/feng_s31/README.md) uses [canvas coordinates](canvas.md)
+to draw the entire page from a Python script. It includes an offline comparison against
+the original ChemDraw PNG. The [editing example](../examples/feng_s31/edit.py)
+moves one level and attaches two captions, using the same script on the original and the redraw.
+
 ## Install and run
 
 From a repository checkout, install the optional notebook tools:

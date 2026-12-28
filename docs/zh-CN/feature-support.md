@@ -20,11 +20,9 @@
 `5311978e514ffe154108540c3634c314dc66031a4f3c877a681fc6dca8e128c2`。这些比率表示：
 固定来源范围内列出的特性都有类型化实现，并通过特性级读取、写入/修改及序列化/重载
 证据。它们**不**表示符合完整 DTD 文法，也**不**表示与 ChemDraw 互操作。
-`ChemDrawVerified` 仍为 **0**：本次验收没有独立采集的 ChemDraw 应用验证产物和观察记录。
-
-与上述绑定来源的覆盖快照分开，用户报告称六个当前视觉样例在 Windows ChemDraw Professional
-25.5.0.5789 中正常打开；较早的曲线载荷出现 “vector too long”。曲线候选之后已更新，等待复验；
-这些观察不改变 `ChemDrawVerified=0`。见[人工样例观察记录](../../examples/render_samples/README.zh-CN.md)。
+特性目录仍为 `ChemDrawVerified=0`。[三轮实机实验](chemdraw-corpus.md) 中 59 份文件有 58 份通过两种保存重开检查。
+[视觉记录](../../examples/render_samples/README.zh-CN.md)确认了新版曲线可以显示。两组观察均按文件统计，
+未逐项验证目录中的每个元素或属性。
 
 DTD 的 53 个声明包含 `CDXML` 根元素。`UnknownElement` 是未声明 XML 标签的通用回退
 wrapper，不是第 54 个 DTD 模型。`CDXMLDocument` 是手写文档 facade；根元素本身由生成的
@@ -225,8 +223,8 @@ DTD 属性分开计数。测试目录为 [`sdk_extension_cases.json`](../../test
   `.arrows` 是面向任意已建模文档对象的引用数组，不固定绑定某种化学角色；悬空或歧义引用
   会被报告，不会猜测目标。
 - **富文本和光谱文本：** 当 `TextRun` 含子节点时，拒绝修改 `.content`，以保护不透明的
-  混合内容。`Spectrum.data` 是原始直接 PCDATA（元素自己的 `.text` 加直接子节点的
-  tails），不是解析后的数值光谱数组。`Text.plain_text` 便利地拼接后代文本片段内容。
+  混合内容。`Spectrum.data` 返回直接 PCDATA（元素自己的 `.text` 加直接子节点的
+  尾随文本），`Spectrum.samples` 读取和替换空白分隔的数值序列。`Text.plain_text` 拼接后代文本片段。
 - **Font 与 Color 表：** 文档 helper 可读取/创建可选根表，表内集合提供 `Font` 和
   `Color` 行。Font ID 属于 FontTable；Color 行没有 ID。解析后的资源属性将 font/color
   索引链接到作用域内的资源行或内建颜色值，同时保留原始数值字段。
@@ -244,9 +242,11 @@ DTD 属性分开计数。测试目录为 [`sdk_extension_cases.json`](../../test
   ChemDraw 生成文档、CDXML 修订版或厂商扩展，也不声称对不透明扩展和源语法执行完整 XML DTD 验证。
 - `validate()` 不检查化学正确性；除有文档记录的类型化 XML 约定外，不推断键、结构、反应
   或光谱含义。
-- Spectrum PCDATA 保留为词法文本；不声称已知数值样本的分隔符或编码。
+- `Spectrum.samples` 支持空白分隔的有限数值。其他编码可通过 `Spectrum.data` 保留原文。
 - 未知 XML 会被保留，但不会提升为类型化模型。特别是，未声明的 `bracket` 不会产生模型类。
-- 不提供二进制 CDX 读写、自动级联引用更新或 ChemDraw 应用验证。
+- [资源编辑](user-guide.md#字体和颜色)会更新规范声明的显式字体和颜色引用。直接修改 XML
+  或从集合中移除行会绕过这些检查。库不会推断未知引用或级联删除对象。
+- 此覆盖报告不涉及二进制 CDX 读写或 ChemDraw 实机验证。
 - 输出保留 XML 结构，但不保证逐字节或全部词法格式与输入一致。
 
 ## 重新生成特性证据

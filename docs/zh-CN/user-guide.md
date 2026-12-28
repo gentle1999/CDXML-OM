@@ -5,6 +5,8 @@
 CDXML-OM 在原始 XML 文档之上提供类型化 Python 包装器。快速开始见
 [README 示例](../../README.zh-CN.md)；本指南介绍常见文档操作，并链接到精确的[支持边界](feature-support.md)。
 
+要查看编辑前后的图面，请参阅[导出和对照 SVG](svg.md)。
+
 ## 打开文档
 
 将本地路径传给 `from_file()`。如果已有原始 XML 字节，传给 `from_string()`，以便 XML 解析器读取编码声明和 BOM：
@@ -22,8 +24,8 @@ document = CDXMLDocument.from_file("drawing.cdxml")
 
 ## 浏览对象
 
-父对象集合沿 CDXML 层级返回实时视图。已知父对象时使用这些集合。`find()` 按 XML 顺序扫描文档；
-`get()` 使用文档对象 ID 索引，还可以校验预期包装器类型：
+父对象的子集合会随编辑更新。`find()` 返回按 XML 顺序排列的列表，查询生成模型时只为匹配的元素创建对象。
+`get()` 通过文档 ID 查找对象，还可以检查它是否属于指定类型。
 
 ```python
 from cdxml_om import Bond, Node
@@ -39,6 +41,9 @@ all_bonds = document.find(Bond)
 限于 FontTable，不属于文档对象 ID。作用域和查找细节见[兼容性说明](compatibility.md)。
 
 ## 编辑字段
+
+用 `carbon.geometry.position = (12.5, 8.0)` 移动原子。要同时移动多个对象或指定参考原点，
+见[组合和移动图形](geometry.md)。下面的写法直接修改 `p` 字段。
 
 生成属性会暴露类型化值。赋值时会验证并编码该字段，同时保留原树中的无关 XML 属性：
 
@@ -63,9 +68,48 @@ oxygen = fragment.nodes.create(element=8, position=(10.0, 0.0))
 bond = fragment.bonds.create(begin=carbon, end=oxygen, order=1)
 ```
 
-只有父作用域集合提供 `create()`。`document.find()` 等文档级集合用于导航；创建时要使用对象的父集合。创建操作会在
-插入子元素前验证全部字段，因此失败时 XML 保持不变。父对象存在已知 DTD 内容模型时，`create()` 会选择合法插入位置，并保留现有节点和未知节点的原位置。
-如果已有已识别子元素的顺序已使合法插入不可能，或插入会迫使其重写混合文本，则会引发 `MutationError`，不会移动现有内容。
+`document.pages` 是根元素的子集合，可以创建页面。`document.texts`、`document.groups` 等跨层级视图
+只用于浏览。要创建文本，请选择 `page.texts` 或其他父对象的文本集合。
+
+### 批量创建
+
+`create_many()` 接受一组字段映射，按输入顺序返回新对象。以下示例先创建三个节点，再用节点对象创建两条键。
+最后一次调用故意重复使用现有 ID，验证整批失败后文档仍与调用前一致。
+
+```python
+from cdxml_om import CDXMLDocument, MutationError
+from cdxml_om.creation import NodeValues
+
+document = CDXMLDocument.from_string("<CDXML/>")
+fragment = document.pages.create().fragments.create()
+rows: list[NodeValues] = [
+    {"element": 6, "position": (0.0, 0.0)},
+    {"element": 8, "position": (10.0, 0.0)},
+    {"element": 7, "position": (20.0, 0.0)},
+]
+a, b, c = fragment.nodes.create_many(rows)
+bonds = fragment.bonds.create_many([{"begin": a, "end": b}, {"begin": b, "end": c}])
+assert bonds[0].end is bonds[1].begin is b
+
+before = document.to_string()
+try:
+    fragment.nodes.create_many([{"element": 6}, {"id": a.id}])
+except MutationError:
+    assert document.to_string() == before
+else:
+    raise AssertionError("Duplicate ID accepted")
+assert document.validate().is_valid
+```
+
+每次收到一条记录，`create_many()` 就复制该映射和字段里的列表。生成器可以复用同一份字典、坐标列表或引用列表，
+每条记录保留当时的值。列表里的节点等对象仍指向原文档。读完输入后，方法检查字段、引用和父对象的 DTD 顺序。
+显式 ID 优先，省略 ID 的记录自动取得空闲编号。
+同一批对象会连续插入同一处。若无法保留既有节点顺序或必须改写混合文本，操作会失败。
+每批独立提交。若第二批失败，第一批已经创建的对象仍然保留。
+
+mypy 和 Pyright 能检查 `create()` 的关键字和 `create_many()` 的记录，包括 `Bond` 必填的 `begin` 和 `end`。
+直接传入字典字面量即可。单独准备列表时，可从 `cdxml_om.creation` 导入 `NodeValues`、`BondValues` 等类型。
+数值范围、ID 冲突、文档归属和 XML 顺序由运行时检查。
 
 ## 安全维护 ID 和引用
 
@@ -127,14 +171,15 @@ run 没有子节点时可以替换内容。如果其中包含嵌套或不透明 
 
 ## 字体和颜色
 
-`TextRun.font_id` 和 `TextRun.color` 等原始值仍然可用。解析后的同级属性 `font_resource` 和 `color_resource`
-用于读取或设置对应根表资源。节点也提供 `label_font_resource` 和 `label_color_resource`。资源 ID 和颜色索引具有各自的表作用域；
-无法解析、无效或有歧义的值会引发独立于文档对象引用错误的 `ResourceResolutionError`。
+`TextRun.font_id` 和 `TextRun.color` 分别存放字体 ID 和颜色索引。通过 `font_resource` 和
+`color_resource` 可以直接读写对应资源。节点使用 `label_font_resource` 和 `color_resource`。
+如果资源缺失、无效或有歧义，读取会抛出 `ResourceResolutionError`，可通过 `reason` 区分原因。
 
-`document.fonts` 和 `document.colors` 返回元组快照。辅助方法会复用完全匹配的普通表行；找不到时再创建：
+`document.fonts` 和 `document.colors` 返回元组快照。以下示例为标签设置字体和颜色，
+随后更换字体 ID、移动色行、删除未使用的蓝色。每步操作后，标签仍然引用原来的字体和颜色。
 
 ```python
-from cdxml_om import BuiltinColor, CDXMLDocument
+from cdxml_om import BuiltinColor, CDXMLDocument, Color
 
 document = CDXMLDocument.from_string(
     '<CDXML><page id="1"><t id="2"><s>Label</s></t></page></CDXML>'
@@ -152,10 +197,35 @@ run.color_resource = color
 assert run.font_id == font.id
 assert run.font_resource is font
 assert run.color_resource is color
+
+document.rename_font_id(font, 7)
+assert run.font_id == 7 and run.font_resource is font
+
+blue = document.get_or_create_color(0.0, 0.0, 1.0)
+assert isinstance(color, Color) and isinstance(blue, Color)
+assert run.color == 4
+document.move_color(color, 5)
+assert run.color == 5 and run.color_resource is color
+document.delete_resource(blue)
+assert run.color == 4 and run.color_resource is color
+assert document.validate().is_valid
 ```
 
-内建索引 0 和 1 分别表示黑色和白色。没有 `ColorTable` 时，原始索引 2 和 3 也分别解析为白色和黑色。需要新建表来保存自定义颜色时，
-CDXML-OM 会先创建默认白色和黑色行，再追加请求的颜色。若存在完全匹配的白色/黑色表行，会优先返回该行；带有不透明额外 XML 的行不会参与去重。
+内建索引 0 和 1 分别表示黑色和白色。没有 `ColorTable` 时，索引 2 和 3 分别表示白色和黑色。
+`get_or_create_color()` 为自定义颜色建表时，会先写入这两行。若文档已经引用索引 2 或 3，
+直接调用 `create_color_table()` 或 `root.color_tables.create()` 也会补入白、黑两行。
+已有白色或黑色行精确匹配时，优先返回该行。带有额外属性或子元素的资源会单独保留。
+
+自动分配字体 ID 时会跳过仍被引用的缺失编号。颜色按位置编号，无法跳号。
+如果追加一行会让原本悬空的颜色引用意外指向它，创建会失败。请先修正相应的数字引用。
+
+**移动色行时使用 CDXML 索引。** `document.colors[0]` 对应索引 2。示例中的自定义色从 4 移到 5，
+删除前面的蓝色后又回到 4。调色板顺序变化时，`move_color()` 和 `delete_resource()` 会同步调整
+已知的显式颜色引用。`rename_font_id()` 只更新字体表内的 ID 和对应引用，文档对象可以使用相同的数字。
+
+直接给 `font.id` 赋值也会同步已知的字体引用。`delete_resource()` 会拒绝删除仍有引用的行或表中最后一行。
+若行内的扩展含有已建模对象，来自行外的对象引用也会阻止删除。未知属性中的数字保持原样。
+底层集合的 `remove()` 会跳过引用保护，可能使文本指向其他资源。
 
 ## 处理反应
 
@@ -202,20 +272,22 @@ if not report.is_valid:
 
 ## 使用原始 XML
 
-每个包装器都提供 `raw_element`，文档提供完整的 `lxml` 树 `document.tree`。尚未纳入 schema 的扩展属性或 XML 可通过此接口处理：
+用 `item.raw_attributes` 只读查看当前坐标和扩展属性。需要直接修改 XML 时，
+可通过 `item.raw_element` 或 `document.tree` 获取可写句柄。文档会先同步原树，
+已有句柄也能看到后续的 OM 编辑。下面给原子加一个扩展属性。
 
 ```python
 node.raw_element.set("VendorAttribute", "kept")
+node.document.reindex()
 ```
 
-原始编辑会绕过类型化验证及 ID/引用索引的增量更新。原始修改树结构、文档 ID 或引用属性后，在使用索引查找、引用解析或反向查询前调用
-`document.reindex()`。类型化字段和集合创建会同步索引。已建模内容优先使用类型化修改。
+直接修改 XML 后，先调用 `document.reindex()` 重建索引、恢复[按需布局](layout.md)，再读取集合、解析引用或继续编辑。
+改动标签后，如果对应的模型类型变了，请重新获取该对象。通过类型化接口编辑时，库会自动更新索引。
 
-常规删除请使用上文所述的安全 `document.delete()`。原始修改树结构、ID 或引用后，必须调用 `document.reindex()`，再进行索引查找、引用解析或反向引用查询。
-当前引用和修改语义见[兼容性说明](compatibility.md)。
+`document.validate()` 检查投影后的 XML，不会替调用方刷新索引。详见[兼容性说明](compatibility.md)。
 
 ## 保留保证
 
-保留的 `lxml` 树是序列化来源。无关类型化编辑不会丢失未知标签、属性、注释、处理指令、CDATA 区段、命名空间和子项顺序。
+CDXML 适配器把几何变更投影到原有 XML 结构。无关类型化编辑不会丢失未知标签、属性、注释、处理指令、CDATA 区段、命名空间和子项顺序。
 保证范围是结构保留并尽量保守地保留词法内容；输出与原始字节并不完全相同。已测试编码和精确边界见
 [XML 保真](xml-fidelity.md)。

@@ -39,9 +39,14 @@ Python 名称；不要依赖自动复数推断。将有来源依据的属性加�
 
 ### 添加 codec
 
-先检查 `src/cdxml_om/core/codecs.py` 中是否已有满足词法行为的 codec。确需新基础类型时，在此实现解码和编码，将其注册到
-schema 驱动的 codec 分派，并为合法值、非法值、边界情况及往返序列化编写测试。核心运行时不得依赖 RDKit；化学工具包不能定义
-CDXML schema 事实。
+先查[已有编解码器](../../src/cdxml_om/core/codecs/)是否支持目标 XML 拼写。添加新类型时，按以下步骤操作。
+
+1. 在[编译器的类型表](../../tools/schema_compiler/codec_specs.py)中声明数据种类、读取类型和可接受的其他输入。
+   编译器据此检查规范并推导读取、赋值和创建签名。枚举和引用还需要属性级元数据。
+2. 在对应的 `core/codecs/` 模块中实现 [`Codec`](../../src/cdxml_om/core/codecs/base.py) 协议，在
+   [`_CODECS`](../../src/cdxml_om/core/codecs/__init__.py) 注册。保持编译器可以独立启动，运行时只依赖标准库和 `lxml`。
+3. 覆盖正常值、无效值、边界和往返序列化。若新的赋值类型与读取类型不同，在 [`tests/typecheck/`](../../tests/typecheck/)
+   同时检查允许的赋值、赋值后的读取和错误参数。
 
 ### 记录兼容性例外
 
@@ -76,6 +81,12 @@ uv run --no-sync python -m tools.schema_api_diff compare \
 [Schema 维护指南](schema-maintenance.md)。
 
 ## 运行检查
+
+局部修改可先运行 `uv run --no-sync pytest tests/unit/editing` 等针对性测试。
+[`tests/unit/`](../../tests/unit/) 按运行时查询、编辑、编译器、开发工具和发布流程分为
+`runtime/`、`editing/`、`compiler/`、`tooling/`、`distribution/`。
+根目录的 [`test_architecture.py`](../../tests/unit/test_architecture.py) 检查运行时与工具的导入边界。
+[`tests/roundtrip/`](../../tests/roundtrip/) 单独验证真实文档和受控编辑。
 
 提交 Schema 或运行时改动前，运行 CI 使用的检查：
 

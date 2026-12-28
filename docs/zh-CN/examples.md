@@ -12,6 +12,12 @@
 - [03 — 验证与保留](../../examples/notebooks/03_validation_and_preservation.ipynb)：未知 XML
   保留、结构化验证结果及外部实体安全处理。
 
+## 从空白页重绘自由能图
+
+[Feng 图 S31 示例](../../examples/feng_s31/README.md)用[画布坐标](canvas.md)从头绘制整页，
+可单独运行 Python 脚本，生成 CDXML 和 SVG，并与 ChemDraw 原始 PNG 离线对照。
+[编辑示例](../../examples/feng_s31/edit.py)用同一组操作编辑原图和重绘文件，移动一个能级和两处标注。
+
 ## 安装与运行
 
 在仓库检出目录安装可选 notebook 工具：

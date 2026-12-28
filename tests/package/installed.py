@@ -447,6 +447,50 @@ def check_svg() -> None:
     assert CDXMLDocument.from_string(doc.to_string()).to_svg(strict=True) == doc.to_svg(strict=True)
 
 
+def check_canvas() -> None:
+    """The base wheel can apply document styles and draw without chemistry plugins."""
+    from struct import pack
+    from tempfile import TemporaryDirectory
+
+    from cdxml_om.canvas import Canvas, StyleSheet
+
+    style = StyleSheet.from_string('<CDXML BondLength="18" LineWidth="1.25"/>')
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "example.cds"
+        path.write_bytes(
+            b"VjCD0100\x04\x03\x02\x01"
+            + bytes(10)
+            + pack("<HI", 0x8000, 0)
+            + pack("<HHi", 0x0805, 4, 18 << 16)
+            + pack("<HHi", 0x0807, 4, 81920)
+            + bytes(4)
+        )
+        board = Canvas.from_file(path, unit="pt")
+        assert board.stylesheet == style == Canvas.from_stylesheet(path).stylesheet
+    page = board.add_page(width=220, height=120)
+    with board.transaction():
+        molecule = page.molecule(at=(18, 35))
+        start = molecule.atom("C", at=(0, 0))
+        end = molecule.atom("N", at=(style.bond_length, 0))
+        molecule.bond(start, end)
+        with board.begin_nested() as child:
+            page.text("discard", at=(60, 65))
+            child.flush()
+            child.rollback()
+    assert 'stroke-width="1.25"' in board.to_svg()
+    assert "discard" not in board.to_cdxml()
+    program = f"CDXML-OM {cdxml_om.__version__}"
+    assert CDXMLDocument.from_string(board.to_cdxml()).root.creation_program == program
+    assert f'xmp:CreatorTool="{program}"' in board.to_svg()
+    if find_spec("rdkit") is None:
+        try:
+            page.molecule_from_smiles("CN")
+        except ImportError as exc:
+            assert "cdxml-om[rdkit]" in str(exc)
+        else:
+            raise AssertionError("missing RDKit must produce an actionable error")
+
+
 def check_runtime() -> None:
     check_declarations()
     check_round_trip()
@@ -454,6 +498,7 @@ def check_runtime() -> None:
     check_invalid_content()
     check_application_fields()
     check_svg()
+    check_canvas()
 
 
 if __name__ == "__main__":

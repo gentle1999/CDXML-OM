@@ -1,0 +1,492 @@
+file	fragment	smiles	center	tag	neighbors	sites	before	after
+Coord-check-01.cdxml	1	F[Pt@SP1](Cl)Br	1	@SP2	0 2 3	0 3 2 -	unique	shape
+Coord-check-01.cdxml	2	F[Pt@SP1H](Cl)Br	1	@SP2	0 2 3	0 3 2 H	unique	shape
+Coord-check-01.cdxml	3	[Pt@SP1](F)Cl	0	@SP1	1 2	1 2 - -	unique	shape
+Coord-check-01.cdxml	4	F[Pt@SP1H2]Cl	1	@SP1	0 2	0 2 H H	unique	shape
+Coord-check-01.cdxml	5	F[Pt@SP1]1(Cl)NCCS1	1	@SP2	0 2 3 6	0 3 2 6	unique	unique
+Coord-check-01.cdxml	6	F[Pt@SP1]%10(Cl)NCCS%10	1	@SP2	0 2 3 6	0 3 2 6	unique	unique
+Coord-check-01.cdxml	7	N1CCN->[Pt@SP1]<-1(Cl)Br	4	@SP2	3 5 6 0	3 6 5 0	unique	unique
+Coord-check-01.cdxml	8	F[Pt@SP2](Cl)Br	1	@SP3	0 2 3	0 2 - 3	unique	shape
+Coord-check-01.cdxml	9	F[Pt@SP2H](Cl)Br	1	@SP3	0 2 3	0 2 H 3	unique	shape
+Coord-check-01.cdxml	10	[Pt@SP2](F)Cl	0	@SP2	1 2	1 - 2 -	unique	shape
+Coord-check-01.cdxml	11	F[Pt@SP2H2]Cl	1	@SP1	0 2	0 2 H H	unique	shape
+Coord-check-01.cdxml	12	F[Pt@SP2]1(Cl)NCCS1	1	@SP3	0 2 3 6	0 2 6 3	unique	unique
+Coord-check-02.cdxml	1	F[Pt@SP2]%10(Cl)NCCS%10	1	@SP3	0 2 3 6	0 2 6 3	unique	unique
+Coord-check-02.cdxml	2	N1CCN->[Pt@SP2]<-1(Cl)Br	4	@SP3	3 5 6 0	3 5 0 6	unique	unique
+Coord-check-02.cdxml	3	F[Pt@SP3](Cl)Br	1	@SP1	0 2 3	0 2 3 -	unique	shape
+Coord-check-02.cdxml	4	F[Pt@SP3H](Cl)Br	1	@SP1	0 2 3	0 2 3 H	unique	shape
+Coord-check-02.cdxml	5	[Pt@SP3](F)Cl	0	@SP1	1 2	1 2 - -	unique	shape
+Coord-check-02.cdxml	6	F[Pt@SP3H2]Cl	1	@SP2	0 2	0 H 2 H	unique	shape
+Coord-check-02.cdxml	7	F[Pt@SP3]1(Cl)NCCS1	1	@SP1	0 2 3 6	0 2 3 6	unique	unique
+Coord-check-02.cdxml	8	F[Pt@SP3]%10(Cl)NCCS%10	1	@SP1	0 2 3 6	0 2 3 6	unique	unique
+Coord-check-02.cdxml	9	N1CCN->[Pt@SP3]<-1(Cl)Br	4	@SP1	3 5 6 0	3 5 6 0	unique	unique
+Coord-check-02.cdxml	10	F[Fe@TB1](Cl)(Br)O	1	@TB3	0 2 3 4	0 2 3 - 4	unique	unique
+Coord-check-02.cdxml	11	F[Fe@TB1H](Cl)(Br)O	1	@TB3	0 2 3 4	0 2 3 H 4	unique	unique
+Coord-check-02.cdxml	12	[Fe@TB1](F)(Cl)Br	0	@TB19	1 2 3	3 1 - 2 -	unique	unique
+Coord-check-03.cdxml	1	F[Fe@TB1H2](Cl)O	1	@TB5	0 2 3	0 2 H H 3	unique	unique
+Coord-check-03.cdxml	2	F[Fe@TB1]1(Cl)(Br)NCCS1	1	@TB3	0 2 3 4 7	0 2 3 7 4	unique	unique
+Coord-check-03.cdxml	3	[Fe@TB1]1(Cl)(Br)NCCS1	0	@TB20	1 2 3 6	3 1 6 2 -	unique	unique
+Coord-check-03.cdxml	4	F[Fe@TB1]12(NCCS1)OCCN2	1	@TB5	0 2 6 5 9	0 2 5 9 6	unique	unique
+Coord-check-03.cdxml	5	F[Fe@TB2](Cl)(Br)O	1	@TB4	0 2 3 4	0 2 - 3 4	unique	unique
+Coord-check-03.cdxml	6	F[Fe@TB2H](Cl)(Br)O	1	@TB4	0 2 3 4	0 2 H 3 4	unique	unique
+Coord-check-03.cdxml	7	[Fe@TB2](F)(Cl)Br	0	@TB15	1 2 3	3 1 2 - -	unique	unique
+Coord-check-03.cdxml	8	F[Fe@TB2H2](Cl)O	1	@TB5	0 2 3	0 2 H H 3	unique	unique
+Coord-check-03.cdxml	9	F[Fe@TB2]1(Cl)(Br)NCCS1	1	@TB4	0 2 3 4 7	0 2 7 3 4	unique	unique
+Coord-check-03.cdxml	10	[Fe@TB2]1(Cl)(Br)NCCS1	0	@TB15	1 2 3 6	3 1 2 6 -	unique	unique
+Coord-check-03.cdxml	11	F[Fe@TB2]12(NCCS1)OCCN2	1	@TB6	0 2 6 5 9	0 2 9 5 6	unique	unique
+Coord-check-03.cdxml	12	F[Fe@TB3](Cl)(Br)O	1	@TB5	0 2 3 4	0 2 4 - 3	unique	unique
+Coord-check-04.cdxml	1	F[Fe@TB3H](Cl)(Br)O	1	@TB5	0 2 3 4	0 2 4 H 3	unique	unique
+Coord-check-04.cdxml	2	[Fe@TB3](F)(Cl)Br	0	@TB11	1 2 3	2 1 - 3 -	unique	unique
+Coord-check-04.cdxml	3	F[Fe@TB3H2](Cl)O	1	@TB7	0 2 3	0 3 H H 2	unique	unique
+Coord-check-04.cdxml	4	F[Fe@TB3]1(Cl)(Br)NCCS1	1	@TB5	0 2 3 4 7	0 2 4 7 3	unique	unique
+Coord-check-04.cdxml	5	[Fe@TB3]1(Cl)(Br)NCCS1	0	@TB11	1 2 3 6	2 1 6 3 -	unique	unique
+Coord-check-04.cdxml	6	F[Fe@TB3]12(NCCS1)OCCN2	1	@TB7	0 2 6 5 9	0 6 5 9 2	unique	unique
+Coord-check-04.cdxml	7	F[Fe@TB4](Cl)(Br)O	1	@TB6	0 2 3 4	0 2 - 4 3	unique	unique
+Coord-check-04.cdxml	8	F[Fe@TB4H](Cl)(Br)O	1	@TB6	0 2 3 4	0 2 H 4 3	unique	unique
+Coord-check-04.cdxml	9	[Fe@TB4](F)(Cl)Br	0	@TB9	1 2 3	2 1 3 - -	unique	unique
+Coord-check-04.cdxml	10	F[Fe@TB4H2](Cl)O	1	@TB7	0 2 3	0 3 H H 2	unique	unique
+Coord-check-04.cdxml	11	F[Fe@TB4]1(Cl)(Br)NCCS1	1	@TB6	0 2 3 4 7	0 2 7 4 3	unique	unique
+Coord-check-04.cdxml	12	[Fe@TB4]1(Cl)(Br)NCCS1	0	@TB9	1 2 3 6	2 1 3 6 -	unique	unique
+Coord-check-05.cdxml	1	F[Fe@TB4]12(NCCS1)OCCN2	1	@TB8	0 2 6 5 9	0 6 9 5 2	unique	unique
+Coord-check-05.cdxml	2	F[Fe@TB5](Cl)(Br)O	1	@TB7	0 2 3 4	0 3 4 - 2	unique	unique
+Coord-check-05.cdxml	3	F[Fe@TB5H](Cl)(Br)O	1	@TB7	0 2 3 4	0 3 4 H 2	unique	unique
+Coord-check-05.cdxml	4	[Fe@TB5](F)(Cl)Br	0	@TB2	1 2 3	1 2 - 3 -	unique	unique
+Coord-check-05.cdxml	5	F[Fe@TB5H2](Cl)O	1	@TB1	0 2 3	0 2 3 H H	unique	unique
+Coord-check-05.cdxml	6	F[Fe@TB5]1(Cl)(Br)NCCS1	1	@TB7	0 2 3 4 7	0 3 4 7 2	unique	unique
+Coord-check-05.cdxml	7	[Fe@TB5]1(Cl)(Br)NCCS1	0	@TB2	1 2 3 6	1 2 6 3 -	unique	unique
+Coord-check-05.cdxml	8	F[Fe@TB5]12(NCCS1)OCCN2	1	@TB1	0 2 6 5 9	0 2 6 5 9	unique	unique
+Coord-check-05.cdxml	9	F[Fe@TB6](Cl)(Br)O	1	@TB8	0 2 3 4	0 3 - 4 2	unique	unique
+Coord-check-05.cdxml	10	F[Fe@TB6H](Cl)(Br)O	1	@TB8	0 2 3 4	0 3 H 4 2	unique	unique
+Coord-check-05.cdxml	11	[Fe@TB6](F)(Cl)Br	0	@TB1	1 2 3	1 2 3 - -	unique	unique
+Coord-check-05.cdxml	12	F[Fe@TB6H2](Cl)O	1	@TB2	0 2 3	0 2 H 3 H	unique	unique
+Coord-check-06.cdxml	1	F[Fe@TB6]1(Cl)(Br)NCCS1	1	@TB8	0 2 3 4 7	0 3 7 4 2	unique	unique
+Coord-check-06.cdxml	2	[Fe@TB6]1(Cl)(Br)NCCS1	0	@TB1	1 2 3 6	1 2 3 6 -	unique	unique
+Coord-check-06.cdxml	3	F[Fe@TB6]12(NCCS1)OCCN2	1	@TB2	0 2 6 5 9	0 2 5 6 9	unique	unique
+Coord-check-06.cdxml	4	F[Fe@TB7](Cl)(Br)O	1	@TB1	0 2 3 4	0 2 3 4 -	unique	unique
+Coord-check-06.cdxml	5	F[Fe@TB7H](Cl)(Br)O	1	@TB1	0 2 3 4	0 2 3 4 H	unique	unique
+Coord-check-06.cdxml	6	[Fe@TB7](F)(Cl)Br	0	@TB17	1 2 3	- 1 2 3 -	unique	unique
+Coord-check-06.cdxml	7	F[Fe@TB7H2](Cl)O	1	@TB1	0 2 3	0 2 3 H H	unique	unique
+Coord-check-06.cdxml	8	F[Fe@TB7]1(Cl)(Br)NCCS1	1	@TB1	0 2 3 4 7	0 2 3 4 7	unique	unique
+Coord-check-06.cdxml	9	[Fe@TB7]1(Cl)(Br)NCCS1	0	@TB18	1 2 3 6	6 1 3 2 -	unique	unique
+Coord-check-06.cdxml	10	F[Fe@TB7]12(NCCS1)OCCN2	1	@TB3	0 2 6 5 9	0 2 6 9 5	unique	unique
+Coord-check-06.cdxml	11	F[Fe@TB8](Cl)(Br)O	1	@TB2	0 2 3 4	0 2 4 3 -	unique	unique
+Coord-check-06.cdxml	12	F[Fe@TB8H](Cl)(Br)O	1	@TB2	0 2 3 4	0 2 4 3 H	unique	unique
+Coord-check-07.cdxml	1	[Fe@TB8](F)(Cl)Br	0	@TB17	1 2 3	- 1 2 3 -	unique	unique
+Coord-check-07.cdxml	2	F[Fe@TB8H2](Cl)O	1	@TB2	0 2 3	0 2 H 3 H	unique	unique
+Coord-check-07.cdxml	3	F[Fe@TB8]1(Cl)(Br)NCCS1	1	@TB2	0 2 3 4 7	0 2 4 3 7	unique	unique
+Coord-check-07.cdxml	4	[Fe@TB8]1(Cl)(Br)NCCS1	0	@TB17	1 2 3 6	6 1 2 3 -	unique	unique
+Coord-check-07.cdxml	5	F[Fe@TB8]12(NCCS1)OCCN2	1	@TB4	0 2 6 5 9	0 2 9 6 5	unique	unique
+Coord-check-07.cdxml	6	F[Fe@TB9](Cl)(Br)O	1	@TB18	0 2 3 4	4 0 3 2 -	unique	unique
+Coord-check-07.cdxml	7	F[Fe@TB9H](Cl)(Br)O	1	@TB18	0 2 3 4	4 0 3 2 H	unique	unique
+Coord-check-07.cdxml	8	[Fe@TB9](F)(Cl)Br	0	@TB19	1 2 3	3 1 - 2 -	unique	unique
+Coord-check-07.cdxml	9	F[Fe@TB9H2](Cl)O	1	@TB15	0 2 3	3 0 2 H H	unique	unique
+Coord-check-07.cdxml	10	F[Fe@TB9]1(Cl)(Br)NCCS1	1	@TB18	0 2 3 4 7	4 0 3 2 7	unique	unique
+Coord-check-07.cdxml	11	[Fe@TB9]1(Cl)(Br)NCCS1	0	@TB19	1 2 3 6	3 1 - 2 6	unique	unique
+Coord-check-07.cdxml	12	F[Fe@TB9]12(NCCS1)OCCN2	1	@TB16	0 2 6 5 9	6 0 2 9 5	unique	unique
+Coord-check-08.cdxml	1	F[Fe@TB10](Cl)(Br)O	1	@TB20	0 2 3 4	3 0 4 2 -	unique	unique
+Coord-check-08.cdxml	2	F[Fe@TB10H](Cl)(Br)O	1	@TB20	0 2 3 4	3 0 4 2 H	unique	unique
+Coord-check-08.cdxml	3	[Fe@TB10](F)(Cl)Br	0	@TB11	1 2 3	2 1 - 3 -	unique	unique
+Coord-check-08.cdxml	4	F[Fe@TB10H2](Cl)O	1	@TB9	0 2 3	2 0 3 H H	unique	unique
+Coord-check-08.cdxml	5	F[Fe@TB10]1(Cl)(Br)NCCS1	1	@TB20	0 2 3 4 7	3 0 4 2 7	unique	unique
+Coord-check-08.cdxml	6	[Fe@TB10]1(Cl)(Br)NCCS1	0	@TB12	1 2 3 6	2 1 - 3 6	unique	unique
+Coord-check-08.cdxml	7	F[Fe@TB10]12(NCCS1)OCCN2	1	@TB10	0 2 6 5 9	2 0 6 9 5	unique	unique
+Coord-check-08.cdxml	8	F[Fe@TB11](Cl)(Br)O	1	@TB17	0 2 3 4	4 0 2 3 -	unique	unique
+Coord-check-08.cdxml	9	F[Fe@TB11H](Cl)(Br)O	1	@TB17	0 2 3 4	4 0 2 3 H	unique	unique
+Coord-check-08.cdxml	10	[Fe@TB11](F)(Cl)Br	0	@TB15	1 2 3	3 1 2 - -	unique	unique
+Coord-check-08.cdxml	11	F[Fe@TB11H2](Cl)O	1	@TB19	0 2 3	3 0 H 2 H	unique	unique
+Coord-check-08.cdxml	12	F[Fe@TB11]1(Cl)(Br)NCCS1	1	@TB17	0 2 3 4 7	4 0 2 3 7	unique	unique
+Coord-check-09.cdxml	1	[Fe@TB11]1(Cl)(Br)NCCS1	0	@TB16	1 2 3 6	3 1 2 - 6	unique	unique
+Coord-check-09.cdxml	2	F[Fe@TB11]12(NCCS1)OCCN2	1	@TB19	0 2 6 5 9	6 0 9 2 5	unique	unique
+Coord-check-09.cdxml	3	F[Fe@TB12](Cl)(Br)O	1	@TB15	0 2 3 4	3 0 2 4 -	unique	unique
+Coord-check-09.cdxml	4	F[Fe@TB12H](Cl)(Br)O	1	@TB15	0 2 3 4	3 0 2 4 H	unique	unique
+Coord-check-09.cdxml	5	[Fe@TB12](F)(Cl)Br	0	@TB9	1 2 3	2 1 3 - -	unique	unique
+Coord-check-09.cdxml	6	F[Fe@TB12H2](Cl)O	1	@TB11	0 2 3	2 0 H 3 H	unique	unique
+Coord-check-09.cdxml	7	F[Fe@TB12]1(Cl)(Br)NCCS1	1	@TB15	0 2 3 4 7	3 0 2 4 7	unique	unique
+Coord-check-09.cdxml	8	[Fe@TB12]1(Cl)(Br)NCCS1	0	@TB10	1 2 3 6	2 1 3 - 6	unique	unique
+Coord-check-09.cdxml	9	F[Fe@TB12]12(NCCS1)OCCN2	1	@TB12	0 2 6 5 9	2 0 9 6 5	unique	unique
+Coord-check-09.cdxml	10	F[Fe@TB13](Cl)(Br)O	1	@TB11	0 2 3 4	2 0 4 3 -	unique	unique
+Coord-check-09.cdxml	11	F[Fe@TB13H](Cl)(Br)O	1	@TB11	0 2 3 4	2 0 4 3 H	unique	unique
+Coord-check-09.cdxml	12	[Fe@TB13](F)(Cl)Br	0	@TB2	1 2 3	1 2 - 3 -	unique	unique
+Coord-check-10.cdxml	1	F[Fe@TB13H2](Cl)O	1	@TB17	0 2 3	H 0 2 3 H	unique	unique
+Coord-check-10.cdxml	2	F[Fe@TB13]1(Cl)(Br)NCCS1	1	@TB11	0 2 3 4 7	2 0 4 3 7	unique	unique
+Coord-check-10.cdxml	3	[Fe@TB13]1(Cl)(Br)NCCS1	0	@TB4	1 2 3 6	1 2 - 3 6	unique	unique
+Coord-check-10.cdxml	4	F[Fe@TB13]12(NCCS1)OCCN2	1	@TB17	0 2 6 5 9	5 0 2 6 9	unique	unique
+Coord-check-10.cdxml	5	F[Fe@TB14](Cl)(Br)O	1	@TB9	0 2 3 4	2 0 3 4 -	unique	unique
+Coord-check-10.cdxml	6	F[Fe@TB14H](Cl)(Br)O	1	@TB9	0 2 3 4	2 0 3 4 H	unique	unique
+Coord-check-10.cdxml	7	[Fe@TB14](F)(Cl)Br	0	@TB1	1 2 3	1 2 3 - -	unique	unique
+Coord-check-10.cdxml	8	F[Fe@TB14H2](Cl)O	1	@TB17	0 2 3	H 0 2 3 H	unique	unique
+Coord-check-10.cdxml	9	F[Fe@TB14]1(Cl)(Br)NCCS1	1	@TB9	0 2 3 4 7	2 0 3 4 7	unique	unique
+Coord-check-10.cdxml	10	[Fe@TB14]1(Cl)(Br)NCCS1	0	@TB3	1 2 3 6	1 2 3 - 6	unique	unique
+Coord-check-10.cdxml	11	F[Fe@TB14]12(NCCS1)OCCN2	1	@TB18	0 2 6 5 9	5 0 6 2 9	unique	unique
+Coord-check-10.cdxml	12	F[Fe@TB15](Cl)(Br)O	1	@TB12	0 2 3 4	2 0 - 3 4	unique	unique
+Coord-check-11.cdxml	1	F[Fe@TB15H](Cl)(Br)O	1	@TB12	0 2 3 4	2 0 H 3 4	unique	unique
+Coord-check-11.cdxml	2	[Fe@TB15](F)(Cl)Br	0	@TB5	1 2 3	1 2 - - 3	unique	shape
+Coord-check-11.cdxml	3	F[Fe@TB15H2](Cl)O	1	@TB15	0 2 3	3 0 2 H H	unique	unique
+Coord-check-11.cdxml	4	F[Fe@TB15]1(Cl)(Br)NCCS1	1	@TB12	0 2 3 4 7	2 0 7 3 4	unique	unique
+Coord-check-11.cdxml	5	[Fe@TB15]1(Cl)(Br)NCCS1	0	@TB6	1 2 3 6	1 2 - 6 3	unique	unique
+Coord-check-11.cdxml	6	F[Fe@TB15]12(NCCS1)OCCN2	1	@TB15	0 2 6 5 9	6 0 2 5 9	unique	unique
+Coord-check-11.cdxml	7	F[Fe@TB16](Cl)(Br)O	1	@TB14	0 2 3 4	2 0 - 4 3	unique	unique
+Coord-check-11.cdxml	8	F[Fe@TB16H](Cl)(Br)O	1	@TB14	0 2 3 4	2 0 H 4 3	unique	unique
+Coord-check-11.cdxml	9	[Fe@TB16](F)(Cl)Br	0	@TB7	1 2 3	1 3 - - 2	unique	shape
+Coord-check-11.cdxml	10	F[Fe@TB16H2](Cl)O	1	@TB9	0 2 3	2 0 3 H H	unique	unique
+Coord-check-11.cdxml	11	F[Fe@TB16]1(Cl)(Br)NCCS1	1	@TB14	0 2 3 4 7	2 0 7 4 3	unique	unique
+Coord-check-11.cdxml	12	[Fe@TB16]1(Cl)(Br)NCCS1	0	@TB8	1 2 3 6	1 3 - 6 2	unique	unique
+Coord-check-12.cdxml	1	F[Fe@TB16]12(NCCS1)OCCN2	1	@TB9	0 2 6 5 9	2 0 6 5 9	unique	unique
+Coord-check-12.cdxml	2	F[Fe@TB17](Cl)(Br)O	1	@TB19	0 2 3 4	3 0 - 2 4	unique	unique
+Coord-check-12.cdxml	3	F[Fe@TB17H](Cl)(Br)O	1	@TB19	0 2 3 4	3 0 H 2 4	unique	unique
+Coord-check-12.cdxml	4	[Fe@TB17](F)(Cl)Br	0	@TB13	1 2 3	2 1 - - 3	unique	shape
+Coord-check-12.cdxml	5	F[Fe@TB17H2](Cl)O	1	@TB13	0 2 3	2 0 H H 3	unique	unique
+Coord-check-12.cdxml	6	F[Fe@TB17]1(Cl)(Br)NCCS1	1	@TB19	0 2 3 4 7	3 0 7 2 4	unique	unique
+Coord-check-12.cdxml	7	[Fe@TB17]1(Cl)(Br)NCCS1	0	@TB14	1 2 3 6	2 1 - 6 3	unique	unique
+Coord-check-12.cdxml	8	F[Fe@TB17]12(NCCS1)OCCN2	1	@TB13	0 2 6 5 9	2 0 5 9 6	unique	unique
+Coord-check-12.cdxml	9	F[Fe@TB18](Cl)(Br)O	1	@TB16	0 2 3 4	3 0 2 - 4	unique	unique
+Coord-check-12.cdxml	10	F[Fe@TB18H](Cl)(Br)O	1	@TB16	0 2 3 4	3 0 2 H 4	unique	unique
+Coord-check-12.cdxml	11	[Fe@TB18](F)(Cl)Br	0	@TB13	1 2 3	2 1 - - 3	unique	shape
+Coord-check-12.cdxml	12	F[Fe@TB18H2](Cl)O	1	@TB13	0 2 3	2 0 H H 3	unique	unique
+Coord-check-13.cdxml	1	F[Fe@TB18]1(Cl)(Br)NCCS1	1	@TB16	0 2 3 4 7	3 0 2 7 4	unique	unique
+Coord-check-13.cdxml	2	[Fe@TB18]1(Cl)(Br)NCCS1	0	@TB13	1 2 3 6	2 1 6 - 3	unique	unique
+Coord-check-13.cdxml	3	F[Fe@TB18]12(NCCS1)OCCN2	1	@TB14	0 2 6 5 9	2 0 9 5 6	unique	unique
+Coord-check-13.cdxml	4	F[Fe@TB19](Cl)(Br)O	1	@TB13	0 2 3 4	2 0 4 - 3	unique	unique
+Coord-check-13.cdxml	5	F[Fe@TB19H](Cl)(Br)O	1	@TB13	0 2 3 4	2 0 4 H 3	unique	unique
+Coord-check-13.cdxml	6	[Fe@TB19](F)(Cl)Br	0	@TB7	1 2 3	1 3 - - 2	unique	shape
+Coord-check-13.cdxml	7	F[Fe@TB19H2](Cl)O	1	@TB11	0 2 3	2 0 H 3 H	unique	unique
+Coord-check-13.cdxml	8	F[Fe@TB19]1(Cl)(Br)NCCS1	1	@TB13	0 2 3 4 7	2 0 4 7 3	unique	unique
+Coord-check-13.cdxml	9	[Fe@TB19]1(Cl)(Br)NCCS1	0	@TB7	1 2 3 6	1 3 6 - 2	unique	unique
+Coord-check-13.cdxml	10	F[Fe@TB19]12(NCCS1)OCCN2	1	@TB11	0 2 6 5 9	2 0 5 6 9	unique	unique
+Coord-check-13.cdxml	11	F[Fe@TB20](Cl)(Br)O	1	@TB10	0 2 3 4	2 0 3 - 4	unique	unique
+Coord-check-13.cdxml	12	F[Fe@TB20H](Cl)(Br)O	1	@TB10	0 2 3 4	2 0 3 H 4	unique	unique
+Coord-check-14.cdxml	1	[Fe@TB20](F)(Cl)Br	0	@TB5	1 2 3	1 2 - - 3	unique	shape
+Coord-check-14.cdxml	2	F[Fe@TB20H2](Cl)O	1	@TB19	0 2 3	3 0 H 2 H	unique	unique
+Coord-check-14.cdxml	3	F[Fe@TB20]1(Cl)(Br)NCCS1	1	@TB10	0 2 3 4 7	2 0 3 7 4	unique	unique
+Coord-check-14.cdxml	4	[Fe@TB20]1(Cl)(Br)NCCS1	0	@TB5	1 2 3 6	1 2 6 - 3	unique	unique
+Coord-check-14.cdxml	5	F[Fe@TB20]12(NCCS1)OCCN2	1	@TB20	0 2 6 5 9	6 0 5 2 9	unique	unique
+Coord-check-14.cdxml	6	O[Co@OH1](Cl)(C)(N)F	1	@OH3	0 2 3 4 5	0 2 3 4 - 5	unique	unique
+Coord-check-14.cdxml	7	O[Co@OH1H](Cl)(C)(N)F	1	@OH3	0 2 3 4 5	0 2 3 4 H 5	unique	unique
+Coord-check-14.cdxml	8	[Co@OH1](Cl)(C)(N)F	0	@OH23	1 2 3 4	1 2 - - 4 3	unique	unique
+Coord-check-14.cdxml	9	F[Co@OH1H2](Cl)(N)O	1	@OH6	0 2 3 4	0 2 3 H H 4	unique	unique
+Coord-check-14.cdxml	10	F[Co@OH1]1(Cl)(I)NCCS1	1	@OH7	0 2 3 4 7	0 2 3 - 7 4	unique	unique
+Coord-check-14.cdxml	11	[Co@OH1]1(F)(Br)(I)NCCS1	0	@OH24	1 2 3 4 7	1 2 - 7 4 3	unique	unique
+Coord-check-14.cdxml	12	F[Co@OH1]12(NCCS1)(OCCN2)Br	1	@OH6	0 2 6 10 5 9	0 2 6 5 9 10	unique	unique
+Coord-check-15.cdxml	1	O[Co@OH2](Cl)(C)(N)F	1	@OH16	0 2 3 4 5	0 2 - 4 3 5	unique	unique
+Coord-check-15.cdxml	2	O[Co@OH2H](Cl)(C)(N)F	1	@OH16	0 2 3 4 5	0 2 H 4 3 5	unique	unique
+Coord-check-15.cdxml	3	[Co@OH2](Cl)(C)(N)F	0	@OH19	1 2 3 4	1 2 4 - - 3	unique	shape
+Coord-check-15.cdxml	4	F[Co@OH2H2](Cl)(N)O	1	@OH17	0 2 3 4	0 2 H H 3 4	unique	unique
+Coord-check-15.cdxml	5	F[Co@OH2]1(Cl)(I)NCCS1	1	@OH17	0 2 3 4 7	0 2 7 - 3 4	unique	unique
+Coord-check-15.cdxml	6	[Co@OH2]1(F)(Br)(I)NCCS1	0	@OH19	1 2 3 4 7	1 2 4 7 - 3	unique	unique
+Coord-check-15.cdxml	7	F[Co@OH2]12(NCCS1)(OCCN2)Br	1	@OH18	0 2 6 10 5 9	0 2 9 5 6 10	unique	unique
+Coord-check-15.cdxml	8	O[Co@OH3](Cl)(C)(N)F	1	@OH6	0 2 3 4 5	0 2 3 5 - 4	unique	unique
+Coord-check-15.cdxml	9	O[Co@OH3H](Cl)(C)(N)F	1	@OH6	0 2 3 4 5	0 2 3 5 H 4	unique	unique
+Coord-check-15.cdxml	10	[Co@OH3](Cl)(C)(N)F	0	@OH17	1 2 3 4	1 2 - - 3 4	unique	unique
+Coord-check-15.cdxml	11	F[Co@OH3H2](Cl)(N)O	1	@OH19	0 2 3 4	0 2 4 H H 3	unique	unique
+Coord-check-15.cdxml	12	F[Co@OH3]1(Cl)(I)NCCS1	1	@OH20	0 2 3 4 7	0 2 4 - 7 3	unique	unique
+Coord-check-16.cdxml	1	[Co@OH3]1(F)(Br)(I)NCCS1	0	@OH18	1 2 3 4 7	1 2 - 7 3 4	unique	unique
+Coord-check-16.cdxml	2	F[Co@OH3]12(NCCS1)(OCCN2)Br	1	@OH19	0 2 6 10 5 9	0 2 10 5 9 6	unique	unique
+Coord-check-16.cdxml	3	O[Co@OH4](Cl)(C)(N)F	1	@OH9	0 2 3 4 5	0 2 4 3 - 5	unique	unique
+Coord-check-16.cdxml	4	O[Co@OH4H](Cl)(C)(N)F	1	@OH9	0 2 3 4 5	0 2 4 3 H 5	unique	unique
+Coord-check-16.cdxml	5	[Co@OH4](Cl)(C)(N)F	0	@OH29	1 2 3 4	1 3 - - 4 2	unique	unique
+Coord-check-16.cdxml	6	F[Co@OH4H2](Cl)(N)O	1	@OH17	0 2 3 4	0 2 H H 3 4	unique	unique
+Coord-check-16.cdxml	7	F[Co@OH4]1(Cl)(I)NCCS1	1	@OH18	0 2 3 4 7	0 2 - 7 3 4	unique	unique
+Coord-check-16.cdxml	8	[Co@OH4]1(F)(Br)(I)NCCS1	0	@OH30	1 2 3 4 7	1 3 - 7 4 2	unique	unique
+Coord-check-16.cdxml	9	F[Co@OH4]12(NCCS1)(OCCN2)Br	1	@OH17	0 2 6 10 5 9	0 2 5 9 6 10	unique	unique
+Coord-check-16.cdxml	10	O[Co@OH5](Cl)(C)(N)F	1	@OH12	0 2 3 4 5	0 2 5 3 - 4	unique	unique
+Coord-check-16.cdxml	11	O[Co@OH5H](Cl)(C)(N)F	1	@OH12	0 2 3 4 5	0 2 5 3 H 4	unique	unique
+Coord-check-16.cdxml	12	[Co@OH5](Cl)(C)(N)F	0	@OH25	1 2 3 4	1 3 4 - - 2	unique	shape
+Coord-check-17.cdxml	1	F[Co@OH5H2](Cl)(N)O	1	@OH23	0 2 3 4	0 2 H H 4 3	unique	unique
+Coord-check-17.cdxml	2	F[Co@OH5]1(Cl)(I)NCCS1	1	@OH24	0 2 3 4 7	0 2 - 7 4 3	unique	unique
+Coord-check-17.cdxml	3	[Co@OH5]1(F)(Br)(I)NCCS1	0	@OH26	1 2 3 4 7	1 3 4 - 7 2	unique	unique
+Coord-check-17.cdxml	4	F[Co@OH5]12(NCCS1)(OCCN2)Br	1	@OH23	0 2 6 10 5 9	0 2 5 9 10 6	unique	unique
+Coord-check-17.cdxml	5	O[Co@OH6](Cl)(C)(N)F	1	@OH19	0 2 3 4 5	0 2 4 5 - 3	unique	unique
+Coord-check-17.cdxml	6	O[Co@OH6H](Cl)(C)(N)F	1	@OH19	0 2 3 4 5	0 2 4 5 H 3	unique	unique
+Coord-check-17.cdxml	7	[Co@OH6](Cl)(C)(N)F	0	@OH6	1 2 3 4	1 2 3 - - 4	unique	shape
+Coord-check-17.cdxml	8	F[Co@OH6H2](Cl)(N)O	1	@OH25	0 2 3 4	0 3 4 H H 2	unique	unique
+Coord-check-17.cdxml	9	F[Co@OH6]1(Cl)(I)NCCS1	1	@OH26	0 2 3 4 7	0 3 4 - 7 2	unique	unique
+Coord-check-17.cdxml	10	[Co@OH6]1(F)(Br)(I)NCCS1	0	@OH7	1 2 3 4 7	1 2 3 - 7 4	unique	unique
+Coord-check-17.cdxml	11	F[Co@OH6]12(NCCS1)(OCCN2)Br	1	@OH25	0 2 6 10 5 9	0 6 10 5 9 2	unique	unique
+Coord-check-17.cdxml	12	O[Co@OH7](Cl)(C)(N)F	1	@OH21	0 2 3 4 5	0 2 5 4 - 3	unique	unique
+Coord-check-18.cdxml	1	O[Co@OH7H](Cl)(C)(N)F	1	@OH21	0 2 3 4 5	0 2 5 4 H 3	unique	unique
+Coord-check-18.cdxml	2	[Co@OH7](Cl)(C)(N)F	0	@OH19	1 2 3 4	1 2 4 - - 3	unique	shape
+Coord-check-18.cdxml	3	F[Co@OH7H2](Cl)(N)O	1	@OH29	0 2 3 4	0 3 H H 4 2	unique	unique
+Coord-check-18.cdxml	4	F[Co@OH7]1(Cl)(I)NCCS1	1	@OH30	0 2 3 4 7	0 3 - 7 4 2	unique	unique
+Coord-check-18.cdxml	5	[Co@OH7]1(F)(Br)(I)NCCS1	0	@OH20	1 2 3 4 7	1 2 4 - 7 3	unique	unique
+Coord-check-18.cdxml	6	F[Co@OH7]12(NCCS1)(OCCN2)Br	1	@OH29	0 2 6 10 5 9	0 6 5 9 10 2	unique	unique
+Coord-check-18.cdxml	7	O[Co@OH8](Cl)(C)(N)F	1	@OH15	0 2 3 4 5	0 2 4 - 3 5	unique	unique
+Coord-check-18.cdxml	8	O[Co@OH8H](Cl)(C)(N)F	1	@OH15	0 2 3 4 5	0 2 4 H 3 5	unique	unique
+Coord-check-18.cdxml	9	[Co@OH8](Cl)(C)(N)F	0	@OH8	1 2 3 4	1 2 4 3 - -	unique	unique
+Coord-check-18.cdxml	10	F[Co@OH8H2](Cl)(N)O	1	@OH12	0 2 3 4	0 2 H 3 H 4	unique	unique
+Coord-check-18.cdxml	11	F[Co@OH8]1(Cl)(I)NCCS1	1	@OH12	0 2 3 4 7	0 2 7 3 - 4	unique	unique
+Coord-check-18.cdxml	12	[Co@OH8]1(F)(Br)(I)NCCS1	0	@OH9	1 2 3 4 7	1 2 4 3 - 7	unique	unique
+Coord-check-19.cdxml	1	F[Co@OH8]12(NCCS1)(OCCN2)Br	1	@OH13	0 2 6 10 5 9	0 2 9 6 5 10	unique	unique
+Coord-check-19.cdxml	2	O[Co@OH9](Cl)(C)(N)F	1	@OH17	0 2 3 4 5	0 2 5 - 3 4	unique	unique
+Coord-check-19.cdxml	3	O[Co@OH9H](Cl)(C)(N)F	1	@OH17	0 2 3 4 5	0 2 5 H 3 4	unique	unique
+Coord-check-19.cdxml	4	[Co@OH9](Cl)(C)(N)F	0	@OH1	1 2 3 4	1 2 3 4 - -	unique	unique
+Coord-check-19.cdxml	5	F[Co@OH9H2](Cl)(N)O	1	@OH21	0 2 3 4	0 2 H 4 H 3	unique	unique
+Coord-check-19.cdxml	6	F[Co@OH9]1(Cl)(I)NCCS1	1	@OH21	0 2 3 4 7	0 2 7 4 - 3	unique	unique
+Coord-check-19.cdxml	7	[Co@OH9]1(F)(Br)(I)NCCS1	0	@OH3	1 2 3 4 7	1 2 3 4 - 7	unique	unique
+Coord-check-19.cdxml	8	F[Co@OH9]12(NCCS1)(OCCN2)Br	1	@OH22	0 2 6 10 5 9	0 2 9 10 5 6	unique	unique
+Coord-check-19.cdxml	9	O[Co@OH10](Cl)(C)(N)F	1	@OH5	0 2 3 4 5	0 2 3 - 4 5	unique	unique
+Coord-check-19.cdxml	10	O[Co@OH10H](Cl)(C)(N)F	1	@OH5	0 2 3 4 5	0 2 3 H 4 5	unique	unique
+Coord-check-19.cdxml	11	[Co@OH10](Cl)(C)(N)F	0	@OH10	1 2 3 4	1 2 - 3 4 -	unique	unique
+Coord-check-19.cdxml	12	F[Co@OH10H2](Cl)(N)O	1	@OH12	0 2 3 4	0 2 H 3 H 4	unique	unique
+Coord-check-20.cdxml	1	F[Co@OH10]1(Cl)(I)NCCS1	1	@OH13	0 2 3 4 7	0 2 - 3 7 4	unique	unique
+Coord-check-20.cdxml	2	[Co@OH10]1(F)(Br)(I)NCCS1	0	@OH11	1 2 3 4 7	1 2 - 3 4 7	unique	unique
+Coord-check-20.cdxml	3	F[Co@OH10]12(NCCS1)(OCCN2)Br	1	@OH12	0 2 6 10 5 9	0 2 5 6 9 10	unique	unique
+Coord-check-20.cdxml	4	O[Co@OH11](Cl)(C)(N)F	1	@OH7	0 2 3 4 5	0 2 3 - 5 4	unique	unique
+Coord-check-20.cdxml	5	O[Co@OH11H](Cl)(C)(N)F	1	@OH7	0 2 3 4 5	0 2 3 H 5 4	unique	unique
+Coord-check-20.cdxml	6	[Co@OH11](Cl)(C)(N)F	0	@OH2	1 2 3 4	1 2 - 4 3 -	unique	unique
+Coord-check-20.cdxml	7	F[Co@OH11H2](Cl)(N)O	1	@OH21	0 2 3 4	0 2 H 4 H 3	unique	unique
+Coord-check-20.cdxml	8	F[Co@OH11]1(Cl)(I)NCCS1	1	@OH22	0 2 3 4 7	0 2 - 4 7 3	unique	unique
+Coord-check-20.cdxml	9	[Co@OH11]1(F)(Br)(I)NCCS1	0	@OH16	1 2 3 4 7	1 2 - 4 3 7	unique	unique
+Coord-check-20.cdxml	10	F[Co@OH11]12(NCCS1)(OCCN2)Br	1	@OH21	0 2 6 10 5 9	0 2 5 10 9 6	unique	unique
+Coord-check-20.cdxml	11	O[Co@OH12](Cl)(C)(N)F	1	@OH23	0 2 3 4 5	0 2 5 - 4 3	unique	unique
+Coord-check-20.cdxml	12	O[Co@OH12H](Cl)(C)(N)F	1	@OH23	0 2 3 4 5	0 2 5 H 4 3	unique	unique
+Coord-check-21.cdxml	1	[Co@OH12](Cl)(C)(N)F	0	@OH14	1 2 3 4	1 2 4 - 3 -	unique	unique
+Coord-check-21.cdxml	2	F[Co@OH12H2](Cl)(N)O	1	@OH27	0 2 3 4	0 3 H 4 H 2	unique	unique
+Coord-check-21.cdxml	3	F[Co@OH12]1(Cl)(I)NCCS1	1	@OH27	0 2 3 4 7	0 3 7 4 - 2	unique	unique
+Coord-check-21.cdxml	4	[Co@OH12]1(F)(Br)(I)NCCS1	0	@OH15	1 2 3 4 7	1 2 4 - 3 7	unique	unique
+Coord-check-21.cdxml	5	F[Co@OH12]12(NCCS1)(OCCN2)Br	1	@OH28	0 2 6 10 5 9	0 6 9 10 5 2	unique	unique
+Coord-check-21.cdxml	6	O[Co@OH13](Cl)(C)(N)F	1	@OH20	0 2 3 4 5	0 2 4 - 5 3	unique	unique
+Coord-check-21.cdxml	7	O[Co@OH13H](Cl)(C)(N)F	1	@OH20	0 2 3 4 5	0 2 4 H 5 3	unique	unique
+Coord-check-21.cdxml	8	[Co@OH13](Cl)(C)(N)F	0	@OH4	1 2 3 4	1 2 3 - 4 -	unique	unique
+Coord-check-21.cdxml	9	F[Co@OH13H2](Cl)(N)O	1	@OH27	0 2 3 4	0 3 H 4 H 2	unique	unique
+Coord-check-21.cdxml	10	F[Co@OH13]1(Cl)(I)NCCS1	1	@OH28	0 2 3 4 7	0 3 - 4 7 2	unique	unique
+Coord-check-21.cdxml	11	[Co@OH13]1(F)(Br)(I)NCCS1	0	@OH5	1 2 3 4 7	1 2 3 - 4 7	unique	unique
+Coord-check-21.cdxml	12	F[Co@OH13]12(NCCS1)(OCCN2)Br	1	@OH27	0 2 6 10 5 9	0 6 5 10 9 2	unique	unique
+Coord-check-22.cdxml	1	O[Co@OH14](Cl)(C)(N)F	1	@OH11	0 2 3 4 5	0 2 - 3 4 5	unique	unique
+Coord-check-22.cdxml	2	O[Co@OH14H](Cl)(C)(N)F	1	@OH11	0 2 3 4 5	0 2 H 3 4 5	unique	unique
+Coord-check-22.cdxml	3	[Co@OH14](Cl)(C)(N)F	0	@OH25	1 2 3 4	1 3 4 - - 2	unique	shape
+Coord-check-22.cdxml	4	F[Co@OH14H2](Cl)(N)O	1	@OH6	0 2 3 4	0 2 3 H H 4	unique	unique
+Coord-check-22.cdxml	5	F[Co@OH14]1(Cl)(I)NCCS1	1	@OH6	0 2 3 4 7	0 2 3 7 - 4	unique	unique
+Coord-check-22.cdxml	6	[Co@OH14]1(F)(Br)(I)NCCS1	0	@OH25	1 2 3 4 7	1 3 4 7 - 2	unique	unique
+Coord-check-22.cdxml	7	F[Co@OH14]12(NCCS1)(OCCN2)Br	1	@OH7	0 2 6 10 5 9	0 2 6 9 5 10	unique	unique
+Coord-check-22.cdxml	8	O[Co@OH15](Cl)(C)(N)F	1	@OH13	0 2 3 4 5	0 2 - 3 5 4	unique	unique
+Coord-check-22.cdxml	9	O[Co@OH15H](Cl)(C)(N)F	1	@OH13	0 2 3 4 5	0 2 H 3 5 4	unique	unique
+Coord-check-22.cdxml	10	[Co@OH15](Cl)(C)(N)F	0	@OH29	1 2 3 4	1 3 - - 4 2	unique	unique
+Coord-check-22.cdxml	11	F[Co@OH15H2](Cl)(N)O	1	@OH19	0 2 3 4	0 2 4 H H 3	unique	unique
+Coord-check-22.cdxml	12	F[Co@OH15]1(Cl)(I)NCCS1	1	@OH19	0 2 3 4 7	0 2 4 7 - 3	unique	unique
+Coord-check-23.cdxml	1	[Co@OH15]1(F)(Br)(I)NCCS1	0	@OH29	1 2 3 4 7	1 3 7 - 4 2	unique	unique
+Coord-check-23.cdxml	2	F[Co@OH15]12(NCCS1)(OCCN2)Br	1	@OH20	0 2 6 10 5 9	0 2 10 9 5 6	unique	unique
+Coord-check-23.cdxml	3	O[Co@OH16](Cl)(C)(N)F	1	@OH18	0 2 3 4 5	0 2 - 5 3 4	unique	unique
+Coord-check-23.cdxml	4	O[Co@OH16H](Cl)(C)(N)F	1	@OH18	0 2 3 4 5	0 2 H 5 3 4	unique	unique
+Coord-check-23.cdxml	5	[Co@OH16](Cl)(C)(N)F	0	@OH6	1 2 3 4	1 2 3 - - 4	unique	shape
+Coord-check-23.cdxml	6	F[Co@OH16H2](Cl)(N)O	1	@OH23	0 2 3 4	0 2 H H 4 3	unique	unique
+Coord-check-23.cdxml	7	F[Co@OH16]1(Cl)(I)NCCS1	1	@OH23	0 2 3 4 7	0 2 7 - 4 3	unique	unique
+Coord-check-23.cdxml	8	[Co@OH16]1(F)(Br)(I)NCCS1	0	@OH6	1 2 3 4 7	1 2 3 7 - 4	unique	unique
+Coord-check-23.cdxml	9	F[Co@OH16]12(NCCS1)(OCCN2)Br	1	@OH24	0 2 6 10 5 9	0 2 9 5 10 6	unique	unique
+Coord-check-23.cdxml	10	O[Co@OH17](Cl)(C)(N)F	1	@OH22	0 2 3 4 5	0 2 - 4 5 3	unique	unique
+Coord-check-23.cdxml	11	O[Co@OH17H](Cl)(C)(N)F	1	@OH22	0 2 3 4 5	0 2 H 4 5 3	unique	unique
+Coord-check-23.cdxml	12	[Co@OH17](Cl)(C)(N)F	0	@OH23	1 2 3 4	1 2 - - 4 3	unique	unique
+Coord-check-24.cdxml	1	F[Co@OH17H2](Cl)(N)O	1	@OH25	0 2 3 4	0 3 4 H H 2	unique	unique
+Coord-check-24.cdxml	2	F[Co@OH17]1(Cl)(I)NCCS1	1	@OH25	0 2 3 4 7	0 3 4 7 - 2	unique	unique
+Coord-check-24.cdxml	3	[Co@OH17]1(F)(Br)(I)NCCS1	0	@OH23	1 2 3 4 7	1 2 7 - 4 3	unique	unique
+Coord-check-24.cdxml	4	F[Co@OH17]12(NCCS1)(OCCN2)Br	1	@OH26	0 2 6 10 5 9	0 6 10 9 5 2	unique	unique
+Coord-check-24.cdxml	5	O[Co@OH18](Cl)(C)(N)F	1	@OH24	0 2 3 4 5	0 2 - 5 4 3	unique	unique
+Coord-check-24.cdxml	6	O[Co@OH18H](Cl)(C)(N)F	1	@OH24	0 2 3 4 5	0 2 H 5 4 3	unique	unique
+Coord-check-24.cdxml	7	[Co@OH18](Cl)(C)(N)F	0	@OH17	1 2 3 4	1 2 - - 3 4	unique	unique
+Coord-check-24.cdxml	8	F[Co@OH18H2](Cl)(N)O	1	@OH29	0 2 3 4	0 3 H H 4 2	unique	unique
+Coord-check-24.cdxml	9	F[Co@OH18]1(Cl)(I)NCCS1	1	@OH29	0 2 3 4 7	0 3 7 - 4 2	unique	unique
+Coord-check-24.cdxml	10	[Co@OH18]1(F)(Br)(I)NCCS1	0	@OH17	1 2 3 4 7	1 2 7 - 3 4	unique	unique
+Coord-check-24.cdxml	11	F[Co@OH18]12(NCCS1)(OCCN2)Br	1	@OH30	0 2 6 10 5 9	0 6 9 5 10 2	unique	unique
+Coord-check-24.cdxml	12	O[Co@OH19](Cl)(C)(N)F	1	@OH25	0 2 3 4 5	0 3 4 5 - 2	unique	unique
+Coord-check-25.cdxml	1	O[Co@OH19H](Cl)(C)(N)F	1	@OH25	0 2 3 4 5	0 3 4 5 H 2	unique	unique
+Coord-check-25.cdxml	2	[Co@OH19](Cl)(C)(N)F	0	@OH2	1 2 3 4	1 2 - 4 3 -	unique	unique
+Coord-check-25.cdxml	3	F[Co@OH19H2](Cl)(N)O	1	@OH1	0 2 3 4	0 2 3 4 H H	unique	unique
+Coord-check-25.cdxml	4	F[Co@OH19]1(Cl)(I)NCCS1	1	@OH3	0 2 3 4 7	0 2 3 4 - 7	unique	unique
+Coord-check-25.cdxml	5	[Co@OH19]1(F)(Br)(I)NCCS1	0	@OH2	1 2 3 4 7	1 2 7 4 3 -	unique	unique
+Coord-check-25.cdxml	6	F[Co@OH19]12(NCCS1)(OCCN2)Br	1	@OH1	0 2 6 10 5 9	0 2 6 10 5 9	unique	unique
+Coord-check-25.cdxml	7	O[Co@OH20](Cl)(C)(N)F	1	@OH27	0 2 3 4 5	0 3 5 4 - 2	unique	unique
+Coord-check-25.cdxml	8	O[Co@OH20H](Cl)(C)(N)F	1	@OH27	0 2 3 4 5	0 3 5 4 H 2	unique	unique
+Coord-check-25.cdxml	9	[Co@OH20](Cl)(C)(N)F	0	@OH10	1 2 3 4	1 2 - 3 4 -	unique	unique
+Coord-check-25.cdxml	10	F[Co@OH20H2](Cl)(N)O	1	@OH8	0 2 3 4	0 2 4 3 H H	unique	unique
+Coord-check-25.cdxml	11	F[Co@OH20]1(Cl)(I)NCCS1	1	@OH9	0 2 3 4 7	0 2 4 3 - 7	unique	unique
+Coord-check-25.cdxml	12	[Co@OH20]1(F)(Br)(I)NCCS1	0	@OH10	1 2 3 4 7	1 2 7 3 4 -	unique	unique
+Coord-check-26.cdxml	1	F[Co@OH20]12(NCCS1)(OCCN2)Br	1	@OH8	0 2 6 10 5 9	0 2 10 6 5 9	unique	unique
+Coord-check-26.cdxml	2	O[Co@OH21](Cl)(C)(N)F	1	@OH29	0 2 3 4 5	0 3 5 - 4 2	unique	unique
+Coord-check-26.cdxml	3	O[Co@OH21H](Cl)(C)(N)F	1	@OH29	0 2 3 4 5	0 3 5 H 4 2	unique	unique
+Coord-check-26.cdxml	4	[Co@OH21](Cl)(C)(N)F	0	@OH4	1 2 3 4	1 2 3 - 4 -	unique	unique
+Coord-check-26.cdxml	5	F[Co@OH21H2](Cl)(N)O	1	@OH14	0 2 3 4	0 2 4 H 3 H	unique	unique
+Coord-check-26.cdxml	6	F[Co@OH21]1(Cl)(I)NCCS1	1	@OH15	0 2 3 4 7	0 2 4 - 3 7	unique	unique
+Coord-check-26.cdxml	7	[Co@OH21]1(F)(Br)(I)NCCS1	0	@OH4	1 2 3 4 7	1 2 3 7 4 -	unique	unique
+Coord-check-26.cdxml	8	F[Co@OH21]12(NCCS1)(OCCN2)Br	1	@OH14	0 2 6 10 5 9	0 2 10 5 6 9	unique	unique
+Coord-check-26.cdxml	9	O[Co@OH22](Cl)(C)(N)F	1	@OH26	0 2 3 4 5	0 3 4 - 5 2	unique	unique
+Coord-check-26.cdxml	10	O[Co@OH22H](Cl)(C)(N)F	1	@OH26	0 2 3 4 5	0 3 4 H 5 2	unique	unique
+Coord-check-26.cdxml	11	[Co@OH22](Cl)(C)(N)F	0	@OH14	1 2 3 4	1 2 4 - 3 -	unique	unique
+Coord-check-26.cdxml	12	F[Co@OH22H2](Cl)(N)O	1	@OH4	0 2 3 4	0 2 3 H 4 H	unique	unique
+Coord-check-27.cdxml	1	F[Co@OH22]1(Cl)(I)NCCS1	1	@OH5	0 2 3 4 7	0 2 3 - 4 7	unique	unique
+Coord-check-27.cdxml	2	[Co@OH22]1(F)(Br)(I)NCCS1	0	@OH14	1 2 3 4 7	1 2 4 7 3 -	unique	unique
+Coord-check-27.cdxml	3	F[Co@OH22]12(NCCS1)(OCCN2)Br	1	@OH4	0 2 6 10 5 9	0 2 6 5 10 9	unique	unique
+Coord-check-27.cdxml	4	O[Co@OH23](Cl)(C)(N)F	1	@OH28	0 2 3 4 5	0 3 - 4 5 2	unique	unique
+Coord-check-27.cdxml	5	O[Co@OH23H](Cl)(C)(N)F	1	@OH28	0 2 3 4 5	0 3 H 4 5 2	unique	unique
+Coord-check-27.cdxml	6	[Co@OH23](Cl)(C)(N)F	0	@OH8	1 2 3 4	1 2 4 3 - -	unique	unique
+Coord-check-27.cdxml	7	F[Co@OH23H2](Cl)(N)O	1	@OH10	0 2 3 4	0 2 H 3 4 H	unique	unique
+Coord-check-27.cdxml	8	F[Co@OH23]1(Cl)(I)NCCS1	1	@OH11	0 2 3 4 7	0 2 - 3 4 7	unique	unique
+Coord-check-27.cdxml	9	[Co@OH23]1(F)(Br)(I)NCCS1	0	@OH8	1 2 3 4 7	1 2 4 3 7 -	unique	unique
+Coord-check-27.cdxml	10	F[Co@OH23]12(NCCS1)(OCCN2)Br	1	@OH10	0 2 6 10 5 9	0 2 5 6 10 9	unique	unique
+Coord-check-27.cdxml	11	O[Co@OH24](Cl)(C)(N)F	1	@OH30	0 2 3 4 5	0 3 - 5 4 2	unique	unique
+Coord-check-27.cdxml	12	O[Co@OH24H](Cl)(C)(N)F	1	@OH30	0 2 3 4 5	0 3 H 5 4 2	unique	unique
+Coord-check-28.cdxml	1	[Co@OH24](Cl)(C)(N)F	0	@OH1	1 2 3 4	1 2 3 4 - -	unique	unique
+Coord-check-28.cdxml	2	F[Co@OH24H2](Cl)(N)O	1	@OH2	0 2 3 4	0 2 H 4 3 H	unique	unique
+Coord-check-28.cdxml	3	F[Co@OH24]1(Cl)(I)NCCS1	1	@OH16	0 2 3 4 7	0 2 - 4 3 7	unique	unique
+Coord-check-28.cdxml	4	[Co@OH24]1(F)(Br)(I)NCCS1	0	@OH1	1 2 3 4 7	1 2 3 4 7 -	unique	unique
+Coord-check-28.cdxml	5	F[Co@OH24]12(NCCS1)(OCCN2)Br	1	@OH2	0 2 6 10 5 9	0 2 5 10 6 9	unique	unique
+Coord-check-28.cdxml	6	O[Co@OH25](Cl)(C)(N)F	1	@OH1	0 2 3 4 5	0 2 3 4 5 -	unique	unique
+Coord-check-28.cdxml	7	O[Co@OH25H](Cl)(C)(N)F	1	@OH1	0 2 3 4 5	0 2 3 4 5 H	unique	unique
+Coord-check-28.cdxml	8	[Co@OH25](Cl)(C)(N)F	0	@OH21	1 2 3 4	1 2 - 4 - 3	unique	unique
+Coord-check-28.cdxml	9	F[Co@OH25H2](Cl)(N)O	1	@OH1	0 2 3 4	0 2 3 4 H H	unique	unique
+Coord-check-28.cdxml	10	F[Co@OH25]1(Cl)(I)NCCS1	1	@OH1	0 2 3 4 7	0 2 3 4 7 -	unique	unique
+Coord-check-28.cdxml	11	[Co@OH25]1(F)(Br)(I)NCCS1	0	@OH22	1 2 3 4 7	1 2 - 4 7 3	unique	unique
+Coord-check-28.cdxml	12	F[Co@OH25]12(NCCS1)(OCCN2)Br	1	@OH3	0 2 6 10 5 9	0 2 6 10 9 5	unique	unique
+Coord-check-29.cdxml	1	O[Co@OH26](Cl)(C)(N)F	1	@OH4	0 2 3 4 5	0 2 3 5 4 -	unique	unique
+Coord-check-29.cdxml	2	O[Co@OH26H](Cl)(C)(N)F	1	@OH4	0 2 3 4 5	0 2 3 5 4 H	unique	unique
+Coord-check-29.cdxml	3	[Co@OH26](Cl)(C)(N)F	0	@OH12	1 2 3 4	1 2 - 3 - 4	unique	unique
+Coord-check-29.cdxml	4	F[Co@OH26H2](Cl)(N)O	1	@OH8	0 2 3 4	0 2 4 3 H H	unique	unique
+Coord-check-29.cdxml	5	F[Co@OH26]1(Cl)(I)NCCS1	1	@OH8	0 2 3 4 7	0 2 4 3 7 -	unique	unique
+Coord-check-29.cdxml	6	[Co@OH26]1(F)(Br)(I)NCCS1	0	@OH13	1 2 3 4 7	1 2 - 3 7 4	unique	unique
+Coord-check-29.cdxml	7	F[Co@OH26]12(NCCS1)(OCCN2)Br	1	@OH9	0 2 6 10 5 9	0 2 10 6 9 5	unique	unique
+Coord-check-29.cdxml	8	O[Co@OH27](Cl)(C)(N)F	1	@OH8	0 2 3 4 5	0 2 4 3 5 -	unique	unique
+Coord-check-29.cdxml	9	O[Co@OH27H](Cl)(C)(N)F	1	@OH8	0 2 3 4 5	0 2 4 3 5 H	unique	unique
+Coord-check-29.cdxml	10	[Co@OH27](Cl)(C)(N)F	0	@OH27	1 2 3 4	1 3 - 4 - 2	unique	unique
+Coord-check-29.cdxml	11	F[Co@OH27H2](Cl)(N)O	1	@OH14	0 2 3 4	0 2 4 H 3 H	unique	unique
+Coord-check-29.cdxml	12	F[Co@OH27]1(Cl)(I)NCCS1	1	@OH14	0 2 3 4 7	0 2 4 7 3 -	unique	unique
+Coord-check-30.cdxml	1	[Co@OH27]1(F)(Br)(I)NCCS1	0	@OH28	1 2 3 4 7	1 3 - 4 7 2	unique	unique
+Coord-check-30.cdxml	2	F[Co@OH27]12(NCCS1)(OCCN2)Br	1	@OH15	0 2 6 10 5 9	0 2 10 9 6 5	unique	unique
+Coord-check-30.cdxml	3	O[Co@OH28](Cl)(C)(N)F	1	@OH10	0 2 3 4 5	0 2 5 3 4 -	unique	unique
+Coord-check-30.cdxml	4	O[Co@OH28H](Cl)(C)(N)F	1	@OH10	0 2 3 4 5	0 2 5 3 4 H	unique	unique
+Coord-check-30.cdxml	5	[Co@OH28](Cl)(C)(N)F	0	@OH27	1 2 3 4	1 3 - 4 - 2	unique	unique
+Coord-check-30.cdxml	6	F[Co@OH28H2](Cl)(N)O	1	@OH4	0 2 3 4	0 2 3 H 4 H	unique	unique
+Coord-check-30.cdxml	7	F[Co@OH28]1(Cl)(I)NCCS1	1	@OH4	0 2 3 4 7	0 2 3 7 4 -	unique	unique
+Coord-check-30.cdxml	8	[Co@OH28]1(F)(Br)(I)NCCS1	0	@OH27	1 2 3 4 7	1 3 7 4 - 2	unique	unique
+Coord-check-30.cdxml	9	F[Co@OH28]12(NCCS1)(OCCN2)Br	1	@OH5	0 2 6 10 5 9	0 2 6 9 10 5	unique	unique
+Coord-check-30.cdxml	10	O[Co@OH29](Cl)(C)(N)F	1	@OH14	0 2 3 4 5	0 2 4 5 3 -	unique	unique
+Coord-check-30.cdxml	11	O[Co@OH29H](Cl)(C)(N)F	1	@OH14	0 2 3 4 5	0 2 4 5 3 H	unique	unique
+Coord-check-30.cdxml	12	[Co@OH29](Cl)(C)(N)F	0	@OH12	1 2 3 4	1 2 - 3 - 4	unique	unique
+Coord-check-31.cdxml	1	F[Co@OH29H2](Cl)(N)O	1	@OH10	0 2 3 4	0 2 H 3 4 H	unique	unique
+Coord-check-31.cdxml	2	F[Co@OH29]1(Cl)(I)NCCS1	1	@OH10	0 2 3 4 7	0 2 7 3 4 -	unique	unique
+Coord-check-31.cdxml	3	[Co@OH29]1(F)(Br)(I)NCCS1	0	@OH12	1 2 3 4 7	1 2 7 3 - 4	unique	unique
+Coord-check-31.cdxml	4	F[Co@OH29]12(NCCS1)(OCCN2)Br	1	@OH11	0 2 6 10 5 9	0 2 9 6 10 5	unique	unique
+Coord-check-31.cdxml	5	O[Co@OH30](Cl)(C)(N)F	1	@OH2	0 2 3 4 5	0 2 5 4 3 -	unique	unique
+Coord-check-31.cdxml	6	O[Co@OH30H](Cl)(C)(N)F	1	@OH2	0 2 3 4 5	0 2 5 4 3 H	unique	unique
+Coord-check-31.cdxml	7	[Co@OH30](Cl)(C)(N)F	0	@OH21	1 2 3 4	1 2 - 4 - 3	unique	unique
+Coord-check-31.cdxml	8	F[Co@OH30H2](Cl)(N)O	1	@OH2	0 2 3 4	0 2 H 4 3 H	unique	unique
+Coord-check-31.cdxml	9	F[Co@OH30]1(Cl)(I)NCCS1	1	@OH2	0 2 3 4 7	0 2 7 4 3 -	unique	unique
+Coord-check-31.cdxml	10	[Co@OH30]1(F)(Br)(I)NCCS1	0	@OH21	1 2 3 4 7	1 2 7 4 - 3	unique	unique
+Coord-check-31.cdxml	11	F[Co@OH30]12(NCCS1)(OCCN2)Br	1	@OH16	0 2 6 10 5 9	0 2 9 10 6 5	unique	unique
+Coord-check-31.cdxml	12	Cl[Pt@SP1](Cl)(N)N	1	@SP1	0 2 3 4	0 2 3 4	unique	unique
+Coord-check-32.cdxml	1	Cl[Pt@SP2](Cl)(N)N	1	@SP2	0 2 3 4	0 3 2 4	unique	unique
+Coord-check-32.cdxml	2	N->[Pt@SP1+2](<-N)(Cl)Cl	1	@SP1	0 2 3 4	0 2 3 4	unique	unique
+Coord-check-32.cdxml	3	N->[Pt@SP2+2](<-N)(<-[Cl-])<-[Cl-]	1	@SP2	0 2 3 4	0 3 2 4	unique	unique
+Coord-check-32.cdxml	4	N[Pt@SP](F)(Br)I	1	@SP	0 2 3 4		unspecified	unspecified
+Coord-check-32.cdxml	5	O[Mn@OH28](Cl)(C)(N)F	1	@OH10	0 2 3 4 5	0 2 5 3 4 -	unique	unique
+Coord-check-32.cdxml	6	C[Pt@SP1](Cl)Br	1	@SP2	0 2 3	0 3 2 -	unique	shape
+Coord-check-32.cdxml	7	O[Co@OH1](Cl)(C)(N)(F)P	1	@OH1	0 2 3 4 5 6	0 2 3 4 5 6	unique	unique
+Coord-check-32.cdxml	8	N->[Cu@TB11+2](<-O)(<-O)(<-O)<-O	1	@TB11	0 2 3 4 5	2 0 4 3 5	sites	sites
+Coord-check-32.cdxml	9	N->[Co@OH1+3](<-N)(<-N)(<-N)(<-N)<-N	1	@OH1	0 2 3 4 5 6	0 2 3 4 5 6	sites	sites
+Coord-check-32.cdxml	10	N->[Pt@SP1+2](<-N)(<-[Cl-])<-[Cl-]	1	@SP1	0 2 3 4	0 2 3 4	unique	unique
+Coord-check-32.cdxml	11	[Co@OH1](F)(Cl)(Br)(I)(N)O	0	@OH1	1 2 3 4 5 6	1 2 3 4 5 6	unique	unique
+Coord-check-32.cdxml	12	[Pt@SP1](F)(Cl)(Br)I	0	@SP1	1 2 3 4	1 2 3 4	unique	unique
+Coord-check-33.cdxml	1	[Cu@TB2+2](<-N)(<-O)(<-[Cl-])(<-[Br-])<-[I-]	0	@TB2	1 2 3 4 5	1 2 4 3 5	sites	sites
+Coord-check-33.cdxml	2	[Co@OH1+3]12(<-NCCN->1)(<-NCCN->2)(<-N)<-N	0	@OH23	1 5 9 10 4 8	1 5 4 8 10 9	sites	sites
+Coord-check-33.cdxml	3	F[Pt@SP2]1(Cl)NCCN1	1	@SP3	0 2 3 6	0 2 6 3	unique	unique
+Coord-check-33.cdxml	4	N1CCN->[Pt@SP1]<-1(Cl)Cl	4	@SP2	3 5 6 0	3 6 5 0	unique	unique
+Coord-check-33.cdxml	5	[Pt@SP1]1(Cl)(Br)NCCN1	0	@SP1	1 2 3 6	1 2 3 6	unique	unique
+Coord-check-33.cdxml	6	N1CCN[Pt@SP1]1(Cl)Br	4	@SP2	3 5 6 0	3 6 5 0	unique	unique
+Coord-check-33.cdxml	7	C[C@H](OC)CN->[Pt@SP1](<-N)(Cl)Br	6	@SP1	5 7 8 9	5 7 8 9	unique	unique
+Coord-check-33.cdxml	8	N->[Pt@SP2](<-N)(Cl)Br.F[Pt@SP3](Cl)(I)Br	1	@SP2	0 2 3 4	0 3 2 4	unique	unique
+Coord-check-33.cdxml	8	N->[Pt@SP2](<-N)(Cl)Br.F[Pt@SP3](Cl)(I)Br	6	@SP3	5 7 8 9	5 7 9 8	unique	unique
+Coord-check-33.cdxml	9	[NH3:4]->[Pt@SP1+2:8](<-[OH2:7])(<-[Cl-:14])<-[Br-:21]	1	@SP1	0 2 3 4	0 2 3 4	unique	unique
+Coord-check-33.cdxml	10	C/C=C/CN->[Pt@SP1](<-N)(Cl)Br	5	@SP1	4 6 7 8	4 6 7 8	unique	unique
+Coord-check-33.cdxml	11	F[Pt@SP1]([H])(Cl)Br	1	@SP1	0 2 3 4	0 2 3 4	unique	unique
+Coord-check-33.cdxml	12	[Pt@SP1](F)(Cl)Br	0	@SP1	1 2 3	1 2 3 -	unique	shape
+Coord-check-34.cdxml	1	[Pt@SP1H](F)(Cl)Br	0	@SP1	1 2 3	1 2 3 H	unique	shape
+Coord-check-34.cdxml	2	F[Co@OH1](Cl)(O)N	1	@OH6	0 2 3 4	0 2 3 - - 4	unique	shape
+Coord-check-34.cdxml	3	[Co@OH1](F)(Cl)(O)N	0	@OH23	1 2 3 4	1 2 - - 4 3	unique	unique
+Coord-check-34.cdxml	4	N[Pt@SP2]1(Cl)OCCS1	1	@SP3	0 2 3 6	0 2 6 3	unique	unique
+Coord-check-34.cdxml	5	[Pt@SP2]1(Cl)(Br)NCCS1	0	@SP3	1 2 3 6	1 2 6 3	unique	unique
+Coord-check-34.cdxml	6	[Co@OH1]12(Cl)(I)NCCN1CCS2	0	@OH18	1 2 3 6 9	1 2 - 9 3 6	unique	unique
+Coord-check-34.cdxml	7	F[Pt@SP1]([H])([H])Cl	1	@SP1	0 2 3 4	0 2 3 4	unique	unique
+Coord-check-34.cdxml	8	[Pt@SP1H2](F)Cl	0	@SP1	1 2	1 2 H H	unique	shape
+Coord-check-34.cdxml	9	F[Fe@TB14]([H])([H])(Cl)O	1	@TB14	0 2 3 4 5	2 0 5 4 3	unique	unique
+Coord-check-34.cdxml	10	F[Pt@SP1]Cl	1	@SP1	0 2	0 2 - -	unique	shape
+Assay-Stage-Sites01.cdxml	1	F[Pt@SP1H]Cl	1	@SP3	0 2	0 2 - H	sites	shape
+Assay-Stage-Sites01.cdxml	2	F[Pt@SP2H]Cl	1	@SP1	0 2	0 2 H -	sites	shape
+Assay-Stage-Sites01.cdxml	3	F[Pt@SP3H]Cl	1	@SP2	0 2	0 H 2 -	unique	shape
+Assay-Stage-Sites01.cdxml	4	F[Fe@TB1H]1NCCS1	1	@TB7	0 2 5	0 5 H - 2	sites	shape
+Assay-Stage-Sites01.cdxml	5	F[Fe@TB2H]1NCCS1	1	@TB8	0 2 5	0 5 - H 2	sites	shape
+Assay-Stage-Sites01.cdxml	6	F[Fe@TB3H]1NCCS1	1	@TB5	0 2 5	0 2 H - 5	sites	shape
+Assay-Stage-Sites01.cdxml	7	F[Fe@TB4H]1NCCS1	1	@TB6	0 2 5	0 2 - H 5	sites	shape
+Assay-Stage-Sites01.cdxml	8	F[Fe@TB5H]1NCCS1	1	@TB2	0 2 5	0 2 H 5 -	sites	sites
+Assay-Stage-Sites01.cdxml	9	F[Fe@TB6H]1NCCS1	1	@TB1	0 2 5	0 2 5 H -	sites	sites
+Assay-Stage-Sites01.cdxml	10	F[Fe@TB7H]1NCCS1	1	@TB4	0 2 5	0 2 - 5 H	sites	sites
+Assay-Stage-Sites01.cdxml	11	F[Fe@TB8H]1NCCS1	1	@TB3	0 2 5	0 2 5 - H	sites	sites
+Assay-Stage-Sites01.cdxml	12	F[Fe@TB9H]1NCCS1	1	@TB10	0 2 5	2 0 5 - H	sites	sites
+Assay-Stage-Sites02.cdxml	1	F[Fe@TB10H]1NCCS1	1	@TB16	0 2 5	5 0 2 - H	sites	sites
+Assay-Stage-Sites02.cdxml	2	F[Fe@TB11H]1NCCS1	1	@TB12	0 2 5	2 0 - 5 H	sites	sites
+Assay-Stage-Sites02.cdxml	3	F[Fe@TB12H]1NCCS1	1	@TB19	0 2 5	5 0 - 2 H	sites	sites
+Assay-Stage-Sites02.cdxml	4	F[Fe@TB13H]1NCCS1	1	@TB18	0 2 5	H 0 5 2 -	sites	sites
+Assay-Stage-Sites02.cdxml	5	F[Fe@TB14H]1NCCS1	1	@TB17	0 2 5	H 0 2 5 -	sites	sites
+Assay-Stage-Sites02.cdxml	6	F[Fe@TB15H]1NCCS1	1	@TB9	0 2 5	2 0 5 H -	sites	sites
+Assay-Stage-Sites02.cdxml	7	F[Fe@TB16H]1NCCS1	1	@TB15	0 2 5	5 0 2 H -	sites	sites
+Assay-Stage-Sites02.cdxml	8	F[Fe@TB17H]1NCCS1	1	@TB14	0 2 5	2 0 - H 5	sites	shape
+Assay-Stage-Sites02.cdxml	9	F[Fe@TB18H]1NCCS1	1	@TB13	0 2 5	2 0 H - 5	sites	shape
+Assay-Stage-Sites02.cdxml	10	F[Fe@TB19H]1NCCS1	1	@TB20	0 2 5	5 0 H 2 -	sites	sites
+Assay-Stage-Sites02.cdxml	11	F[Fe@TB20H]1NCCS1	1	@TB11	0 2 5	2 0 H 5 -	sites	sites
+Assay-Stage-Sites02.cdxml	12	F[Co@OH1H]1(Cl)NCCS1	1	@OH23	0 2 3 6	0 2 H - 6 3	sites	sites
+Assay-Stage-Sites03.cdxml	1	F[Co@OH2H]1(Cl)NCCS1	1	@OH20	0 2 3 6	0 2 6 - H 3	sites	shape
+Assay-Stage-Sites03.cdxml	2	F[Co@OH3H]1(Cl)NCCS1	1	@OH29	0 2 3 6	0 3 H - 6 2	sites	sites
+Assay-Stage-Sites03.cdxml	3	F[Co@OH4H]1(Cl)NCCS1	1	@OH19	0 2 3 6	0 2 6 H - 3	sites	shape
+Assay-Stage-Sites03.cdxml	4	F[Co@OH5H]1(Cl)NCCS1	1	@OH25	0 2 3 6	0 3 6 H - 2	sites	shape
+Assay-Stage-Sites03.cdxml	5	F[Co@OH6H]1(Cl)NCCS1	1	@OH6	0 2 3 6	0 2 3 H - 6	sites	shape
+Assay-Stage-Sites03.cdxml	6	F[Co@OH7H]1(Cl)NCCS1	1	@OH17	0 2 3 6	0 2 H - 3 6	sites	sites
+Assay-Stage-Sites03.cdxml	7	F[Co@OH8H]1(Cl)NCCS1	1	@OH21	0 2 3 6	0 2 H 6 - 3	sites	sites
+Assay-Stage-Sites03.cdxml	8	F[Co@OH9H]1(Cl)NCCS1	1	@OH27	0 2 3 6	0 3 H 6 - 2	sites	sites
+Assay-Stage-Sites03.cdxml	9	F[Co@OH10H]1(Cl)NCCS1	1	@OH22	0 2 3 6	0 2 - 6 H 3	sites	sites
+Assay-Stage-Sites03.cdxml	10	F[Co@OH11H]1(Cl)NCCS1	1	@OH28	0 2 3 6	0 3 - 6 H 2	sites	sites
+Assay-Stage-Sites03.cdxml	11	F[Co@OH12H]1(Cl)NCCS1	1	@OH13	0 2 3 6	0 2 - 3 H 6	sites	sites
+Assay-Stage-Sites03.cdxml	12	F[Co@OH13H]1(Cl)NCCS1	1	@OH12	0 2 3 6	0 2 H 3 - 6	sites	sites
+Assay-Stage-Sites04.cdxml	1	F[Co@OH14H]1(Cl)NCCS1	1	@OH24	0 2 3 6	0 2 - H 6 3	sites	sites
+Assay-Stage-Sites04.cdxml	2	F[Co@OH15H]1(Cl)NCCS1	1	@OH30	0 2 3 6	0 3 - H 6 2	sites	sites
+Assay-Stage-Sites04.cdxml	3	F[Co@OH16H]1(Cl)NCCS1	1	@OH26	0 2 3 6	0 3 6 - H 2	sites	shape
+Assay-Stage-Sites04.cdxml	4	F[Co@OH17H]1(Cl)NCCS1	1	@OH7	0 2 3 6	0 2 3 - H 6	sites	shape
+Assay-Stage-Sites04.cdxml	5	F[Co@OH18H]1(Cl)NCCS1	1	@OH18	0 2 3 6	0 2 - H 3 6	sites	sites
+Assay-Stage-Sites04.cdxml	6	F[Co@OH19H]1(Cl)NCCS1	1	@OH4	0 2 3 6	0 2 3 H 6 -	sites	sites
+Assay-Stage-Sites04.cdxml	7	F[Co@OH20H]1(Cl)NCCS1	1	@OH2	0 2 3 6	0 2 H 6 3 -	sites	sites
+Assay-Stage-Sites04.cdxml	8	F[Co@OH21H]1(Cl)NCCS1	1	@OH8	0 2 3 6	0 2 6 3 H -	sites	sites
+Assay-Stage-Sites04.cdxml	9	F[Co@OH22H]1(Cl)NCCS1	1	@OH10	0 2 3 6	0 2 H 3 6 -	sites	sites
+Assay-Stage-Sites04.cdxml	10	F[Co@OH23H]1(Cl)NCCS1	1	@OH1	0 2 3 6	0 2 3 6 H -	sites	sites
+Assay-Stage-Sites04.cdxml	11	F[Co@OH24H]1(Cl)NCCS1	1	@OH14	0 2 3 6	0 2 6 H 3 -	sites	sites
+Assay-Stage-Sites04.cdxml	12	F[Co@OH25H]1(Cl)NCCS1	1	@OH5	0 2 3 6	0 2 3 - 6 H	sites	sites
+Assay-Stage-Sites05.cdxml	1	F[Co@OH26H]1(Cl)NCCS1	1	@OH16	0 2 3 6	0 2 - 6 3 H	sites	sites
+Assay-Stage-Sites05.cdxml	2	F[Co@OH27H]1(Cl)NCCS1	1	@OH9	0 2 3 6	0 2 6 3 - H	sites	sites
+Assay-Stage-Sites05.cdxml	3	F[Co@OH28H]1(Cl)NCCS1	1	@OH11	0 2 3 6	0 2 - 3 6 H	sites	sites
+Assay-Stage-Sites05.cdxml	4	F[Co@OH29H]1(Cl)NCCS1	1	@OH3	0 2 3 6	0 2 3 6 - H	sites	sites
+Assay-Stage-Sites05.cdxml	5	F[Co@OH30H]1(Cl)NCCS1	1	@OH15	0 2 3 6	0 2 6 - 3 H	sites	sites
+Assay-Stage-Sites05.cdxml	6	[Co@OH1H2]1(Cl)NCCS1	0	@OH2	1 2 5	1 2 H H 5 -	sites	sites
+Assay-Stage-Sites05.cdxml	7	[Co@OH2H2]1(Cl)NCCS1	0	@OH1	1 2 5	1 2 5 H H -	sites	shape
+Assay-Stage-Sites05.cdxml	8	[Co@OH3H2]1(Cl)NCCS1	0	@OH5	1 2 5	1 2 5 - H H	sites	shape
+Assay-Stage-Sites05.cdxml	9	[Co@OH4H2]1(Cl)NCCS1	0	@OH3	1 2 5	1 2 5 H - H	sites	shape
+Assay-Stage-Sites05.cdxml	10	[Co@OH5H2]1(Cl)NCCS1	0	@OH16	1 2 5	1 2 - H 5 H	sites	sites
+Assay-Stage-Sites05.cdxml	11	[Co@OH6H2]1(Cl)NCCS1	0	@OH15	1 2 5	1 2 H - 5 H	sites	sites
+Assay-Stage-Sites05.cdxml	12	[Co@OH7H2]1(Cl)NCCS1	0	@OH1	1 2 5	1 2 5 H H -	sites	shape
+Assay-Stage-Sites06.cdxml	1	[Co@OH8H2]1(Cl)NCCS1	0	@OH19	1 2 5	1 2 H H - 5	sites	shape
+Assay-Stage-Sites06.cdxml	2	[Co@OH9H2]1(Cl)NCCS1	0	@OH11	1 2 5	1 2 - 5 H H	sites	shape
+Assay-Stage-Sites06.cdxml	3	[Co@OH10H2]1(Cl)NCCS1	0	@OH22	1 2 5	1 2 - H H 5	sites	shape
+Assay-Stage-Sites06.cdxml	4	[Co@OH11H2]1(Cl)NCCS1	0	@OH9	1 2 5	1 2 H 5 - H	sites	shape
+Assay-Stage-Sites06.cdxml	5	[Co@OH12H2]1(Cl)NCCS1	0	@OH28	1 2 5	1 5 - H H 2	sites	shape
+Assay-Stage-Sites06.cdxml	6	[Co@OH13H2]1(Cl)NCCS1	0	@OH25	1 2 5	1 5 H H - 2	sites	shape
+Assay-Stage-Sites06.cdxml	7	[Co@OH14H2]1(Cl)NCCS1	0	@OH16	1 2 5	1 2 - H 5 H	sites	sites
+Assay-Stage-Sites06.cdxml	8	[Co@OH15H2]1(Cl)NCCS1	0	@OH3	1 2 5	1 2 5 H - H	sites	shape
+Assay-Stage-Sites06.cdxml	9	[Co@OH16H2]1(Cl)NCCS1	0	@OH15	1 2 5	1 2 H - 5 H	sites	sites
+Assay-Stage-Sites06.cdxml	10	[Co@OH17H2]1(Cl)NCCS1	0	@OH2	1 2 5	1 2 H H 5 -	sites	sites
+Assay-Stage-Sites06.cdxml	11	[Co@OH18H2]1(Cl)NCCS1	0	@OH5	1 2 5	1 2 5 - H H	sites	shape
+Assay-Stage-Sites06.cdxml	12	[Co@OH19H2]1(Cl)NCCS1	0	@OH9	1 2 5	1 2 H 5 - H	sites	shape
+Assay-Stage-Sites07.cdxml	1	[Co@OH20H2]1(Cl)NCCS1	0	@OH22	1 2 5	1 2 - H H 5	sites	shape
+Assay-Stage-Sites07.cdxml	2	[Co@OH21H2]1(Cl)NCCS1	0	@OH25	1 2 5	1 5 H H - 2	sites	shape
+Assay-Stage-Sites07.cdxml	3	[Co@OH22H2]1(Cl)NCCS1	0	@OH28	1 2 5	1 5 - H H 2	sites	shape
+Assay-Stage-Sites07.cdxml	4	[Co@OH23H2]1(Cl)NCCS1	0	@OH19	1 2 5	1 2 H H - 5	sites	shape
+Assay-Stage-Sites07.cdxml	5	[Co@OH24H2]1(Cl)NCCS1	0	@OH11	1 2 5	1 2 - 5 H H	sites	shape
+Assay-Stage-Sites07.cdxml	6	[Co@OH25H2]1(Cl)NCCS1	0	@OH8	1 2 5	1 2 H 5 H -	sites	shape
+Assay-Stage-Sites07.cdxml	7	[Co@OH26H2]1(Cl)NCCS1	0	@OH20	1 2 5	1 2 H - H 5	sites	shape
+Assay-Stage-Sites07.cdxml	8	[Co@OH27H2]1(Cl)NCCS1	0	@OH26	1 2 5	1 5 H - H 2	sites	shape
+Assay-Stage-Sites07.cdxml	9	[Co@OH28H2]1(Cl)NCCS1	0	@OH26	1 2 5	1 5 H - H 2	sites	shape
+Assay-Stage-Sites07.cdxml	10	[Co@OH29H2]1(Cl)NCCS1	0	@OH20	1 2 5	1 2 H - H 5	sites	shape
+Assay-Stage-Sites07.cdxml	11	[Co@OH30H2]1(Cl)NCCS1	0	@OH8	1 2 5	1 2 H 5 H -	sites	shape
+Assay-Stage-Sites07.cdxml	12	F[Co@OH28H2](Cl)N	1	@OH9	0 2 3	0 2 H 3 - H	sites	shape

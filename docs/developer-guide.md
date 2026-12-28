@@ -55,12 +55,20 @@ value is an API compatibility event; inspect it with the schema API diff.
 
 ### Add a codec
 
-First check whether an existing codec in `src/cdxml_om/core/codecs.py` already
-implements the needed lexical behavior. If a new primitive is necessary,
-implement decoding and encoding there, register it in the schema-driven codec
-dispatch, and add tests for valid values, invalid values, edge cases, and
-round-trip serialization. The core remains RDKit-free. A chemistry toolkit
-cannot define CDXML schema truth.
+Check the [existing codecs](../src/cdxml_om/core/codecs/) for the required XML
+spellings. For a new type, follow these steps.
+
+1. Declare the kind, read type and additional inputs in the
+   [compiler's type table](../tools/schema_compiler/codec_specs.py). The compiler
+   checks the schema and derives read, assignment and creation types from these
+   declarations. Enums and references also need property metadata.
+2. Implement the [`Codec` protocol](../src/cdxml_om/core/codecs/base.py) in the
+   appropriate `core/codecs/` module. Register it in [`_CODECS`](../src/cdxml_om/core/codecs/__init__.py).
+   Keep the compiler independently bootstrappable and runtime dependencies
+   limited to the standard library and `lxml`.
+3. Test valid and invalid values, boundary cases and round trips. If assignment
+   and read types differ, cover valid assignments, subsequent reads and invalid
+   inputs in [`tests/typecheck/`](../tests/typecheck/).
 
 ### Record a compatibility exception
 
@@ -106,6 +114,12 @@ the [source notes](../schema/sources/README.md). Schema/API tooling details are
 in [schema maintenance](schema-maintenance.md).
 
 ## Run the checks
+
+For focused checks, run a command such as `uv run --no-sync pytest tests/unit/editing`.
+[`tests/unit/`](../tests/unit/) groups tests by `runtime/`, `editing/`, `compiler/`,
+`tooling/` and `distribution/`. The top-level [`test_architecture.py`](../tests/unit/test_architecture.py)
+checks import boundaries for the runtime and development tools. The
+[round-trip suite](../tests/roundtrip/) covers real drawings and controlled edits.
 
 Before submitting a schema or runtime change, run the checks used by CI:
 

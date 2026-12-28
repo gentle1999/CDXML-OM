@@ -1,0 +1,145 @@
+{
+  "source": {
+    "png_sha256": "36125360650cee5c4f2dfaebf0da5abb9617a1cfc3325582f8ca637c4c806de2",
+    "svg_sha256": "6161ef250be172b2b04683188692f28eb5cda86f42d1dbe37f6377079c466f7b",
+    "algorithms": {
+      "metrics.js": "cee594be0cc97b91fa73a87fe1e81841698c821168993b3a1d454d2363e126d9",
+      "measure.js": "b363dd7b436655ac38b431ce2ded889f707e080fadafb2fb204feaf88b68109f"
+    },
+    "boxes": {
+      "energy-crossing": [
+        3400,
+        882,
+        3486,
+        990
+      ],
+      "energy-dashed-crossing": [
+        4158,
+        2738,
+        4178,
+        2754
+      ],
+      "energy-conjugation": [
+        1814,
+        2705,
+        1896,
+        2748
+      ],
+      "energy-labels": [
+        102,
+        111,
+        214,
+        213
+      ],
+      "energy-dashed-frame": [
+        181,
+        825,
+        864,
+        858
+      ],
+      "energy-dashed-frame-side": [
+        92,
+        420,
+        120,
+        796
+      ],
+      "energy-dashed-frame-right": [
+        918,
+        420,
+        942,
+        796
+      ],
+      "energy-dashed-frame-top": [
+        181,
+        358,
+        864,
+        380
+      ]
+    },
+    "pixels": [
+      5512,
+      3484
+    ]
+  },
+  "chromium": "149.0.7827.55",
+  "whole": {
+    "ref": 651817,
+    "svg": 647014,
+    "shared": 630785,
+    "missed": 0,
+    "extra": 0
+  },
+  "regions": {
+    "energy-crossing": {
+      "ref": 704,
+      "svg": 713,
+      "shared": 682,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-dashed-crossing": {
+      "ref": 45,
+      "svg": 41,
+      "shared": 41,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-conjugation": {
+      "ref": 1083,
+      "svg": 1073,
+      "shared": 1058,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-labels": {
+      "ref": 1837,
+      "svg": 1795,
+      "shared": 1669,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-dashed-frame": {
+      "ref": 1709,
+      "svg": 1713,
+      "shared": 1645,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-dashed-frame-side": {
+      "ref": 945,
+      "svg": 968,
+      "shared": 936,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-dashed-frame-right": {
+      "ref": 945,
+      "svg": 945,
+      "shared": 945,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    },
+    "energy-dashed-frame-top": {
+      "ref": 2050,
+      "svg": 1735,
+      "shared": 1719,
+      "missed": 0,
+      "extra": 0,
+      "changed": 0
+    }
+  },
+  "displaced": {
+    "ref": 651817,
+    "svg": 647348,
+    "shared": 465951,
+    "missed": 156340,
+    "extra": 155971
+  }
+}

@@ -17,6 +17,10 @@ CDXML-OM 是用于读取、编辑、验证和写出 ChemDraw CDXML 文档的类�
 
 ## 功能
 
+- 从空白[画布](docs/zh-CN/canvas.md)开始，或用 `Canvas.from_file()` 打开 CDXML。按厘米调整能级、分子和箭头，从同一份布局导出 CDXML 和 SVG。`canvas.layout()` 保留源文件扩展，`canvas.rebuild()` 从逻辑对象重建绘图。参见[重绘 S31](examples/feng_s31/draw.py)和[移动能级与标注](examples/feng_s31/edit.py)。
+- 用 `Canvas.from_file("journal.cds")` 从 [ChemDraw 样式表](docs/zh-CN/stylesheets.md)创建空白画布，也可以复用 CDXML 模板中的设置。装好可选的 RDKit 后，可以用 RDKit 对象、SMILES、MolBlock、InChI 或 RXN 文本创建可编辑的分子和反应。[绘图示例](examples/rdkit_drawing/draw.py)用两套样式绘制同一张图。
+- 新建分子、反应和缩写形式的生物聚合物时默认[自动整理](docs/zh-CN/stylesheets.md#自动整理与手动整理)。打开 CDXML 保留原排版。新建时传入 `clean_up=False` 可沿用已有的二维构象。
+- 用[画布事务](docs/zh-CN/canvas.md#预览并提交一组编辑)或[文档事务](docs/zh-CN/layout.md#原生文档事务)一次提交多处修改。事务中可用 `tx.flush()` 预览，正常退出时提交，有异常传出时回滚。
 - 根据经过审查的规范 schema 生成类型化模型、字段、枚举和实时子元素集合。
 - 保留完整 `lxml` 树，包括未知标签、属性及顺序；每个底层 XML 元素对应稳定的
   Python wrapper 身份。
@@ -50,6 +54,8 @@ python -m pip install -e .
 ```
 
 需要 Python 3.11 或更新版本。唯一必需的运行时依赖是 `lxml`。
+在仓库根目录执行 `uv run --extra rdkit python examples/rdkit_drawing/draw.py` 可运行分子和反应绘制示例。
+用 pip 安装可选依赖时，执行 `python -m pip install -e '.[rdkit]'`。
 
 ## 版本与发布
 
