@@ -31,6 +31,7 @@ separately measured set of SDK-documented XML extensions.
 - [Clean up structures, reactions and contracted sequences](docs/stylesheets.md#automatic-and-manual-cleanup).
   New drawings use automatic layout. Opening CDXML preserves the original arrangement.
   Use `clean_up=False` to keep a supplied 2D pose when creating an object.
+  See the [comparison with native ChemDraw cleanup](docs/stylesheets.md#comparison-with-native-chemdraw-cleanup).
 - Preview a group of edits with `tx.flush()`. A
   [canvas transaction](docs/canvas.md#preview-and-commit-a-group-of-edits)
   or [document transaction](docs/layout.md#native-document-transactions)

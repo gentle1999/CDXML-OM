@@ -569,3 +569,64 @@ Run `uv run --extra rdkit python examples/rdkit_drawing/cleanup.py` to create
 `original` keeps the supplied pose and some hand edits. `automatic` uses the
 defaults. `manual` opens the original and applies the three commands to a copy.
 All three are available as CDXML and SVG.
+
+### Comparison with native ChemDraw cleanup
+
+We tested 36 drawings in ChemDraw 25.5.0.5789. For each drawing we saved the
+original, a copy cleaned by ChemDraw, and a copy cleaned by this library. We
+then ran the native command again on the saved library output, for 72 native
+commands in total. We reopened and saved every result a second time. The
+largest shift for atoms, residues, arrow endpoints and reaction text anchors
+on the first save of library output was 0.0068 pt. Across 206 pairs of saves,
+including extra coordination and label controls, atom and residue positions
+and arrow endpoints stayed fixed on the second save. Some text baselines
+and bounding boxes rounded by 0.01 pt per coordinate. The table compares the
+two layout algorithms separately and ignores ID renumbering.
+
+| Native command | Cases | Observations |
+| --- | ---: | --- |
+| Clean Up Structure | 19 | With annotations retained, the molecular graph, isotopes, atom maps and assigned stereo survived. ChemDraw can rotate molecules or change bond lengths. Library cleanup uses the sheet's bond length. |
+| Clean Up Reaction | 10 | After translating the arrow midpoints into alignment, participants, conditions and arrow endpoints differed by less than 0.13 pt. Visible centers of plus signs differed by less than 0.02 pt. |
+| Clean Up Biopolymer | 7 | Residue centers in five regular sequences were within 0.021 pt of the first native result. In two cases the final row held one residue. ChemDraw moved it far below the grid. Library cleanup keeps the row spacing uniform. |
+
+**Preserve stereo evidence before removing annotations.** After native cleanup,
+removing annotations immediately left just one of nine metal configurations
+uniquely identifiable from the 2D drawing. Three had two candidates each and
+five were indeterminate. When the assignment is still known, run
+`clean_up_structure` first to generate a new projection. After removing
+annotations and saving twice in ChemDraw, all nine assignments could be read
+from the 2D drawings in both rounds. Layout preserves ambiguity if evidence
+has already been lost. In some native results two labels fully obscure a
+dative arrow. Strict SVG export reports the lack of space. Explicit cleanup
+restores clearance. Opening the file preserves its layout.
+
+The generic residue sequence moved about 1.01 pt on the second native cleanup.
+`Rpluses` had two chemical interpretation warnings before cleanup. The first
+native command added warnings on two plus signs. Only the original warnings
+remained after saving library output and running the second native command.
+For grouped reactions, export a page-level copy with
+`board.save("exchange.cdxml", flatten_reactions=True)` before continuing in ChemDraw.
+
+The tests use [recorded inputs, native saves and menu logs](../tests/fixtures/rdkit/native-cleanup.zip).
+Run them from the repository root without installing ChemDraw.
+
+```sh
+uv run --extra dev --extra rdkit python -m pytest -q tests/roundtrip/test_native_cleanup.py tests/roundtrip/test_native_chains.py tests/roundtrip/test_native_reactions.py tests/unit/rdkit/test_native_structure_cleanup.py tests/unit/svg/test_native_cleanup_contacts.py
+```
+
+To record a fresh comparison, use PowerShell on a Windows desktop with
+English-language ChemDraw 25.5. The script works on copies in a private
+ChemDraw process. Choose new source and destination directories for each run.
+
+```powershell
+$stage = "paired"
+uv run --extra rdkit python -m tools.chemdraw_corpus.prepare_cleanup "build/cleanup-$stage" --stage $stage
+.\tools\chemdraw_corpus\record_cleanup.ps1 -Source "build\cleanup-$stage" -Destination "build\cleanup-$stage-out" -Stage $stage
+```
+
+`paired` compares the original and the library output. Change `$stage` to run
+one of the other stages independently. `repeat` runs the native command on the
+saved library output. `reproject` and `reclean` apply library cleanup to the
+first and second native results respectively, then remove annotations from
+coordination examples. `bare` removes them before cleanup. Each stage starts
+from archived files so earlier runs cannot change the next inputs.

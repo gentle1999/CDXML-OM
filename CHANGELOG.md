@@ -66,6 +66,9 @@
 - Preserve stereo and coordination evidence during projection. Keep ambiguous
   assignments unresolved, allow explicit metal hydrogens on request and
   leave space for dative arrows and stacked atom labels.
+- Compare all three [native cleanup commands](docs/stylesheets.md#comparison-with-native-chemdraw-cleanup)
+  on 36 drawings in ChemDraw 25.5. Check repeated saves independently of ID
+  renumbering and distinguish text rounding from changes to atom positions.
 - Record the CDXML-OM version in CDXML and SVG [program credits](docs/compatibility.md#program-credits-on-export).
   Preserve an existing creating program on canvas import. Native documents can
   opt in to the same edit with `doc.mark_generator()`.
