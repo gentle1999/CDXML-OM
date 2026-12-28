@@ -51,6 +51,12 @@ source observation; registration is not limited to the current probe list.
 
 ## Large reaction diagrams
 
+| S27 · ChemDraw | S31 · ChemDraw |
+| --- | --- |
+| ![S27 free-energy diagram](../tests/fixtures/literature/feng-2026/FigS27.png) | ![S31 free-energy diagram](../tests/fixtures/literature/feng-2026/FigS31.png) |
+
+Reference PNGs exported in ChemDraw. [Feng et al., Figures S27 and S31](../tests/fixtures/literature/feng-2026/README.md), © 2026 The Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 The [S27 and S31 fixtures](../tests/fixtures/literature/feng-2026/README.md)
 come from the supporting information of Feng et al. They retain their
 CC BY 4.0 attribution and sit outside the 59-source application manifest.

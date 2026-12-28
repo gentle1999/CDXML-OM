@@ -4,6 +4,8 @@ English | [简体中文](zh-CN/feature-tests.md)
 
 This index lists all 762 pinned-DTD owner/attribute features grouped by exact XML owner. Each feature ID links to the parameterized test source; the catalog's `pytest_nodeid` is authoritative and provides the exact node ID to run.
 
+![A specification entry acquires a codec and a test before a write-and-reload assertion can count.](assets/guide/en/evidence.svg)
+
 All rows use this parameterized test function:
 
 `tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[<feature-case-id>]`
@@ -11,7 +13,7 @@ All rows use this parameterized test function:
 For example, `feature:n@Element` resolves to `tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[feature:n@Element]`. Run it individually with:
 
 ```sh
-uv run pytest 'tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[feature:n@Element]'
+uv run --locked --extra dev pytest 'tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[feature:n@Element]'
 ```
 
 The complete catalog is [`feature_cases.json`](../tests/coverage/feature_cases.json); the parameterized test is [`test_full_schema_feature_evidence.py`](../tests/coverage/test_full_schema_feature_evidence.py). Whether every case currently passes and round-trips is established by the fresh JUnit-bound coverage report. This mapping does not mean every lexical value/combination or all ChemDraw semantics are tested.

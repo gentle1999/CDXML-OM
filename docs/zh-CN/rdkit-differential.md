@@ -3,18 +3,24 @@
 [English](../rdkit-differential.md) | 简体中文
 
 此工具供开发时交叉检查部分分子图语义，执行时才加载 RDKit。
-要在画布上创建可编辑的分子和反应，请参阅[样式表与绘图接口](stylesheets.md)。
+要在画布上创建可编辑的分子和反应，请参阅[RDKit 绘图接口](chemistry.md)。
 
-可临时安装 RDKit，并检查已登记的语料：
+| 形式电荷 | 三个独立片段 |
+| --- | --- |
+| ![带正电的氮和带负电的氧位于同一个分子中](../../tests/fixtures/svg/reference/mol-formal-charge-zwitterion.png) | ![三个大小或键级不同的独立环](../../tests/fixtures/svg/reference/mol-organic-multi-fragment.png) |
+
+这两张 ChemDraw 原图展示了两项读图检查。两种解析器读出的逐原子电荷和连通分量个数应当一致。要比较实际画面，请看 [SVG 覆盖矩阵](svg-coverage.md)。
+
+用锁定的 RDKit 扩展检查已登记的语料。
 
 ```bash
-uv run --with 'rdkit>=2024.3' python -m tools.rdkit_differential
+uv run --locked --extra rdkit python -m tools.rdkit_differential
 ```
 
 可选择文件或保存 JSON 报告：
 
 ```bash
-uv run --with 'rdkit>=2024.3' python -m tools.rdkit_differential \
+uv run --locked --extra rdkit python -m tools.rdkit_differential \
   --fixture mol1 --output /tmp/mol1-rdkit-differential.json
 ```
 

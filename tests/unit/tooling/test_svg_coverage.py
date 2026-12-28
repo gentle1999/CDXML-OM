@@ -69,6 +69,22 @@ def test_all_topics_have_a_claim_and_both_documents_are_current(matrix: Matrix) 
     update_docs(matrix, check=True)
 
 
+@pytest.mark.parametrize("folder", ["docs", "docs/zh-CN"])
+def test_gallery_shows_each_native_image_once_and_keeps_edits_together(
+    folder: str, matrix: Matrix
+) -> None:
+    page = ROOT / folder / "svg-coverage.md"
+    generated = page.read_text("utf-8").split("<!-- svg-coverage:start -->")[1]
+    generated = generated.split("<!-- svg-coverage:end -->")[0]
+    images = re.compile(r"!\[[^\]]+\]\(([^)]+\.png)\)")
+    rows = [images.findall(line) for line in generated.splitlines()]
+    assert Counter((page.parent / path).resolve() for row in rows for path in row) == Counter(
+        drawing.sample.reference for drawing in matrix.drawings.values()
+    )
+    pairs = {tuple(s.name for s in row.samples) for row in matrix.rows if len(row.samples) == 2}
+    assert pairs <= {tuple(Path(path).stem for path in row) for row in rows}
+
+
 def test_every_retained_page_and_crop_stays_within_two_pixels(matrix: Matrix) -> None:
     scores = matrix.measurements
     for name, page in scores.pages.items():

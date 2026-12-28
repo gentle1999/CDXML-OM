@@ -2,11 +2,21 @@
 
 [English](../canvas.md) | 简体中文
 
-`cdxml_om.canvas.Canvas` 既可以从空白页绘图，也可以打开已有 CDXML 继续编辑。
-指定位置、外观和连接关系后，布局引擎将它们映射到具体字段。下面的示例只用画布接口。
-需要直接查看字段、引用或验证报告时，可以转到[类型化 OM](user-guide.md)。
-用 `Canvas(stylesheet=sheet)` 从 [ChemDraw 样式表](stylesheets.md)开始绘图。
-在页面和组内，都可以从 RDKit 对象、SMILES、MolBlock、InChI 或 RXN 文本创建分子和反应。
+用 `from cdxml_om.canvas import Canvas` 导入画布。指定能级或组合的位置后，
+布局引擎会计算线段、标签和附属对象在 CDXML 中的具体坐标。
+
+| 调用 | 得到什么 |
+| --- | --- |
+| `Canvas()` | 空画布，先调用 `add_page` 添加页面。 |
+| `Canvas.from_file("drawing.cdxml")` | 可编辑的原有页面，保留原排版和底层文档。 |
+| `Canvas.from_file("journal.cds")` | 应用了[样式表](stylesheets.md)的空画布。 |
+| `Canvas.from_stylesheet("figure.cdxml")` | 只复用绘图默认值，页面和图形都不复制。 |
+| `Canvas.from_document(doc)` | [类型化文档](user-guide.md)的独立副本，包含待处理的修改。 |
+
+上述入口默认以厘米为单位。要切换单位，可指定 `unit="mm"`、`"in"` 或 `"pt"`。
+新建页面和导入页面使用同一套编辑操作。[分子和反应创建接口](chemistry.md)按需加载 RDKit。
+新建的结构、反应和序列默认[自动整理](cleanup.md)。编辑导入文件时，用 `layout()` 或 `save()` 保留原文档中的扩展。
+`rebuild()` 只用恢复出来的逻辑对象在空白文档中重建。
 
 ## 从三个能级开始
 
@@ -59,6 +69,10 @@ assert reopened.last_layout.controls == 2
 edited.save("edited.cdxml")
 edited.save("edited.svg")
 ```
+
+| 首次保存 · 横坐标 65 mm | 重开后编辑 · 横坐标 70 mm |
+| --- | --- |
+| ![两条蓝线连到标有 22.4 的能级](../assets/guide/peak-65.svg) | ![能级和两侧连线一起右移，标注更新为 22.6](../assets/guide/peak-70.svg) |
 
 - `Canvas.from_string(xml)` 接收字符串或 XML 字节。`Canvas.from_document(doc)` 从当前 OM 的求解结果分支，包含尚未写回 XML 的编辑。两边可继续独立修改。
 - `canvas.pages[0]` 是第一页。`page.find(Text)` 和 `group.find(Text)` 限定搜索范围。`text.value` 尽量保留原文字样式，`text.set_text("H", sub("2"), "O")` 可以显式重设文字分段。
@@ -166,7 +180,7 @@ assert isclose(oxygen.label_sizes[0], 3.5)
 组合变换先缩放局部点，再顺时针旋转，最后加上对象在父坐标系中的位置。
 父对象按同样的顺序逐级转换，直到页面。旋转和缩放默认以对象的局部原点为锚点，
 传入 `origin=(x, y)` 时，锚点坐标属于父坐标系。
-画布会按最终倍率换算局部笔宽。直接缩放原生图形时，可用 [`scale_strokes=True`](geometry.md#处理受限的编辑) 同步缩放笔宽。
+画布会按最终倍率换算局部笔宽。完整的固定锚点示例见[组合和移动图形](geometry.md)。
 
 ```python
 group = page.group(at=(3, 3))
@@ -189,6 +203,10 @@ assert group.to_page(arrow.position) == arrow.page_position
 手动定位时不能再指定非零 `gap`。能级上的 `level.text()` 使用能级自己的局部坐标。
 
 ## 预览并提交一组编辑
+
+![能级横坐标从 60 移至 65 mm，事务内先预览。提交保留 65，回滚恢复 60。](../assets/guide/zh/transaction.svg)
+
+图示将 [README 的编辑](../../README.zh-CN.md)放入一笔事务，单位为毫米。下方代码使用自己的起点和单位。
 
 把需要一起生效的操作放在 `with board.transaction()` 内。下面先移动能级和标注，
 查看预览后再调整能级宽度。退出时两次修改合并为一个版本。第二次试移后调用
@@ -258,7 +276,7 @@ assert level.position == (4, 3.5)
 - `board.object_id(item)` 查询主编号。尚未生成原生对象时可能返回 `None`，查询本身不会请求布局或分配编号。
 - 在同一笔事务内，先预览第二页，再向第一页插入对象，已返回的主编号仍指向原对象。
   `board.get(number)` 也能通过有明确逻辑地址的部件编号找到所属对象，例如能级半段和分子键。
-  这一保证覆盖仍存在且可识别的部件。持有旧图时，最好直接保留逻辑句柄。
+  这一保证覆盖仍存在且可识别的部件。要连续编辑同一对象，直接保留它的逻辑句柄。
 - 回滚后，草稿中新分配的编号可以复用。独立重建、删除后重建和另一份文档有各自的编号空间。
   请在对应的版本中解释 SVG 的 `data-cdxml-id`。
 
@@ -380,6 +398,10 @@ assert abs(x - 31) < 1e-8 and abs(y - 18) < 1e-8
 参见[跨入口随动回归](../../tests/unit/integrity/native/test_follow_geometry.py)。
 
 ## 完整验收图
+
+![从空白页重绘 S31，三条不同颜色的路径共用反应物和产物能级。](../assets/FigS31.svg)
+
+根据 [Feng 等人的补充图 S31](../../examples/feng_s31/README.md) 用画布 API 重绘。© 2026 原作者，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
 [重绘脚本](../../examples/feng_s31/draw.py) 从空白画布重画 Feng 等人的图 S31，包含 11 个能级、3 条选择性路径、反应物、产物、5 组配合物和文字标注。
 脚本只导入标准库和画布 API，参考文件只在验收时读取。原图的自由能数值与排版位置分别录入，分子坐标相对各自的局部原点给出。

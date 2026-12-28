@@ -166,6 +166,25 @@ def _serialized(notebook: NotebookNode) -> str:
     return write_notebook(notebook, version=4)
 
 
+def _comparison(notebook: NotebookNode) -> str:
+    """Only --check normalizes source IDs and version numbers in displayed SVGs."""
+    from lxml import etree
+
+    from tools.svg_compare import documentation_svg
+
+    checked = copy.deepcopy(notebook)
+    for cell in checked.cells:
+        for output in cell.get("outputs", []):
+            data = output.get("data", {})
+            svg = data.get("image/svg+xml")
+            if isinstance(svg, str):
+                try:
+                    data["image/svg+xml"] = documentation_svg(svg)
+                except etree.XMLSyntaxError as exc:
+                    raise NotebookRunError(f"invalid SVG output: {exc}") from exc
+    return _serialized(checked)
+
+
 def _preflight_output_dir(output_dir: Path, notebook_paths: list[Path]) -> Path:
     if output_dir.is_symlink():
         raise NotebookRunError("refusing to write notebook copies through a symlink output path")
@@ -270,7 +289,7 @@ def run_notebooks(
     for notebook_path in notebook_paths:
         original_bytes[notebook_path] = notebook_path.read_bytes()
         notebook = _execute_one(notebook_path)
-        payloads[notebook_path] = _serialized(notebook)
+        payloads[notebook_path] = _comparison(notebook) if check else _serialized(notebook)
         print(f"Executed {notebook_path.name}")
 
     if resolved_output is not None:
@@ -284,7 +303,7 @@ def run_notebooks(
 
     stale: list[str] = []
     for notebook_path, rendered in payloads.items():
-        if rendered != _serialized(_load_notebook(notebook_path)):
+        if rendered != _comparison(_load_notebook(notebook_path)):
             stale.append(notebook_path.name)
     if stale:
         raise NotebookRunError(

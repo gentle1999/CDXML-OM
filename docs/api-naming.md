@@ -10,6 +10,10 @@ abbreviations such as `CDXMLRoot`, `GEPBand`, `TLCPlate`, `RLogic`, and `SGDatum
 CDXML properties. Generated field and collection attributes use lower
 snake_case, and enum members use uppercase names.
 
+![A node's p attribute becomes a Point2D on the first node, then receives a new x coordinate.](assets/guide/en/field.svg)
+
+In the [editing example](user-guide.md), `n` is the tag, `nodes` is the collection and `position` is the Python name of `p`.
+
 ## Collection names
 
 Find the Python collection on a parent by looking up the child tag below.
@@ -96,7 +100,7 @@ fields `font_id` and `color` at creation. Assign `font_resource` and
 
 ## Fields and enums
 
-`node.geometry` provides the [geometry editor](geometry.md). Use
+`node.geometry` exposes [native geometry](layout.md#inspect-a-components-coordinates). Use
 `node.node_geometry` for the atom's configuration and
 `node_geometry=NodeGeometry.TETRAHEDRAL` at creation. The following Python
 names have distinct XML spellings.

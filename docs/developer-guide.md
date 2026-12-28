@@ -2,13 +2,52 @@
 
 English | [简体中文](zh-CN/developer-guide.md)
 
-CDXML-OM is schema-driven. The four files in `schema/canonical/` define model,
-field, collection, enum, and reference facts. The schema compiler loads them
-into a validated IR and generates static Python under
-`src/cdxml_om/_generated/`. Runtime code does not load YAML or the source DTD;
-generated artifacts are changed only by running code generation.
+Pick the layer that owns the behavior. The [architecture guide](architecture.md)
+follows a drawing from source XML to a logical edit and back. Run the checks
+below from the repository root.
+
+## Set up the checkout
+
+```sh
+uv sync --locked --extra dev
+uv run --no-sync pytest -q tests/unit/tooling/test_documentation.py
+```
+
+For RDKit inputs, structure cleanup and all drawing guides, use
+`uv sync --locked --extra dev --extra rdkit`. Keep `--no-sync` on subsequent
+`uv run` commands to use that environment. The [CI workflow](../.github/workflows/ci.yml)
+checks Python 3.11–3.14 and installs RDKit for the 3.12 test run.
+
+## Find the code and its tests
+
+![CDXML, the XML tree, typed fields and canvas controls in both directions. The solved OM also feeds SVG.](assets/guide/en/architecture.svg)
+
+| Change | Start in | Focused tests under `tests/` |
+| --- | --- | --- |
+| Canvas, groups, templates and style sheets | [canvas](../src/cdxml_om/canvas/) and [CDS](../src/cdxml_om/io/cds.py) | `unit/canvas`, `roundtrip/test_canvas_import.py` |
+| Molecules, reactions and stereochemistry | [importers](../src/cdxml_om/canvas/importers/) and [cleanup](../src/cdxml_om/canvas/cleanup/) | `unit/rdkit`, [native cleanup replays](cleanup.md#comparison-with-native-chemdraw-cleanup) |
+| Logical controls and native fields | [adapters](../src/cdxml_om/canvas/adapters/) and [layout](../src/cdxml_om/layout/) | `unit/authority`, `unit/layout`, `unit/unification`, `unit/incremental` |
+| Commit, rollback, identity and numbering | [core](../src/cdxml_om/core/) and [ID registry](../src/cdxml_om/core/ids/) | `unit/editing`, `unit/integrity`, `unit/observation`, `unit/runtime` |
+| Page geometry and rendering | [geometry](../src/cdxml_om/geometry/) and [svg](../src/cdxml_om/svg/) | `unit/geometry`, `unit/svg`, [controlled edits](layout.md#39-controlled-edits) |
+| Fields, codecs and generated models | [canonical schema](../schema/canonical/) and [compiler](../tools/schema_compiler/) | `unit/compiler`, `coverage`, `typecheck` |
+| Guides, examples and packages | [examples](../examples/), [tools](../tools/) and [package configuration](../pyproject.toml) | `unit/tooling`, `unit/rdkit/test_drawing_guides.py`, `unit/distribution` |
+
+Pass the listed paths to pytest with the `tests/` prefix. For example,
+`uv run --no-sync pytest -q tests/unit/incremental tests/unit/observation`
+checks dependency invalidation and read isolation. Also check
+[import boundaries](../tests/unit/test_architecture.py) and
+[round trips](../tests/roundtrip/) when changing shared behavior.
+
+For a documentation change, edit both languages, add new navigation links to
+both [indexes](index.md) and register the pair in
+[test_documentation.py](../tests/unit/tooling/test_documentation.py).
+[Examples](examples.md) lists scripts for refreshing the SVGs and notebooks.
 
 ## Start with evidence
+
+The four files in `schema/canonical/` define the model, field, collection,
+enum and reference data used to generate static Python in `src/cdxml_om/_generated/`.
+The runtime does not load YAML or the source DTD.
 
 Before changing a schema fact, read the [architecture](architecture.md),
 [schema guide](schema.md), [specification baseline](specification-baseline.md),
@@ -83,11 +122,9 @@ inputs.
 
 ## Generate and verify
 
-Install locked development dependencies, check the schema, then regenerate and
-check again:
+In the development environment, check the schema before and after regenerating the models.
 
 ```sh
-uv sync --locked --extra dev
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.schema_compiler build
 uv run --no-sync python -m tools.schema_compiler check
@@ -115,13 +152,9 @@ in [schema maintenance](schema-maintenance.md).
 
 ## Run the checks
 
-For focused checks, run a command such as `uv run --no-sync pytest tests/unit/editing`.
-[`tests/unit/`](../tests/unit/) groups tests by `runtime/`, `editing/`, `compiler/`,
-`tooling/` and `distribution/`. The top-level [`test_architecture.py`](../tests/unit/test_architecture.py)
-checks import boundaries for the runtime and development tools. The
-[round-trip suite](../tests/roundtrip/) covers real drawings and controlled edits.
-
-Before submitting a schema or runtime change, run the checks used by CI:
+Run these checks in the development environment. To include every chemical
+input test, synchronize both extras before pytest. The corpus and SVG commands
+validate recorded files and hashes without launching ChemDraw.
 
 ```sh
 uv run --no-sync ruff check .
@@ -131,6 +164,8 @@ uv run --no-sync mypy
 uv run --no-sync pytest
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.run_notebooks --check
+uv run --no-sync python -m tools.chemdraw_corpus validate
+uv run --no-sync python -m tools.svg_coverage check
 uv run --no-sync python tools/check_package.py
 ```
 

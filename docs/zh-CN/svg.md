@@ -10,30 +10,51 @@
 
 [SVG 渲染特性覆盖矩阵](svg-coverage.md)列出了各项特性的参考图、已知偏差和复核命令。
 
-## 直接绘制 Python 对象
+## 对齐两个入口的画幅
 
-`doc.to_svg()` 将当前 `Page` 交给 `render_page()`。渲染器遍历对象集合，通过
-`Bond.begin` 和 `Bond.end` 取得节点，按当前坐标和键级绘图。下面的代码先画单键，
-再移动终点并将它改成双键。两次绘制之间无须保存或重新读取 CDXML。
+两个接口都绘制求解后的 OM。画幅不同，同一组对象也可能看起来有位移或缩放。
+两个入口的页号都从 1 开始。
+
+| 调用 | 画幅 | 留白 | 诊断 |
+| --- | --- | --- | --- |
+| `canvas.to_svg()` 或 `drawing.to_svg()` | `"page"` | 0 pt | `strict=True` |
+| `CDXMLDocument` 的 `doc.to_svg()` | `"auto"` | 2 pt | `strict=False` |
+
+对照同一页时，用 `doc.to_svg(frame="page", padding=0, strict=True)` 对齐画布默认值。
+有固定尺寸的参考位图时，还要为两边传入相同的 `raster_size=(width, height)`。
+[字段编辑示例](user-guide.md#切换到画布继续编辑)用两个入口导出同一版结果。
+渲染时不会重新排布分子。要调整分子排版，请调用[整理命令](cleanup.md)。
+
+## 编辑后查看 SVG
+
+先画一个羰基，再把氧原子向下移 16 pt。双键的两条线都会跟着转向。
+渲染器直接读取内存里求解后的对象，第一次预览时无需先保存 CDXML。
 
 ```python
-from cdxml_om import BondOrder, CDXMLDocument
-from cdxml_om.svg import render_page
+from cdxml_om.canvas import Canvas, StyleSheet
 
-doc = CDXMLDocument.new()
-page = doc.pages.create()
-fragment = page.fragments.create()
-a = fragment.nodes.create(position=(0, 0))
-b = fragment.nodes.create(position=(20, 0))
-bond = fragment.bonds.create(begin=a, end=b)
-first = doc.to_svg(strict=True)
+board = Canvas(unit="pt", stylesheet=StyleSheet(line_width=1.3, bond_spacing=18))
+page = board.add_page(width=96, height=56)
+molecule = page.molecule(at=(20, 20))
+carbon = molecule.atom("C", at=(0, 0))
+oxygen = molecule.atom("O", at=(40, 0))
+molecule.bond(carbon, oxygen, order=2)
+first = board.to_svg()
 
-b.position = (28, 8)
-bond.order = BondOrder.DOUBLE
-second = render_page(page, strict=True).svg
+oxygen.page_position = (60, 36)
+drawing = board.layout()
+second = drawing.to_svg()
 assert first != second
-assert second == doc.to_svg(strict=True)
+drawing.save("carbonyl.cdxml")
+drawing.save("carbonyl.svg")
 ```
+
+| 氧在 (60, 20) | 氧移至 (60, 36) |
+| --- | --- |
+| ![水平双键连到氧原子](../assets/carbonyl.svg) | ![移动后双键向右下方倾斜](../assets/carbonyl-moved.svg) |
+
+`drawing.to_svg()` 和 `drawing.save("carbonyl.cdxml")` 使用同一份布局。
+若要核对坐标，可用 `drawing.to_document()` 取得文档，通过 `Bond.begin` 和 `Bond.end` 找到两个节点。
 
 OM 保留底层 XML 树。字段在读取时解码，编辑时写回对应的属性或文本。未编辑的数值拼写和
 未知扩展可以随文档保留。SVG 使用单独的输出树。两种入口都只读取当前模型，
@@ -55,6 +76,10 @@ OM 保留底层 XML 树。字段在读取时解码，编辑时写回对应的属
 ```bash
 python -m cdxml_om.svg examples/render_samples/02_reaction_and_resources.cdxml -o reaction.svg
 ```
+
+![带黑红两种文字、单双键和资源表说明的反应页](../assets/render/02_reaction_and_resources.svg)
+
+[反应样例](../../examples/render_samples/02_reaction_and_resources.cdxml)按图形内容取景的效果。
 
 省略 `-o` 时，命令把 UTF-8 SVG 写到标准输出，诊断写到标准错误。`--page 2` 选择第二个
 `<page>`。一张逻辑页面可以跨多张打印纸，`WidthPages` 和 `HeightPages` 不会拆分输出。
@@ -169,6 +194,14 @@ Python 还接受宽高为正且有限的 `BoundingBox`。要在同一画幅中�
 
 ## 虚线和点线如何随尺寸变化
 
+| ChemDraw 原图 · D84 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中两条虚线 B–H 键](../../tests/fixtures/svg/reference/D84.png) | ![渲染出的两条虚线 B–H 键](../assets/render/D84.svg) |
+
+| ChemDraw 原图 · H02 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中点线在水分子标签前终止](../../tests/fixtures/svg/reference/H02.png) | ![渲染出的点线在水分子标签前终止](../assets/render/H02.svg) |
+
 普通虚线键按裁去标签留白后的长度分段，首尾都落在实线段上。环内侧的笔画较短，可能比外侧少一段。
 交叉处的留白会遮住部分笔画，留白后的虚线延续原来的间距和位置。
 
@@ -233,6 +266,12 @@ python -m cdxml_om.svg tests/fixtures/chemdraw/experiments/02/probes/inputs/E84.
 周期则为 42 像素。做像素对照时应使用实际导出尺寸。
 
 ## 与 ChemDraw 导出的 PNG 对照
+
+| ChemDraw 原图 · B29 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中普通箭头和两个反向半箭头](../../tests/fixtures/svg/reference/B29.png) | ![渲染出的普通箭头和两个反向半箭头](../assets/render/B29.svg) |
+
+下面的平衡箭头有两条独立的线。用相同的缩放比例核对左下和右上的两个半箭头。
 
 可以直接使用[矩阵收录的参考图](svg-coverage.md)生成 S27 和 S31 的对照页。HTML 内会保留文献署名。
 

@@ -1,199 +1,142 @@
 # CDXML-OM
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) · [Documentation](docs/index.md) · [Examples](docs/examples.md) · [Changes](CHANGELOG.md)
 
-[![Python ≥3.11](https://img.shields.io/badge/Python-%E2%89%A53.11-blue)](pyproject.toml) [![MIT License](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Single-source version](https://img.shields.io/badge/Version-single--source%20configuration-1f6feb)](src/cdxml_om/_version.py) [![Typed package](https://img.shields.io/badge/Typing-py.typed-blue)](src/cdxml_om/py.typed) [![Strict type checks](https://img.shields.io/badge/Types-Pyright%20%2B%20mypy%20strict-8a2be2)](pyproject.toml)
+[![Python ≥3.11](https://img.shields.io/badge/Python-%E2%89%A53.11-blue)](pyproject.toml) [![MIT License](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Typed package](https://img.shields.io/badge/Typing-py.typed-blue)](src/cdxml_om/py.typed) [![Runtime dependencies](https://img.shields.io/badge/Runtime-lxml%20%2B%20optional%20RDKit-blue)](pyproject.toml)
 
-[![Ruff lint and format](https://img.shields.io/badge/Ruff-lint%20%2B%20format%20configured-46a2f1)](pyproject.toml) [![Pytest suite](https://img.shields.io/badge/Tests-pytest%20configured-0a9edc)](tests/) [![CI and releases configured](https://img.shields.io/badge/CI%20%2B%20release-GitHub%20Actions%20configured-lightgrey)](.github/workflows/release.yml) [![Generated static models](https://img.shields.io/badge/Models-53%20static%20wrappers-2ea44f)](docs/architecture.md) [![CDXML XML model](https://img.shields.io/badge/XML-lxml%20tree%20preservation-00599c)](docs/compatibility.md)
+Create and edit ChemDraw drawings in Python. Draw on a blank page, reuse a
+ChemDraw style sheet, or open an existing CDXML file. Save an editable `.cdxml`
+and render the same drawing to SVG without installing ChemDraw.
 
-[![Pinned DTD scope](https://img.shields.io/badge/Pinned%20DTD-53%20elements%20%2F%20762%20pairs-2ea44f)](docs/feature-support.md) [![PCDATA and SDK extension scope](https://img.shields.io/badge/PCDATA%20%2B%20SDK-2%2F2%20%2B%2023%2F23%20round--trip-2ea44f)](docs/feature-support.md) [![Bilingual documentation](https://img.shields.io/badge/Docs-English%20%2B%20Simplified%20Chinese-blue)](docs/index.md) [![Runtime dependencies](https://img.shields.io/badge/Runtime-lxml%20%2B%20optional%20RDKit-blue)](pyproject.toml) [![ChemDraw paired fixtures](https://img.shields.io/badge/ChemDraw%20paired%20fixtures-58%2F59-blue)](docs/chemdraw-corpus.md)
+![Aspirin, lactic acid and caffeine above an esterification reaction](docs/assets/teal.svg)
 
-These 15 badges describe static configuration and source scope, not live CI,
-package-index, or download statistics. The pinned-source test counts do not
-imply complete DTD grammar conformance or ChemDraw application verification.
-
-CDXML-OM is a typed, schema-driven Python object model for reading, editing,
-validating, and writing ChemDraw CDXML documents. Its generated runtime maps
-all 53 elements and 762 owner/attribute pairs in the pinned Revvity DTD, plus a
-separately measured set of SDK-documented XML extensions.
-
-## Features
-
-- Draw on a new [canvas](docs/canvas.md) or open CDXML with `Canvas.from_file()`.
-  Edit levels, molecules and arrows in centimetres and export both CDXML and SVG.
-  `canvas.layout()` preserves source extensions. `canvas.rebuild()` constructs
-  a fresh drawing from the logical objects.
-  [Draw S31](examples/feng_s31/draw.py) or [move an intermediate and its labels](examples/feng_s31/edit.py).
-- Start from a [ChemDraw style sheet](docs/stylesheets.md) with
-  `Canvas.from_file("journal.cds")` or reuse the settings of a CDXML template. With the optional RDKit
-  extra, create editable molecules and reactions from RDKit objects, SMILES, MOL
-  blocks, InChI or RXN blocks. [Draw the same scene in two styles](examples/rdkit_drawing/draw.py).
-- [Clean up structures, reactions and contracted sequences](docs/stylesheets.md#automatic-and-manual-cleanup).
-  New drawings use automatic layout. Opening CDXML preserves the original arrangement.
-  Use `clean_up=False` to keep a supplied 2D pose when creating an object.
-  See the [comparison with native ChemDraw cleanup](docs/stylesheets.md#comparison-with-native-chemdraw-cleanup).
-- Preview a group of edits with `tx.flush()`. A
-  [canvas transaction](docs/canvas.md#preview-and-commit-a-group-of-edits)
-  or [document transaction](docs/layout.md#native-document-transactions)
-  commits on normal exit and rolls back if an exception leaves the block.
-- Typed models, fields, enums, and live child collections generated from a
-  reviewed canonical schema.
-- Retains the complete `lxml` tree, including unknown tags, attributes, and
-  ordering; wrapper identity is stable for each underlying element.
-- Secure local XML parsing without network access or external-entity loading.
-- [Group and transform objects](docs/geometry.md) with `obj.geometry` or
-  `doc.geometry(*items)`. Edit positions and endpoints in page coordinates
-  or along a group's local axes, rotate or scale a selection, and save groups in CDXML.
-  Once established, the local origin stays fixed when you move individual
-  members. The default rotation center follows the contents.
-- [Automatic layout](docs/layout.md) resolves the edits needed for a query
-  or export. Independent components on the same sheet can remain pending. Use
-  `cdxml_om.geometry.coordinates_of(obj)` for projected
-  control fields and [`resolve_page(page)`](docs/layout.md#inspect-the-resolved-drawing)
-  for effective positions, connections and diagnostics.
-  Use `doc.update_atom()` for a combined element and hydrogen edit or set
-  `doc.auto_layout = False` for a single-field patch.
-- [Export a page to SVG](docs/svg.md) using its current coordinates, labels,
-  bonds and drawing objects. Rendering uses only the runtime dependency.
-- Retains recursive DTD content rules; validation checks known child order and
-  choices, and typed child creation inserts at a legal position when possible.
-- Source-bound feature tests cover typed reads, writes, mutations and
-  serialization. File-level interoperability is tracked separately.
-
-In [three Windows ChemDraw 25.5.0.5789 experiments](docs/chemdraw-corpus.md),
-**58 of 59** source fixtures passed both save/reopen scenarios. The original
-`mol1` still shows overlapping labels and an extra H query label. The revised
-[visual curve probe](examples/render_samples/README.md) opened at 100% zoom
-without the earlier “vector too long” error. These file-level observations
-are separate from the feature catalog (`ChemDrawVerified=0`).
+[Reproduce this drawing](examples/rdkit_drawing/draw.py) with an RDKit molecule,
+SMILES, a MOL block and a mapped reaction. The [style sheet](docs/stylesheets.md)
+sets the bond lengths, colors and fonts.
 
 ## Install from a checkout
 
-The repository version is a development release; these instructions install
-from the checkout rather than assuming a package-index release.
+Run these commands in the repository root with Python 3.11 or later. The core
+package uses `lxml`. Add RDKit for the molecular input methods and structure cleanup.
 
-```bash
-# From the repository root; installs the package and its runtime dependency.
-uv sync
+| Environment | Core | With RDKit |
+| --- | --- | --- |
+| pip | `python -m pip install -e .` | `python -m pip install -e '.[rdkit]'` |
+| uv | `uv sync --locked` | `uv sync --locked --extra rdkit` |
 
-# Or, using pip from the repository root:
-python -m pip install -e .
-```
+With uv, run the scripts using `uv run --no-sync python`. To generate the drawing
+above, run `uv run --locked --extra rdkit python examples/rdkit_drawing/draw.py`
+and open `build/rdkit-drawing/teal.svg`.
 
-Python 3.11 or newer is required. The only required runtime dependency is
-`lxml`. To run the molecular and reaction input example from the repository root,
-use `uv run --extra rdkit python examples/rdkit_drawing/draw.py` or install the
-extra with `python -m pip install -e '.[rdkit]'`.
+## Draw a reaction energy profile
 
-## Versioning and releases
-
-The single version source is `src/cdxml_om/_version.py`. Hatchling reads its
-`__version__` assignment without importing the runtime package; `cdxml_om.__version__`
-and built distribution metadata come from that same value. For a release, edit
-only that assignment, then run `uv lock`, `uv sync`, and
-`uv run python tools/check_package.py` before building or publishing. The uv
-cache key includes the version file so editable metadata is refreshed after a
-version change. Do not add a second version literal to `pyproject.toml` or
-`__init__.py`. The tag-triggered build and publishing procedure is documented in
-the [release guide](docs/releasing.md).
-
-## Example
-
-This example starts with an empty document, creates and edits a small graph,
-validates it, writes it, reloads it, and checks that bond references resolve to
-the reloaded node wrappers:
+This example needs only the core package. The origin is at the top left.
+Coordinates increase to the right and down, in centimeters by default.
+The labels show illustrative energies. You choose the positions.
 
 ```python
-from cdxml_om import CDXMLDocument
+from cdxml_om.canvas import Canvas
 
-document = CDXMLDocument.from_string("<CDXML/>")
-page = document.pages.create()
-fragment = page.fragments.create()
-carbon = fragment.nodes.create(element=6, position=(0.0, 0.0))
-oxygen = fragment.nodes.create(element=8, position=(10.0, 0.0))
-bond = fragment.bonds.create(begin=carbon, end=oxygen, order=1)
+board = Canvas()
+page = board.add_page(width=12, height=5)
+profile = page.energy_profile(width=1.4)
+start = profile.level(at=(1.5, 3))
+peak = profile.level(at=(6, 1.2), color="#036e6e")
+end = profile.level(at=(10.5, 4))
+profile.path(start, peak, end)
+for level, label in [(start, "A  0.0"), (peak, "TS  +18.0"), (end, "B  −10.0")]:
+    level.text(label, at=(0, -0.3), align="center")
 
-bond.order = 2
-oxygen.charge = -1
-report = document.validate()
-assert report.is_valid, report.errors
-
-document.to_file("example.cdxml")
-reloaded = CDXMLDocument.from_file("example.cdxml")
-reloaded_fragment = reloaded.pages[0].fragments[0]
-reloaded_bond = reloaded_fragment.bonds[0]
-assert reloaded_bond.begin is reloaded_fragment.nodes[0]
-assert reloaded_bond.end is reloaded_fragment.nodes[1]
-assert reloaded.validate().is_valid
+drawing = board.layout()
+drawing.save("profile.cdxml")
+drawing.save("profile.svg")
 ```
 
-To insert multiple nodes or bonds at once, use [`create_many()`](docs/user-guide.md#create-a-batch)
-on their parent collection. Each batch validates its inputs and commits as one edit.
+Open `profile.svg` to inspect the result. `layout()` gives both exports the same
+snapshot. For a complete diagram with branches, molecules and a ChemDraw reference,
+see the [S31 walkthrough](docs/canvas.md).
 
-Font and color resource links have resolved siblings while preserving their raw
-numeric fields: `run.font_id` remains the table-local ID, while
-`run.font_resource` returns its `Font` row. `run.color_resource` resolves to a
-`Color` row or a `BuiltinColor` value for the reserved/default colors.
-`document.get_or_create_font(...)` and `document.get_or_create_color(...)`
-reuse exact plain rows and preserve vendor-specific content.
+## Edit the saved file
 
-Validation checks known schema constraints and modeled direct DTD content; it
-is not chemical validation or complete XML DTD validation. Unknown extensions
-remain opaque and are ignored by content matching. Removing an object does not cascade or rewrite
-its references. See the [feature-support guide](docs/feature-support.md) for
-the exact mapped elements and boundaries. Use `document.references_to(node)`
-to find modeled fields that point to an object. Structural, ID, or reference
-changes made through `raw_element` require `document.reindex()` before reading
-collections, looking up IDs, resolving links or editing again. To keep known
-resource links consistent, use [`rename_font_id()`, `move_color()` and
-`delete_resource()`](docs/user-guide.md#fonts-and-colors).
+Reopen the same page in millimeters and move the transition state 5 mm to the
+right. The label and both connecting segments follow it.
 
-## Export SVG
+```python
+from cdxml_om.canvas import Canvas, EnergyProfile
 
-Use `document.to_svg()` for the current drawing or render one of the
-[manual samples](examples/render_samples/README.md) from the checkout.
-
-```bash
-python -m cdxml_om.svg examples/render_samples/02_reaction_and_resources.cdxml -o reaction.svg
+board = Canvas.from_file("profile.cdxml", unit="mm")
+profile = board.find(EnergyProfile)[0]
+peak = profile.paths[0].levels[1]
+peak.translate(5, 0)
+board.save("edited.cdxml")
+board.save("edited.svg")
 ```
 
-The [SVG guide](docs/svg.md) covers page selection, diagnostics, limitations
-and offline comparisons with PNGs exported by ChemDraw.
-The [SVG feature matrix](docs/svg-coverage.md) links drawings to visual checks and known differences.
+| Before · TS at 60 mm | After · TS at 65 mm |
+| --- | --- |
+| ![Three levels, peak in the middle](docs/assets/profile.svg) | ![Only the peak and its attached label and lines move](docs/assets/edited.svg) |
 
-## Interactive notebooks
+`Canvas.from_file` preserves the layout of an existing drawing. Use
+[groups and local coordinates](docs/geometry.md) to transform several objects
+or a [transaction](docs/canvas.md) to preview and roll back a set of changes.
+For an existing file you can also [export SVG from the command line](docs/svg.md).
 
-Install the optional notebook tools with `uv sync --extra notebooks`. The
-[notebook guide](docs/examples.md) links three bilingual examples covering
-core edits, richer document features, validation, and preservation. Execute and
-check their saved outputs with:
+## Draw a reaction with a ChemDraw style sheet
 
-```bash
-uv run --no-sync python -m tools.run_notebooks --check
+With RDKit installed, run this from the repository root. A `.cds` file creates
+a blank canvas with the sheet's defaults. The reaction method draws the
+participants, plus signs, arrow and agent.
+
+```python
+from cdxml_om.canvas import Canvas
+
+board = Canvas.from_file("examples/rdkit_drawing/journal.cds")
+page = board.add_page(width=18, height=5)
+step = page.reaction_from_smiles("CC(=O)O.CCO>[H+]>CC(=O)OCC.O", at=(9, 2.5))
+board.save("reaction.cdxml")
+board.save("reaction.svg")
+board.save("exchange.cdxml", flatten_reactions=True)
 ```
 
-The runner uses temporary kernels and working directories, not a security
-sandbox; execute only reviewed, trusted notebooks.
+![Acetic acid and ethanol form ethyl acetate and water. The agent sits below the arrow.](docs/assets/reaction.svg)
 
-## Development
+Keep `reaction.cdxml` to edit the step as a group. Use `exchange.cdxml` for
+a ChemDraw resave, particularly when atom mapping matters. The flat copy puts
+reaction members on the page.
 
-Install development tools and run the schema, style, typing, and test checks:
+| Task | Guide |
+| --- | --- |
+| Start from a molecule, a reaction, SMILES, InChI, MOL or RXN | [RDKit inputs, isotopes and atom mapping](docs/chemistry.md) |
+| Check a saved stereocenter or a metal complex | [Wedges, E/Z, axial chirality and coordination](docs/stereochemistry.md) |
+| Rearrange existing molecules, reactions or residue sequences | [Cleanup commands and 36 ChemDraw comparisons](docs/cleanup.md) |
+| Work with XML fields, IDs or unknown extensions | [Typed object model](docs/user-guide.md) and [XML fidelity](docs/xml-fidelity.md) |
 
-```bash
-uv sync --extra dev
-uv run python -m tools.schema_compiler check
-uv run python -m tools.schema_compiler build
-uv run python -m tools.schema_compiler coverage
-uv run ruff check .
-uv run ruff format --check .
-uv run pyright
-uv run mypy
-uv run pytest
-uv run --no-sync python -m tools.run_notebooks --check
-```
+## Compatibility and development
 
-Project documentation is indexed at [docs](docs/index.md). The package is
-licensed under the [MIT License](LICENSE).
+- [ChemDraw round trips](docs/chemdraw-corpus.md) cover 59 files. 58 passed both
+  save paths. The remaining file, `mol1`, has crowded labels.
+- The [SVG matrix](docs/svg-coverage.md) tracks 85 features against 107 reference
+  drawings. Fonts can shift text. [Manual samples](examples/render_samples/README.md)
+  let you check a specific installation.
+- [Field coverage](docs/coverage.md) measures mappings against a pinned DTD.
+  [Compatibility](docs/compatibility.md) explains preservation, program credits
+  and validation limits.
 
-The [public API naming guide](docs/api-naming.md) lists generated collection
-and field names alongside their XML spellings.
+See the [architecture](docs/architecture.md), [developer guide](docs/developer-guide.md),
+[roadmap](docs/roadmap.md) and [release process](docs/releasing.md).
+
+**Author** Miao-jiong Tang · [mj_t@zju.edu.cn](mailto:mj_t@zju.edu.cn) · [MIT license](LICENSE)
+
+<details>
+<summary>Project configuration and test scope</summary>
+
+These badges describe static configuration and recorded evidence.
+Check the linked sources for scope and the latest run logs for CI status.
+
+[![Single-source version](https://img.shields.io/badge/Version-single--source%20configuration-1f6feb)](src/cdxml_om/_version.py) [![Strict type checks](https://img.shields.io/badge/Types-Pyright%20%2B%20mypy%20strict-8a2be2)](pyproject.toml) [![Ruff lint and format](https://img.shields.io/badge/Ruff-lint%20%2B%20format%20configured-46a2f1)](pyproject.toml) [![Pytest suite](https://img.shields.io/badge/Tests-pytest%20configured-0a9edc)](tests/)
+
+[![CI and releases configured](https://img.shields.io/badge/CI%20%2B%20release-GitHub%20Actions%20configured-lightgrey)](.github/workflows/release.yml) [![Generated static models](https://img.shields.io/badge/Models-53%20static%20wrappers-2ea44f)](docs/architecture.md) [![CDXML XML model](https://img.shields.io/badge/XML-lxml%20tree%20preservation-00599c)](docs/compatibility.md) [![Bilingual documentation](https://img.shields.io/badge/Docs-English%20%2B%20Simplified%20Chinese-blue)](docs/index.md)
+
+[![Pinned DTD scope](https://img.shields.io/badge/Pinned%20DTD-53%20elements%20%2F%20762%20pairs-2ea44f)](docs/feature-support.md) [![PCDATA and SDK extension scope](https://img.shields.io/badge/PCDATA%20%2B%20SDK-2%2F2%20%2B%2023%2F23%20round--trip-2ea44f)](docs/feature-support.md) [![ChemDraw paired fixtures](https://img.shields.io/badge/ChemDraw%20paired%20fixtures-58%2F59-blue)](docs/chemdraw-corpus.md)
+
+</details>

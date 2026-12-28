@@ -192,6 +192,38 @@ def _table(*columns: str) -> list[str]:
     return ["| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns)]
 
 
+def _native_gallery(rows: Sequence[Row], prefix: str, zh: bool) -> list[str]:
+    """Give each distinct reference one thumbnail, even when several rows share it."""
+    figures: dict[str, str] = {}
+    for row in rows:
+        title = row.feature.zh if zh else row.feature.en
+        for sample in row.samples:
+            if sample.reference and sample.name not in figures:
+                path = prefix + _path(sample.reference)
+                figures[sample.name] = f"![{sample.name} · {title}]({path})"
+    if not figures:
+        return []
+    count = len(figures)
+    summary = f"查看 {count} 张 ChemDraw 原图" if zh else f"View {count} ChemDraw reference PNGs"
+    lines = ["<details>", f"<summary>{summary}</summary>", ""]
+    if _category(rows[0]) == "energy":
+        credit = "来源和许可" if zh else "Source and license"
+        source = prefix + "tests/fixtures/literature/feng-2026/README.md"
+        lines += [f"Feng et al. · © 2026 The Authors · [CC BY 4.0 · {credit}]({source})", ""]
+    pairs = [(b, "C" + b[1:]) for b in figures if b.startswith("B") and "C" + b[1:] in figures]
+    if pairs:
+        lines += _table("B · 零编辑", "C · 受控编辑") if zh else _table("B · No edit", "C · Edited")
+        for b, c in pairs:
+            lines.append(f"| `{b}`<br>{figures.pop(b)} | `{c}`<br>{figures.pop(c)} |")
+        lines.append("")
+    singles = list(figures)
+    for start in range(0, len(singles), 3):
+        group = singles[start : start + 3]
+        lines += _table(*(f"`{key}`" for key in group))
+        lines += ["| " + " | ".join(figures[key] for key in group) + " |", ""]
+    return [*lines, "</details>", ""]
+
+
 def _page_summary(scores: Measurements, zh: bool) -> list[str]:
     if not scores.pages:
         return []
@@ -314,8 +346,10 @@ def markdown(matrix: Matrix, *, zh: bool) -> str:
             f"{crop.actual.near:.2%} | {edit} | {result} |"
         )
 
-    for category, rows in groupby(matrix.rows, key=_category):
+    for category, group in groupby(matrix.rows, key=_category):
+        rows = tuple(group)
         lines += ["", f"## {_TITLES[category][language]}", ""]
+        lines += _native_gallery(rows, prefix, zh)
         lines += (
             _table("特性", "输入与参考图", "状态", "整图零容差 F1", "整图 2 px F1", "局部 2 px F1")
             if zh

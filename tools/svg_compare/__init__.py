@@ -1,11 +1,15 @@
 """Offline comparison of CDXML-OM drawings and reference PNGs."""
 
+import re
+
 from lxml import etree
 
 from cdxml_om import __version__
 
 _SVG = "{http://www.w3.org/2000/svg}"
 _RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
+_CREATOR = "{http://purl.org/dc/elements/1.1/}creator"
+_TOOL = "{http://ns.adobe.com/xap/1.0/}CreatorTool"
 
 
 def _program_credit(node: etree.Element) -> bool:
@@ -18,8 +22,8 @@ def _program_credit(node: etree.Element) -> bool:
     program = f"CDXML-OM {__version__}"
     return dict(node.attrib) == {
         _RDF + "about": "",
-        "{http://purl.org/dc/elements/1.1/}creator": program,
-        "{http://ns.adobe.com/xap/1.0/}CreatorTool": program,
+        _CREATOR: program,
+        _TOOL: program,
     }
 
 
@@ -42,6 +46,13 @@ def artwork_bytes(svg: str) -> bytes:
     return etree.tostring(root, encoding="UTF-8")
 
 
+def _without_source_ids(svg: str) -> etree.Element:
+    root = etree.fromstring(svg.encode(), parser=etree.XMLParser(resolve_entities=False))
+    for group in root.iter(_SVG + "g"):
+        group.attrib.pop("data-cdxml-id", None)
+    return root
+
+
 def svg_without_cdxml_ids(svg: str) -> str:
     """Compare independent CDXML-OM renders that may number their objects differently.
 
@@ -49,7 +60,16 @@ def svg_without_cdxml_ids(svg: str) -> str:
     Keep SVG references, paint order, text and all other attributes intact.
     Use the original SVG for snapshot, identity and evidence checks.
     """
-    root = etree.fromstring(svg.encode(), parser=etree.XMLParser(resolve_entities=False))
-    for group in root.iter("{http://www.w3.org/2000/svg}g"):
-        group.attrib.pop("data-cdxml-id", None)
+    return etree.tostring(_without_source_ids(svg), encoding="unicode")
+
+
+def documentation_svg(svg: str) -> str:
+    """Compare guide artwork across releases, retaining both program credit fields."""
+    root = _without_source_ids(svg)
+    credit = root.find(f"{_SVG}metadata/{_RDF}RDF/{_RDF}Description")
+    if credit is not None:
+        name = credit.get(_CREATOR, "")
+        if credit.get(_TOOL) == name and re.fullmatch(r"CDXML-OM \d[\w.!+~-]*", name):
+            credit.set(_CREATOR, "CDXML-OM")
+            credit.set(_TOOL, "CDXML-OM")
     return etree.tostring(root, encoding="unicode")

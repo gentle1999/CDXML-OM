@@ -1,5 +1,7 @@
 # 发布流程
 
+[English](../releasing.md) | 简体中文
+
 发布工作流位于
 [`.github/workflows/release.yml`](../../.github/workflows/release.yml)。只有推送匹配
 `v*` 的标签才会触发。工作流会验证标签是否严格等于 `v` 加上
@@ -33,6 +35,8 @@ sdist 不包含 DTD。GitHub 源码归档仍需外部确认其再分发权利。
 全部成功；禁止强制推送和删除分支。此类仓库设置需要维护者在 GitHub 中配置，仓库工作流不会修改这些设置。
 
 ## 工作流步骤
+
+![从版本标签开始，校验并构建，向 PyPI 发布，再用相同文件生成 GitHub Release。](../assets/guide/zh/release.svg)
 
 1. 无发布权限的构建 job 安装锁定的开发环境，运行 Ruff、Pyright、mypy、pytest、教程 notebook 执行、
    corpus manifest/evidence 验证、schema 检查与重建，以及包验证。

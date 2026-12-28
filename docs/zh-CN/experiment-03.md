@@ -28,6 +28,10 @@ Skydive 记录了 6 次重开和 4 项受阻。N45 的同名文件已经存在�
 
 ## 对照实验
 
+| D84 · B–H–B 的两条虚线 | H02 · 两个片段之间的点线 |
+| --- | --- |
+| ![D84 · B–H–B 的两条虚线](../../tests/fixtures/svg/reference/D84.png) | ![H02 · 两个片段之间的点线](../../tests/fixtures/svg/reference/H02.png) |
+
 - 在 N21 原环和[早期 E81](../../tests/fixtures/chemdraw/experiments/02/probes/inputs/E81.cdxml)上分别组合 `Display`、`Display2` 的缺省值和 `Dash`。每组四份。在本机版本中，两组都只有设置 `Display2="Dash"` 时才保留芳香键级。单独设置 `Display="Dash"` 的文件复开后为普通单键。库按输入保留各字段，不会自动改写用户的键级。
 - D82–D84 给早期离子键、氢键和三中心键探针加上 `Display="Dash"`，实机仍读为普通单键。这些结果只覆盖测试过的写法。
 - H00–H04 在 D83 的水分子模型上测试 `Display2="DottedHydrogen"`。H00 省略键级，H01 试写 `Order="hydrogen"`，H02 和 H03 把两个分子拆到同组的两个片段里，H03 和 H04 省略 `Display`。五份复开时都没有化学警告，XML 均保留 `Display="Dash"` 和 `Display2="DottedHydrogen"`，未保留 `Order="hydrogen"`。COM 仍返回键级 1、第二显示值 0。这个对照确认了点线样式，N24 的原始任务仍缺少手工导出。
@@ -43,6 +47,10 @@ N49 提供了 `Graphic.oval_type` 接受 `"Circle"` 和 `PlasmidMarker.arrows` �
 
 ## N21 和 N45 的渲染复核
 
+| N21 · 内外两条虚线 | N45 · 括号短边朝内，右下角标 n |
+| --- | --- |
+| ![N21 · 内外两条虚线](../../tests/fixtures/svg/reference/N21.png) | ![N45 · 括号短边朝内，右下角标 n](../../tests/fixtures/svg/reference/N45.png) |
+
 2026-12-24（UTC+08），两次独立的 ChemDraw 25.5.0.5789 会话打开原件副本，在另存前导出 PNG 和 EPS。
 两次导出的 [N21](../../tests/fixtures/svg/reference/N21.png) 和
 [N45](../../tests/fixtures/svg/reference/N45.png) 各自字节一致。
@@ -53,6 +61,10 @@ N49 提供了 `Graphic.oval_type` 接受 `"Circle"` 和 `PlasmidMarker.arrows` �
   [局部对照](svg-coverage.md)检查右方括号的上角，负对照反转括号方向。
 
 ## N25 的渲染复核
+
+| ChemDraw 原图 · N25 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中两个 B 标签之间的交叉键](../../tests/fixtures/svg/reference/N25.png) | ![渲染出的两个 B 标签之间的交叉键](../assets/render/N25.svg) |
 
 2026-12-24（UTC+08），两次独立的 ChemDraw 25.5.0.5789 会话分别打开 N25 原件的副本，
 在另存 CDXML 前导出了字节相同的 [PNG](../../tests/fixtures/svg/reference/N25.png)。
@@ -65,6 +77,14 @@ N49 提供了 `Graphic.oval_type` 接受 `"Circle"` 和 `PlasmidMarker.arrows` �
 [覆盖矩阵](svg-coverage.md)的局部得分只取原件。
 
 ## 表格、TLC 板和示意图的渲染复核
+
+| N37 · 四个单元格 | N46 · 两个泳道中的斑点和 Rf |
+| --- | --- |
+| ![N37 · 四个单元格](../../tests/fixtures/svg/reference/N37.png) | ![N46 · 两个泳道中的斑点和 Rf](../../tests/fixtures/svg/reference/N46.png) |
+
+| N48 · 两个形状和一条箭头 | N49 · 带标记和区段的质粒图 |
+| --- | --- |
+| ![N48 · 两个形状和一条箭头](../../tests/fixtures/svg/reference/N48.png) | ![N49 · 带标记和区段的质粒图](../../tests/fixtures/svg/reference/N49.png) |
 
 2026-12-24（UTC+08），两次独立会话在另存前导出 N37、N46、N48、N49 的
 [原生 PNG](../../tests/fixtures/svg/README.md)。N46 两张图在文字边缘有 6 个像素的颜色不同，

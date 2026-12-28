@@ -4,6 +4,12 @@
 
 ## 重现实验 03 补充采集
 
+| N45 · SRU 重复单元 | N46 · 薄层色谱板 |
+| --- | --- |
+| ![N45 · SRU 重复单元](../../tests/fixtures/svg/reference/N45.png) | ![N46 · 薄层色谱板](../../tests/fixtures/svg/reference/N46.png) |
+
+两张图取自已归档的 ChemDraw 文件，供辨认对象。复核时还要检查括号关联的键、泳道和斑点的 Rf 值，详见[实验 03](experiment-03.md#逐项结果)。
+
 在仓库根目录用已安装开发依赖的 Python 运行以下命令。已有 ZIP 时可直接解压，跳过生成步骤。
 
 ```bash

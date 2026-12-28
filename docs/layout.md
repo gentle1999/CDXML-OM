@@ -1,22 +1,27 @@
-# Automatic layout after OM edits
+# How layout resolves an edit
 
 English | [简体中文](zh-CN/layout.md)
 
-Use [Canvas](canvas.md) to edit a new page or an existing file in physical units.
-A canvas accumulates changes to logical controls until layout or export.
-A page preview submits that page. A CDXML export submits all outstanding pages.
-After creating or identifying its components, the canvas uses the same typed
-geometry operations described below. Its last request is visible in
-`canvas.last_layout`.
+[Canvas](canvas.md) records edits in the object's local coordinates. Layout
+maps the changed controls to typed OM fields and updates dependent placements.
+SVG requests solve the requested page and its dependencies. CDXML output
+includes all pending pages. Inside a [transaction](canvas.md#preview-and-commit-a-group-of-edits)
+a preview stays private until commit. `canvas.last_layout` describes the last
+published revision. An export still has to write all requested drawing elements.
+
+Use [cleanup](cleanup.md) when you want a different molecular projection, a
+rearranged reaction or a new residue wrap. Changing a label or moving an
+endpoint does not request this kind of redraw.
 
 For direct edits to the native OM, `doc.auto_layout` defaults to `True`. Moving an atom records an edit in the
 object model (OM). Read `text.position` or `fragment.bounding_box` to see
 what moved with it. You can export [SVG](svg.md) or save CDXML first and
 get the same result. An untouched document keeps its original layout.
 
-Use `obj.geometry` to move one component or `doc.geometry(*items)` for a
-selection. See [Group and transform objects](geometry.md) for rotation,
-relative placement and table cell coordinates.
+See [group transforms](geometry.md) for an example with a fixed pivot.
+The following tables explain how the typed document tracks the resulting changes.
+
+![Moving the peak updates connected labels and lines before the snapshot goes to CDXML and SVG.](assets/guide/en/layout.svg)
 
 ## When layout runs
 
@@ -32,8 +37,7 @@ relative placement and table cell coordinates.
 | Call `doc.clear_geometry_cache()` | Discard measured coordinates, page plans, snapshots and projected XML. Both committed edits and pending operations survive. |
 
 `doc.geometry_version` tracks logical edits and changes to session references.
-A [relative position assignment](geometry.md#keep-a-local-origin-as-the-contents-change)
-can fix an imported group's origin. Setting a different origin or discarding
+A relative position assignment can fix an imported group's origin. Setting a different origin or discarding
 the axes also changes the version. Reading local or page coordinates, exporting
 and clearing the cache leave it unchanged.
 
@@ -211,42 +215,45 @@ these cases, including interruptions during publication.
 
 ## Move a double-bond endpoint
 
-Start a new drawing with explicit atom coordinates. `measure_fragment(fragment)`
-measures a positioned fragment. `measure_text(text)` estimates a text frame at
-its baseline. Both read the OM and return a `BoundingBox`, or `None` when there
-is insufficient geometry. The example stores the initial frame, then moves just
-the left endpoint. Shortening the bond by one point reduces the separation of
-the two strokes by 0.18 pt. Each horizontal edge moves inwards by 0.09 pt.
+Move the left carbon of a double bond 1 pt to the right. The bond gets shorter,
+so the distance between the two strokes shrinks by 18% of 1 pt. The top and
+bottom edges each move in by 0.09 pt. The canvas keeps the page size fixed.
+Use `measure_fragment` on each solved document to check the extent of the ink.
 
 ```python
-from cdxml_om import BondOrder, BoundingBox, CDXMLDocument
+from cdxml_om import BoundingBox
+from cdxml_om.canvas import Canvas, StyleSheet
 from cdxml_om.geometry import Role, coordinates_of
 from cdxml_om.layout import measure_fragment
 
-doc = CDXMLDocument.new()
-doc.root.line_width = 1.3
-doc.root.bond_spacing = 18
-page = doc.pages.create()
-fragment = page.fragments.create()
-a = fragment.nodes.create(position=(110, 120))
-b = fragment.nodes.create(position=(130, 120))
-fragment.bonds.create(begin=a, end=b, order=BondOrder.DOUBLE)
-fragment.bounding_box = measure_fragment(fragment)
-doc.root.bounding_box = fragment.bounding_box
-assert doc.root.bounding_box == BoundingBox(110, 117.55, 130, 122.45)
+board = Canvas(unit="pt", stylesheet=StyleSheet(line_width=1.3, bond_spacing=18))
+canvas_page = board.add_page(width=200, height=180)
+molecule = canvas_page.molecule(at=(110, 120))
+left = molecule.atom("C", at=(0, 0))
+right = molecule.atom("C", at=(20, 0))
+molecule.bond(left, right, order=2)
 
-a.geometry.position = (111, 120)
-assert fragment.bounding_box == doc.root.bounding_box == BoundingBox(111, 117.64, 130, 122.36)
+initial = board.to_document().pages[0].fragments[0]
+assert measure_fragment(initial) == BoundingBox(110, 117.55, 130, 122.45)
+
+left.translate(1, 0)
+drawing = board.layout()
+drawing.save("edited.cdxml")
+page = drawing.to_document().pages[0]
+fragment = page.fragments[0]
+a, b = fragment.nodes
+assert measure_fragment(fragment) == BoundingBox(111, 117.64, 130, 122.36)
 
 coords = {c.name: c for c in coordinates_of(a)}
 assert coords["position"].role is Role.ANCHOR
 assert coords["position"].value == a.position
 assert coords["xyz"].value is None
-
-svg = doc.to_svg(strict=True)
-doc.to_file("edited.cdxml")
-assert CDXMLDocument.from_file("edited.cdxml").to_svg(strict=True) == svg
+assert Canvas.from_file("edited.cdxml").to_svg() == drawing.to_svg()
 ```
+
+`measure_fragment(fragment)` measures the positioned fragment. `measure_text(text)`
+estimates a text frame at its baseline. Both read the model and return
+a `BoundingBox`, or `None` if there is too little geometry to measure.
 
 ## Inspect a component's coordinates
 
@@ -278,6 +285,25 @@ these cases by owner and available controls. For instance, a TLC plate with four
 corners can derive its frame from them and its labels. With only a placement box,
 the diagram needs that box to locate the plate.
 
+### Transforms and constraints
+
+On the canvas, use [local and page coordinates](geometry.md). For an imported
+object the adapter respects the constraints of its native representation.
+
+- An atom at (18, 27) in a cell with origin (100, 50) is at (118, 77) on
+  the outer page. Moving the table by (10, −5) moves the atom to (128, 72)
+  while leaving the cell coordinates intact. Nested cell origins accumulate.
+- Tables rotate by multiples of 90°. Spectra and plasmid maps support
+  translation and uniform scaling. Unsupported rotations raise `MutationError`.
+- A tracked Rf label follows its TLC spot. An absolute label can stay in
+  place. For edits that must succeed together, use a [transaction](canvas.md).
+- In a native document, a selection made with `doc.geometry(*items)` moves
+  shared vertices once. Select `include_external_vertices=False` to leave
+  external vertices in place when moving a group. Native scaling supports
+  `scale_strokes=True` to scale stroke widths explicitly. See the
+  [component tests](../tests/unit/editing/test_component_geometry.py) and
+  [transform tests](../tests/roundtrip/test_geometry_transforms.py).
+
 ## Inspect the resolved drawing
 
 Continue with the double bond above. Call `resolve_page(page)` to inspect
@@ -291,7 +317,7 @@ bond = fragment.bonds[0]
 assert view.connections[bond] == (a, b)
 assert view[bond].container is fragment
 assert view[a].anchor == a.position
-assert view.bounds == fragment.bounding_box
+assert view.bounds == measure_fragment(fragment)
 assert not view.issues
 ```
 
@@ -428,6 +454,12 @@ the values and the scope of recalculation.
 The separate ChemDraw comparisons below use controlled reference drawings.
 
 ## 39 controlled edits
+
+| B12 · Before editing | C12 · Color edit |
+| --- | --- |
+| ![Blue bond beside the word Red](../tests/fixtures/svg/reference/B12.png) | ![The bond turns red](../tests/fixtures/svg/reference/C12.png) |
+
+This pair checks color. Both ChemDraw PNGs occupy the same area. The foreground mask alone would miss the change from blue to red.
 
 [Experiment 02](../tests/fixtures/chemdraw/experiments/02/) includes 31 atom
 moves, two appended characters, one font change, four recolorings and one image

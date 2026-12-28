@@ -2,6 +2,17 @@
 
 [English](../compatibility.md) | 简体中文
 
+按最终用途选择检查方法。即使一段未知 XML 可以随文档保留，严格导出 SVG 时仍可能报告不支持该对象。
+
+| 目标 | 检查方法 |
+| --- | --- |
+| 保留现有文档 | 查看 [XML 保真范围](xml-fidelity.md)，用 `CDXMLDocument.from_file` 打开文件。要编辑可识别的逻辑对象，可用[画布](canvas.md)保留底层文档。 |
+| 让 ChemDraw 继续处理分组反应 | 保留分组工作稿，另存[页面级交换副本](chemistry.md#同位素和原子映射)。 |
+| 读回金属中心 | 查看[配位构型恢复](stereochemistry.md)。有些构型需要非显示注释或显式氢才能唯一识别。 |
+| 比较图面 | 参阅 [SVG 矩阵](svg-coverage.md)和[整理记录](cleanup.md)。若仅源编号变化而图形相同，绘图对照通过。对象引用仍需单独检查。 |
+
+## 文档解析与编辑
+
 解析器接受本地文件、Unicode 字符串和 XML 字节串，并由 libxml2 处理声明的编码。解析会
 禁用外部实体解析、DTD 加载和网络访问。内部 DTD 声明和未展开实体引用保留在树中。根标签
 不是精确的 `CDXML` 或 XML 格式错误时会抛出 `ParseError`；已知字段的错误值和未解析引用
@@ -199,6 +210,12 @@ ChemDraw 在[图 S27](chemdraw-corpus.md#大型反应能量图)中写入 `Colore
 新建区域使用 `ColoredMolecularArea`。若下游工具严格按固定 DTD 校验 XML，需留意这一差异。
 
 ## 应用观察记录
+
+| ChemDraw 原图 · B01 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中指向 OH 的实心楔形键](../../tests/fixtures/svg/reference/B01.png) | ![渲染出的指向 OH 的实心楔形键](../assets/render/B01.svg) |
+
+看 B01 时，先检查楔形键的宽端是否靠近 OH。要确认保存后构型仍然正确，还要[读回立体化学信息](stereochemistry.md)。
 
 [样例复验](../../examples/render_samples/README.zh-CN.md)时，D04 九点曲线在 100% 缩放下显示平滑，
 未再出现 “vector too long”。D06 只有空框，D07 显示折线和刻度。这一组只检查了显示。

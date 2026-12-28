@@ -1,65 +1,64 @@
 # CDXML-OM documentation
 
-English | [简体中文](zh-CN/index.md)
+English | [简体中文](zh-CN/index.md) · [Install and draw your first page](../README.md) · [Examples](examples.md) · [Project status](roadmap.md)
 
-This documentation describes the typed XML object model, the source evidence
-it covers, and its conservative compatibility boundaries. It does not claim
-complete CDXML grammar validation or ChemDraw interoperability.
+Start with `Canvas` to position objects, connect them and export a drawing.
+Use `CDXMLDocument` when you need the exact CDXML fields, ID references or
+validation report. Both APIs can read existing CDXML and export SVG.
 
-## User guides
+| [Build a free-energy diagram](canvas.md) | [Draw a reaction from SMILES](chemistry.md) |
+| --- | --- |
+| ![A and B connected through a transition state](assets/profile.svg) | ![An acid and an alcohol give an ester and water](assets/reaction.svg) |
 
-- [Draw on a canvas](canvas.md) covers physical units, local coordinates and how to draw or reopen S31.
-- [ChemDraw style sheets](stylesheets.md) shows how to reuse document settings and draw editable molecules and reactions.
-- [Group and transform objects](geometry.md) covers selections, groups, transformations and coordinate spaces.
-- [Automatic layout](layout.md) explains dependent placements, single-field patches and the 39 controlled edits.
-- [SVG export and comparison](svg.md) covers rendering a page and checking it against a ChemDraw PNG.
-- [SVG feature matrix](svg-coverage.md) lists checked drawings, visual differences and local regressions.
+## Choose a starting point
 
-- [User guide](user-guide.md) — opening, navigating, editing, creating, text,
-  reactions, validation, and raw XML access.
-- [Feature support](feature-support.md) — supported models and APIs, exact
-  pinned-source scope, and explicit limits.
-- [Public API naming](api-naming.md) — Python names for generated model
-  collections, fields, acronyms, and source spelling exceptions.
-- [Compatibility and preservation](compatibility.md) — parsing, identity,
-  mixed content, mutation, and validation behavior.
-- [XML fidelity and encodings](xml-fidelity.md) — accepted encodings, retained
-  structures, and structural versus lexical guarantees.
-- [Runtime performance](performance.md) — reproducible 1k/10k/50k indexed
-  lookup benchmark methodology and results.
-- [ChemDraw corpus and application evidence](chemdraw-corpus.md) — provenance,
-  structural round trips, candidate preparation, and application verification.
-- [Interactive examples](examples.md) — three bilingual notebooks and safe
-  execution/update commands.
+| What you have | First operation | Next step |
+| --- | --- | --- |
+| A blank page | `board = Canvas()` then `board.add_page(width=12, height=5)` | [Draw and edit an energy profile](canvas.md) |
+| A ChemDraw style sheet | `Canvas.from_file("journal.cds")` | [Inherit or override fonts, colors and lengths](stylesheets.md) |
+| A CDXML drawing | `Canvas.from_file("drawing.cdxml", unit="mm")` | [Move, rotate or scale objects and groups](geometry.md) |
+| A CDXML file to use only as a template | `Canvas.from_stylesheet("drawing.cdxml")` | [Reuse the defaults on a blank canvas](stylesheets.md) |
+| SMILES, InChI, MOL, RXN or an RDKit object | `page.molecule_from_smiles("CCO", at=(3, 2))` | [Draw molecules and reactions, inspect isotopes and maps](chemistry.md) |
+| A document to inspect or repair | `CDXMLDocument.from_file("drawing.cdxml")` | [Read fields, resolve references and validate](user-guide.md) |
+
+Import `Canvas` from `cdxml_om.canvas` and `CDXMLDocument` from `cdxml_om`.
+The drawing examples use centimeters by default, with the origin at the upper left.
+The [example collection](examples.md) includes a complete redraw of Figure S31,
+a molecule and reaction gallery, and three executable notebooks.
+
+## Edit and export
+
+- [Canvas](canvas.md) covers editing an existing drawing, transactions, savepoints and snapshots.
+- [Coordinate spaces and groups](geometry.md) explains where to put a pivot and how parent transforms affect children.
+- [Layout after edits](layout.md) shows how a change updates dependent geometry and when fields are solved.
+- [Cleanup](cleanup.md) redraws a selected structure, arranges a reaction or wraps a sequence of residues. Opening a file preserves the existing layout.
+- [Stereochemistry](stereochemistry.md) covers wedges, E/Z, axial chirality, coordination views and recovery after a ChemDraw save.
+- [SVG export](svg.md) covers the CLI, page selection, diagnostics and visual comparisons.
+
+## Check compatibility
+
+| Question | Evidence |
+| --- | --- |
+| What changes on a save? | [XML structure and encoding](xml-fidelity.md), [program credits, identity and validation](compatibility.md) |
+| Which CDXML fields can I edit? | [Typed model inventory](feature-support.md), [Python naming conventions](api-naming.md) |
+| How close is the rendering? | [SVG feature matrix](svg-coverage.md) with 85 features and 107 native references |
+| What did ChemDraw reopen? | [59 file-level comparisons](chemdraw-corpus.md) and [36 cleanup cases](cleanup.md#comparison-with-native-chemdraw-cleanup) |
+| Which tests support these claims? | [Coverage methodology](coverage.md), [field-to-test index](feature-tests.md), [RDKit differential checks](rdkit-differential.md) |
 
 ## Developer guides
 
-- [Developer guide](developer-guide.md) — evidence-first schema and runtime
-  changes, code generation, tests, and release checks.
-- [Architecture](architecture.md) covers code generation, a bond edit from read to
-  reload, and where to change and test each layer.
-- [Schema and compiler](schema.md) — canonical schema, static generation, and
-  provenance.
-- [Schema maintenance](schema-maintenance.md) — offline API snapshot diffs and
-  explicit pinned-source hash checking.
-- [Offline ingestion](ingestion.md) — safe local-source candidate imports.
-- [Specification evidence baseline](specification-baseline.md) — DTD/SDK source
-  facts and unresolved source anomalies.
-- [Coverage methodology](coverage.md) — denominators, test evidence, and fresh
-  report commands.
-- [Optional RDKit differential checks](rdkit-differential.md) compare molecular graphs during development.
-- [Feature-to-test index](feature-tests.md) — all 762 DTD attribute cases,
-  grouped by exact XML owner.
-- [Release process](releasing.md) — version tags, artifact checks, PyPI Trusted
-  Publishing, and GitHub releases.
-- [Release artifact audit](release-audit.md) — package contents, DTD source
-  boundary, and maintainer follow-up.
+- [Developer guide](developer-guide.md) maps a change to its implementation and tests.
+  [Architecture](architecture.md) follows the four representations, incremental layout and publication.
+  [Performance](performance.md) measures indexed operations.
+- [Schema compiler](schema.md), [maintenance](schema-maintenance.md),
+  [offline ingestion](ingestion.md) and the [specification baseline](specification-baseline.md)
+  cover generated models and their sources.
+- [Roadmap](roadmap.md), [release process](releasing.md), [artifact audit](release-audit.md)
+  and [changelog](../CHANGELOG.md) track readiness and breaking changes.
 
 ## Architecture decisions
 
-- [ADR 0001: conservative references, IDs, and mixed content](adr/0001-conservative-reference-and-content-boundaries.md)
-- [ADR 0002: semantic static metadata organization](adr/0002-semantic-static-metadata.md)
+- [ADR 0001 on references, IDs and mixed content](adr/0001-conservative-reference-and-content-boundaries.md)
+- [ADR 0002 on static metadata](adr/0002-semantic-static-metadata.md)
 
-The repository [README](../README.md) contains installation and a runnable
-quick-start example. See the [Chinese documentation index](zh-CN/index.md) for
-Simplified Chinese pages.
+**Author** Miao-jiong Tang · [mj_t@zju.edu.cn](mailto:mj_t@zju.edu.cn) · [MIT license](../LICENSE)

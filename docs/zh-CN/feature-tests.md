@@ -4,6 +4,8 @@
 
 本索引按确切 XML 所属标签分组，列出固定 DTD 的全部 762 组元素/属性特性及其独立特性 ID。每个 ID 链接到参数化测试源码；目录中的 `pytest_nodeid` 是权威、可直接复制的完整节点 ID。
 
+![规范记录经过类型化、执行测试和重新读回校验，才能计入往返覆盖。](../assets/guide/zh/evidence.svg)
+
 所有行使用同一参数化测试函数：
 
 `tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[<feature-case-id>]`
@@ -11,7 +13,7 @@
 例如，`feature:n@Element` 对应节点 `tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[feature:n@Element]`。单独运行：
 
 ```sh
-uv run pytest 'tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[feature:n@Element]'
+uv run --locked --extra dev pytest 'tests/coverage/test_full_schema_feature_evidence.py::test_mapped_pair_parse_read_mutate_serialize_reload[feature:n@Element]'
 ```
 
 完整目录在 [`feature_cases.json`](../../tests/coverage/feature_cases.json)；参数化测试实现在 [`test_full_schema_feature_evidence.py`](../../tests/coverage/test_full_schema_feature_evidence.py)。所有特性用例是否当前通过并完成往返，以新鲜 JUnit 绑定覆盖率报告为准；该对应关系不意味着测试了每种词法值/组合或所有 ChemDraw 语义。

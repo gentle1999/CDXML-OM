@@ -1,5 +1,7 @@
 # Release workflow
 
+English | [简体中文](zh-CN/releasing.md)
+
 The release workflow is [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 Only a pushed tag matching `v*` starts it. The workflow validates that the tag is
 exactly `v` followed by the canonical PEP 440 version in
@@ -41,6 +43,8 @@ deletion. These repository settings require a maintainer to configure them;
 the checked-in workflow does not change settings.
 
 ## What the workflow does
+
+![Version tag, build and verification, PyPI publication, then a GitHub release from the same artifacts.](assets/guide/en/release.svg)
 
 1. The unprivileged build job installs the locked development environment and
    runs Ruff, Pyright, mypy, pytest, tutorial notebook execution, corpus

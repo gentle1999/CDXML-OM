@@ -7,6 +7,10 @@ candidate. It never fetches URLs, executes page scripts, updates canonical YAML,
 or generates runtime code. Candidate JSON retains the source path and SHA-256;
 diff output is evidence for review, not an apply plan.
 
+![DTD, SDK and CDXML sources become candidates for review before compiling canonical definitions to Python.](assets/guide/en/schema.svg)
+
+This guide covers the first two steps. [Maintenance](schema-maintenance.md) covers reviewed changes.
+
 ```sh
 python -m tools.schema_importer import-dtd schema/sources/revvity-CDXML.dtd \
   --output build/revvity-dtd.candidate.json

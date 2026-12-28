@@ -32,6 +32,12 @@ independent application-verification artifact.
 
 ## Readable scene candidates
 
+These previews come from the CDXML-OM renderer. Open the source files in ChemDraw for the separate display checks.
+
+| `01_before_after` | `02_reaction_and_resources` |
+| --- | --- |
+| ![Two graph fragments](../../docs/assets/render/01_before_after.svg) | ![Text and reaction](../../docs/assets/render/02_reaction_and_resources.svg) |
+
 | File | Intended inspection |
 | --- | --- |
 | [`01_before_after.cdxml`](01_before_after.cdxml) | Clearly separated before C–C and after C=C–O drawings. The after copy changes the original bond order, creates a node, changes its element to O, and creates a bond. This is a drawing/edit demonstration, not a reaction prediction. |
@@ -47,6 +53,10 @@ and the [ForegroundColor SDK page](https://chemapps.stolaf.edu/iupac/cdx/sdk/pro
 describe these boundaries.
 
 ## Isolated probes
+
+![ChemDraw output for the numeric spectrum with four sample positions](../../tests/fixtures/svg/reference/SDK.png)
+
+ChemDraw PNG of [the numeric spectrum probe](probe_spectrum_sdk_required_fields.cdxml).
 
 These small files are diagnostic hypotheses, not polished structures or
 claims of ChemDraw-valid syntax. Try the three scene candidates first, then

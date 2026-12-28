@@ -7,6 +7,8 @@ Canonical files live in `schema/canonical/`; source manifests and notes live in
 `schema/overrides/`. The compiler converts YAML into frozen, slotted Python IR
 objects. No runtime package module loads YAML.
 
+![DTD, SDK and CDXML sources become candidates for review before compiling canonical definitions to Python.](assets/guide/en/schema.svg)
+
 All four YAML files use format version 2. In `properties.yaml`, each
 property declares an `owners` list of object IDs. A property on a single
 object uses the same form, for example `owners: [node]`. The importer merges

@@ -365,20 +365,24 @@ def test_rejected_inputs_leave_no_members_ids_or_draft(method, value, options):
     assert len(_check(board).find(Molecule)) == 2
 
 
-@pytest.mark.parametrize("relative", ("docs/stylesheets.md", "docs/zh-CN/stylesheets.md"))
-def test_style_guide_combines_hand_drawing_and_graph_inputs(relative, monkeypatch):
+@pytest.mark.parametrize("relative", ("docs/chemistry.md", "docs/zh-CN/chemistry.md"))
+@pytest.mark.parametrize("with_hand_drawing", (False, True))
+def test_style_guide_combines_hand_drawing_and_graph_inputs(
+    relative, with_hand_drawing, monkeypatch
+):
     from tests.unit.tooling.test_documentation import ROOT, _fenced_blocks
 
     monkeypatch.chdir(ROOT)
     markdown = (ROOT / relative).read_text(encoding="utf-8")
-    blocks = [s for lang, s in _fenced_blocks(markdown) if lang == "python"]
-    template = next(s for s in blocks if "import Canvas, StyleSheet" in s)
-    graphs = next(s for s in blocks if "import rdChemReactions" in s)
+    template, graphs = (s for lang, s in _fenced_blocks(markdown) if lang == "python")
+    if with_hand_drawing:
+        styles = (ROOT / relative).with_name("stylesheets.md").read_text(encoding="utf-8")
+        template = next(s for lang, s in _fenced_blocks(styles) if lang == "python")
     scope = {}
     exec(compile(template + "\n" + graphs, relative, "exec"), scope)
     assert scope["cdxml"] == scope["board"].to_cdxml()
     assert scope["svg"] == scope["board"].to_svg()
-    assert len(_check(scope["board"]).find(Molecule)) == 6
+    assert len(_check(scope["board"]).find(Molecule)) == (6 if with_hand_drawing else 5)
     assert len(scope["equation"].atom_map) == 2
     exchange = CDXMLDocument.from_string(scope["exchange"])
     (step,) = exchange.find(ReactionStep)
@@ -386,7 +390,7 @@ def test_style_guide_combines_hand_drawing_and_graph_inputs(relative, monkeypatc
     assert [n.isotope for n in step.reaction_step_atom_map] == [18, 18, 13, 13]
 
 
-@pytest.mark.parametrize("relative", ("docs/stylesheets.md", "docs/zh-CN/stylesheets.md"))
+@pytest.mark.parametrize("relative", ("docs/stereochemistry.md", "docs/zh-CN/stereochemistry.md"))
 def test_guide_recovers_coordination_permutation_from_a_saved_drawing(
     relative, tmp_path, monkeypatch
 ):

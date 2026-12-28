@@ -105,6 +105,10 @@ SDK 拼法记录为别名。读取和修改单一拼法时会保留原大小写�
 若两种拼法同时存在，即使值相同，类型化读取和验证也会报告冲突，不会猜测应保留哪一个。
 解析和序列化会保留这两个原始属性，调用方可显式修复。
 
+[光谱探针](../../examples/render_samples/probe_spectrum_sdk_required_fields.cdxml)把 `400 0.2 500 0.5` 写成 `spectrum` 的文本。设定 `XSpacing="1.0"` 后，ChemDraw 画出四个等间距的采样点。把这四个数拆成两对坐标会得到另一条曲线。
+
+![ChemDraw 导出的四点折线，第三个采样点最高](../../tests/fixtures/svg/reference/SDK.png)
+
 ## 来源记录与刷新
 
 每个存档页面的实际 Memento URL、抓取时间戳、获取时间、原始字节大小、SHA-256 和 locator

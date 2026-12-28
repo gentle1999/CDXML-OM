@@ -2,12 +2,13 @@
 
 [English](../feature-support.md) | 简体中文
 
-本页说明当前 Python API 的能力。它与[覆盖率计量方法](coverage.md)分开：后者说明
-如何统计映射和测试证据。
+编写绘图脚本可从[逻辑画布](canvas.md)、[样式表](stylesheets.md)、[RDKit 输入](chemistry.md)或[整理命令](cleanup.md)开始。
+要判断一份文件能保留哪些信息，请查看 [XML 保真](xml-fidelity.md)、[构型恢复](stereochemistry.md)和 [SVG 特性矩阵](svg-coverage.md)。
+下表按类型化 OM 统计字段，测试口径见[覆盖率计量方法](coverage.md)。
 
 ## 来源限定的范围
 
-截至 **2026-10-05** 的已接受、绑定当前源码指纹的新鲜证据运行报告：
+**2026-12-28** 复测时，`tests/coverage/` 下 1,587 项测试全部通过。下表按不同特性计数。
 
 | 特性集合 | 已实现并类型化 | 已测试 | 往返验证 |
 | --- | ---: | ---: | ---: |
@@ -41,6 +42,10 @@ wrapper，不是第 54 个 DTD 模型。`CDXMLDocument` 是手写文档 facade�
 完整测试目录见[特性测试索引](feature-tests.md)。分组仅便于查找，不意味着额外化学语义。
 
 ### 文档、页面布局和富文本
+
+| ChemDraw 原图 · B10 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中下标 2 和粗斜体 Sample](../../tests/fixtures/svg/reference/B10.png) | ![渲染出的下标 2 和粗斜体 Sample](../assets/render/B10.svg) |
 
 | XML 标签 | 公开模型 | 往返测试特性 ID |
 | --- | --- | --- |
@@ -113,6 +118,10 @@ wrapper，不是第 54 个 DTD 模型。`CDXMLDocument` 是手写文档 facade�
 | `sequence` | `Sequence` | [`feature-element:sequence`](../../tests/coverage/test_full_schema_feature_evidence.py) |
 
 ### GEP、TLC 与化学计量记录
+
+| ChemDraw 原图 · N46 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中两个泳道中高度不同的斑点](../../tests/fixtures/svg/reference/N46.png) | ![渲染出的两个泳道中高度不同的斑点](../assets/render/N46.svg) |
 
 | XML 标签 | 公开模型 | 往返测试特性 ID |
 | --- | --- | --- |
@@ -240,13 +249,13 @@ DTD 属性分开计数。测试目录为 [`sdk_extension_cases.json`](../../test
 
 - 覆盖结果限定于固定 DTD、审查过的 SDK XML 扩展和已测试 API 操作，不证明兼容所有
   ChemDraw 生成文档、CDXML 修订版或厂商扩展，也不声称对不透明扩展和源语法执行完整 XML DTD 验证。
-- `validate()` 不检查化学正确性；除有文档记录的类型化 XML 约定外，不推断键、结构、反应
-  或光谱含义。
+- `validate()` 校验文档结构、字段值和已知引用。化学图转换与构型恢复分别见
+  [RDKit 输入](chemistry.md)和[立体化学读回](stereochemistry.md)。
 - `Spectrum.samples` 支持空白分隔的有限数值。其他编码可通过 `Spectrum.data` 保留原文。
 - 未知 XML 会被保留，但不会提升为类型化模型。特别是，未声明的 `bracket` 不会产生模型类。
 - [资源编辑](user-guide.md#字体和颜色)会更新规范声明的显式字体和颜色引用。直接修改 XML
   或从集合中移除行会绕过这些检查。库不会推断未知引用或级联删除对象。
-- 此覆盖报告不涉及二进制 CDX 读写或 ChemDraw 实机验证。
+- 此覆盖报告不涉及二进制 CDX 图纸或 ChemDraw 实机验证。[二进制样式表读取器](stylesheets.md)可以读取 `.cds` 默认值。
 - 输出保留 XML 结构，但不保证逐字节或全部词法格式与输入一致。
 
 ## 重新生成特性证据
@@ -255,10 +264,10 @@ DTD 属性分开计数。测试目录为 [`sdk_extension_cases.json`](../../test
 
 ```sh
 evidence_dir="$(mktemp -d "${TMPDIR:-/tmp}/cdxml-om-feature-run.XXXXXX")"
-uv run python -m tools.schema_compiler test-features \
+uv run --locked --extra dev python -m tools.schema_compiler test-features \
   --run-evidence "$evidence_dir/feature-run.json" \
   --junitxml "$evidence_dir/feature-run.xml" -- tests/coverage
-uv run python -m tools.schema_compiler coverage \
+uv run --locked --extra dev python -m tools.schema_compiler coverage \
   --test-run "$evidence_dir/feature-run.json" --format text
 ```
 

@@ -38,11 +38,17 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
 
 ## 60 项创建清单（首批 20 项已标记）
 
+下面各组的配图取自已经归档的 ChemDraw 原图，供辨认对象和检查显示细节。交付时仍需保存可编辑的 CDXML，并记录实际操作结果。
+
 总数为分子 13 项、立体化学 9 项、键类型 8 项、反应 10 项、文档对象 15 项和高级对象 5 项。标为“首批”的 20 项优先建立常见分子编辑、引用、资源和多页文档基线；不要求先完成 query、自由基、少见键型或高级对象。
 
 每个采集文件都须满足上面的真实保存、来源和分享权限要求。
 
 ### 分子（13 项，首批 8 项）
+
+| 同位素 · 碳-13 | 盐 · 两个独立离子 |
+| --- | --- |
+| ![同位素 · 碳-13](../../tests/fixtures/svg/reference/mol-isotope-13c.png) | ![盐 · 两个独立离子](../../tests/fixtures/svg/reference/mol-salt-multi-fragment.png) |
 
 | 优先 | Case ID / filebase | 文件名 | 在 ChemDraw 中创建并检查 |
 | --- | --- | --- | --- |
@@ -62,6 +68,10 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
 
 ### 立体化学（9 项，首批 4 项）
 
+| 实心楔形键 | 虚楔形键 |
+| --- | --- |
+| ![实心楔形键](../../tests/fixtures/svg/reference/B01.png) | ![虚楔形键](../../tests/fixtures/svg/reference/B02.png) |
+
 | 优先 | Case ID / filebase | 文件名 | 在 ChemDraw 中创建并检查 |
 | --- | --- | --- | --- |
 | 首批 | `stereo-wedge-bond` | `stereo-wedge-bond.cdxml` | 画一个可判定手性的四面体中心，使用真实实楔键连接其取代基。 |
@@ -76,6 +86,10 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
 
 ### 键类型（8 项）
 
+| 氮指向硼的配位键 | 连接羟基的波浪键 |
+| --- | --- |
+| ![氮指向硼的配位键](../../tests/fixtures/svg/reference/B22.png) | ![连接羟基的波浪键](../../tests/fixtures/svg/reference/B26.png) |
+
 | 优先 | Case ID / filebase | 文件名 | 在 ChemDraw 中创建并检查 |
 | --- | --- | --- | --- |
 | 后续 | `bond-single-double-triple` | `bond-single-double-triple.cdxml` | 在一个文件中分别画单键、双键和三键，确保各键连接正确原子且键级由应用保存。 |
@@ -88,6 +102,10 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
 | 后续 | `bond-crossed` | `bond-crossed.cdxml` | 创建 ChemDraw crossed bond 类型并检查 CDXML 中的键属性，不用两条交叉装饰线代替。 |
 
 ### 反应（10 项，首批 3 项）
+
+| 普通箭头与平衡箭头 | 箭头上下的条件文字 |
+| --- | --- |
+| ![普通箭头与平衡箭头](../../tests/fixtures/svg/reference/B29.png) | ![箭头上下的条件文字](../../tests/fixtures/svg/reference/B30.png) |
 
 | 优先 | Case ID / filebase | 文件名 | 在 ChemDraw 中创建并检查 |
 | --- | --- | --- | --- |
@@ -103,6 +121,10 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
 | 后续 | `reaction-integrated-document` | `reaction-integrated-document.cdxml` | 创建两步反应并组合 atom mapping、conditions、reaction plus 和文本说明，作为整体复杂度样本。 |
 
 ### 文档对象（15 项，首批 5 项）
+
+| 下标与粗斜体 | 开放曲线与首尾重合的曲线 |
+| --- | --- |
+| ![下标与粗斜体](../../tests/fixtures/svg/reference/B10.png) | ![开放曲线与首尾重合的曲线](../../tests/fixtures/svg/reference/B36.png) |
 
 | 优先 | Case ID / filebase | 文件名 | 在 ChemDraw 中创建并检查 |
 | --- | --- | --- | --- |
@@ -123,6 +145,10 @@ tests/fixtures/chemdraw/manual/<actual-version>-<platform>/
 | 后续 | `document-multipage-resource-references` | `document-multipage-resource-references.cdxml` | 在多个页面复用字体/颜色资源，并放置含 atom/bond 引用的分子；确认资源表和对象引用都实际存在。 |
 
 ### 高级对象（5 项）
+
+| 重复单元与方括号 | 带泳道和斑点的 TLC 板 |
+| --- | --- |
+| ![重复单元与方括号](../../tests/fixtures/svg/reference/N45.png) | ![带泳道和斑点的 TLC 板](../../tests/fixtures/svg/reference/N46.png) |
 
 | 优先 | Case ID / filebase | 文件名 | 在 ChemDraw 中创建并检查 |
 | --- | --- | --- | --- |

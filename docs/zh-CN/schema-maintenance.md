@@ -10,6 +10,8 @@ Schema 证据或 override 文件作为额外 API 声明加载。
 
 ## 重新生成 Python 包
 
+![DTD、SDK 和 CDXML 形成候选记录，人工审查后从规范定义编译生成 Python。](../assets/guide/zh/schema.svg)
+
 修改规范或编译器后，在仓库根目录运行以下两条命令。
 
 ```sh

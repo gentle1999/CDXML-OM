@@ -29,6 +29,6 @@ uv run pytest -q --collect-only tests/unit/observation \
 PYTHONHASHSEED=20261226 uv run pytest -q @/tmp/cdxml-observation-reverse.txt
 ```
 
-[Architecture](../../../docs/architecture.md#transactions-and-retained-drawings)
+[Architecture](../../../docs/architecture.md#transactions-and-layout-snapshots)
 describes the contract. The [native geometry cases](../authority/README.md)
 and [cross-layer cases](../unification/README.md) remain separate suites.

@@ -24,6 +24,12 @@ D04 显示平滑曲线，未出现 “vector too long”。D05 没有展开列�
 
 ## 可读场景候选
 
+下列预览由 CDXML-OM 生成。在 ChemDraw 中核对显示效果时，请打开对应的 CDXML 源文件。
+
+| `01_before_after` | `02_reaction_and_resources` |
+| --- | --- |
+| ![两个分子片段](../../docs/assets/render/01_before_after.svg) | ![富文本与反应](../../docs/assets/render/02_reaction_and_resources.svg) |
+
 | 文件 | 检查内容 |
 | --- | --- |
 | [`01_before_after.cdxml`](01_before_after.cdxml) | 清楚分隔修改前 C–C 与修改后 C=C–O。修改后副本改变原有键级、新建节点并将其元素改为 O，再创建一条键。这是绘图/编辑演示，不是反应预测。 |
@@ -38,6 +44,10 @@ ID `4` 是 Times New Roman。SDK 说明 ForegroundColor 使用从 2 开始的色
 记录了这些边界。
 
 ## 隔离探针
+
+![含四个采样位置的数值光谱在 ChemDraw 中的显示](../../tests/fixtures/svg/reference/SDK.png)
+
+ChemDraw 导出的[数值光谱探针](probe_spectrum_sdk_required_fields.cdxml)原图。
 
 以下小文件是诊断假设，不是完整结构，也不宣称语法已被 ChemDraw 确认。请先尝试三个场景候选，再
 逐个单独打开探针，记录哪一个文件改变了应用行为：

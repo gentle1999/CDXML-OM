@@ -66,7 +66,7 @@
 - Preserve stereo and coordination evidence during projection. Keep ambiguous
   assignments unresolved, allow explicit metal hydrogens on request and
   leave space for dative arrows and stacked atom labels.
-- Compare all three [native cleanup commands](docs/stylesheets.md#comparison-with-native-chemdraw-cleanup)
+- Compare all three [native cleanup commands](docs/cleanup.md#comparison-with-native-chemdraw-cleanup)
   on 36 drawings in ChemDraw 25.5. Check repeated saves independently of ID
   renumbering and distinguish text rounding from changes to atom positions.
 - Record the CDXML-OM version in CDXML and SVG [program credits](docs/compatibility.md#program-credits-on-export).
@@ -82,7 +82,7 @@
   including reversed coordination arrows. Retain the source formula and charge.
 - Preserve isotope masses and original RDKit map numbers through native ID
   changes. Read them through `atom.isotope` and `atom.atom_map`. Use
-  [`flatten_reactions=True`](docs/stylesheets.md#isotopes-and-atom-mapping)
+  [`flatten_reactions=True`](docs/chemistry.md#isotopes-and-atom-mapping)
   for a CDXML copy that ChemDraw can resave with page-level reaction steps.
 - Verify isotopic InChI records on write-back. Preserve explicit zero mass
   shifts and mixed hydrogen isotopes when the complete identifier can be

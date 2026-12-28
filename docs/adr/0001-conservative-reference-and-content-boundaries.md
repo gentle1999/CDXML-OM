@@ -57,6 +57,8 @@ from an XML attribute name or a likely chemistry convention.
    significant text without repairing XML; typed creation selects a
    representable legal gap and preserves opaque nodes in place.
 
+![A bond uses the document registry to look up node 6. A text run looks up font 6 in its font table.](../assets/guide/en/id-scopes.svg)
+
 ## Consequences
 
 The parser and serializer preserve raw IDs, resource indexes, and mixed content

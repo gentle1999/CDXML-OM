@@ -57,6 +57,10 @@ consecutive appends and check selective invalidation. These tests have no timing
 
 ## Original registry baseline
 
+![Historical index measurements. The indexed version loads more slowly but resolves IDs and bonds more quickly.](assets/guide/registry.svg)
+
+Both axes use logarithmic scales. Red circles mark the earlier implementation and teal squares the indexed version. The [plot script](../examples/documentation/benchmark.py) reads the two historical reports linked below. Lower points mean less time.
+
 The registry benchmark measures deterministic synthetic documents with exactly
 1,000, 10,000, and 50,000 document-scoped objects. Each contains one Page, one
 Fragment, and a near-even split of Nodes and Bonds; every Bond references two

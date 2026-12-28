@@ -7,26 +7,26 @@ classes expose typed fields. The document also owns a logical geometry model
 for edits. Geometry queries, SVG rendering and CDXML serialization read the
 same resolved state. The retained tree preserves unknown content.
 
-```text
-Build     DTD, SDK, examples → candidates and review → schema/canonical/
-                                                              ↓
-                                                    tools/schema_compiler
-                                                              ↓
-                                                    _generated/ Python
-                                                              ↓
-Runtime   CDXML ⇄ retained XML components ⇄ typed OM ⇄ logical canvas
-                                             │
-                                     shared page geometry → SVG
-```
+![CDXML, the XML tree, typed fields and canvas controls in both directions. The solved OM also feeds SVG.](assets/guide/en/architecture.svg)
 
 The arrows show data flow. Applications import the public API from
 [`cdxml_om`](../src/cdxml_om/__init__.py). The [wheel](../pyproject.toml) packages
 handwritten and generated code from `src/cdxml_om/`. The `schema/`, `tools/` and
 `tests/` directories stay in the repository. The core runtime uses the standard
 library and `lxml`. It loads no YAML, DTD or SDK files. The optional
-[molecule and reaction inputs](stylesheets.md) load RDKit on demand. They convert
+[molecule and reaction inputs](chemistry.md) load RDKit on demand. They convert
 a copy into ordinary canvas atoms, bonds, groups and arrows. The drawing, solver,
 transaction snapshots and exporters remain independent of RDKit.
+
+## How a request reaches the drawing
+
+| Request | Owner | Effect |
+| --- | --- | --- |
+| [Read a style sheet](stylesheets.md) | [CDS reader](../src/cdxml_om/io/cds.py) and [style defaults](../src/cdxml_om/canvas/stylesheet.py) | Seed a blank canvas with resolved lengths, colors and fonts. A CDXML template can supply the same defaults. |
+| [Create a molecular graph](chemistry.md) | [Input adapters](../src/cdxml_om/canvas/importers/) | Interpret a copy of the input and produce editable objects. RDKit is optional for ordinary drawing and CDXML import. |
+| [Rearrange a selection](cleanup.md) | [Cleanup commands](../src/cdxml_om/canvas/cleanup/) | Explicit editing operations with a rollback boundary. Only the structure command requires RDKit. |
+| Solve and export | [Component adapters](../src/cdxml_om/canvas/adapters/), [layout](../src/cdxml_om/layout/) and [geometry](../src/cdxml_om/geometry/) | Resolve dependencies, project native fields and share the resulting page with the SVG renderer. |
+| Save a reaction for ChemDraw | [Exchange projection](../src/cdxml_om/canvas/adapters/exchange.py) | `flatten_reactions=True` produces an export copy. The editable reaction stays grouped on the canvas. |
 
 ## Four representations and the direction of layout
 
@@ -43,15 +43,7 @@ the same revision of the typed OM.
 | Typed OM | Concrete fields, defaults, explicit presence, IDs, references and resources | Wrap existing elements or create native objects. |
 | Logical drawing | Physical pages, local controls, parent transforms, molecular topology, paths and attachments | Define, find and edit objects on a `Canvas` in the selected units. |
 
-```text
-New page ────────────────────────────────────┐
-                                             ↓
-File → XML components → typed OM → recover → Canvas
-                            ↑                   │
-                            └─ adapters and layout
-                            ├─ XML components → CDXML
-                            └─ page geometry → SVG
-```
+A blank page starts on the canvas side. When you reopen a file, the adapters bind the logical controls they can recover to the retained OM. Unknown XML can stay in the document without acquiring an editor on the canvas.
 
 On a canvas, the coordinates of a bound OM component are **derived values**.
 For example, a rectangle owns a local corner, size and pose. A resize computes
@@ -186,7 +178,9 @@ there is no explicit ownership information. [Nonprinting annotations](../src/cdx
 record information such as local axes, path breaks and label ownership. Recovery
 uses current native geometry and connectivity. Unknown extensions stay in the XML.
 
-### Transactions and retained drawings
+### Transactions and layout snapshots
+
+![Moving the peak from 60 to 65 mm produces a private preview. Commit publishes 65, rollback restores 60.](assets/guide/en/transaction.svg)
 
 A [shared transaction handle](../src/cdxml_om/core/transactions.py) controls
 both [canvas](canvas.md#preview-and-commit-a-group-of-edits) and
@@ -230,24 +224,16 @@ Explicit transactions separate authored changes, provisional solves and publicat
    the old handles, pending requests, bindings, IDs and indexes. Drawings
    already returned to callers remain readable.
 
-`canvas.layout()` returns a stable `Drawing`. When the caller holds the
-previous drawing, the writer pins its [control rules](../src/cdxml_om/core/revisions.py)
-and [XML source](../src/cdxml_om/core/registry/versions.py). A local motion
-records changed rows without expanding the enclosing group. Reading a detached
-drawing builds its own indexes and binds its rules to that version's elements.
-A rollback records the affected attributes, text and removed children so that
-earlier previews remain readable. Reordering or moving existing XML subtrees
-and exposing a writable tree may require a private copy. `to_document()` always returns an independently
-editable document. [Revision tests](../tests/unit/canvas/test_drawing_revisions.py)
-cover reading older results out of order and releasing the last reader.
+`canvas.layout()` returns a [snapshot](../tests/unit/canvas/test_drawing_revisions.py)
+of the solved drawing. Export CDXML and SVG from this `Drawing` to use the same
+positions in both files. `to_document()` returns an independently editable document.
 
 The [70 logical geometry cases](../tests/unit/authority/README.md) and
 [63 cross-layer cases](../tests/unit/unification/README.md) cover native
 and canvas edits, independent reconstruction, dependency costs, retries,
 mixed selections and interruption during publication.
 
-Reading can populate measurement caches, retire pending work or build an
-index for a retained drawing. The observation tests compare coordinates,
+Reads can populate measurement caches, resolve pending inputs and build indexes. The observation tests compare coordinates,
 references, serialized XML, rendered ink, the next allocation and rollback
 after the same edits. Reads and `flush()` leave an explicit transaction open.
 Outside a transaction, layout and export publish the requested canvas edits.
@@ -442,7 +428,7 @@ parent motion therefore leaves unrelated projections alone. If shared
 vertices or labels need individual adjustments,
 [composition](../src/cdxml_om/geometry/operations/compose.py) visits each
 controller once. A table cell contributes its own translation to the outer
-sheet. See [Group and transform objects](geometry.md) for a runnable example.
+sheet. See [cell offsets](layout.md#transforms-and-constraints) and the runnable [group example](geometry.md).
 
 [Reflow](../src/cdxml_om/layout/engine/reflow.py) measures a candidate in a private
 [GeometryModel](../src/cdxml_om/geometry/coordinates/model.py). The

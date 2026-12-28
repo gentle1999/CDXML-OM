@@ -13,7 +13,7 @@ from cdxml_om.canvas.importers.formats import molecule_from_smiles, reaction_fro
 chem = pytest.importorskip("rdkit.Chem")
 
 
-@pytest.mark.parametrize("relative", ("docs/stylesheets.md", "docs/zh-CN/stylesheets.md"))
+@pytest.mark.parametrize("relative", ("docs/stereochemistry.md", "docs/zh-CN/stereochemistry.md"))
 def test_guide_draws_metal_h_and_leaves_the_vacancy_open(relative, tmp_path, monkeypatch):
     from tests.unit.tooling.test_documentation import ROOT, _fenced_blocks
 

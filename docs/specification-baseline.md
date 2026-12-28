@@ -147,6 +147,10 @@ identical values, typed access and validation report a conflict rather than
 guessing which attribute to keep. Parsing and serialization preserve both raw
 attributes so a caller can repair the retained tree explicitly.
 
+The [spectrum probe](../examples/render_samples/probe_spectrum_sdk_required_fields.cdxml) stores `400 0.2 500 0.5` as text inside `spectrum`. With `XSpacing="1.0"`, ChemDraw plots four equally spaced samples. Reading the text as two coordinate pairs would give a different curve.
+
+![ChemDraw export of a four-sample spectrum with the highest point at the third sample](../tests/fixtures/svg/reference/SDK.png)
+
 ## Provenance and refresh
 
 Each archived page's exact returned Memento URL, capture timestamp, retrieval

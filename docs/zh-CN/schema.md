@@ -6,6 +6,8 @@
 例外位于 `schema/overrides/`。编译器将 YAML 转换为冻结、带插槽的 Python IR 对象。运行时
 包不加载 YAML。
 
+![DTD、SDK 和 CDXML 形成候选记录，人工审查后从规范定义编译生成 Python。](../assets/guide/zh/schema.svg)
+
 四个规范文件统一使用版本 2。`properties.yaml` 里的每个属性都用 `owners` 列出所属对象的规范 ID。
 单个对象也用列表，例如 `owners: [node]`。导入器按规范 ID 合并列表，编译器核对它与对象声明是否一致。
 

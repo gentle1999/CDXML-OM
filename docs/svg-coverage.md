@@ -34,6 +34,8 @@ the measurement is unavailable. B is the zero-edit version and C the controlled 
 and reopened in ChemDraw. Scores follow the file order. Each local verdict applies only to the named
 version and region. For example, B01 checks a filled wedge in one orientation at one endpoint.
 
+Expand the ChemDraw images under each feature group to inspect the originals. In the paired rows, both columns are native exports. To compare one with the SVG, follow the [comparison instructions](#check-and-update).
+
 <!-- svg-coverage:start -->
 
 85 features, 107 inputs, 107 native references.
@@ -146,6 +148,32 @@ Chromium `149.0.7827.55`
 
 ## Molecules and labels
 
+<details>
+<summary>View 15 ChemDraw reference PNGs</summary>
+
+| B · No edit | C · Edited |
+| --- | --- |
+| `B13`<br>![B13 · S/D query label](../tests/fixtures/svg/reference/B13.png) | `C13`<br>![C13 · S/D query label](../tests/fixtures/svg/reference/C13.png) |
+| `B14`<br>![B14 · Fused ring skeleton, 11 bonds](../tests/fixtures/svg/reference/B14.png) | `C14`<br>![C14 · Fused ring skeleton, 11 bonds](../tests/fixtures/svg/reference/C14.png) |
+
+| `mol-basic-linear` | `mol-basic-branched` | `mol-salt-multi-fragment` |
+| --- | --- | --- |
+| ![mol-basic-linear · Single bond ending at OH](../tests/fixtures/svg/reference/mol-basic-linear.png) | ![mol-basic-branched · Branched skeleton, 20 strokes](../tests/fixtures/svg/reference/mol-basic-branched.png) | ![mol-salt-multi-fragment · Na and Cl with separate + and −](../tests/fixtures/svg/reference/mol-salt-multi-fragment.png) |
+
+| `mol-formal-charge-zwitterion` | `mol-isotope-13c` | `mol-hydrogen-modes` |
+| --- | --- | --- |
+| ![mol-formal-charge-zwitterion · Circled + and − on a zwitterion](../tests/fixtures/svg/reference/mol-formal-charge-zwitterion.png) | ![mol-isotope-13c · Raised 13 and lowered 2 in ¹³CH₂](../tests/fixtures/svg/reference/mol-isotope-13c.png) | ![mol-hydrogen-modes · Explicit H labels in the second ring](../tests/fixtures/svg/reference/mol-hydrogen-modes.png) |
+
+| `mol-nickname-ethyl` | `mol-organic-multi-fragment` | `mol-radical-methyl` |
+| --- | --- | --- |
+| ![mol-nickname-ethyl · Et with its inner fragment suppressed](../tests/fixtures/svg/reference/mol-nickname-ethyl.png) | ![mol-organic-multi-fragment · Three fragments, three double bonds](../tests/fixtures/svg/reference/mol-organic-multi-fragment.png) | ![mol-radical-methyl · Methyl radical dot](../tests/fixtures/svg/reference/mol-radical-methyl.png) |
+
+| `mol-query-atom-element-list` | `mol-query-atom-wildcard` |
+| --- | --- |
+| ![mol-query-atom-element-list · Element list and exclusion list](../tests/fixtures/svg/reference/mol-query-atom-element-list.png) | ![mol-query-atom-wildcard · X, M, CYC and A labels](../tests/fixtures/svg/reference/mol-query-atom-wildcard.png) |
+
+</details>
+
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | Single bond ending at OH<br>`mol-basic-linear` | [CDXML](../tests/fixtures/chemdraw/manual/molecules/mol-basic-linear.cdxml) [PNG](../tests/fixtures/svg/reference/mol-basic-linear.png) | Regression passed | 95.53% | 100.00% | mol-basic-linear 100.00% |
@@ -164,6 +192,23 @@ Chromium `149.0.7827.55`
 
 ## Stereochemistry
 
+<details>
+<summary>View 18 ChemDraw reference PNGs</summary>
+
+| B · No edit | C · Edited |
+| --- | --- |
+| `B01`<br>![B01 · Filled wedge](../tests/fixtures/svg/reference/B01.png) | `C01`<br>![C01 · Filled wedge](../tests/fixtures/svg/reference/C01.png) |
+| `B02`<br>![B02 · Hashed wedge](../tests/fixtures/svg/reference/B02.png) | `C02`<br>![C02 · Hashed wedge](../tests/fixtures/svg/reference/C02.png) |
+| `B03`<br>![B03 · Stored (R) and (S) labels](../tests/fixtures/svg/reference/B03.png) | `C03`<br>![C03 · Stored (R) and (S) labels](../tests/fixtures/svg/reference/C03.png) |
+| `B04`<br>![B04 · Stored (E) and (Z) labels](../tests/fixtures/svg/reference/B04.png) | `C04`<br>![C04 · Stored (E) and (Z) labels](../tests/fixtures/svg/reference/C04.png) |
+| `B15`<br>![B15 · Crossed double bond, opposite sides](../tests/fixtures/svg/reference/B15.png) | `C15`<br>![C15 · Crossed double bond, opposite sides](../tests/fixtures/svg/reference/C15.png) |
+| `B16`<br>![B16 · Absolute stereo label](../tests/fixtures/svg/reference/B16.png) | `C16`<br>![C16 · Absolute stereo label](../tests/fixtures/svg/reference/C16.png) |
+| `B17`<br>![B17 · Two &1 group labels](../tests/fixtures/svg/reference/B17.png) | `C17`<br>![C17 · Two &1 group labels](../tests/fixtures/svg/reference/C17.png) |
+| `B18`<br>![B18 · Two or1 group labels](../tests/fixtures/svg/reference/B18.png) | `C18`<br>![C18 · Two or1 group labels](../tests/fixtures/svg/reference/C18.png) |
+| `B19`<br>![B19 · Unspecified center without wedges](../tests/fixtures/svg/reference/B19.png) | `C19`<br>![C19 · Unspecified center without wedges](../tests/fixtures/svg/reference/C19.png) |
+
+</details>
+
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | Filled wedge<br>`stereo-wedge-bond` | [B01](../tests/fixtures/chemdraw/experiments/02/saved/B01.cdxml) [PNG](../tests/fixtures/svg/reference/B01.png) · [C01](../tests/fixtures/chemdraw/experiments/02/saved/C01.cdxml) [PNG](../tests/fixtures/svg/reference/C01.png) | Regression passed | 97.16% / 97.22% | 100.00% / 100.00% | B01 100.00% |
@@ -177,6 +222,34 @@ Chromium `149.0.7827.55`
 | Unspecified center without wedges<br>`stereo-undefined-center` | [B19](../tests/fixtures/chemdraw/experiments/02/saved/B19.cdxml) [PNG](../tests/fixtures/svg/reference/B19.png) · [C19](../tests/fixtures/chemdraw/experiments/02/saved/C19.cdxml) [PNG](../tests/fixtures/svg/reference/C19.png) | Regression passed | 96.98% / 96.33% | 100.00% / 100.00% | B19 100.00% |
 
 ## Bonds and attachment points
+
+<details>
+<summary>View 18 ChemDraw reference PNGs</summary>
+
+| B · No edit | C · Edited |
+| --- | --- |
+| `B20`<br>![B20 · One, two and three strokes](../tests/fixtures/svg/reference/B20.png) | `C20`<br>![C20 · One, two and three strokes](../tests/fixtures/svg/reference/C20.png) |
+| `B22`<br>![B22 · Dative bond with arrowhead](../tests/fixtures/svg/reference/B22.png) | `C22`<br>![C22 · Dative bond with arrowhead](../tests/fixtures/svg/reference/C22.png) |
+| `B26`<br>![B26 · Wavy single bond](../tests/fixtures/svg/reference/B26.png) | `C26`<br>![C26 · Wavy single bond](../tests/fixtures/svg/reference/C26.png) |
+| `B27`<br>![B27 · Crossed double bond, same side](../tests/fixtures/svg/reference/B27.png) | `C27`<br>![C27 · Crossed double bond, same side](../tests/fixtures/svg/reference/C27.png) |
+
+| `N21` | `A12` | `A13` |
+| --- | --- | --- |
+| ![N21 · Six aromatic bonds, both strokes dashed](../tests/fixtures/svg/reference/N21.png) | ![A12 · Aromatic ring, inner dashes at bottom](../tests/fixtures/svg/reference/A12.png) | ![A13 · Aromatic ring, both strokes at bottom](../tests/fixtures/svg/reference/A13.png) |
+
+| `E82` | `D82` | `E83` |
+| --- | --- | --- |
+| ![E82 · Explicit ionic order, solid line between ion labels](../tests/fixtures/svg/reference/E82.png) | ![D82 · Explicit ionic order with Dash, seven dashes](../tests/fixtures/svg/reference/D82.png) | ![E83 · Hydrogen order with no display override, solid stroke](../tests/fixtures/svg/reference/E83.png) |
+
+| `H02` | `E84` | `D84` |
+| --- | --- | --- |
+| ![H02 · DottedHydrogen display between fragments](../tests/fixtures/svg/reference/H02.png) | ![E84 · Explicit threecenter, two solid B–H strokes](../tests/fixtures/svg/reference/E84.png) | ![D84 · Explicit threecenter with Dash, four dashes per B–H stroke](../tests/fixtures/svg/reference/D84.png) |
+
+| `N25` |
+| --- |
+| ![N25 · Multi-attachment, both visible parts of B–B bond 39](../tests/fixtures/svg/reference/N25.png) |
+
+</details>
 
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
@@ -197,6 +270,24 @@ Chromium `149.0.7827.55`
 
 ## Reactions
 
+<details>
+<summary>View 20 ChemDraw reference PNGs</summary>
+
+| B · No edit | C · Edited |
+| --- | --- |
+| `B05`<br>![B05 · One arrow between two fragments](../tests/fixtures/svg/reference/B05.png) | `C05`<br>![C05 · One arrow between two fragments](../tests/fixtures/svg/reference/C05.png) |
+| `B28`<br>![B28 · Two reaction arrows](../tests/fixtures/svg/reference/B28.png) | `C28`<br>![C28 · Two reaction arrows](../tests/fixtures/svg/reference/C28.png) |
+| `B06`<br>![B06 · Two centered plus signs](../tests/fixtures/svg/reference/B06.png) | `C06`<br>![C06 · Two centered plus signs](../tests/fixtures/svg/reference/C06.png) |
+| `B29`<br>![B29 · Single and equilibrium arrows, lower pair](../tests/fixtures/svg/reference/B29.png) | `C29`<br>![C29 · Single and equilibrium arrows, lower pair](../tests/fixtures/svg/reference/C29.png) |
+| `B30`<br>![B30 · A above and B below the arrow](../tests/fixtures/svg/reference/B30.png) | `C30`<br>![C30 · A above and B below the arrow](../tests/fixtures/svg/reference/C30.png) |
+| `B31`<br>![B31 · Mapped reaction without added map numbers](../tests/fixtures/svg/reference/B31.png) | `C31`<br>![C31 · Mapped reaction without added map numbers](../tests/fixtures/svg/reference/C31.png) |
+| `B07`<br>![B07 · One centered plus and one arrow](../tests/fixtures/svg/reference/B07.png) | `C07`<br>![C07 · One centered plus and one arrow](../tests/fixtures/svg/reference/C07.png) |
+| `B32`<br>![B32 · Arrows diverging above and below](../tests/fixtures/svg/reference/B32.png) | `C32`<br>![C32 · Arrows diverging above and below](../tests/fixtures/svg/reference/C32.png) |
+| `B33`<br>![B33 · Solid and hashed wedges across the arrow](../tests/fixtures/svg/reference/B33.png) | `C33`<br>![C33 · Solid and hashed wedges across the arrow](../tests/fixtures/svg/reference/C33.png) |
+| `B34`<br>![B34 · Plus, two arrows and condition labels](../tests/fixtures/svg/reference/B34.png) | `C34`<br>![C34 · Plus, two arrows and condition labels](../tests/fixtures/svg/reference/C34.png) |
+
+</details>
+
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | One arrow between two fragments<br>`reaction-single-step` | [B05](../tests/fixtures/chemdraw/experiments/02/saved/B05.cdxml) [PNG](../tests/fixtures/svg/reference/B05.png) · [C05](../tests/fixtures/chemdraw/experiments/02/saved/C05.cdxml) [PNG](../tests/fixtures/svg/reference/C05.png) | Regression passed | 96.99% / 97.64% | 100.00% / 100.00% | B05 100.00% |
@@ -213,6 +304,32 @@ Chromium `149.0.7827.55`
 | Plus, two arrows and condition labels<br>`reaction-integrated-document` | [B34](../tests/fixtures/chemdraw/experiments/02/saved/B34.cdxml) [PNG](../tests/fixtures/svg/reference/B34.png) · [C34](../tests/fixtures/chemdraw/experiments/02/saved/C34.cdxml) [PNG](../tests/fixtures/svg/reference/C34.png) | Regression passed | 97.31% / 97.13% | 100.00% / 100.00% | B34 100.00% |
 
 ## Layout, graphics and resources
+
+<details>
+<summary>View 29 ChemDraw reference PNGs</summary>
+
+| B · No edit | C · Edited |
+| --- | --- |
+| `B08`<br>![B08 · One logical page spanning three sheets](../tests/fixtures/svg/reference/B08.png) | `C08`<br>![C08 · One logical page spanning three sheets](../tests/fixtures/svg/reference/C08.png) |
+| `B09`<br>![B09 · Nested group and upper frame edge](../tests/fixtures/svg/reference/B09.png) | `C09`<br>![C09 · Nested group and upper frame edge](../tests/fixtures/svg/reference/C09.png) |
+| `B10`<br>![B10 · Subscript and bold italic run](../tests/fixtures/svg/reference/B10.png) | `C10`<br>![C10 · Subscript and bold italic run](../tests/fixtures/svg/reference/C10.png) |
+| `B11`<br>![B11 · Arial to Times New Roman](../tests/fixtures/svg/reference/B11.png) | `C11`<br>![C11 · Arial to Times New Roman](../tests/fixtures/svg/reference/C11.png) |
+| `B12`<br>![B12 · Blue bond changed to red](../tests/fixtures/svg/reference/B12.png) | `C12`<br>![C12 · Blue bond changed to red](../tests/fixtures/svg/reference/C12.png) |
+| `B35`<br>![B35 · Rectangle beside an ellipse](../tests/fixtures/svg/reference/B35.png) | `C35`<br>![C35 · Rectangle beside an ellipse](../tests/fixtures/svg/reference/C35.png) |
+| `B36`<br>![B36 · Two multi-segment cubic paths](../tests/fixtures/svg/reference/B36.png) | `C36`<br>![C36 · Two multi-segment cubic paths](../tests/fixtures/svg/reference/C36.png) |
+| `B38`<br>![B38 · Ring without printing annotation metadata](../tests/fixtures/svg/reference/B38.png) | `C38`<br>![C38 · Ring without printing annotation metadata](../tests/fixtures/svg/reference/C38.png) |
+| `B39`<br>![B39 · Rings without printing string tags](../tests/fixtures/svg/reference/B39.png) | `C39`<br>![C39 · Rings without printing string tags](../tests/fixtures/svg/reference/C39.png) |
+| `B40`<br>![B40 · Embedded PNG moved by 1 pt](../tests/fixtures/svg/reference/B40.png) | `C40`<br>![C40 · Embedded PNG moved by 1 pt](../tests/fixtures/svg/reference/C40.png) |
+| `B41`<br>![B41 · 30° text beside horizontal text](../tests/fixtures/svg/reference/B41.png) | `C41`<br>![C41 · 30° text beside horizontal text](../tests/fixtures/svg/reference/C41.png) |
+| `B42`<br>![B42 · Gap in lower bond at crossing](../tests/fixtures/svg/reference/B42.png) | `C42`<br>![C42 · Gap in lower bond at crossing](../tests/fixtures/svg/reference/C42.png) |
+| `B43`<br>![B43 · Reaction and upper frame edge](../tests/fixtures/svg/reference/B43.png) | `C43`<br>![C43 · Reaction and upper frame edge](../tests/fixtures/svg/reference/C43.png) |
+| `B44`<br>![B44 · Red labels and blue bonds across two sheets](../tests/fixtures/svg/reference/B44.png) | `C44`<br>![C44 · Red labels and blue bonds across two sheets](../tests/fixtures/svg/reference/C44.png) |
+
+| `N37` |
+| --- |
+| ![N37 · 2×2 table with local A–D labels, checking D](../tests/fixtures/svg/reference/N37.png) |
+
+</details>
 
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
@@ -235,6 +352,19 @@ Chromium `149.0.7827.55`
 
 ## Specialist objects
 
+<details>
+<summary>View 5 ChemDraw reference PNGs</summary>
+
+| `N45` | `N46` | `SDK` |
+| --- | --- | --- |
+| ![N45 · SRU bracket pair and n](../tests/fixtures/svg/reference/N45.png) | ![N46 · Two TLC lanes, spot heights and Rf labels](../tests/fixtures/svg/reference/N46.png) | ![SDK · Four equally spaced samples in the SDK spectrum probe](../tests/fixtures/svg/reference/SDK.png) |
+
+| `N48` | `N49` |
+| --- | --- |
+| ![N48 · Single-substrate enzyme beside a pathway arrow](../tests/fixtures/svg/reference/N48.png) | ![N49 · Plasmid ring with a 54° hollow region arrow](../tests/fixtures/svg/reference/N49.png) |
+
+</details>
+
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | SRU bracket pair and n<br>`advanced-polymer-brackets` | [N45](../tests/fixtures/chemdraw/experiments/03/collected/advanced-polymer-brackets.cdxml) [PNG](../tests/fixtures/svg/reference/N45.png) | Regression passed | 98.32% | 100.00% | N45 100.00% |
@@ -246,6 +376,17 @@ Chromium `149.0.7827.55`
 | M1 marker and leader at the top of the ring<br>`advanced-plasmid-marker` | [N49](../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../tests/fixtures/svg/reference/N49.png) | Regression passed | 97.20% | 100.00% | N49 100.00% |
 
 ## Energy diagrams
+
+<details>
+<summary>View 2 ChemDraw reference PNGs</summary>
+
+Feng et al. · © 2026 The Authors · [CC BY 4.0 · Source and license](../tests/fixtures/literature/feng-2026/README.md)
+
+| `FigS27` | `FigS31` |
+| --- | --- |
+| ![FigS27 · ColoredMolecularArea fill mask 104198](../tests/fixtures/literature/feng-2026/FigS27.png) | ![FigS31 · Blue path 82027 breaks under red 82173](../tests/fixtures/literature/feng-2026/FigS31.png) |
+
+</details>
 
 | Feature | Files | Status | Page exact F1 | Page 2 px F1 | Local 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
@@ -267,6 +408,12 @@ Chromium `149.0.7827.55`
 <!-- svg-coverage:end -->
 
 ## Investigating differences
+
+| ChemDraw PNG · N25 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for the two boron labels and their multicenter attachment](../tests/fixtures/svg/reference/N25.png) | ![Rendering of the two boron labels and their multicenter attachment](assets/render/N25.svg) |
+
+In N25, the bond from H crosses the B–B bond. Zoom in between the two B labels to find the two small visible ends of bond 39. The [crossing experiment](zh-CN/experiment-03.md#n25-的渲染复核) tested this by hiding each bond in turn.
 
 Before the fixes, 38 pages had 8,498 pixels outside tolerance, with 3,597 missed and 4,901 extra.
 S27 accounted for 4,311 and S31 for 2,692. Remeasurement used the same PNGs, foreground algorithm

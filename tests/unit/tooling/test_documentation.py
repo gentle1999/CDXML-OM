@@ -5,6 +5,9 @@ from __future__ import annotations
 import ast
 import json
 import re
+import tomllib
+from collections.abc import Iterator
+from functools import cache
 from pathlib import Path
 from typing import cast
 from urllib.parse import unquote, urlsplit
@@ -44,6 +47,12 @@ PAGE_PAIRS = (
     ("docs/geometry.md", "docs/zh-CN/geometry.md"),
     ("docs/canvas.md", "docs/zh-CN/canvas.md"),
     ("docs/stylesheets.md", "docs/zh-CN/stylesheets.md"),
+    ("docs/chemistry.md", "docs/zh-CN/chemistry.md"),
+    ("docs/stereochemistry.md", "docs/zh-CN/stereochemistry.md"),
+    ("docs/cleanup.md", "docs/zh-CN/cleanup.md"),
+    ("docs/examples.md", "docs/zh-CN/examples.md"),
+    ("docs/roadmap.md", "docs/zh-CN/roadmap.md"),
+    ("docs/releasing.md", "docs/zh-CN/releasing.md"),
     ("docs/svg.md", "docs/zh-CN/svg.md"),
     ("docs/svg-coverage.md", "docs/zh-CN/svg-coverage.md"),
     ("docs/developer-guide.md", "docs/zh-CN/developer-guide.md"),
@@ -60,8 +69,9 @@ PAGE_PAIRS = (
 
 
 def _markdown_files() -> tuple[Path, ...]:
-    files = [ROOT / "README.md", ROOT / "README.zh-CN.md"]
+    files = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "CHANGELOG.md"]
     files.extend((ROOT / "docs").rglob("*.md"))
+    files.extend((ROOT / "examples").rglob("*.md"))
     return tuple(sorted(set(files)))
 
 
@@ -128,10 +138,11 @@ def _without_fences(markdown: str) -> str:
     return "\n".join(visible)
 
 
-def _markdown_links(markdown_path: Path, markdown: str) -> list[tuple[str, Path]]:
+def _local_destinations(
+    markdown_path: Path, markdown: str
+) -> Iterator[tuple[str, Path | None, str]]:
     visible = _without_fences(markdown)
     code_spans = [match.span() for match in INLINE_CODE_SPAN_RE.finditer(visible)]
-    links: list[tuple[str, Path]] = []
     for match in LINK_RE.finditer(visible):
         if any(start <= match.start() < end for start, end in code_spans):
             continue
@@ -142,17 +153,38 @@ def _markdown_links(markdown_path: Path, markdown: str) -> list[tuple[str, Path]
         parsed = urlsplit(destination)
         if parsed.scheme or parsed.netloc:
             continue
-        if not parsed.path:
-            continue
         path_text = unquote(parsed.path)
-        target = (
-            ROOT / path_text.lstrip("/")
-            if path_text.startswith("/")
-            else markdown_path.parent / path_text
-        )
+        target = None
+        if path_text:
+            base = ROOT if path_text.startswith("/") else markdown_path.parent
+            target = (base / path_text.lstrip("/")).resolve()
         label = match.group("label").replace("`", "")
-        links.append((label, target.resolve()))
-    return links
+        yield label, target, unquote(parsed.fragment)
+
+
+def _markdown_links(markdown_path: Path, markdown: str) -> list[tuple[str, Path]]:
+    return [
+        (label, target)
+        for label, target, _ in _local_destinations(markdown_path, markdown)
+        if target is not None
+    ]
+
+
+@cache
+def _heading_ids(path: Path) -> set[str]:
+    """Match the heading forms used in our Markdown, including repeated titles."""
+    visible = _without_fences(path.read_text(encoding="utf-8"))
+    headings: set[str] = set()
+    for title in re.findall(r"^#{1,6} +(.+)$", visible, flags=re.MULTILINE):
+        plain = LINK_RE.sub(r"\g<label>", title.strip()).lower()
+        slug = re.sub(r"[^\w -]", "", plain).replace(" ", "-")
+        unique = slug
+        suffix = 0
+        while unique in headings:
+            suffix += 1
+            unique = f"{slug}-{suffix}"
+        headings.add(unique)
+    return headings
 
 
 def _link_paths(markdown_path: Path, markdown: str) -> set[Path]:
@@ -398,10 +430,44 @@ def test_all_local_markdown_links_resolve() -> None:
 
     broken: list[str] = []
     for path in markdown_files:
-        for target in _link_paths(path, path.read_text(encoding="utf-8")):
+        for _, linked, fragment in _local_destinations(path, path.read_text(encoding="utf-8")):
+            target = linked or path
             if not target.exists():
                 broken.append(f"{path.relative_to(ROOT)} -> {target}")
+            elif fragment and target.suffix == ".md" and fragment not in _heading_ids(target):
+                broken.append(f"{path.relative_to(ROOT)} -> {target.relative_to(ROOT)}#{fragment}")
     assert not broken, "broken local Markdown links:\n" + "\n".join(broken)
+
+
+def test_project_author_matches_the_documentation_entry_points() -> None:
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    (author,) = metadata["authors"]
+    for filename in ("README.md", "README.zh-CN.md", "docs/index.md", "docs/zh-CN/index.md"):
+        markdown = (ROOT / filename).read_text(encoding="utf-8")
+        assert author["name"] in markdown
+        assert f"mailto:{author['email']}" in markdown
+
+
+def test_guide_images_have_captions_and_match_between_languages() -> None:
+    images: dict[str, list[str]] = {}
+    for page in _markdown_files():
+        relative = page.relative_to(ROOT).as_posix()
+        images[relative] = []
+        visible = _without_fences(page.read_text(encoding="utf-8"))
+        for alt, source in re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", visible):
+            if urlsplit(source).scheme:
+                continue
+            assert alt.strip(), relative
+            path = (page.parent / source).resolve()
+            assert path.is_file(), (relative, source)
+            images[relative].append(path.relative_to(ROOT).as_posix())
+
+    for english, chinese in PAGE_PAIRS:
+        localized = [p.replace("/guide/en/", "/guide/zh/") for p in images[english]]
+        assert localized == images[chinese], english
+    used = {path for paths in images.values() for path in paths}
+    for path in (ROOT / "docs/assets").rglob("*.svg"):
+        assert path.relative_to(ROOT).as_posix() in used, path
 
 
 def test_bilingual_selectors_and_navigation_are_bidirectional() -> None:
@@ -640,85 +706,87 @@ def test_coverage_docs_state_scope_counts_and_application_boundary() -> None:
     )
 
 
-def _graph_example(readme: str) -> str:
-    candidates = [
-        code
-        for language, code in _fenced_blocks(readme)
-        if language == "python"
-        and all(
-            token in code
-            for token in (
-                "CDXMLDocument.from_string",
-                ".nodes.create(",
-                ".bonds.create(",
-                ".validate()",
-                ".to_file(",
-                "CDXMLDocument.from_file",
-                "reloaded",
-            )
-        )
-    ]
-    assert len(candidates) == 1, "README must have one self-contained graph round-trip example"
-    return candidates[0]
+def test_bilingual_readme_runs_the_same_canvas_examples() -> None:
+    def examples(page: str) -> list[str]:
+        markdown = (ROOT / page).read_text(encoding="utf-8")
+        return [
+            ast.dump(ast.parse(code)) for lang, code in _fenced_blocks(markdown) if lang == "python"
+        ]
+
+    english = examples("README.md")
+    assert english and english == examples("README.zh-CN.md")
 
 
-def test_bilingual_readme_graph_examples_have_equivalent_python_behavior() -> None:
-    english = _graph_example((ROOT / "README.md").read_text(encoding="utf-8"))
-    chinese = _graph_example((ROOT / "README.zh-CN.md").read_text(encoding="utf-8"))
-    assert ast.dump(ast.parse(english), include_attributes=False) == ast.dump(
-        ast.parse(chinese), include_attributes=False
-    )
+def _check_picture(name: str, svg: str) -> None:
+    from tools.svg_compare import documentation_svg
+
+    preview = (ROOT / "docs/assets" / f"{name}.svg").read_text(encoding="utf-8")
+    raw = preview.replace(' style="background:white"', "", 1)
+    assert documentation_svg(raw) == documentation_svg(svg), name
 
 
 @pytest.mark.parametrize("relative", ("README.md", "README.zh-CN.md"))
-def test_readme_graph_roundtrip_example_executes_in_temporary_directory(
+def test_readme_draws_and_reopens_a_profile_in_millimeters(
     relative: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    readme = (ROOT / relative).read_text(encoding="utf-8")
-    code = _graph_example(readme)
-    syntax_tree = ast.parse(code)
-    write_targets: set[str] = set()
-    read_targets: set[str] = set()
-    for node in ast.walk(syntax_tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            if node.func.attr not in {"to_file", "from_file"}:
-                continue
-            assert node.args and isinstance(node.args[0], ast.Constant)
-            assert isinstance(node.args[0].value, str)
-            file_path = Path(node.args[0].value)
-            assert not file_path.is_absolute() and ".." not in file_path.parts
-            if node.func.attr == "to_file":
-                write_targets.add(node.args[0].value)
-            else:
-                read_targets.add(node.args[0].value)
-    assert write_targets and write_targets == read_targets
+    from tools.svg_compare import svg_without_cdxml_ids
+
+    from cdxml_om.canvas import Canvas, EnergyProfile
 
     monkeypatch.chdir(tmp_path)
-    namespace: dict[str, object] = {}
-    exec(compile(syntax_tree, relative + " graph example", "exec"), namespace)
+    markdown = (ROOT / relative).read_text(encoding="utf-8")
+    draw, edit, *_ = (code for language, code in _fenced_blocks(markdown) if language == "python")
+    exec(compile(draw, relative, "exec"), {})
+    original = Path("profile.cdxml").read_bytes()
+    exec(compile(edit, relative, "exec"), {})
+    assert Path("profile.cdxml").read_bytes() == original
+    for name, x in (("profile", 60), ("edited", 65)):
+        board = Canvas.from_file(f"{name}.cdxml", unit="mm")
+        assert board.to_document().validate().is_valid
+        (profile,) = board.find(EnergyProfile)
+        start, peak, end = profile.paths[0].levels
+        assert start.position == pytest.approx((15, 30))
+        assert peak.position == pytest.approx((x, 12))
+        assert peak.children[0].page_position == pytest.approx((x, 9))
+        assert end.position == pytest.approx((105, 40))
+        svg = Path(f"{name}.svg").read_text(encoding="utf-8")
+        assert "TS  +18.0" in svg
+        _check_picture(name, svg)
+        assert svg_without_cdxml_ids(svg) == svg_without_cdxml_ids(board.to_svg())
 
-    from cdxml_om import Bond, CDXMLDocument, Node, Point2D
 
-    reloaded = namespace["reloaded"]
-    assert isinstance(reloaded, CDXMLDocument)
-    assert list(tmp_path.rglob("*.cdxml")), "README example did not write a CDXML file"
-    assert reloaded.validate().is_valid
-    fragment = reloaded.pages[0].fragments[0]
-    assert len(fragment.nodes) == 2
-    assert len(fragment.bonds) == 1
-    assert fragment.nodes[0].element == 6
-    assert fragment.nodes[0].position == Point2D(0.0, 0.0)
-    assert fragment.nodes[1].element == 8
-    assert fragment.nodes[1].position == Point2D(10.0, 0.0)
-    assert fragment.nodes[1].charge == -1
-    bond = fragment.bonds[0]
-    assert isinstance(bond, Bond)
-    assert bond.order.value == 2
-    assert isinstance(bond.begin, Node)
-    assert isinstance(bond.end, Node)
-    assert bond.begin is fragment.nodes[0]
-    assert bond.end is fragment.nodes[1]
-    assert bond.begin is not bond.end
+@pytest.mark.parametrize("relative", ("docs/svg.md", "docs/zh-CN/svg.md"))
+def test_svg_guide_reopens_a_canvas_bond_and_checks_both_renders(
+    relative: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tools.svg_compare import svg_without_cdxml_ids
+
+    from cdxml_om import CDXMLDocument, Point2D
+
+    monkeypatch.chdir(tmp_path)
+    markdown = (ROOT / relative).read_text(encoding="utf-8")
+    (example,) = (
+        code
+        for lang, code in _fenced_blocks(markdown)
+        if lang == "python" and 'drawing.save("carbonyl.svg")' in code
+    )
+    scope: dict[str, str] = {}
+    exec(compile(example, relative, "exec"), scope)
+    document = CDXMLDocument.from_file("carbonyl.cdxml")
+    assert document.validate().is_valid
+    (fragment,) = document.pages[0].fragments
+    carbon, oxygen = fragment.nodes
+    (bond,) = fragment.bonds
+    assert bond.begin is carbon and bond.end is oxygen
+    assert (carbon.element, oxygen.element, bond.order.value) == (6, 8, 2)
+    assert (carbon.position, oxygen.position) == (Point2D(20, 20), Point2D(60, 36))
+    saved = Path("carbonyl.svg").read_text(encoding="utf-8")
+    assert saved == scope["second"]
+    assert svg_without_cdxml_ids(saved) == svg_without_cdxml_ids(
+        document.to_svg(strict=True, frame="page", padding=0)
+    )
+    for key, name in (("first", "carbonyl"), ("second", "carbonyl-moved")):
+        _check_picture(name, scope[key])
 
 
 @pytest.mark.parametrize("relative", ("docs/geometry.md", "docs/zh-CN/geometry.md"))
@@ -746,6 +814,8 @@ def test_canvas_guide_executes_from_blank_page(relative: str, tmp_path: Path, mo
     doc = CDXMLDocument.from_file(tmp_path / "profile.cdxml")
     assert not doc.validate().issues
     assert doc.to_svg(strict=True, padding=0) == (tmp_path / "profile.svg").read_text("utf-8")
+    _check_picture("guide/peak-65", (tmp_path / "profile.svg").read_text("utf-8"))
+    _check_picture("guide/peak-70", (tmp_path / "edited.svg").read_text("utf-8"))
 
 
 @pytest.mark.parametrize("relative", ("docs/stylesheets.md", "docs/zh-CN/stylesheets.md"))
@@ -812,6 +882,34 @@ def test_architecture_bond_roundtrip_example(relative: str) -> None:
     ]
     assert len(examples) == 1, f"{relative} needs one bond round-trip example"
     exec(compile(examples[0], relative, "exec"), {})
+
+
+@pytest.mark.parametrize("relative", ("docs/user-guide.md", "docs/zh-CN/user-guide.md"))
+def test_typed_document_and_canvas_keep_independent_drawings(
+    relative: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from cdxml_om import CDXMLDocument, Node, Point2D
+
+    source = Path("examples/render_samples/01_before_after.cdxml")
+    data = (ROOT / source).read_bytes()
+    monkeypatch.chdir(tmp_path)
+    source.parent.mkdir(parents=True)
+    source.write_bytes(data)
+    markdown = (ROOT / relative).read_text(encoding="utf-8")
+    scope: dict[str, object] = {}
+    for lang, block in _fenced_blocks(markdown):
+        if lang == "python":
+            exec(compile(block, relative, "exec"), scope)
+            if 'drawing.save("annotated.svg")' in block:
+                break
+    assert source.read_bytes() == data
+    for name in ("shifted", "annotated"):
+        document = CDXMLDocument.from_file(f"{name}.cdxml")
+        assert document.validate().is_valid
+        carbon = document.get(Node, 6)
+        assert carbon is not None and carbon.position == Point2D(140, 276)
+        assert ("Edited copy" in document.to_string()) == (name == "annotated")
+    assert "Edited copy" in Path("annotated.svg").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("relative", ("docs/user-guide.md", "docs/zh-CN/user-guide.md"))
@@ -955,10 +1053,27 @@ def test_user_guide_batch_example_checks_identity_and_rollback(relative: str) ->
     (example,) = [
         code
         for language, code in _fenced_blocks(markdown)
-        if language == "python" and "fragment.nodes.create_many(" in code
+        if language == "python" and "fragment.annotations.create_many(" in code
     ]
     namespace: dict[str, object] = {}
     exec(compile(example, relative, "exec"), namespace)
     assert namespace["document"].to_string() == namespace["before"]
-    assert len(namespace["fragment"].nodes) == 3
-    assert len(namespace["fragment"].bonds) == 2
+    source, review = namespace["fragment"].annotations
+    assert (source.keyword, review.keyword) == ("source", "review")
+    assert source.id != review.id
+
+
+@pytest.mark.parametrize("relative", ("docs/user-guide.md", "docs/zh-CN/user-guide.md"))
+def test_user_guide_reaction_resolves_actual_sample_ids(relative, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    markdown = (ROOT / relative).read_text(encoding="utf-8")
+    (example,) = (
+        code
+        for lang, code in _fenced_blocks(markdown)
+        if lang == "python" and "02_reaction_and_resources.cdxml" in code
+    )
+    scope = {}
+    exec(compile(example, relative, "exec"), scope)
+    step = scope["step"]
+    assert [item.id for item in step.reactants] == [3]
+    assert [item.id for item in step.products] == [10]

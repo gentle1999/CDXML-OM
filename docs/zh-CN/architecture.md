@@ -6,23 +6,23 @@ CDXML-OM 保留每份文档的 `lxml` 树，由生成的 Python 类提供类型�
 文档还持有一份可编辑的逻辑几何模型。几何查询、SVG 渲染和 CDXML 序列化读取同一版求解结果。
 未识别的扩展随原树保留。
 
-```text
-构建时    DTD、SDK 与样例 → 候选与人工审查 → schema/canonical/
-                                                ↓
-                                      tools/schema_compiler
-                                                ↓
-                                     _generated/ 静态 Python
-                                                ↓
-运行时    原始 CDXML ⇄ 保留的 XML 组件 ⇄ 类型化 OM ⇄ 逻辑画布
-                                           │
-                                  共用的页面几何 → SVG
-```
+![CDXML、XML 组件、类型化 OM 与逻辑画布之间的双向映射，求解后的页面几何用于导出 SVG。](../assets/guide/zh/architecture.svg)
 
 图中箭头表示数据流。应用从 [`cdxml_om`](../../src/cdxml_om/__init__.py) 导入公开 API。
 [发布包](../../pyproject.toml)包含 `src/cdxml_om/` 下的手写和生成代码。`schema/`、`tools/` 和 `tests/` 留在仓库中。
 基础运行时只依赖标准库和 `lxml`，无需读取 YAML、DTD 或 SDK。
-[分子和反应创建接口](stylesheets.md)按需加载 RDKit，在副本上生成二维结构，再创建普通的画布原子、键、组和箭头。
+[分子和反应创建接口](chemistry.md)按需加载 RDKit，在副本上生成二维结构，再创建普通的画布原子、键、组和箭头。
 随后编辑、求解、保存事务快照和导出都无需 RDKit。
+
+## 从用户操作到绘图结果
+
+| 操作 | 实现位置 | 结果 |
+| --- | --- | --- |
+| [读取样式表](stylesheets.md) | [CDS 读取器](../../src/cdxml_om/io/cds.py)和[样式默认值](../../src/cdxml_om/canvas/stylesheet.py) | 将解析后的长度、颜色和字体应用到空画布。CDXML 模板也能提供这组默认值。 |
+| [创建分子图](chemistry.md) | [化学输入适配器](../../src/cdxml_om/canvas/importers/) | 处理输入的副本，创建可独立编辑的对象。常规绘图、打开 CDXML 无需 RDKit。 |
+| [重排选定对象](cleanup.md) | [整理命令](../../src/cdxml_om/canvas/cleanup/) | 在可回滚的编辑操作中重排。三条手动命令中只有分子结构整理需要 RDKit。 |
+| 求解与导出 | [组件适配器](../../src/cdxml_om/canvas/adapters/)、[布局](../../src/cdxml_om/layout/)和[几何](../../src/cdxml_om/geometry/) | 根据依赖关系求解，得到原生字段。SVG 渲染器使用同一版页面几何。 |
+| 为 ChemDraw 另存导出反应 | [交换副本](../../src/cdxml_om/canvas/adapters/exchange.py) | `flatten_reactions=True` 只改变导出副本，画布上的反应仍可整组编辑。 |
 
 ## 四层数据与布局方向
 
@@ -37,15 +37,7 @@ CDXML-OM 保留每份文档的 `lxml` 树，由生成的 Python 类提供类型�
 | 类型化 OM | 具体字段、缺省值、显式存在性、ID、引用和资源 | 包装已有元素或创建原生对象，提供组件级读写。 |
 | 逻辑层 | 物理页面、局部控制量、父子变换、分子拓扑、路径和标注关系 | 在 `Canvas` 上按当前单位定义、查找和编辑对象。 |
 
-```text
-新建页面 ──────────────────────┐
-                              ↓
-打开文件 → XML 组件 → 类型化 OM → 恢复逻辑对象 → Canvas
-                         ↑                     │
-                         └─ 组件适配与增量布局 ←┘
-                         ├─ XML 组件 → CDXML
-                         └─ 页面几何 → SVG
-```
+空白页从画布端开始。重新打开文件时，适配器将能恢复的逻辑控制量绑定到保留的 OM 上。未知 XML 可以保留在文档中，即使画布没有相应的编辑接口。
 
 在画布上，组件的 OM 坐标是**从逻辑输入求出的派生值**。
 以矩形为例，画布记录局部角点、尺寸和姿态。改尺寸时，一次求出中心、两根轴的端点和有方向的外框。
@@ -137,7 +129,9 @@ CDXML-OM 保留每份文档的 `lxml` 树，由生成的 Python 类提供类型�
 [测量次数测试](../../tests/unit/canvas/test_projection_costs.py)验证了在同一片段中再加 128 个独立能级后，
 缩放一个带标注的能级仍只测量三个节点、两条键和一个标注。
 
-### 事务与旧版绘图
+### 事务与布局快照
+
+![能级横坐标从 60 移至 65 mm，事务内先预览。提交保留 65，回滚恢复 60。](../assets/guide/zh/transaction.svg)
 
 [画布](canvas.md#预览并提交一组编辑)与[原生文档](layout.md#原生文档事务)共用
 [事务接口](../../src/cdxml_om/core/transactions.py)。显式事务保留每次 `flush()` 的撤销记录。
@@ -168,18 +162,14 @@ CDXML-OM 保留每份文档的 `lxml` 树，由生成的 Python 类提供类型�
 3. 提交求出其余输入。只有完整的候选结果才能替换已发布版本，清除已接受的改动。
    回滚恢复原有对象、未求解请求、绑定、编号和索引。已交给调用者的预览可以继续使用。
 
-`canvas.layout()` 返回稳定的 `Drawing`。若仍持有旧图，下一次编辑会保留对应的
-[控制规则](../../src/cdxml_om/core/revisions.py)与 [XML 版本](../../src/cdxml_om/core/registry/versions.py)。
-局部移动只记录受影响的条目，组合中随父级移动的子项仍可延后展开。读取已分离的旧图时才为它建立索引，
-并把规则绑定到相应的对象。回滚时记录受影响的属性、文字和撤下的子树，旧预览仍可读取。
-移动已有 XML 子树、调整顺序或开放可写的原始 XML 时，可能需要一份单独的副本。
-`to_document()` 始终返回可独立编辑的文档。[版本回归](../../tests/unit/canvas/test_drawing_revisions.py)
-检查了乱序读取旧图和释放最后一个旧版本的行为。
+`canvas.layout()` 返回求解后的[布局快照](../../tests/unit/canvas/test_drawing_revisions.py)。
+用同一个 `Drawing` 导出 CDXML 和 SVG，两份文件就会使用同一组位置。
+需要独立编辑字段时，用 `to_document()` 取得文档副本。
 
 [70 项逻辑几何验收](../../tests/unit/authority/README.md)和
 [63 项跨层验收](../../tests/unit/unification/README.md)覆盖两种编辑入口、独立重建、依赖开销、失败重试、混合选择和发布中断。
 
-读操作可以填入测量缓存、收窄待求解列表，或单独建立旧版预览的索引。验证读取是否影响数据时，
+读操作可以填入测量缓存、求解待处理的输入并建立索引。验证读取是否影响数据时，
 比较相同编辑序列的最终坐标、引用、CDXML 和绘图，也比较下一次分配与回滚结果。
 显式事务里的普通读取和 `flush()` 都不结束事务。未开启显式事务时，画布布局和导出会发布所需的编辑。
 获取可写 XML 句柄会[同步原树](xml-fidelity.md#编辑后如何查看-xml)，同时结束本轮逻辑几何会话。
@@ -320,7 +310,7 @@ CDXML-OM 保留每份文档的 `lxml` 树，由生成的 Python 类提供类型�
 独立分组可以继承平移、旋转和等比缩放。读取某个点时，缓存会核对该点的源值和父级合成变换。
 再次移动父级时，无需先清除所有成员的投影。遇到需要单独调整的共享顶点或标签，
 [组合逻辑](../../src/cdxml_om/geometry/operations/compose.py)使每个控制对象在同一次操作中只移动一次。
-表格内的点还要加上单元格在外层页面上的偏移。可运行的示例见[组合和移动图形](geometry.md)。
+表格内的点还要加上[单元格在外层页面上的偏移](layout.md#变换与约束)。分组示例见[组合和移动图形](geometry.md)。
 
 [`Reflow`](../../src/cdxml_om/layout/engine/reflow.py) 在独立的 [`GeometryModel`](../../src/cdxml_om/geometry/coordinates/model.py) 中测量候选值。
 [求解器](../../src/cdxml_om/layout/engine/solver.py)核对最终锚点，计入固定标注的影响。

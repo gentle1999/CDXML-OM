@@ -14,31 +14,54 @@ and `xmp:CreatorTool` attributes on `rdf:Description` carry the
 See the [SVG feature matrix](svg-coverage.md) for native reference files,
 known differences and reproducible checks for individual features.
 
-## Draw from Python objects
+## Match the page across APIs
 
-`doc.to_svg()` passes the current `Page` to `render_page()`. The renderer follows
-`Bond.begin` and `Bond.end` to the live nodes and uses their positions and the
-current bond order. Here the first call draws a single bond. Moving the endpoint
-and changing the order produces a double bond without a save or reload.
+Both entry points draw the resolved OM. A different frame can make the same
+objects look shifted or scaled. The page number starts at 1 in both APIs.
+
+| Call | Frame | Padding | Diagnostics |
+| --- | --- | --- | --- |
+| `canvas.to_svg()` or `drawing.to_svg()` | `"page"` | 0 pt | `strict=True` |
+| `doc.to_svg()` on a `CDXMLDocument` | `"auto"` | 2 pt | `strict=False` |
+
+For the same page, use `doc.to_svg(frame="page", padding=0, strict=True)`
+to match the canvas defaults. If comparing a reference raster, pass the
+same `raster_size=(width, height)` on both sides. The [typed editing example](user-guide.md#continue-the-edit-on-a-canvas)
+exports one snapshot both ways. See [cleanup](cleanup.md) to change a layout
+explicitly. Rendering itself does not redraw the molecular graph.
+
+## Update the SVG as you edit
+
+Draw a carbonyl group, then move the oxygen 16 pt down. Both strokes of the
+double bond follow the atom. The renderer reads the solved model in memory,
+so the first preview needs no intermediate CDXML file.
 
 ```python
-from cdxml_om import BondOrder, CDXMLDocument
-from cdxml_om.svg import render_page
+from cdxml_om.canvas import Canvas, StyleSheet
 
-doc = CDXMLDocument.new()
-page = doc.pages.create()
-fragment = page.fragments.create()
-a = fragment.nodes.create(position=(0, 0))
-b = fragment.nodes.create(position=(20, 0))
-bond = fragment.bonds.create(begin=a, end=b)
-first = doc.to_svg(strict=True)
+board = Canvas(unit="pt", stylesheet=StyleSheet(line_width=1.3, bond_spacing=18))
+page = board.add_page(width=96, height=56)
+molecule = page.molecule(at=(20, 20))
+carbon = molecule.atom("C", at=(0, 0))
+oxygen = molecule.atom("O", at=(40, 0))
+molecule.bond(carbon, oxygen, order=2)
+first = board.to_svg()
 
-b.position = (28, 8)
-bond.order = BondOrder.DOUBLE
-second = render_page(page, strict=True).svg
+oxygen.page_position = (60, 36)
+drawing = board.layout()
+second = drawing.to_svg()
 assert first != second
-assert second == doc.to_svg(strict=True)
+drawing.save("carbonyl.cdxml")
+drawing.save("carbonyl.svg")
 ```
+
+| Oxygen at (60, 20) | Oxygen at (60, 36) |
+| --- | --- |
+| ![Horizontal double bond to oxygen](assets/carbonyl.svg) | ![Double bond slopes down to the moved oxygen](assets/carbonyl-moved.svg) |
+
+`drawing.to_svg()` and `drawing.save("carbonyl.cdxml")` use the same layout.
+To inspect it, call `drawing.to_document()` and follow `Bond.begin` and `Bond.end`
+to the two nodes.
 
 The object model keeps the original XML tree. Typed fields decode on access and
 write back on edit. Untouched spellings and unknown extensions survive. Both
@@ -65,6 +88,10 @@ From the checkout, run the following command and open `reaction.svg`.
 ```bash
 python -m cdxml_om.svg examples/render_samples/02_reaction_and_resources.cdxml -o reaction.svg
 ```
+
+![Reaction with black and red type, single and double bonds and a resource caption](assets/render/02_reaction_and_resources.svg)
+
+Content frame of the [reaction sample](../examples/render_samples/02_reaction_and_resources.cdxml).
 
 Omit `-o` to send UTF-8 SVG to stdout. Diagnostics go to stderr.
 `--page 2` selects the second `<page>`. One logical page can span multiple
@@ -220,6 +247,14 @@ is measured separately.
 
 ## Dashes and dots at different sizes
 
+| ChemDraw PNG · D84 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for two dashed B–H strokes](../tests/fixtures/svg/reference/D84.png) | ![Rendering of two dashed B–H strokes](assets/render/D84.svg) |
+
+| ChemDraw PNG · H02 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for dots ending at the water label](../tests/fixtures/svg/reference/H02.png) | ![Rendering of dots ending at the water label](assets/render/H02.svg) |
+
 A dashed bond starts and ends with ink. Its visible length after label trimming
 determines the dash count. A shorter inner ring stroke can have fewer dashes
 than the outer stroke. A crossing hides part of the pattern without restarting it.
@@ -307,6 +342,12 @@ Doubling the first PNG would give a 40 px frame period. Exporting the third PNG
 at nearly twice the size gives 42 px. Use the actual export dimensions for comparisons.
 
 ## Compare against a ChemDraw PNG
+
+| ChemDraw PNG · B29 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for a normal arrow and two opposing half heads](../tests/fixtures/svg/reference/B29.png) | ![Rendering of a normal arrow and two opposing half heads](assets/render/B29.svg) |
+
+The lower arrow has separate shafts. Compare the half heads at the left and right tips at the same zoom.
 
 To compare S27 and S31, use the [matrix references](svg-coverage.md) directly.
 The generated HTML includes attribution for both drawings.

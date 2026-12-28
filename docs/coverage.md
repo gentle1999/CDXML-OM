@@ -5,6 +5,8 @@ English | [简体中文](zh-CN/coverage.md)
 For user-facing capabilities and limitations, see the separate
 [feature-support guide](feature-support.md).
 
+![A specification entry acquires a codec and a test before a write-and-reload assertion can count.](assets/guide/en/evidence.svg)
+
 The schema compiler's `coverage` command compares canonical generated artifacts
 with the pinned Revvity DTD (`5311978e514ffe154108540c3634c314dc66031a4f3c877a681fc6dca8e128c2`).
 Its exact denominators are 53 declared elements, 762 owner/attribute pairs, and
@@ -38,7 +40,7 @@ test recipes, not successful execution; supply a fresh source-bound test run
 to count tested and round-trip-verified features. The SDK catalog similarly
 distinguishes typed feature recipes from the separate raw-preservation cases.
 
-The accepted source-bound snapshot dated 2026-10-05 reports 53/53 elements,
+The 2026-12-28 source-bound run passed 1,587 tests. The report lists 53/53 elements,
 762/762 DTD pairs, 2/2 PCDATA features, and 23/23 SDK extension pairs
 implemented, typed, tested, and round-trip verified. This snapshot is specific
 to the pinned DTD and checked-in catalogs. Feature-level ChemDraw verification
@@ -48,8 +50,8 @@ separately. Each feature needs its own linked application evidence.
 Generate the deterministic inventory report with:
 
 ```sh
-uv run python -m tools.schema_compiler coverage --format text
-uv run python -m tools.schema_compiler coverage --format json
+uv run --locked --extra dev python -m tools.schema_compiler coverage --format text
+uv run --locked --extra dev python -m tools.schema_compiler coverage --format json
 ```
 
 To run the catalog and capture verifiable JUnit outcomes, create a fresh
@@ -58,10 +60,10 @@ JUnit output paths):
 
 ```sh
 evidence_dir="$(mktemp -d "${TMPDIR:-/tmp}/cdxml-om-feature-run.XXXXXX")"
-uv run python -m tools.schema_compiler test-features \
+uv run --locked --extra dev python -m tools.schema_compiler test-features \
   --run-evidence "$evidence_dir/feature-run.json" \
   --junitxml "$evidence_dir/feature-run.xml" -- tests/coverage
-uv run python -m tools.schema_compiler coverage \
+uv run --locked --extra dev python -m tools.schema_compiler coverage \
   --test-run "$evidence_dir/feature-run.json" --format json
 ```
 

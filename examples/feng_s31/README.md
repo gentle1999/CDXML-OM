@@ -2,6 +2,12 @@
 
 [中文画布指南](../../docs/zh-CN/canvas.md) · [Canvas guide](../../docs/canvas.md) · [完整脚本](draw.py) · [ChemDraw PNG](../../tests/fixtures/literature/feng-2026/FigS31.png)
 
+| ChemDraw 原图 / Native PNG | 画布重绘 / Canvas SVG |
+| --- | --- |
+| ![S31 exported from ChemDraw](../../tests/fixtures/literature/feng-2026/FigS31.png) | ![S31 recreated with the Python canvas](../../docs/assets/FigS31.svg) |
+
+Feng et al., supporting Figure S31 · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [来源及重绘说明 / Attribution and changes](#attribution-and-changes)
+
 从仓库根目录执行。绘图只需要已安装的 CDXML-OM 和标准库。
 Run from a checkout with CDXML-OM installed. The recipe needs only the library and Python.
 

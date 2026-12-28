@@ -1,17 +1,22 @@
-# 编辑 OM 后的自动排版
+# 编辑后的布局求解
 
 [English](../layout.md) | 简体中文
 
-新建和打开已有文件都可以用[画布](canvas.md)按物理单位编辑。画布先合并重复修改的逻辑控制量，
-预览时提交所选页，导出 CDXML 时提交所有待处理页面。创建或识别对应组件后，
-画布也使用下文的 OM 几何操作。`canvas.last_layout` 可查看上一次请求提交的范围。
+[画布](canvas.md)按对象的局部坐标记录编辑。布局引擎把变化的控制量映射到类型化 OM 字段，
+并更新依赖它们的位置。导出 SVG 时求解所选页和它需要的依赖，导出 CDXML 时求解全部待处理页面。
+[事务](canvas.md#预览并提交一组编辑)内的预览在提交前只对本次事务可见。
+`canvas.last_layout` 描述最近一次已发布的结果。即使只更新一个控制量，导出时仍要写出所请求的全部图形。
+
+要重新选取分子投影、重排反应式或让残基序列重新换行，请用[整理命令](cleanup.md)。
+修改一个标签或移动端点不会触发这类重绘。
 
 直接编辑原生 OM 时，`doc.auto_layout` 默认开启。移动原子后，编辑会保存在对象模型（OM）中。
 读取 `text.position` 或 `fragment.bounding_box` 可以查看跟着变化的标签和边界。
 先保存 CDXML 或先[渲染 SVG](svg.md)，结果相同。未编辑的文档保留原排版。
 
-用 `obj.geometry` 移动组件，用 `doc.geometry(*items)` 同时移动多个对象。
-需要旋转整个分组、按相对位置放置箭头或换算表格坐标时，见[组合和移动图形](geometry.md)。
+在画布上指定锚点并调整多个对象，见[组合和移动图形](geometry.md)。下表说明类型化文档如何处理这些变化。
+
+![移动能级后更新标注与连线，再求解原生坐标，从同一快照导出 CDXML 和 SVG。](../assets/guide/zh/layout.svg)
 
 ## 何时计算布局
 
@@ -27,7 +32,7 @@
 | 调用 `doc.clear_geometry_cache()` | 清除实际坐标、页面几何、快照和 XML 输出副本。已经提交的编辑和待求解的操作都保留。 |
 
 `doc.geometry_version` 记录几何编辑和会话内定位依据的变化。
-[首次设置相对位置](geometry.md#移动成员时保留局部原点)可以固定导入分组的原点。
+首次设置相对位置可以固定导入分组的原点。
 重设原点或丢弃已有坐标轴也会改变版本号。读取局部或页面坐标、导出或清空缓存不会改变它。
 
 布局先去掉重复选择，再查找写入所需控制量的操作。例如读取原子的绘图位置时，
@@ -159,40 +164,43 @@ assert atom.position == Point2D(15, 22)
 
 ## 移动双键端点
 
-新建文档时先指定原子坐标。`measure_fragment(fragment)` 返回分子边界，`measure_text(text)`
-按文字基线估算边界。两者都只读取 OM，结果为 `BoundingBox`，没有足够的可测量内容时返回 `None`。
-下面的例子显式保存初始边界，随后只移动左端点。双键缩短 1 点，两条线的间距缩小 0.18 点，
-所以上下边界各向内收 0.09 点。
+在画布上把双键左端的碳原子向右移动 1 pt。双键缩短 1 pt，按 18% 的间距设置，
+两条线之间的距离缩小 0.18 pt，上下边界各向内收 0.09 pt。纸张大小保持不变。
+用 `measure_fragment` 分别测量两次布局后的图形范围。
 
 ```python
-from cdxml_om import BondOrder, BoundingBox, CDXMLDocument
+from cdxml_om import BoundingBox
+from cdxml_om.canvas import Canvas, StyleSheet
 from cdxml_om.geometry import Role, coordinates_of
 from cdxml_om.layout import measure_fragment
 
-doc = CDXMLDocument.new()
-doc.root.line_width = 1.3
-doc.root.bond_spacing = 18
-page = doc.pages.create()
-fragment = page.fragments.create()
-a = fragment.nodes.create(position=(110, 120))
-b = fragment.nodes.create(position=(130, 120))
-fragment.bonds.create(begin=a, end=b, order=BondOrder.DOUBLE)
-fragment.bounding_box = measure_fragment(fragment)
-doc.root.bounding_box = fragment.bounding_box
-assert doc.root.bounding_box == BoundingBox(110, 117.55, 130, 122.45)
+board = Canvas(unit="pt", stylesheet=StyleSheet(line_width=1.3, bond_spacing=18))
+canvas_page = board.add_page(width=200, height=180)
+molecule = canvas_page.molecule(at=(110, 120))
+left = molecule.atom("C", at=(0, 0))
+right = molecule.atom("C", at=(20, 0))
+molecule.bond(left, right, order=2)
 
-a.geometry.position = (111, 120)
-assert fragment.bounding_box == doc.root.bounding_box == BoundingBox(111, 117.64, 130, 122.36)
+initial = board.to_document().pages[0].fragments[0]
+assert measure_fragment(initial) == BoundingBox(110, 117.55, 130, 122.45)
+
+left.translate(1, 0)
+drawing = board.layout()
+drawing.save("edited.cdxml")
+page = drawing.to_document().pages[0]
+fragment = page.fragments[0]
+a, b = fragment.nodes
+assert measure_fragment(fragment) == BoundingBox(111, 117.64, 130, 122.36)
 
 coords = {c.name: c for c in coordinates_of(a)}
 assert coords["position"].role is Role.ANCHOR
 assert coords["position"].value == a.position
 assert coords["xyz"].value is None
-
-svg = doc.to_svg(strict=True)
-doc.to_file("edited.cdxml")
-assert CDXMLDocument.from_file("edited.cdxml").to_svg(strict=True) == svg
+assert Canvas.from_file("edited.cdxml").to_svg() == drawing.to_svg()
 ```
+
+`measure_fragment(fragment)` 返回已定位的分子边界，`measure_text(text)` 按文字基线估算外框。
+两者都只读取 OM，结果为 `BoundingBox`。内容不足以测量时返回 `None`。
 
 ## 怎样判断坐标的用途
 
@@ -218,6 +226,21 @@ assert CDXMLDocument.from_file("edited.cdxml").to_svg(strict=True) == svg
 同一字段的用途取决于对象和现有控制点。例如色谱板提供完整四角时，可以从四角和斑点标注
 重算外框。只有定位框时，绘图要靠这个框确定板的位置。详见[坐标定义](../../src/cdxml_om/geometry/coordinates/)。
 
+### 变换与约束
+
+在画布上编辑时使用[局部坐标与页面坐标](geometry.md)。对于导入的对象，适配器还要遵循原生格式的限制。
+
+- 单元格原点为 (100, 50) 时，格内 (18, 27) 的原子位于外层页面的 (118, 77)。
+  表格平移 (10, −5) 后，原子到达 (128, 72)，格内位置不变。嵌套单元格的原点逐层累加。
+- 表格旋转角度须为 90° 的整数倍。光谱和质粒图支持平移和等比缩放。
+  请求无法表示的旋转会引发 `MutationError`。
+- 自动跟随的 Rf 标注随 TLC 斑点移动，绝对定位的标注可以留在原位。
+  需要一起提交或一起撤销的操作可放进同一个[事务](canvas.md)。
+- 在原生文档中，`doc.geometry(*items)` 选区的共享顶点只移动一次。
+  移动分组时可用 `include_external_vertices=False` 保留组外顶点的位置。
+  原生缩放可用 `scale_strokes=True` 明确要求缩放笔宽。参见[组件测试](../../tests/unit/editing/test_component_geometry.py)
+  和[变换测试](../../tests/roundtrip/test_geometry_transforms.py)。
+
 ## 查看实际绘制位置
 
 继续使用上面的双键。调用 `resolve_page(page)` 可以在导出前查看本页的连接关系和有效坐标。
@@ -230,7 +253,7 @@ bond = fragment.bonds[0]
 assert view.connections[bond] == (a, b)
 assert view[bond].container is fragment
 assert view[a].anchor == a.position
-assert view.bounds == fragment.bounding_box
+assert view.bounds == measure_fragment(fragment)
 assert not view.issues
 ```
 
@@ -328,6 +351,12 @@ assert not view.issues
 下面与 ChemDraw 对照的 39 组受控编辑使用另一套样例。
 
 ## 39 组受控编辑
+
+| B12 · 零编辑 | C12 · 修改键色 |
+| --- | --- |
+| ![蓝色化学键和红字 Red](../../tests/fixtures/svg/reference/B12.png) | ![化学键变为红色](../../tests/fixtures/svg/reference/C12.png) |
+
+这组 ChemDraw 原图用于检查颜色。前后两张图的图形位置相同，只比较前景区域会漏掉蓝色到红色的变化。
 
 [实验 02](../../tests/fixtures/chemdraw/experiments/02/)中有 31 组移动原子、2 组追加字符、
 1 组切换字体、4 组改颜色和 1 组移动图片。每个操作分别从原始文件和 ChemDraw 零编辑另存的 B 版开始。

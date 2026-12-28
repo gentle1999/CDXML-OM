@@ -2,13 +2,24 @@
 
 English | [简体中文](zh-CN/canvas.md)
 
-Use `cdxml_om.canvas.Canvas` to draw on a new page or continue editing a CDXML file.
-Describe positions, styles and relationships. Layout maps them to native fields.
-The examples use only the canvas API. For direct access to fields, references or
-validation reports, use the [typed OM](user-guide.md).
-Start with `Canvas(stylesheet=sheet)` to inherit [ChemDraw drawing defaults](stylesheets.md).
-Pages and groups can draw molecules and reactions from RDKit objects, SMILES, MOL blocks,
-InChI and RXN blocks.
+Use `from cdxml_om.canvas import Canvas` to draw in physical units. Set the
+position of a level or a group, and let layout compute native coordinates
+for its lines, labels and attached objects.
+
+| Start with | What you get |
+| --- | --- |
+| `Canvas()` | Empty canvas. Call `add_page` before drawing. |
+| `Canvas.from_file("drawing.cdxml")` | Editable pages with their existing layout and a retained source document. |
+| `Canvas.from_file("journal.cds")` | Empty canvas with the [style sheet](stylesheets.md) applied. |
+| `Canvas.from_stylesheet("figure.cdxml")` | The drawing defaults only. No objects or pages are copied. |
+| `Canvas.from_document(doc)` | Independent copy of a [typed document](user-guide.md), including pending edits. |
+
+Pass `unit="mm"`, `"in"` or `"pt"` to any of these calls to change the default
+from centimeters. New pages and imported pages share the same edit operations.
+[Molecule and reaction constructors](chemistry.md) use RDKit. [Cleanup](cleanup.md)
+runs on newly created structures, reactions and sequences by default.
+To keep extensions when editing an imported drawing, use `layout()` or `save()`.
+`rebuild()` starts from a blank document and uses only the recovered logical objects.
 
 ## Connect three energy levels
 
@@ -63,6 +74,10 @@ assert reopened.last_layout.controls == 2
 edited.save("edited.cdxml")
 edited.save("edited.svg")
 ```
+
+| First save · x = 65 mm | After reopening · x = 70 mm |
+| --- | --- |
+| ![Blue connectors meet the level labeled 22.4](assets/guide/peak-65.svg) | ![The peak and both connectors shift to the right and the label reads 22.6](assets/guide/peak-70.svg) |
 
 - `Canvas.from_string(xml)` accepts Unicode text or XML bytes. `Canvas.from_document(doc)`
   branches from the current typed drawing, including edits awaiting projection.
@@ -195,8 +210,7 @@ The transform scales a local point, rotates it clockwise and adds the position
 in parent coordinates. Apply the same rule up the chain to reach the page.
 Rotation and scaling default to the object's local origin. Supply `origin=(x, y)`
 in the **parent** coordinate system to choose a different pivot.
-The canvas applies the final scale to local stroke widths. For the same effect
-on an individual native graphic, use [`scale_strokes=True`](geometry.md#handle-constrained-edits).
+The canvas applies the final scale to local stroke widths. See [group transforms](geometry.md) for a worked example with a fixed pivot.
 
 ```python
 group = page.group(at=(3, 3))
@@ -221,6 +235,10 @@ arrow and cannot also request a nonzero `gap`. `level.text()` places the
 baseline in the level's local frame.
 
 ## Preview and commit a group of edits
+
+![Moving the peak from 60 to 65 mm produces a private preview. Commit publishes 65, rollback restores 60.](assets/guide/en/transaction.svg)
+
+This is the [README edit](../README.md) in millimeters, inside a transaction. The example below uses its own units and starting state.
 
 Use `with board.transaction()` when several edits must succeed together.
 Move a level with its caption, inspect the preview and adjust the width.
@@ -301,7 +319,7 @@ support the same operations.
   IDs already issued in the same transaction. `board.get(number)` can also
   resolve a member such as a level half or molecular bond to its logical owner.
   This requires a surviving member with an unambiguous logical address.
-  Keep the handle when you need to follow it across previews.
+  Keep the object handle to track the same item across edits.
 - A rollback releases newly allocated IDs for reuse. Independent rebuilds,
   replacements and separate documents can have different IDs. Interpret SVG
   `data-cdxml-id` values in the revision that produced them.
@@ -456,6 +474,10 @@ anchor. Moving one bond endpoint leaves the opposite endpoint and its
 followers in place. See the [native follow tests](../tests/unit/integrity/native/test_follow_geometry.py).
 
 ## Full acceptance drawing
+
+![Figure S31 redrawn from a blank page. Three colored paths share the reactant and product levels.](assets/FigS31.svg)
+
+Adapted from [Feng et al., supporting Figure S31](../examples/feng_s31/README.md), © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redrawn with the canvas API.
 
 The [S31 script](../examples/feng_s31/draw.py) redraws the figure by Feng et al.
 on an empty canvas with 11 levels, three selectivity paths, reagents, products,

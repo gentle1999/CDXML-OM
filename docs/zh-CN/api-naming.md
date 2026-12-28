@@ -8,6 +8,10 @@
 `RxnParticipation` 也保留 CDXML 属性使用的 `Rxn` 拼写。生成字段和集合使用小写
 snake_case，枚举成员使用大写名称。
 
+![节点的 p 字段映射到节点集合中第一个对象的 Point2D，再修改其横坐标。](../assets/guide/zh/field.svg)
+
+在[编辑示例](user-guide.md)中，`n` 是 XML 标签，`nodes` 是集合名，`position` 对应字段 `p`。
+
 ## 集合名称
 
 在下表中按 CDXML 子元素标签查找父对象的 Python 集合名。集合由
@@ -89,7 +93,7 @@ step = scheme.reaction_steps.create()
 
 ## 字段和枚举
 
-`node.geometry` 提供[几何编辑器](geometry.md)。读写原子构型用 `node.node_geometry`，
+`node.geometry` 提供[原生几何接口](layout.md#怎样判断坐标的用途)。读写原子构型用 `node.node_geometry`，
 创建节点时传 `node_geometry=NodeGeometry.TETRAHEDRAL`。下表列出容易混淆的 Python 名称及其 XML 拼写。
 
 | Python 名称 | XML 拼写 |

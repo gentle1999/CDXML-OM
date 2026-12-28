@@ -2,6 +2,18 @@
 
 English | [简体中文](zh-CN/compatibility.md)
 
+Choose the check that matches your output. A file can preserve unknown XML
+while a strict SVG export reports an unsupported object.
+
+| Goal | Check |
+| --- | --- |
+| Preserve an existing document | [XML fidelity](xml-fidelity.md) and `CDXMLDocument.from_file`. Use [Canvas](canvas.md) to edit recognized objects while retaining the underlying drawing. |
+| Move a grouped reaction to ChemDraw | Keep the grouped working file. Make a [flat exchange copy](chemistry.md#isotopes-and-atom-mapping) for the resave. |
+| Read back a metal center | See [coordination recovery](stereochemistry.md). Some arrangements need annotations or explicit H for an unambiguous result. |
+| Compare what is visible | Use the [SVG matrix](svg-coverage.md) and [cleanup records](cleanup.md). Compare the drawing separately from source IDs. Verify that references still resolve to the intended objects. |
+
+## Document parsing and editing
+
 The parser accepts local files, Unicode strings, and XML byte strings whose
 declared encoding is handled by libxml2. It disables external entity
 resolution, DTD loading, and network access. Internal DTD declarations and
@@ -277,6 +289,12 @@ Consumers that validate XML against the pinned DTD should account for this
 spelling difference.
 
 ## Application observations
+
+| ChemDraw PNG · B01 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for the solid wedge towards OH](../tests/fixtures/svg/reference/B01.png) | ![Rendering of the solid wedge towards OH](assets/render/B01.svg) |
+
+In B01, check which end of the wedge is wide. To verify the configuration after saving, also read back the [stereochemistry](stereochemistry.md).
 
 The revised nine-point curve (D04) opened at 100% zoom without the earlier
 “vector too long” error. D06 showed an empty frame and D07 showed a trace

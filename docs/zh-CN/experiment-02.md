@@ -18,6 +18,16 @@
 
 ## 哪些差异会影响使用
 
+| B10 · 下标和粗斜体 | C10 · 仅在末尾追加感叹号 |
+| --- | --- |
+| ![B10 · 下标和粗斜体](../../tests/fixtures/svg/reference/B10.png) | ![C10 · 仅在末尾追加感叹号](../../tests/fixtures/svg/reference/C10.png) |
+
+| B12 · 蓝键和红字 | C12 · 只把键改成红色 |
+| --- | --- |
+| ![B12 · 蓝键和红字](../../tests/fixtures/svg/reference/B12.png) | ![C12 · 只把键改成红色](../../tests/fixtures/svg/reference/C12.png) |
+
+两组均为后来导出的 ChemDraw 原图。对照 B10 和 C10 时看末段文字，对照 B12 和 C12 时看键的颜色。
+
 - **立体化学。** N01、N02 中 `BondOrdering` 用三个键 ID 和一个零值表示四个位置。库把零位解析成 `None`，不再报悬空引用。N03、N04 的 R/S、E/Z 标签分别指向对应的原子、双键。N16–18 保留 `Absolute`、`And`、`Or`。N15 和 N27 分别从异侧、同侧取代基布局创建，均输出交叉双键 `Order="2" Display="Wavy"`。两者使用同一种表示。
 - **反应。** N06 在应用重开后仍是两个反应物和两个产物。N07 把加号保存为 Symbol 图形，XML 中没有 `ReactionStepPlusses`，但重开时该 step 返回一个加号。部分箭头的 ID 会被重新分配，需要沿 `ReactionStepArrows` 和 `SupersededBy` 解析。N07、N34 的 H₂ 内部片段多出 HH 文本，外层标签和反应角色保持。N34 的第一步把氢气列作反应物，第二步将氢气放在箭头下方。
 - **页面与资源。** [N08](../../tests/fixtures/chemdraw/automated/25.5.0.5789-windows-x64/documents/document-multiple-pages.cdxml) 用一个 XML 页面和 `WidthPages="3"` 表示三张纸，横向每张宽 540 个坐标单位。N44 的两张纸复用字体和色表。C11 把 Alpha 切换为 Times New Roman，C12 把蓝键改为红色，两个受控输出都刻意减少了实际使用的资源种类。

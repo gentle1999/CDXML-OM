@@ -2,9 +2,17 @@
 
 [English](../xml-fidelity.md) | 简体中文
 
+要按原有文档结构往返，使用 `CDXMLDocument.from_file` 打开，再用 `to_file` 写出。
+按逻辑对象编辑时，请用[画布](canvas.md)的常规 `save` 方法。画布会在副本上记录[导出程序](compatibility.md#创建程序与导出)。
+`from_stylesheet` 和 `rebuild` 都从空白文档开始，不适合保留来源不明的扩展。
+
 CDXML-OM 保留解析后的 `lxml` 树和未建模的扩展。[自动排版](layout.md)把几何编辑保存在 OM 中。
 保存或校验时，CDXML 适配器在输出副本上更新相关属性。输出属性与原树一致时直接使用原树。
-文件记录展开后的坐标。[分组坐标轴](geometry.md)和此前的留白约束保留在当前会话中，清空几何缓存也会保留。
+文件记录展开后的坐标。只在原生编辑器中设定的坐标轴和额外的留白约束保留在当前会话中，清空几何缓存也会保留。[画布分组](geometry.md)还可以把坐标轴写入 CDXML 注释，便于重开后继续使用。
+
+![未知扩展样例的标题与碳氧片段](../assets/render/03_unknown_preservation.svg)
+
+这份[扩展保留样例](../../examples/render_samples/03_unknown_preservation.cdxml)还有一条带命名空间的备注。预览只显示已支持的对象。备注应在另存的 XML 中核对，严格导出 SVG 时会报告这个未支持的页面对象。
 
 若只想修改指定字段，在赋值前设置 `doc.auto_layout = False`。关闭自动排版、获取 `doc.tree`
 或 `item.raw_element`、调用 `doc.reindex()` 都会先同步坐标，再以展开后的字段为基准。

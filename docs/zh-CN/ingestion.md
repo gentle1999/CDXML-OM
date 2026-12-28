@@ -6,6 +6,10 @@ Schema 导入器将一次明确选定的本地来源转换为待审候选。它�
 脚本、更新规范 YAML 或生成运行时代码。候选 JSON 会保留输入路径和 SHA-256 摘要；差分
 输出用于证据审查，不是自动应用计划。
 
+![DTD、SDK 和 CDXML 形成候选记录，人工审查后从规范定义编译生成 Python。](../assets/guide/zh/schema.svg)
+
+本页介绍前两步。通过审查后的变更见[维护流程](schema-maintenance.md)。
+
 ```sh
 python -m tools.schema_importer import-dtd schema/sources/revvity-CDXML.dtd \
   --output build/revvity-dtd.candidate.json

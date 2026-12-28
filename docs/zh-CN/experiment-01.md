@@ -20,6 +20,12 @@
 
 ## 成对验证
 
+| 两性离子的正负电荷 | 相互独立的三个片段 |
+| --- | --- |
+| ![两性离子的正负电荷](../../tests/fixtures/svg/reference/mol-formal-charge-zwitterion.png) | ![相互独立的三个片段](../../tests/fixtures/svg/reference/mol-organic-multi-fragment.png) |
+
+这是后续为 [SVG 对照](svg-coverage.md)导出的两份原图。下文的成对验证检查保存重开后的坐标和分子图，数据来自另存的 CDXML。
+
 B 组由 CDXML-OM 读取原件并直接序列化。C 组在同一原件上把第一个节点的 x 坐标增加 1 个单位。两组各自经 ChemDraw 另存、关闭、从磁盘重开。对照[第 1 对清单](../../tests/fixtures/chemdraw/experiments/01/inputs/pair-01.candidates.json)和[输出](../../tests/fixtures/chemdraw/experiments/01/saved/C01.cdxml)可复核坐标和哈希。
 
 - B01–C03 覆盖基本结构、两性离子和多个独立片段。B04–C12 另测支链、氢、同位素、缩写、查询、自由基、盐以及旧版 `atom-query`。

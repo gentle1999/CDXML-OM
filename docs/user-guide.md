@@ -1,12 +1,20 @@
-# User guide
+# Edit typed CDXML fields
 
 English | [简体中文](zh-CN/user-guide.md)
 
-CDXML-OM exposes typed Python wrappers over the original XML document. Start
-with the [README quick start](../README.md); this guide covers common document
-tasks and links to the precise [support boundaries](feature-support.md).
+Use `CDXMLDocument` to inspect a specific attribute, follow a reference or
+diagnose a file. The document keeps XML components and exposes typed Python
+objects for known tags. Its geometry APIs use points. For physical page units,
+group transforms and drawing from a chemical format, see [Canvas](canvas.md)
+and [RDKit inputs](chemistry.md).
 
-See [SVG export and comparison](svg.md) to inspect a drawing before or after edits.
+The opening examples use the [before/after sample](../examples/render_samples/01_before_after.cdxml).
+Run them in order from the repository root. Instructions for
+[validation](#validate) and [raw XML](#use-raw-xml-when-needed) follow below.
+
+![The sample already contains a BEFORE fragment and an AFTER fragment with a new oxygen and a double bond.](assets/render/01_before_after.svg)
+
+The file already contains both drawings. The next edit moves the first carbon on the left.
 
 ## Open a document
 
@@ -17,7 +25,7 @@ be interpreted by the XML parser:
 ```python
 from cdxml_om import CDXMLDocument
 
-document = CDXMLDocument.from_file("drawing.cdxml")
+document = CDXMLDocument.from_file("examples/render_samples/01_before_after.cdxml")
 # Or: document = CDXMLDocument.from_string(xml_bytes)
 ```
 
@@ -29,6 +37,8 @@ and preservation details.
 
 ## Navigate objects
 
+![A node's p attribute becomes a Point2D on the first node, then receives a new x coordinate.](assets/guide/en/field.svg)
+
 Parent collections are live views. `find()` returns a list in XML order.
 For generated models, it wraps only matching elements. `get()` looks up
 document IDs and can check the expected wrapper type.
@@ -39,7 +49,8 @@ from cdxml_om import Bond, Node
 page = document.pages[0]
 fragment = page.fragments[0]
 nodes = fragment.nodes.all()
-carbon = document.get(Node, 12)
+carbon = document.get(Node, 6)
+assert carbon is nodes[0] and carbon.element == 6
 all_bonds = document.find(Bond)
 ```
 
@@ -50,16 +61,14 @@ See [compatibility](compatibility.md) for scope and lookup details.
 
 ## Edit fields
 
-Set `carbon.geometry.position = (12.5, 8.0)` to move the atom. See
-[Group and transform objects](geometry.md) to edit a selection or choose
-a reference point. The example below targets the `p` field directly.
-
-Generated properties expose typed values. Assigning one validates and encodes
-that field while leaving unrelated XML attributes in the retained document:
+For a drawing edit, use [the canvas](geometry.md) to move an atom or choose
+a pivot. Here we are checking the actual `p` field of the input. The typed
+setter validates the coordinates and preserves unrelated attributes.
 
 ```python
-carbon.charge = -1
-carbon.position = (12.5, 8.0)
+carbon.position = (140, 276)
+assert document.validate().is_valid
+document.to_file("shifted.cdxml")
 ```
 
 Coordinates are represented by `Point2D` when read. `raw_attributes` returns a
@@ -67,50 +76,59 @@ read-only snapshot of all XML attributes, including attributes without a typed
 field. Field names and special spellings are listed in the
 [public API naming guide](api-naming.md).
 
-## Create objects
+### Continue the edit on a canvas
 
-Create through the parent collection that models the XML relationship. Required
-fields are checked before insertion. Document-scoped IDs are allocated for
-new document objects, and reference fields accept wrappers from the same
-document:
+`from_document` makes an independent branch. This example adds a caption to the
+copy. Only the canvas outputs contain that caption. Pass the same rendering
+options to [compare SVGs](svg.md) from either API.
 
 ```python
-page = document.pages.create()
-fragment = page.fragments.create()
-carbon = fragment.nodes.create(element=6, position=(0.0, 0.0))
-oxygen = fragment.nodes.create(element=8, position=(10.0, 0.0))
-bond = fragment.bonds.create(begin=carbon, end=oxygen, order=1)
+from cdxml_om.canvas import Canvas
+
+board = Canvas.from_document(document, unit="mm")
+board.pages[0].text("Edited copy", at=(12, 15))
+drawing = board.layout()
+drawing.save("annotated.cdxml")
+drawing.save("annotated.svg")
+copy = drawing.to_document()
+assert "Edited copy" in copy.to_string()
+assert "Edited copy" not in document.to_string()
+assert drawing.to_svg() == copy.to_svg(frame="page", padding=0, strict=True)
 ```
 
-`document.pages` is a child collection on the root, so it supports creation.
-Document-wide views such as `document.texts` and `document.groups` provide
-navigation. Choose `page.texts` or another parent's text collection for insertion.
+## Edit collections in a document
+
+To draw a new structure, use a [canvas molecule](geometry.md) or
+[import a chemical record](chemistry.md). Use the typed collections
+to maintain specific XML records. Each parent owns its child collection.
+For instance, `page.texts` belongs to a page, while `document.texts`
+provides a read-only view across the document.
 
 ### Create a batch
 
-`create_many()` accepts an iterable of field mappings and returns the new
-objects in input order. Create the nodes first, then use the attached nodes
-as endpoints in a second batch. The final call deliberately reuses an ID to
-check that a failed batch leaves the document intact.
+`create_many()` takes an iterable of field mappings. Attach two nonprinting
+notes to an existing fragment and check their parent and ID lookup. The
+second batch deliberately reuses an ID to demonstrate rollback.
 
 ```python
 from cdxml_om import CDXMLDocument, MutationError
-from cdxml_om.creation import NodeValues
+from cdxml_om.creation import AnnotationValues
 
-document = CDXMLDocument.from_string("<CDXML/>")
-fragment = document.pages.create().fragments.create()
-rows: list[NodeValues] = [
-    {"element": 6, "position": (0.0, 0.0)},
-    {"element": 8, "position": (10.0, 0.0)},
-    {"element": 7, "position": (20.0, 0.0)},
+document = CDXMLDocument.from_string(
+    '<CDXML><page><fragment id="5"><n id="6" p="10 20"/></fragment></page></CDXML>'
+)
+fragment = document.pages[0].fragments[0]
+rows: list[AnnotationValues] = [
+    {"keyword": "source", "content": "experiment"},
+    {"keyword": "review", "content": "pending"},
 ]
-a, b, c = fragment.nodes.create_many(rows)
-bonds = fragment.bonds.create_many([{"begin": a, "end": b}, {"begin": b, "end": c}])
-assert bonds[0].end is bonds[1].begin is b
+source, review = fragment.annotations.create_many(rows)
+assert source.parent is review.parent is fragment
+assert document.get(review.id) is review
 
 before = document.to_string()
 try:
-    fragment.nodes.create_many([{"element": 6}, {"id": a.id}])
+    fragment.annotations.create_many([{"keyword": "extra"}, {"id": source.id}])
 except MutationError:
     assert document.to_string() == before
 else:
@@ -281,20 +299,23 @@ different resource.
 
 ## Work with reactions
 
-Reaction scheme and step collections are parent-scoped. `ReactionStep`
-`reactants`, `products`, and `arrows` expose tuples of wrappers when their raw
-document IDs resolve. Assign wrappers from the same document; the operation
-encodes the whole reference list before changing XML:
+To draw a scheme, see [reaction inputs](chemistry.md). To audit an existing
+scheme, inspect the `reactants`, `products` and `arrows` of a `ReactionStep`.
+The [sample](../examples/render_samples/02_reaction_and_resources.cdxml)
+contains one step. Compare its resolved objects with the IDs in the file.
+Run this block from the repository root.
 
 ```python
-scheme = page.reaction_schemes.create()
-step = scheme.reaction_steps.create()
-product_fragment = page.fragments.create()
-step.reactants = (fragment,)
-step.products = (product_fragment,)
+from cdxml_om import CDXMLDocument, ReactionStep
 
-raw_reactant_ids = step.raw_reference_ids("reactants")
+document = CDXMLDocument.from_file("examples/render_samples/02_reaction_and_resources.cdxml")
+(step,) = document.find(ReactionStep)
+assert tuple(item.id for item in step.reactants) == step.raw_reference_ids("reactants")
+assert tuple(item.id for item in step.products) == step.raw_reference_ids("products")
+assert step.arrows[0].id == 9
 ```
+
+Assign objects from the same document when changing participants. The setter encodes the whole list before updating XML.
 
 Raw IDs remain available if a reference is dangling or ambiguous. The API does
 not infer chemistry roles or assess chemical appropriateness.

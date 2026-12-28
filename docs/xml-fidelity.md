@@ -2,13 +2,22 @@
 
 English | [简体中文](zh-CN/xml-fidelity.md)
 
+For a structural round trip, open the file with `CDXMLDocument.from_file` and
+write with `to_file`. For logical edits, use [Canvas](canvas.md) and its normal
+`save` method. The canvas records the [exporting program](compatibility.md#program-credits-on-export)
+on its copy. `from_stylesheet` and `rebuild` each start a fresh document and
+cannot preserve arbitrary source extensions.
+
 CDXML-OM retains the parsed `lxml` tree, including unmodeled extensions.
 [Automatic layout](layout.md) keeps geometric edits in the object model.
 When you save or validate, the CDXML adapter projects changed attributes onto
 an output copy. When the resulting attributes match the retained tree, the
 adapter uses it directly. The file contains the projected coordinates.
-[Group axes](geometry.md) and earlier margin constraints stay in the
-current session. Clearing the geometry cache preserves them.
+Local axes set only in the native editor and extra margin constraints last for the session, even after clearing the geometry cache. [Canvas groups](geometry.md) can also store their axes in CDXML annotations.
+
+![Carbon–oxygen fragment with the visible heading from an XML extension probe](assets/render/03_unknown_preservation.svg)
+
+This [preservation sample](../examples/render_samples/03_unknown_preservation.cdxml) includes a namespaced note. The preview shows only the supported objects. Verify the note in the saved XML. Strict SVG export reports the unsupported page object.
 
 For a single-field patch, set `doc.auto_layout = False` before assigning
 the field. This first synchronizes any outstanding edits. Disabling layout,

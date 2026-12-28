@@ -2,11 +2,47 @@
 
 [English](../developer-guide.md) | 简体中文
 
-CDXML-OM 由 schema 驱动。`schema/canonical/` 中的四个文件定义模型、字段、集合、枚举和引用事实。
-Schema 编译器将其加载为经过验证的 IR，并在 `src/cdxml_om/_generated/` 下生成静态 Python 文件。
-运行时不加载 YAML 或来源 DTD；生成物只能通过运行代码生成器修改。
+先按改动类型确定实现位置和测试范围。[架构指南](architecture.md)说明一个对象怎样从源 XML
+进入逻辑画布，以及编辑之后如何写回。以下命令均在仓库根目录执行。
+
+## 准备开发环境
+
+```sh
+uv sync --locked --extra dev
+uv run --no-sync pytest -q tests/unit/tooling/test_documentation.py
+```
+
+测试 RDKit 输入、结构整理和全部绘图示例时，用 `uv sync --locked --extra dev --extra rdkit`。
+之后的 `uv run` 命令保留 `--no-sync`，继续使用已经安装的依赖。
+[CI 工作流](../../.github/workflows/ci.yml)覆盖 Python 3.11 至 3.14，在 3.12 的测试阶段安装 RDKit。
+
+## 定位代码与测试
+
+![CDXML、XML 组件、类型化 OM 与逻辑画布之间的双向映射，求解后的页面几何用于导出 SVG。](../assets/guide/zh/architecture.svg)
+
+| 改动 | 实现入口 | `tests/` 下的针对性测试 |
+| --- | --- | --- |
+| 画布、组合、模板和样式表 | [canvas](../../src/cdxml_om/canvas/) 和 [CDS](../../src/cdxml_om/io/cds.py) | `unit/canvas`、`roundtrip/test_canvas_import.py` |
+| 分子、反应和立体化学 | [输入适配器](../../src/cdxml_om/canvas/importers/)和[整理命令](../../src/cdxml_om/canvas/cleanup/) | `unit/rdkit`、[原生整理回放](cleanup.md#chemdraw-原生整理对照) |
+| 逻辑控制量与具体字段 | [组件适配器](../../src/cdxml_om/canvas/adapters/)和[布局](../../src/cdxml_om/layout/) | `unit/authority`、`unit/layout`、`unit/unification`、`unit/incremental` |
+| 提交、回滚、身份与编号 | [核心对象](../../src/cdxml_om/core/)和[编号注册表](../../src/cdxml_om/core/ids/) | `unit/editing`、`unit/integrity`、`unit/observation`、`unit/runtime` |
+| 页面几何与渲染 | [几何](../../src/cdxml_om/geometry/)和 [SVG](../../src/cdxml_om/svg/) | `unit/geometry`、`unit/svg`、[受控编辑](layout.md#39-组受控编辑) |
+| 字段、编解码和生成模型 | [规范 Schema](../../schema/canonical/) 和[编译器](../../tools/schema_compiler/) | `unit/compiler`、`coverage`、`typecheck` |
+| 文档、示例与安装包 | [示例](../../examples/)、[工具](../../tools/)和[包配置](../../pyproject.toml) | `unit/tooling`、`unit/rdkit/test_drawing_guides.py`、`unit/distribution` |
+
+运行 pytest 时给表中的测试路径加上 `tests/` 前缀。例如
+`uv run --no-sync pytest -q tests/unit/incremental tests/unit/observation`
+覆盖依赖失效和读取隔离。改动公共行为时，还要检查[导入边界](../../tests/unit/test_architecture.py)
+和[往返测试](../../tests/roundtrip/)。
+
+更新面向用户的指南时，同步修改两个语言版本，把新页面加入两份[目录](index.md)和
+[test_documentation.py](../../tests/unit/tooling/test_documentation.py) 的页面配对表。
+预览图与 notebook 的更新方法见[示例页](examples.md)。
 
 ## 从来源证据开始
+
+`schema/canonical/` 下的四个文件定义模型、字段、集合、枚举和引用。
+编译器把这些定义生成到 `src/cdxml_om/_generated/`。运行时无需加载 YAML 或来源 DTD。
 
 修改 Schema 事实前，先阅读[架构](architecture.md)、[Schema 指南](schema.md)、
 [规范基线](specification-baseline.md)和[来源说明](../../schema/sources/README.md)。离线导入器可以把本地 DTD
@@ -56,10 +92,9 @@ Python 名称；不要依赖自动复数推断。将有来源依据的属性加�
 
 ## 生成并验证
 
-安装锁定的开发依赖，检查 schema，然后生成并再次检查：
+在开发环境中先校验 Schema，生成代码后再次校验。
 
 ```sh
-uv sync --locked --extra dev
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.schema_compiler build
 uv run --no-sync python -m tools.schema_compiler check
@@ -82,13 +117,8 @@ uv run --no-sync python -m tools.schema_api_diff compare \
 
 ## 运行检查
 
-局部修改可先运行 `uv run --no-sync pytest tests/unit/editing` 等针对性测试。
-[`tests/unit/`](../../tests/unit/) 按运行时查询、编辑、编译器、开发工具和发布流程分为
-`runtime/`、`editing/`、`compiler/`、`tooling/`、`distribution/`。
-根目录的 [`test_architecture.py`](../../tests/unit/test_architecture.py) 检查运行时与工具的导入边界。
-[`tests/roundtrip/`](../../tests/roundtrip/) 单独验证真实文档和受控编辑。
-
-提交 Schema 或运行时改动前，运行 CI 使用的检查：
+在开发环境中执行以下检查。要覆盖全部化学输入用例，请在 pytest 前同时安装 `dev` 和 `rdkit`。
+语料与 SVG 检查会验证已有文件和哈希，无需启动 ChemDraw。
 
 ```sh
 uv run --no-sync ruff check .
@@ -98,6 +128,8 @@ uv run --no-sync mypy
 uv run --no-sync pytest
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.run_notebooks --check
+uv run --no-sync python -m tools.chemdraw_corpus validate
+uv run --no-sync python -m tools.svg_coverage check
 uv run --no-sync python tools/check_package.py
 ```
 

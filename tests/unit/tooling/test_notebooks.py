@@ -11,6 +11,7 @@ from urllib.parse import unquote
 
 import nbformat
 import pytest
+from lxml import etree
 from tests.paths import ROOT
 
 NOTEBOOK_DIR = ROOT / "examples" / "notebooks"
@@ -260,77 +261,91 @@ def test_committed_notebooks_are_bilingual_executed_and_policy_checked() -> None
             assert not _has_absolute_file_target(source), name
 
 
-def test_core_workflow_example_creates_and_reloads_a_referenced_bond() -> None:
-    source = _code_source(_notebooks(NOTEBOOK_DIR)["01_core_workflow.ipynb"])
+def _pictures(notebook: nbformat.NotebookNode) -> list[etree._Element]:
+    return [
+        etree.fromstring(output.data["image/svg+xml"].encode("utf-8"))
+        for cell in _code_cells(notebook)
+        for output in cell.outputs
+        if "image/svg+xml" in output.get("data", {})
+    ]
 
+
+def test_core_workflow_moves_the_molecule_and_caption_together() -> None:
+    notebook = _notebooks(NOTEBOOK_DIR)["01_core_workflow.ipynb"]
+    before, after = _pictures(notebook)
+    assert before.get("viewBox") == after.get("viewBox")
+    for image in (before, after):
+        assert len(image.findall(".//{*}g[@data-cdxml-tag='b']")) == 3
+        assert "".join(image.itertext()) == "OAcetone"
+    for label in ("O", "Acetone"):
+        first, last = (
+            next(text for text in image.iter("{*}text") if "".join(text.itertext()) == label)
+            for image in (before, after)
+        )
+        assert float(last.get("x")) - float(first.get("x")) == pytest.approx(36 * 72 / 25.4)
+        assert last.get("y") == first.get("y")
+    source = _code_source(notebook)
     for operation in (
-        "CDXMLDocument.from_string(source)",
-        "fragment.nodes.create(element=7, position=(6.0, 8.0))",
-        "fragment.bonds.create(begin=oxygen, end=created_node, order=BondOrder.SINGLE)",
-        "fragment.nodes.remove(temporary_node)",
-        "bond.order = BondOrder.DOUBLE",
-        "oxygen.charge = -1",
-        "oxygen.position = Point2D(4.0, 5.0)",
-        "document.validate().is_valid",
-        "document.to_string()",
-        "document.to_file(path)",
-        "CDXMLDocument.from_file(path)",
-        "reloaded_created_bond.begin is reloaded_fragment.nodes[1]",
-        "reloaded_created_bond.end is reloaded_created_node",
-        "reloaded_fragment.nodes[1].charge == -1",
-        "reloaded_fragment.nodes[1].position == Point2D(4.0, 5.0)",
-    ):
-        assert operation in source
-
-
-def test_document_features_example_exercises_typed_document_features() -> None:
-    source = _code_source(_notebooks(NOTEBOOK_DIR)["02_document_features.ipynb"])
-
-    for operation in (
-        "create_font_table()",
-        "create_color_table()",
-        "font_table.fonts.create(",
-        "color_table.colors.create(",
-        "text.runs.create(",
-        "second_run = text.runs.create(",
-        "run.size = 13.0",
-        "group.fragments.create()",
-        "group.graphics.create(",
-        "group.arrows.create(",
-        "fragment.curves.create(",
-        "group.object_tags.create(",
-        "ElementList(elements=(6, 8), negated=True)",
-        'GenericList(values=("alpha", "beta"))',
-        "step.reactants = (fragment, group)",
-        "step.products = (fragment,)",
-        "step.arrows = (arrow, graphic)",
-        "group.spectra.create(",
-        'data="400 0.2 500 0.5"',
-        "reloaded_step.reactants == (reloaded_fragment, reloaded_group)",
-        "reloaded_step.products == (reloaded_fragment,)",
-        "reloaded_step.arrows == (reloaded_group.arrows[0], reloaded_group.graphics[0])",
-        '[run.content for run in reloaded_text.runs] == ["Updated", " emphasized"]',
-        "[run.size for run in reloaded_text.runs] == [13.0, 9.0]",
-        "reloaded_text.runs[1].face == 1 and reloaded_text.runs[1].font_id == font.id",
-        'reloaded.font_table.fonts[0].name == "Example Sans"',
-        'reloaded.font_table.fonts[0].charset == "iso-8859-1"',
-        "reloaded.color_table.colors[0].r == 0.15",
-        "reloaded_group.graphics[0].bounding_box == BoundingBox(2.0, 3.0, 18.0, 14.0)",
-        "reloaded_group.arrows[0].head_3d == Point3D(9.0, 4.0, 0.0)",
-        "reloaded_group.arrows[0].tail_3d == Point3D(1.0, 4.0, 0.0)",
-        "reloaded_fragment.curves[0].curve_points == curve.curve_points",
-        "reloaded_fragment.curves[0].curve_points_3d == curve.curve_points_3d",
-        "reloaded_group.spectra[0].data == spectrum.data",
-        'reloaded_group.spectra[0].annotations[0].content == "Illustrative lexical payload"',
-        'reloaded_step.arrows[0].xml_tag == "arrow"',
-        "document.validate().is_valid",
+        "board.transaction()",
+        "tx.rollback()",
+        "Canvas.from_file(",
+        "CDXMLDocument.from_file(",
+        "saved_fragment.bonds[0].end is saved_fragment.nodes[1]",
         "reloaded.validate().is_valid",
     ):
         assert operation in source
 
 
+def test_document_features_example_draws_and_checks_reaction_and_spectrum() -> None:
+    notebook = _notebooks(NOTEBOOK_DIR)["02_document_features.ipynb"]
+    reaction, plot = _pictures(notebook)
+    assert len(reaction.findall(".//{*}g[@data-cdxml-tag='b']")) == 12
+    assert len(reaction.findall(".//{*}g[@data-cdxml-tag='arrow']")) == 1
+    assert "".join(reaction.itertext()) == "H2, Ni"
+    assert plot.find(".//{*}g[@data-cdxml-tag='spectrum']") is not None
+    source = _code_source(notebook)
+    for operation in (
+        "drawing.to_document()",
+        "saved.reactants == (saved_group.fragments[0],)",
+        "saved.products == (saved_group.fragments[1],)",
+        "saved.arrows == (saved_group.arrows[0],)",
+        "saved_group.texts[0].runs[1].face == 32",
+        "runs[0].font_resource.name",
+        "runs[0].color_resource is runs[2].color_resource",
+        "ElementList(elements=(6, 8), negated=True)",
+        'GenericList(values=("alpha", "beta"))',
+        'spectrum.data == "400 0.2 500 0.5"',
+        "reloaded.validate().is_valid",
+    ):
+        assert operation in source
+
+
+def test_svg_check_ignores_renumbering_and_release_changes_but_checks_the_artwork() -> None:
+    from tools.run_notebooks import _comparison, _serialized
+
+    notebook = _notebooks(NOTEBOOK_DIR)["01_core_workflow.ipynb"]
+    data = _code_cells(notebook)[0].outputs[0].data
+    original = _serialized(notebook)
+    expected = _comparison(notebook)
+    assert _serialized(notebook) == original
+    picture = data["image/svg+xml"]
+    changed = re.sub(r'data-cdxml-id="(\d+)"', r'data-cdxml-id="9\1"', picture)
+    changed = re.sub(r'CDXML-OM \d[^"]*', "CDXML-OM 9.8.7rc1", changed)
+    data["image/svg+xml"] = changed
+    assert _serialized(notebook) != original
+    assert _comparison(notebook) == expected
+    data["image/svg+xml"] = changed.replace("Acetone", "Methane")
+    assert _comparison(notebook) != expected
+    data["image/svg+xml"] = changed.replace("CDXML-OM 9.8.7rc1", "Other program")
+    assert _comparison(notebook) != expected
+
+
 def test_validation_example_checks_preservation_and_untrusted_entities() -> None:
-    source = _code_source(_notebooks(NOTEBOOK_DIR)["03_validation_and_preservation.ipynb"])
+    notebook = _notebooks(NOTEBOOK_DIR)["03_validation_and_preservation.ipynb"]
+    (ions,) = _pictures(notebook)
+    assert "".join(ions.itertext()) == "Na+Cl−"
+    assert b"opaque payload" not in etree.tostring(ions)
+    source = _code_source(notebook)
 
     for operation in (
         "UnknownElement",

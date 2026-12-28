@@ -29,6 +29,8 @@
 两版都经过 ChemDraw 保存和重开。分数顺序与文件顺序相同。局部结论只适用于列出的版本和区域。
 例如，B01 的结论针对这一处实心楔形键，其他方向和端点仍需单独验证。
 
+展开各组特性下的原图可以直接看 ChemDraw 的输出。成对展示的两列分别是未编辑和受控编辑后的原生导出。要与 SVG 叠加比较，请按[复核与更新](#复核与更新)中的命令生成对照页。
+
 <!-- svg-coverage:start -->
 
 85 项特性，107 份输入，107 张原生参考图。
@@ -141,6 +143,32 @@ Chromium `149.0.7827.55`
 
 ## 分子与标签
 
+<details>
+<summary>查看 15 张 ChemDraw 原图</summary>
+
+| B · 零编辑 | C · 受控编辑 |
+| --- | --- |
+| `B13`<br>![B13 · 单键或双键查询标签 S/D](../../tests/fixtures/svg/reference/B13.png) | `C13`<br>![C13 · 单键或双键查询标签 S/D](../../tests/fixtures/svg/reference/C13.png) |
+| `B14`<br>![B14 · 稠环骨架的 11 条键线](../../tests/fixtures/svg/reference/B14.png) | `C14`<br>![C14 · 稠环骨架的 11 条键线](../../tests/fixtures/svg/reference/C14.png) |
+
+| `mol-basic-linear` | `mol-basic-branched` | `mol-salt-multi-fragment` |
+| --- | --- | --- |
+| ![mol-basic-linear · 单键与末端 OH](../../tests/fixtures/svg/reference/mol-basic-linear.png) | ![mol-basic-branched · 支链骨架的 20 条键线](../../tests/fixtures/svg/reference/mol-basic-branched.png) | ![mol-salt-multi-fragment · Na、Cl 与独立正负号](../../tests/fixtures/svg/reference/mol-salt-multi-fragment.png) |
+
+| `mol-formal-charge-zwitterion` | `mol-isotope-13c` | `mol-hydrogen-modes` |
+| --- | --- | --- |
+| ![mol-formal-charge-zwitterion · 两性离子的带圈正负号](../../tests/fixtures/svg/reference/mol-formal-charge-zwitterion.png) | ![mol-isotope-13c · ¹³CH₂ 的上标与下标](../../tests/fixtures/svg/reference/mol-isotope-13c.png) | ![mol-hydrogen-modes · 第二个环上的显式氢标签](../../tests/fixtures/svg/reference/mol-hydrogen-modes.png) |
+
+| `mol-nickname-ethyl` | `mol-organic-multi-fragment` | `mol-radical-methyl` |
+| --- | --- | --- |
+| ![mol-nickname-ethyl · 显示 Et，隐藏内部片段](../../tests/fixtures/svg/reference/mol-nickname-ethyl.png) | ![mol-organic-multi-fragment · 三个片段与三条双键](../../tests/fixtures/svg/reference/mol-organic-multi-fragment.png) | ![mol-radical-methyl · 甲基自由基点](../../tests/fixtures/svg/reference/mol-radical-methyl.png) |
+
+| `mol-query-atom-element-list` | `mol-query-atom-wildcard` |
+| --- | --- |
+| ![mol-query-atom-element-list · 元素包含和排除列表](../../tests/fixtures/svg/reference/mol-query-atom-element-list.png) | ![mol-query-atom-wildcard · X、M、CYC、A 查询标签](../../tests/fixtures/svg/reference/mol-query-atom-wildcard.png) |
+
+</details>
+
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | 单键与末端 OH<br>`mol-basic-linear` | [CDXML](../../tests/fixtures/chemdraw/manual/molecules/mol-basic-linear.cdxml) [PNG](../../tests/fixtures/svg/reference/mol-basic-linear.png) | 回归通过 | 95.53% | 100.00% | mol-basic-linear 100.00% |
@@ -159,6 +187,23 @@ Chromium `149.0.7827.55`
 
 ## 立体化学
 
+<details>
+<summary>查看 18 张 ChemDraw 原图</summary>
+
+| B · 零编辑 | C · 受控编辑 |
+| --- | --- |
+| `B01`<br>![B01 · 实心楔形键](../../tests/fixtures/svg/reference/B01.png) | `C01`<br>![C01 · 实心楔形键](../../tests/fixtures/svg/reference/C01.png) |
+| `B02`<br>![B02 · 虚线楔形键](../../tests/fixtures/svg/reference/B02.png) | `C02`<br>![C02 · 虚线楔形键](../../tests/fixtures/svg/reference/C02.png) |
+| `B03`<br>![B03 · 已保存的 (R) 与 (S) 标签](../../tests/fixtures/svg/reference/B03.png) | `C03`<br>![C03 · 已保存的 (R) 与 (S) 标签](../../tests/fixtures/svg/reference/C03.png) |
+| `B04`<br>![B04 · 双键的 (E) 与 (Z) 标签](../../tests/fixtures/svg/reference/B04.png) | `C04`<br>![C04 · 双键的 (E) 与 (Z) 标签](../../tests/fixtures/svg/reference/C04.png) |
+| `B15`<br>![B15 · 异侧布局的交叉双键](../../tests/fixtures/svg/reference/B15.png) | `C15`<br>![C15 · 异侧布局的交叉双键](../../tests/fixtures/svg/reference/C15.png) |
+| `B16`<br>![B16 · 绝对立体标记 abs](../../tests/fixtures/svg/reference/B16.png) | `C16`<br>![C16 · 绝对立体标记 abs](../../tests/fixtures/svg/reference/C16.png) |
+| `B17`<br>![B17 · 两个 &1 立体组标签](../../tests/fixtures/svg/reference/B17.png) | `C17`<br>![C17 · 两个 &1 立体组标签](../../tests/fixtures/svg/reference/C17.png) |
+| `B18`<br>![B18 · 两个 or1 立体组标签](../../tests/fixtures/svg/reference/B18.png) | `C18`<br>![C18 · 两个 or1 立体组标签](../../tests/fixtures/svg/reference/C18.png) |
+| `B19`<br>![B19 · 未指定立体中心时保留普通键](../../tests/fixtures/svg/reference/B19.png) | `C19`<br>![C19 · 未指定立体中心时保留普通键](../../tests/fixtures/svg/reference/C19.png) |
+
+</details>
+
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | 实心楔形键<br>`stereo-wedge-bond` | [B01](../../tests/fixtures/chemdraw/experiments/02/saved/B01.cdxml) [PNG](../../tests/fixtures/svg/reference/B01.png) · [C01](../../tests/fixtures/chemdraw/experiments/02/saved/C01.cdxml) [PNG](../../tests/fixtures/svg/reference/C01.png) | 回归通过 | 97.16% / 97.22% | 100.00% / 100.00% | B01 100.00% |
@@ -172,6 +217,34 @@ Chromium `149.0.7827.55`
 | 未指定立体中心时保留普通键<br>`stereo-undefined-center` | [B19](../../tests/fixtures/chemdraw/experiments/02/saved/B19.cdxml) [PNG](../../tests/fixtures/svg/reference/B19.png) · [C19](../../tests/fixtures/chemdraw/experiments/02/saved/C19.cdxml) [PNG](../../tests/fixtures/svg/reference/C19.png) | 回归通过 | 96.98% / 96.33% | 100.00% / 100.00% | B19 100.00% |
 
 ## 化学键与连接点
+
+<details>
+<summary>查看 18 张 ChemDraw 原图</summary>
+
+| B · 零编辑 | C · 受控编辑 |
+| --- | --- |
+| `B20`<br>![B20 · 单键、双键、三键的笔画数](../../tests/fixtures/svg/reference/B20.png) | `C20`<br>![C20 · 单键、双键、三键的笔画数](../../tests/fixtures/svg/reference/C20.png) |
+| `B22`<br>![B22 · 带箭头的配位键](../../tests/fixtures/svg/reference/B22.png) | `C22`<br>![C22 · 带箭头的配位键](../../tests/fixtures/svg/reference/C22.png) |
+| `B26`<br>![B26 · 波浪单键](../../tests/fixtures/svg/reference/B26.png) | `C26`<br>![C26 · 波浪单键](../../tests/fixtures/svg/reference/C26.png) |
+| `B27`<br>![B27 · 同侧布局的交叉双键](../../tests/fixtures/svg/reference/B27.png) | `C27`<br>![C27 · 同侧布局的交叉双键](../../tests/fixtures/svg/reference/C27.png) |
+
+| `N21` | `A12` | `A13` |
+| --- | --- | --- |
+| ![N21 · 六条芳香键均为双虚线](../../tests/fixtures/svg/reference/N21.png) | ![A12 · 芳香环底边的内侧虚线](../../tests/fixtures/svg/reference/A12.png) | ![A13 · 芳香环底边的双虚线](../../tests/fixtures/svg/reference/A13.png) |
+
+| `E82` | `D82` | `E83` |
+| --- | --- | --- |
+| ![E82 · 显式 ionic 键级，离子标签间为实线](../../tests/fixtures/svg/reference/E82.png) | ![D82 · 显式 ionic 键级与 Dash，共七段](../../tests/fixtures/svg/reference/D82.png) | ![E83 · 未指定线型的 hydrogen 键级，画实线](../../tests/fixtures/svg/reference/E83.png) |
+
+| `H02` | `E84` | `D84` |
+| --- | --- | --- |
+| ![H02 · 片段间的氢键点线样式](../../tests/fixtures/svg/reference/H02.png) | ![E84 · 显式 threecenter 键级，两条 B–H 实线](../../tests/fixtures/svg/reference/E84.png) | ![D84 · 显式 threecenter 键级与 Dash，每条 B–H 键四段](../../tests/fixtures/svg/reference/D84.png) |
+
+| `N25` |
+| --- |
+| ![N25 · 多中心连接点，B–B 键 39 的两处可见部分](../../tests/fixtures/svg/reference/N25.png) |
+
+</details>
 
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
@@ -192,6 +265,24 @@ Chromium `149.0.7827.55`
 
 ## 反应图
 
+<details>
+<summary>查看 20 张 ChemDraw 原图</summary>
+
+| B · 零编辑 | C · 受控编辑 |
+| --- | --- |
+| `B05`<br>![B05 · 两个片段之间的一支箭头](../../tests/fixtures/svg/reference/B05.png) | `C05`<br>![C05 · 两个片段之间的一支箭头](../../tests/fixtures/svg/reference/C05.png) |
+| `B28`<br>![B28 · 连续反应的两支箭头](../../tests/fixtures/svg/reference/B28.png) | `C28`<br>![C28 · 连续反应的两支箭头](../../tests/fixtures/svg/reference/C28.png) |
+| `B06`<br>![B06 · 两侧各一个居中的加号](../../tests/fixtures/svg/reference/B06.png) | `C06`<br>![C06 · 两侧各一个居中的加号](../../tests/fixtures/svg/reference/C06.png) |
+| `B29`<br>![B29 · 普通箭头与平衡箭头，检查下方双箭头](../../tests/fixtures/svg/reference/B29.png) | `C29`<br>![C29 · 普通箭头与平衡箭头，检查下方双箭头](../../tests/fixtures/svg/reference/C29.png) |
+| `B30`<br>![B30 · 箭头上方 A 与下方 B](../../tests/fixtures/svg/reference/B30.png) | `C30`<br>![C30 · 箭头上方 A 与下方 B](../../tests/fixtures/svg/reference/C30.png) |
+| `B31`<br>![B31 · 带映射的反应不额外显示编号](../../tests/fixtures/svg/reference/B31.png) | `C31`<br>![C31 · 带映射的反应不额外显示编号](../../tests/fixtures/svg/reference/C31.png) |
+| `B07`<br>![B07 · 居中加号与一支箭头](../../tests/fixtures/svg/reference/B07.png) | `C07`<br>![C07 · 居中加号与一支箭头](../../tests/fixtures/svg/reference/C07.png) |
+| `B32`<br>![B32 · 上下分支箭头](../../tests/fixtures/svg/reference/B32.png) | `C32`<br>![C32 · 上下分支箭头](../../tests/fixtures/svg/reference/C32.png) |
+| `B33`<br>![B33 · 箭头两侧的实心与虚线楔形键](../../tests/fixtures/svg/reference/B33.png) | `C33`<br>![C33 · 箭头两侧的实心与虚线楔形键](../../tests/fixtures/svg/reference/C33.png) |
+| `B34`<br>![B34 · 加号、双箭头与条件文字](../../tests/fixtures/svg/reference/B34.png) | `C34`<br>![C34 · 加号、双箭头与条件文字](../../tests/fixtures/svg/reference/C34.png) |
+
+</details>
+
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | 两个片段之间的一支箭头<br>`reaction-single-step` | [B05](../../tests/fixtures/chemdraw/experiments/02/saved/B05.cdxml) [PNG](../../tests/fixtures/svg/reference/B05.png) · [C05](../../tests/fixtures/chemdraw/experiments/02/saved/C05.cdxml) [PNG](../../tests/fixtures/svg/reference/C05.png) | 回归通过 | 96.99% / 97.64% | 100.00% / 100.00% | B05 100.00% |
@@ -208,6 +299,32 @@ Chromium `149.0.7827.55`
 | 加号、双箭头与条件文字<br>`reaction-integrated-document` | [B34](../../tests/fixtures/chemdraw/experiments/02/saved/B34.cdxml) [PNG](../../tests/fixtures/svg/reference/B34.png) · [C34](../../tests/fixtures/chemdraw/experiments/02/saved/C34.cdxml) [PNG](../../tests/fixtures/svg/reference/C34.png) | 回归通过 | 97.31% / 97.13% | 100.00% / 100.00% | B34 100.00% |
 
 ## 排版、图形与资源
+
+<details>
+<summary>查看 29 张 ChemDraw 原图</summary>
+
+| B · 零编辑 | C · 受控编辑 |
+| --- | --- |
+| `B08`<br>![B08 · 一页跨三张打印纸](../../tests/fixtures/svg/reference/B08.png) | `C08`<br>![C08 · 一页跨三张打印纸](../../tests/fixtures/svg/reference/C08.png) |
+| `B09`<br>![B09 · 嵌套分组与外框上边缘](../../tests/fixtures/svg/reference/B09.png) | `C09`<br>![C09 · 嵌套分组与外框上边缘](../../tests/fixtures/svg/reference/C09.png) |
+| `B10`<br>![B10 · 下标与粗斜体文字](../../tests/fixtures/svg/reference/B10.png) | `C10`<br>![C10 · 下标与粗斜体文字](../../tests/fixtures/svg/reference/C10.png) |
+| `B11`<br>![B11 · 首段从 Arial 改为 Times New Roman](../../tests/fixtures/svg/reference/B11.png) | `C11`<br>![C11 · 首段从 Arial 改为 Times New Roman](../../tests/fixtures/svg/reference/C11.png) |
+| `B12`<br>![B12 · 蓝键改成红键](../../tests/fixtures/svg/reference/B12.png) | `C12`<br>![C12 · 蓝键改成红键](../../tests/fixtures/svg/reference/C12.png) |
+| `B35`<br>![B35 · 矩形与椭圆，检查矩形边框](../../tests/fixtures/svg/reference/B35.png) | `C35`<br>![C35 · 矩形与椭圆，检查矩形边框](../../tests/fixtures/svg/reference/C35.png) |
+| `B36`<br>![B36 · 两条多段三次贝塞尔曲线](../../tests/fixtures/svg/reference/B36.png) | `C36`<br>![C36 · 两条多段三次贝塞尔曲线](../../tests/fixtures/svg/reference/C36.png) |
+| `B38`<br>![B38 · 六元环不显示注释元数据](../../tests/fixtures/svg/reference/B38.png) | `C38`<br>![C38 · 六元环不显示注释元数据](../../tests/fixtures/svg/reference/C38.png) |
+| `B39`<br>![B39 · 两个环不显示字符串标签](../../tests/fixtures/svg/reference/B39.png) | `C39`<br>![C39 · 两个环不显示字符串标签](../../tests/fixtures/svg/reference/C39.png) |
+| `B40`<br>![B40 · 嵌入 PNG 右移 1 点](../../tests/fixtures/svg/reference/B40.png) | `C40`<br>![C40 · 嵌入 PNG 右移 1 点](../../tests/fixtures/svg/reference/C40.png) |
+| `B41`<br>![B41 · 30° 旋转文字与水平文字](../../tests/fixtures/svg/reference/B41.png) | `C41`<br>![C41 · 30° 旋转文字与水平文字](../../tests/fixtures/svg/reference/C41.png) |
+| `B42`<br>![B42 · 交点下方的键线断开](../../tests/fixtures/svg/reference/B42.png) | `C42`<br>![C42 · 交点下方的键线断开](../../tests/fixtures/svg/reference/C42.png) |
+| `B43`<br>![B43 · 反应组合图与外框上边缘](../../tests/fixtures/svg/reference/B43.png) | `C43`<br>![C43 · 反应组合图与外框上边缘](../../tests/fixtures/svg/reference/C43.png) |
+| `B44`<br>![B44 · 一页跨两张纸，复用红色标签和蓝键](../../tests/fixtures/svg/reference/B44.png) | `C44`<br>![C44 · 一页跨两张纸，复用红色标签和蓝键](../../tests/fixtures/svg/reference/C44.png) |
+
+| `N37` |
+| --- |
+| ![N37 · 2×2 表格各自定位 A–D，检查右下角 D](../../tests/fixtures/svg/reference/N37.png) |
+
+</details>
 
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
@@ -230,6 +347,19 @@ Chromium `149.0.7827.55`
 
 ## 高级对象
 
+<details>
+<summary>查看 5 张 ChemDraw 原图</summary>
+
+| `N45` | `N46` | `SDK` |
+| --- | --- | --- |
+| ![N45 · SRU 重复单元的两侧括号与 n](../../tests/fixtures/svg/reference/N45.png) | ![N46 · TLC 板两条泳道的斑点高度与 Rf 标注](../../tests/fixtures/svg/reference/N46.png) | ![SDK · SDK 光谱探针的四个等间距采样点](../../tests/fixtures/svg/reference/SDK.png) |
+
+| `N48` | `N49` |
+| --- | --- |
+| ![N48 · 通路箭头左侧的单底物酶轮廓](../../tests/fixtures/svg/reference/N48.png) | ![N49 · 质粒圆环与 54° 空心区段箭头](../../tests/fixtures/svg/reference/N49.png) |
+
+</details>
+
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
 | SRU 重复单元的两侧括号与 n<br>`advanced-polymer-brackets` | [N45](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-polymer-brackets.cdxml) [PNG](../../tests/fixtures/svg/reference/N45.png) | 回归通过 | 98.32% | 100.00% | N45 100.00% |
@@ -241,6 +371,17 @@ Chromium `149.0.7827.55`
 | 圆环上方的 M1 标记与引线<br>`advanced-plasmid-marker` | [N49](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../../tests/fixtures/svg/reference/N49.png) | 回归通过 | 97.20% | 100.00% | N49 100.00% |
 
 ## 势能面图
+
+<details>
+<summary>查看 2 张 ChemDraw 原图</summary>
+
+Feng et al. · © 2026 The Authors · [CC BY 4.0 · 来源和许可](../../tests/fixtures/literature/feng-2026/README.md)
+
+| `FigS27` | `FigS31` |
+| --- | --- |
+| ![FigS27 · ColoredMolecularArea 104198 填色轮廓](../../tests/fixtures/literature/feng-2026/FigS27.png) | ![FigS31 · 蓝线 82027 在红线 82173 下方断开](../../tests/fixtures/literature/feng-2026/FigS31.png) |
+
+</details>
 
 | 特性 | 输入与参考图 | 状态 | 整图零容差 F1 | 整图 2 px F1 | 局部 2 px F1 |
 | --- | --- | --- | --- | --- | --- |
@@ -262,6 +403,12 @@ Chromium `149.0.7827.55`
 <!-- svg-coverage:end -->
 
 ## 偏差排查入口
+
+| ChemDraw 原图 · N25 | CDXML-OM SVG |
+| --- | --- |
+| ![原图中两个硼标签与多中心连接点](../../tests/fixtures/svg/reference/N25.png) | ![渲染出的两个硼标签与多中心连接点](../assets/render/N25.svg) |
+
+在 N25 中，从 H 伸出的键与 B–B 键交叉。放大两个 B 标签之间的区域，可以看到键 39 露出的两小块三角形。[交叉键实验](experiment-03.md#n25-的渲染复核)分别隐藏了这两条键。
 
 从 38 张整图中定位的 8,498 个超容差像素包含 3,597 个漏画和 4,901 个多画。
 其中 S27 有 4,311 个，S31 有 2,692 个。修复后用同一批 PNG、同一套前景算法和原有容差复测。

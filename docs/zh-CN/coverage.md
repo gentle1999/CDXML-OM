@@ -7,6 +7,8 @@ Schema 编译器的 `coverage` 命令将规范生成物与固定 Revvity DTD 比
 762 组“所属元素/属性”组合，以及包含字符数据的两个 DTD 元素（`s`、`spectrum`）。覆盖率
 报告由静态开发工具生成；解析文档时不会加载 DTD、SDK 来源目录、YAML 或覆盖率工具。
 
+![规范记录经过类型化、执行测试和重新读回校验，才能计入往返覆盖。](../assets/guide/zh/evidence.svg)
+
 覆盖率各阶段分别计量：
 
 - `known`：该项存在于固定 DTD 清单中，不代表其语义或 ChemDraw 行为已知。
@@ -24,7 +26,7 @@ DTD 分母和 SDK 扩展分母分开统计。扩展集合包含 20 组 DTD 之�
 配方，不能证明测试实际通过；需提供新鲜的源码绑定运行证据才能计入 tested 和 round-trip。
 SDK 目录同样将类型化特性用例与原始属性保留用例分开统计。
 
-截至 **2026-10-05** 的已接受、源码绑定报告显示：53/53 个元素、762/762 组 DTD 属性、
+**2026-12-28** 的源码绑定测试通过 1,587 项。报告中 53/53 个元素、762/762 组 DTD 属性、
 2/2 个 PCDATA 特性和 23/23 组 SDK 扩展已实现、类型化、通过测试并经往返验证。该结果
 只适用于固定来源范围。ChemDraw 特性级验证仍为 0，需要逐项关联应用产物和观察记录。
 [文件级验证](chemdraw-corpus.md)单独统计，已有 58 份文件通过了两个场景。
@@ -32,18 +34,18 @@ SDK 目录同样将类型化特性用例与原始属性保留用例分开统计�
 ## 生成报告
 
 ```sh
-uv run python -m tools.schema_compiler coverage --format text
-uv run python -m tools.schema_compiler coverage --format json
+uv run --locked --extra dev python -m tools.schema_compiler coverage --format text
+uv run --locked --extra dev python -m tools.schema_compiler coverage --format json
 ```
 
 要运行特性目录并采集 JUnit 结果，使用仓库外的新输出路径：
 
 ```sh
 evidence_dir="$(mktemp -d "${TMPDIR:-/tmp}/cdxml-om-feature-run.XXXXXX")"
-uv run python -m tools.schema_compiler test-features \
+uv run --locked --extra dev python -m tools.schema_compiler test-features \
   --run-evidence "$evidence_dir/feature-run.json" \
   --junitxml "$evidence_dir/feature-run.xml" -- tests/coverage
-uv run python -m tools.schema_compiler coverage \
+uv run --locked --extra dev python -m tools.schema_compiler coverage \
   --test-run "$evidence_dir/feature-run.json" --format json
 ```
 

@@ -4,18 +4,24 @@ English | [简体中文](zh-CN/rdkit-differential.md)
 
 The development tool compares a subset of the molecular graph with RDKit.
 It imports RDKit only when run. For creating editable molecules and reactions
-on a page, see [drawing with style sheets](stylesheets.md).
+on a page, see [RDKit drawing methods](chemistry.md).
 
-Install RDKit ephemerally and compare the registered corpus:
+| Formal charges | Three separate fragments |
+| --- | --- |
+| ![A zwitterion with positive nitrogen and negative oxygen](../tests/fixtures/svg/reference/mol-formal-charge-zwitterion.png) | ![Three separate rings of different sizes or bond orders](../tests/fixtures/svg/reference/mol-organic-multi-fragment.png) |
+
+These ChemDraw exports illustrate two checks on parsed graphs. The charge on each atom and the number of connected components must agree across readers. For an image comparison, see the [SVG matrix](svg-coverage.md).
+
+Use the locked extra to check the registered corpus.
 
 ```bash
-uv run --with 'rdkit>=2024.3' python -m tools.rdkit_differential
+uv run --locked --extra rdkit python -m tools.rdkit_differential
 ```
 
 Select fixtures or save the JSON report:
 
 ```bash
-uv run --with 'rdkit>=2024.3' python -m tools.rdkit_differential \
+uv run --locked --extra rdkit python -m tools.rdkit_differential \
   --fixture mol1 --output /tmp/mol1-rdkit-differential.json
 ```
 

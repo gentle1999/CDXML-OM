@@ -36,6 +36,8 @@ compiler deterministically sorts imports and formats emitted source. It checks
 the generated tree recursively, rejects unexpected files, and only removes
 stale Python files bearing the generated-file notice.
 
+![Tracing the Display property from bond metadata through cite to its source URI](../assets/guide/en/metadata.svg)
+
 ## Consequences
 
 Reviewers can read a source ID and locator next to the definition they support.

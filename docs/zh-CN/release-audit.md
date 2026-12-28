@@ -7,25 +7,29 @@ sdist 包含运行时源码，以及 `README.md`、`LICENSE`、`pyproject.toml`�
 `.gitignore` 标记。两个归档均不得包含测试、样例、notebook、开发工具、规范 schema 输入或规范来源字节。
 `tools/check_package.py` 会强制执行这些白名单，并在两个隔离环境中安装精确 wheel 和 sdist，再运行运行时冒烟测试。
 
-2026-10-07 对版本 `0.1.0.dev0` 的审计构建包含：
+![从版本标签开始，校验并构建，向 PyPI 发布，再用相同文件生成 GitHub Release。](../assets/guide/zh/release.svg)
 
-| 产物 | 总文件数 | 运行时源码文件 | 其他允许文件 | 压缩后大小 |
-| --- | ---: | ---: | ---: | ---: |
-| Wheel | 257 | 253 | 4 个 wheel 元数据/许可证文件 | 307,516 字节 |
-| Sdist | 258 | 253 | 5 个根目录元数据/readme/许可证/忽略文件 | 170,773 字节 |
+构建验证通过后，两个发布步骤取用同一份 wheel 和 sdist。GitHub 自动生成的源码归档是另一份下载文件。
 
-隔离冒烟测试安装的是这些精确的 CDXML-OM 产物。由于网络不可用，测试从本地 UV 缓存中的解压分发文件重建了临时
-wheel，以提供允许的 `lxml` 依赖；使用前验证了缓存 `RECORD` 中全部 173 个带哈希条目。该重建依赖 wheel 不视为与上游 wheel
-逐字节相同。
-这些精确产物已在 Python 3.11.13、3.12.11、3.13.9 和 3.14.0 上通过隔离冒烟测试。由于环境无法访问索引，构建和
-sdist 安装使用了缓存的 Hatchling 后端且未启用构建隔离；运行时冒烟环境中仍只有已安装的项目产物和 `lxml`。
+## 核对发行包
 
-两个归档均不包含 DTD、测试、语料 fixture、notebook、schema 输入或开发工具文件。每次发布都应重新检查构建产物；
-检入的白名单是可执行约束，以上计数和大小只是本次构建的记录基线。
+2026-12-28 从当前开发版构建得到下表。增删模块会改变文件数。
+判断发行包是否合格，应以[检查脚本](../../tools/check_package.py)的文件清单规则为准。
 
-完整工作区中的 Schema 编译器、覆盖率和来源证据工具会使用 DTD。生成的包代码是静态文件；导入已安装运行时不需要
-DTD、schema YAML 或开发工具。因此，最小 sdist 无需 DTD 即可安装，但不包含仓库的 schema 开发命令。工作区中的 DTD
-副本及固定 SHA-256 仍可用于可重复的来源审查和代码生成。
+| 产物 | 文件总数 | 运行时包文件数 | 其余文件 |
+| --- | ---: | ---: | --- |
+| Wheel | 501 | 497 | 4 个元数据和许可文件 |
+| Sdist | 502 | 497 | 5 个根目录文件，包括 README 和项目配置 |
+
+两个归档分别在隔离环境中与 `lxml` 一起安装，通过了运行时检查。
+两者都不包含供应商 DTD、Schema 输入、测试、样例、notebook 或开发工具。
+可在仓库根目录复测，每次构建使用**新的输出目录**。
+
+```bash
+uv sync --locked --extra dev
+uv build --out-dir build/package-audit
+uv run --no-sync python -m tools.check_package --dist-dir build/package-audit
+```
 
 ## Vendor DTD 状态
 

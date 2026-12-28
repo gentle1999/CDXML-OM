@@ -2,13 +2,15 @@
 
 English | [简体中文](zh-CN/feature-support.md)
 
-This page describes what the current Python API can do. It is separate from
-the [coverage methodology](coverage.md), which explains how mapping and test
-evidence are counted.
+For drawing tasks, start with [Canvas](canvas.md), [style sheets](stylesheets.md),
+[RDKit inputs](chemistry.md) or [cleanup](cleanup.md). For a specific file, check
+[XML fidelity](xml-fidelity.md), [stereo recovery](stereochemistry.md) and the
+[SVG feature matrix](svg-coverage.md). The tables below cover the typed OM.
+[Coverage methodology](coverage.md) explains how the tests are counted.
 
 ## Source-qualified scope
 
-The accepted fresh source-bound evidence run dated **2026-10-05** reports:
+The **2026-12-28** feature run passed all 1,587 tests in `tests/coverage/`. The table counts distinct mapped features.
 
 | Feature set | Implemented and typed | Tested | Round-trip verified |
 | --- | ---: | ---: | ---: |
@@ -50,6 +52,10 @@ The third column links to the lifecycle round-trip case for that tag. The
 groups are for navigation only; they do not imply extra chemical semantics.
 
 ### Document, page layout, and rich text
+
+| ChemDraw PNG · B10 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for the subscript 2 and bold italic Sample](../tests/fixtures/svg/reference/B10.png) | ![Rendering of the subscript 2 and bold italic Sample](assets/render/B10.svg) |
 
 | XML tag | Public model | Round-trip test (`test_full_schema_feature_evidence.py`) |
 | --- | --- | --- |
@@ -122,6 +128,10 @@ groups are for navigation only; they do not imply extra chemical semantics.
 | `sequence` | `Sequence` | [`feature-element:sequence`](../tests/coverage/test_full_schema_feature_evidence.py) |
 
 ### GEP, TLC, and stoichiometry records
+
+| ChemDraw PNG · N46 | CDXML-OM SVG |
+| --- | --- |
+| ![Reference for two TLC lanes with different spot heights](../tests/fixtures/svg/reference/N46.png) | ![Rendering of two TLC lanes with different spot heights](assets/render/N46.svg) |
 
 | XML tag | Public model | Round-trip test (`test_full_schema_feature_evidence.py`) |
 | --- | --- | --- |
@@ -275,9 +285,9 @@ source evidence establish an XML contract.
   and tested API operations. It does not prove compatibility with every
   ChemDraw-produced document, CDXML revision, or vendor extension, nor does it
   claim full XML DTD validation of opaque extensions and source syntax.
-- `validate()` is not a chemical correctness validator. No bond, structure,
-  reaction, or spectrum meaning is inferred beyond the documented typed XML
-  contract.
+- `validate()` checks document structure, field values and known references.
+  For chemical graph conversion and stereo recovery, see the separate
+  [RDKit input](chemistry.md) and [readback](stereochemistry.md) guides.
 - `Spectrum.samples` supports whitespace-separated finite numbers. Use `Spectrum.data` for other encodings.
 - Unknown XML is retained, not upgraded into a typed model. In particular the
   undeclared `bracket` token does not create a model class.
@@ -285,7 +295,7 @@ source evidence establish an XML contract.
   font and color links. Raw XML edits and collection removal bypass those checks.
   The library does not infer unknown links or cascade deletions.
 - Binary CDX input and output and ChemDraw application verification are outside
-  this coverage report.
+  this coverage report. The [binary style sheet reader](stylesheets.md) handles `.cds` defaults.
 - XML structure is retained, but output bytes and all lexical formatting are
   not guaranteed to match the input byte-for-byte.
 
@@ -296,10 +306,10 @@ cannot be mistaken for a current run:
 
 ```sh
 evidence_dir="$(mktemp -d "${TMPDIR:-/tmp}/cdxml-om-feature-run.XXXXXX")"
-uv run python -m tools.schema_compiler test-features \
+uv run --locked --extra dev python -m tools.schema_compiler test-features \
   --run-evidence "$evidence_dir/feature-run.json" \
   --junitxml "$evidence_dir/feature-run.xml" -- tests/coverage
-uv run python -m tools.schema_compiler coverage \
+uv run --locked --extra dev python -m tools.schema_compiler coverage \
   --test-run "$evidence_dir/feature-run.json" --format text
 ```
 

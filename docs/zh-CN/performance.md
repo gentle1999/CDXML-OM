@@ -46,6 +46,10 @@ uv run --no-sync python -m tools.benchmark_registry \
 
 ## 早期注册表基准
 
+![原始索引实验中，使用索引后，加载耗时增加，编号查询与化学键引用解析耗时下降。](../assets/guide/registry.svg)
+
+两轴均为对数刻度，纵轴越低表示耗时越少。红色圆点为引入索引前，青色方块为引入索引后。[绘图脚本](../../examples/documentation/benchmark.py)读取下方两份历史报告。
+
 注册表基准使用确定性合成文档，包含精确的 1,000、10,000 和 50,000 个文档级对象。
 每份文档包含一个 Page、一个 Fragment，以及数量近似相等的 Node 和 Bond；每个 Bond 引用
 相邻的两个 Node。样例构造时间不计入操作耗时。每项操作只测一次，不设通过/失败阈值。

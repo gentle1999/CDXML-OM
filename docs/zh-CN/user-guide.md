@@ -1,11 +1,17 @@
-# 用户指南
+# 编辑类型化 CDXML 字段
 
 [English](../user-guide.md) | 简体中文
 
-CDXML-OM 在原始 XML 文档之上提供类型化 Python 包装器。快速开始见
-[README 示例](../../README.zh-CN.md)；本指南介绍常见文档操作，并链接到精确的[支持边界](feature-support.md)。
+要检查具体属性、追踪引用或诊断文件，请使用 `CDXMLDocument`。文档保留 XML 组件，
+对已知标签提供类型化的 Python 对象。几何接口使用点（pt）。
+按厘米或毫米绘图、调整组合或从化学格式创建对象时，见[逻辑画布](canvas.md)和 [RDKit 输入](chemistry.md)。
 
-要查看编辑前后的图面，请参阅[导出和对照 SVG](svg.md)。
+前几段示例使用仓库里的[编辑前后对照样例](../../examples/render_samples/01_before_after.cdxml)，请从仓库根目录按顺序运行。
+后文还会介绍怎么校验文档和访问原始 XML。
+
+![样例文件原有的 BEFORE 和 AFTER 两个片段，右侧多一个氧原子并含一条双键。](../assets/render/01_before_after.svg)
+
+两个片段原本就在同一页。接下来的代码会移动左图的第一个碳原子。
 
 ## 打开文档
 
@@ -14,7 +20,7 @@ CDXML-OM 在原始 XML 文档之上提供类型化 Python 包装器。快速开�
 ```python
 from cdxml_om import CDXMLDocument
 
-document = CDXMLDocument.from_file("drawing.cdxml")
+document = CDXMLDocument.from_file("examples/render_samples/01_before_after.cdxml")
 # 或：document = CDXMLDocument.from_string(xml_bytes)
 ```
 
@@ -23,6 +29,8 @@ document = CDXMLDocument.from_file("drawing.cdxml")
 [XML 保真与编码](xml-fidelity.md)。
 
 ## 浏览对象
+
+![节点的 p 字段映射到节点集合中第一个对象的 Point2D，再修改其横坐标。](../assets/guide/zh/field.svg)
 
 父对象的子集合会随编辑更新。`find()` 返回按 XML 顺序排列的列表，查询生成模型时只为匹配的元素创建对象。
 `get()` 通过文档 ID 查找对象，还可以检查它是否属于指定类型。
@@ -33,7 +41,8 @@ from cdxml_om import Bond, Node
 page = document.pages[0]
 fragment = page.fragments[0]
 nodes = fragment.nodes.all()
-carbon = document.get(Node, 12)
+carbon = document.get(Node, 6)
+assert carbon is nodes[0] and carbon.element == 6
 all_bonds = document.find(Bond)
 ```
 
@@ -42,58 +51,67 @@ all_bonds = document.find(Bond)
 
 ## 编辑字段
 
-用 `carbon.geometry.position = (12.5, 8.0)` 移动原子。要同时移动多个对象或指定参考原点，
-见[组合和移动图形](geometry.md)。下面的写法直接修改 `p` 字段。
-
-生成属性会暴露类型化值。赋值时会验证并编码该字段，同时保留原树中的无关 XML 属性：
+要在画布上移动原子或指定变换锚点，见[组合和移动图形](geometry.md)。
+这里要核对的是输入文件中的 `p` 字段。给类型化属性赋值时，模型会校验坐标，并保留无关属性。
 
 ```python
-carbon.charge = -1
-carbon.position = (12.5, 8.0)
+carbon.position = (140, 276)
+assert document.validate().is_valid
+document.to_file("shifted.cdxml")
 ```
 
 读取坐标时会得到 `Point2D`。`raw_attributes` 返回所有 XML 属性的只读快照，包括尚无类型化字段的属性。
 字段名称和特殊拼写见[公共 API 命名指南](api-naming.md)。
 
-## 创建对象
+### 切换到画布继续编辑
 
-通过对应 XML 关系的父对象集合创建。插入前会检查必填字段。新文档对象会分配文档作用域 ID；引用字段接受
-同一文档中的包装器：
+`from_document` 会创建独立副本。下面只给画布副本加一条标注，原文档和刚保存的
+`shifted.cdxml` 保持不变。从两个入口[对照 SVG](svg.md)时，请对齐画幅、留白和严格模式。
 
 ```python
-page = document.pages.create()
-fragment = page.fragments.create()
-carbon = fragment.nodes.create(element=6, position=(0.0, 0.0))
-oxygen = fragment.nodes.create(element=8, position=(10.0, 0.0))
-bond = fragment.bonds.create(begin=carbon, end=oxygen, order=1)
+from cdxml_om.canvas import Canvas
+
+board = Canvas.from_document(document, unit="mm")
+board.pages[0].text("Edited copy", at=(12, 15))
+drawing = board.layout()
+drawing.save("annotated.cdxml")
+drawing.save("annotated.svg")
+copy = drawing.to_document()
+assert "Edited copy" in copy.to_string()
+assert "Edited copy" not in document.to_string()
+assert drawing.to_svg() == copy.to_svg(frame="page", padding=0, strict=True)
 ```
 
-`document.pages` 是根元素的子集合，可以创建页面。`document.texts`、`document.groups` 等跨层级视图
-只用于浏览。要创建文本，请选择 `page.texts` 或其他父对象的文本集合。
+## 编辑文档中的集合
+
+画新结构时，可以在[画布上放置原子并连键](geometry.md)，也可以[导入分子或反应](chemistry.md)。
+要维护具体的 XML 记录，使用所属父对象的集合。例如 `page.texts` 属于某张页面，
+`document.texts` 则用于跨页浏览。
 
 ### 批量创建
 
-`create_many()` 接受一组字段映射，按输入顺序返回新对象。以下示例先创建三个节点，再用节点对象创建两条键。
-最后一次调用故意重复使用现有 ID，验证整批失败后文档仍与调用前一致。
+`create_many()` 接受一组字段映射，按顺序返回新对象。给已有片段添加两条不显示在图上的注释，
+检查所属片段和 ID 查找结果。第二批故意重复使用编号，验证整批失败后文档仍与调用前一致。
 
 ```python
 from cdxml_om import CDXMLDocument, MutationError
-from cdxml_om.creation import NodeValues
+from cdxml_om.creation import AnnotationValues
 
-document = CDXMLDocument.from_string("<CDXML/>")
-fragment = document.pages.create().fragments.create()
-rows: list[NodeValues] = [
-    {"element": 6, "position": (0.0, 0.0)},
-    {"element": 8, "position": (10.0, 0.0)},
-    {"element": 7, "position": (20.0, 0.0)},
+document = CDXMLDocument.from_string(
+    '<CDXML><page><fragment id="5"><n id="6" p="10 20"/></fragment></page></CDXML>'
+)
+fragment = document.pages[0].fragments[0]
+rows: list[AnnotationValues] = [
+    {"keyword": "source", "content": "experiment"},
+    {"keyword": "review", "content": "pending"},
 ]
-a, b, c = fragment.nodes.create_many(rows)
-bonds = fragment.bonds.create_many([{"begin": a, "end": b}, {"begin": b, "end": c}])
-assert bonds[0].end is bonds[1].begin is b
+source, review = fragment.annotations.create_many(rows)
+assert source.parent is review.parent is fragment
+assert document.get(review.id) is review
 
 before = document.to_string()
 try:
-    fragment.nodes.create_many([{"element": 6}, {"id": a.id}])
+    fragment.annotations.create_many([{"keyword": "extra"}, {"id": source.id}])
 except MutationError:
     assert document.to_string() == before
 else:
@@ -229,18 +247,21 @@ assert document.validate().is_valid
 
 ## 处理反应
 
-反应方案和步骤集合依赖父集合创建。`ReactionStep` 的 `reactants`、`products` 和 `arrows` 在原始文档 ID 可解析时会暴露
-包装器元组。赋值时传入同一文档中的包装器；整个引用列表会先编码，再一次性更新 XML：
+要画反应，见[反应输入](chemistry.md)。核对已有反应时，查看 `ReactionStep` 的
+`reactants`、`products` 和 `arrows`。这份[样例](../../examples/render_samples/02_reaction_and_resources.cdxml)
+包含一个反应步骤。在仓库根目录运行下例，对照解析后的对象和文件中的 ID。
 
 ```python
-scheme = page.reaction_schemes.create()
-step = scheme.reaction_steps.create()
-product_fragment = page.fragments.create()
-step.reactants = (fragment,)
-step.products = (product_fragment,)
+from cdxml_om import CDXMLDocument, ReactionStep
 
-raw_reactant_ids = step.raw_reference_ids("reactants")
+document = CDXMLDocument.from_file("examples/render_samples/02_reaction_and_resources.cdxml")
+(step,) = document.find(ReactionStep)
+assert tuple(item.id for item in step.reactants) == step.raw_reference_ids("reactants")
+assert tuple(item.id for item in step.products) == step.raw_reference_ids("products")
+assert step.arrows[0].id == 9
 ```
+
+修改参与物时传入同一文档内的对象。模型先编码完整的引用列表，再一次性更新 XML。
 
 引用悬空或有歧义时，仍可读取原始 ID。API 不推断化学反应角色，也不判断被引用片段在化学上是否合适；
 `document.validate()` 会报告已知 schema、结构、引用和资源问题，以及已建模的子项内容约束。精确引用字段见[特性支持指南](feature-support.md)。

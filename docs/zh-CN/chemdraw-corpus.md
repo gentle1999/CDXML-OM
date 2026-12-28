@@ -31,6 +31,12 @@ uv run --no-sync python -m tools.chemdraw_corpus validate
 
 ## 大型反应能量图
 
+| S27 · ChemDraw | S31 · ChemDraw |
+| --- | --- |
+| ![S27 反应自由能图](../../tests/fixtures/literature/feng-2026/FigS27.png) | ![S31 反应自由能图](../../tests/fixtures/literature/feng-2026/FigS31.png) |
+
+两张参考 PNG 由 ChemDraw 导出。[Feng 等人的补充图 S27 和 S31](../../tests/fixtures/literature/feng-2026/README.md)，© 2026 原作者，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+
 [图 S27 和 S31](../../tests/fixtures/literature/feng-2026/README.md)来自 Feng 等人的论文补充材料。
 这两份文件按 CC BY 4.0 单独署名，未计入上面的 59 份应用语料。
 [回归测试](../../tests/roundtrip/test_feng_energy_diagrams.py)可以离线运行，无需安装 ChemDraw。

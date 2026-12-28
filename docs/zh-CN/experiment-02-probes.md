@@ -40,6 +40,12 @@ assert caption.to_string(pretty_print=True).encode() == (samples / "F05.cdxml").
 
 ## 键型变化
 
+| E83 · 试写 hydrogen 后的实线 | E84 · 试写 threecenter 后的实线 |
+| --- | --- |
+| ![E83 · 试写 hydrogen 后的实线](../../tests/fixtures/svg/reference/E83.png) | ![E84 · 试写 threecenter 后的实线](../../tests/fixtures/svg/reference/E84.png) |
+
+这里显示的是后来导出的 ChemDraw 原图。另存后实际保留的键级见下表。对照加了虚线或点线的版本，见[实验 03](experiment-03.md#对照实验)。
+
 | 试样 | 输入 | ChemDraw 另存后 |
 | --- | --- | --- |
 | E17、E71 | 同一对 CH₃ 标签，分别指定 Dash、Solid | Dash 仍为虚线，两端各有一条价态警告。Solid 为实线，无警告 |

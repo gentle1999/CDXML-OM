@@ -28,6 +28,6 @@ uv run pytest -q --collect-only tests/unit/integrity \
 PYTHONHASHSEED=20261227 uv run pytest -q @/tmp/cdxml-integrity-reverse.txt
 ```
 
-The [architecture](../../../docs/architecture.md#transactions-and-retained-drawings)
+The [architecture](../../../docs/architecture.md#transactions-and-layout-snapshots)
 describes publication and conservative replay. The [observation tests](../observation/README.md)
 cover related public read and commit paths.

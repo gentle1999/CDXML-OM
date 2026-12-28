@@ -5,11 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "cdxml-om"
 dynamic = ["version"]
-description = "A typed, schema-driven object model for ChemDraw CDXML documents."
+description = "Draw and edit ChemDraw CDXML in Python with a logical canvas, typed object model and SVG renderer."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "CDXML-OM contributors" }]
+authors = [{ name = "Miao-jiong Tang", email = "mj_t@zju.edu.cn" }]
 dependencies = ["lxml>=5.0"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
@@ -22,6 +22,13 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering :: Chemistry",
 ]
+
+[project.urls]
+Repository = "https://github.com/gentle1999/CDXML-OM"
+Documentation = "https://github.com/gentle1999/CDXML-OM/blob/main/docs/index.md"
+Examples = "https://github.com/gentle1999/CDXML-OM/blob/main/docs/examples.md"
+Changelog = "https://github.com/gentle1999/CDXML-OM/blob/main/CHANGELOG.md"
+Issues = "https://github.com/gentle1999/CDXML-OM/issues"
 
 [project.optional-dependencies]
 rdkit = ["rdkit>=2024.3"]

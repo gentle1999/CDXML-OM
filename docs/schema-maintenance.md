@@ -13,6 +13,8 @@ other schema evidence or override files as extra API declarations.
 
 ## Regenerate the Python package
 
+![DTD, SDK and CDXML sources become candidates for review before compiling canonical definitions to Python.](assets/guide/en/schema.svg)
+
 After editing the canonical schema or compiler, run both commands from the
 repository root.
 
