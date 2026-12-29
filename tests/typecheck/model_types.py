@@ -219,7 +219,7 @@ def symbolic_and_numeric_values(page: Page, node: Node, text: Text) -> None:
     assert_type(graphic.rectangle_type, RectangleStyle | int | None)
     assert_type(graphic.oval_type, OvalStyle | int | None)
     assert_type(node.enhanced_stereo_type, EnhancedStereoGroup | int | None)
-    assert_type(text.caption_line_height, LineHeightMode | int | None)
+    assert_type(text.caption_line_height, LineHeightMode | int | float | None)
     graphic.rectangle_type = RectangleStyle.FILLED
     graphic.oval_type = OvalStyle.CIRCLE
     node.enhanced_stereo_type = EnhancedStereoGroup.AND

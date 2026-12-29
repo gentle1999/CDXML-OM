@@ -79,6 +79,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "dtd.CDXML.line_width": PROPERTY_METADATA["dtd.CDXML.line_width"],
             "dtd.CDXML.alpha": PROPERTY_METADATA["dtd.CDXML.alpha"],
             "dtd.page.z": PROPERTY_METADATA["dtd.page.z"],
             "arrow.tail_3d": PROPERTY_METADATA["arrow.tail_3d"],

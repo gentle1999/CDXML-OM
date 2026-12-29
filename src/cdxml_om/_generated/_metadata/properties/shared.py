@@ -209,6 +209,106 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             xml_aliases=(),
             resource_reference=None,
         ),
+        "chemdraw.highlight_color": PropertyMetadata(
+            owners=("node", "bond"),
+            name="highlight_color",
+            xml_name="highlightColor",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="integer",
+            codec="integer",
+            required=False,
+            default=None,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    "Samples/Shortcuts Cheat Sheet.cdxml: n and b highlightColor=29",
+                ),
+            ),
+            xml_aliases=(),
+            resource_reference=ResourceReferenceMetadata(
+                field_name="highlight_color_resource",
+                target="color",
+                scope="color_table",
+                selector="position",
+                index_offset=2,
+                provenance=(
+                    cite(
+                        "sdk_page_colortable",
+                        "color indexes 0-1 are reserved; rows begin at index 2",
+                    ),
+                    cite(
+                        "chemdraw26_samples",
+                        (
+                            "Shortcuts Cheat Sheet.cdxml highlightColor values index the "
+                            "drawing palette"
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        "chemdraw.number_residue_blocks": PropertyMetadata(
+            owners=("cdxml_root", "fragment"),
+            name="number_residue_blocks",
+            xml_name="NumberResidueBlocks",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="boolean",
+            codec="bool",
+            required=False,
+            default=None,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    (
+                        "Samples/Human Insulin.cdxml: fragment NumberResidueBlocks=yes, "
+                        "Cyclic Peptide.cdxml: CDXML NumberResidueBlocks=no"
+                    ),
+                ),
+            ),
+            xml_aliases=(),
+            resource_reference=None,
+        ),
+        "chemdraw.show_perspective": PropertyMetadata(
+            owners=("node", "bond"),
+            name="show_perspective",
+            xml_name="ShowPerspective",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="boolean",
+            codec="bool",
+            required=False,
+            default=None,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    "Samples/Shortcuts Cheat Sheet.cdxml: n and b ShowPerspective=yes",
+                ),
+            ),
+            xml_aliases=(),
+            resource_reference=None,
+        ),
         "common.id": PropertyMetadata(
             owners=(
                 "alt_group",
@@ -632,6 +732,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
         ),
         "dtd.CDXML.bold_width": PropertyMetadata(
             owners=(
+                "node",
                 "arrow",
                 "bio_shape",
                 "bond",
@@ -661,6 +762,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
+                cite("chemdraw26_samples", "Samples/Shortcuts Cheat Sheet.cdxml: n BoldWidth=1.57"),
                 cite("revvity_dtd", "<!ATTLIST CDXML BoldWidth>"),
                 cite("sdk_document", "table[2]/row[80]"),
                 cite("revvity_dtd", "<!ATTLIST b BoldWidth>"),
@@ -684,7 +786,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             resource_reference=None,
         ),
         "dtd.CDXML.bond_length": PropertyMetadata(
-            owners=("bond", "cdxml_root", "constraint", "geometry"),
+            owners=("node", "bond", "cdxml_root", "constraint", "geometry"),
             name="bond_length",
             xml_name="BondLength",
             storage="attribute",
@@ -701,6 +803,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
+                cite("chemdraw26_samples", "Samples/Hotkeys Cheat Sheet.cdxml: n BondLength=15"),
                 cite("revvity_dtd", "<!ATTLIST CDXML BondLength>"),
                 cite("sdk_document", "table[2]/row[77]"),
                 cite("revvity_dtd", "<!ATTLIST b BondLength>"),
@@ -913,7 +1016,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             resource_reference=None,
         ),
         "dtd.CDXML.caption_line_height": PropertyMetadata(
-            owners=("cdxml_root", "text"),
+            owners=("marker", "cdxml_root", "text"),
             name="caption_line_height",
             xml_name="CaptionLineHeight",
             storage="attribute",
@@ -930,6 +1033,10 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    "Samples/Human Insulin.cdxml: marker CaptionLineHeight=variable",
+                ),
                 cite(
                     "chemdraw25_f01",
                     (
@@ -980,6 +1087,33 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
                     ),
                 ),
                 cite("revvity_dtd", "<!ATTLIST arrow CaptionSize>"),
+            ),
+            xml_aliases=(),
+            resource_reference=None,
+        ),
+        "dtd.CDXML.chem_prop_name": PropertyMetadata(
+            owners=("text", "cdxml_root"),
+            name="chem_prop_name",
+            xml_name="ChemPropName",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="string",
+            codec="string",
+            required=False,
+            default=None,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    "Samples/Stereoisomerism.cdxml: t ChemPropName=(E)-entgegen",
+                ),
+                cite("revvity_dtd", "<!ATTLIST CDXML ChemPropName>"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -1398,6 +1532,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
         ),
         "dtd.CDXML.line_width": PropertyMetadata(
             owners=(
+                "plasmid_region",
                 "arrow",
                 "bio_shape",
                 "bond",
@@ -1431,6 +1566,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
+                cite(
+                    "chemdraw26_samples", "Samples/Codon Triplets.cdxml: plasmidregion LineWidth=2"
+                ),
                 cite("revvity_dtd", "<!ATTLIST CDXML LineWidth>"),
                 cite("sdk_document", "table[2]/row[83]"),
                 cite("revvity_dtd", "<!ATTLIST n LineWidth>"),
@@ -1735,6 +1873,54 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             provenance=(
                 cite("revvity_dtd", "<!ATTLIST CDXML ShowNonTerminalCarbonLabels>"),
                 cite("revvity_dtd", "<!ATTLIST n ShowNonTerminalCarbonLabels>"),
+            ),
+            xml_aliases=(),
+            resource_reference=None,
+        ),
+        "dtd.CDXML.show_residue_id": PropertyMetadata(
+            owners=("node", "cdxml_root"),
+            name="show_residue_id",
+            xml_name="ShowResidueID",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="boolean",
+            codec="bool",
+            required=False,
+            default=False,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(
+                cite("chemdraw26_samples", "Samples/Human Insulin.cdxml: n ShowResidueID=yes"),
+                cite("revvity_dtd", "<!ATTLIST CDXML ShowResidueID>"),
+            ),
+            xml_aliases=(),
+            resource_reference=None,
+        ),
+        "dtd.CDXML.show_sequence_termini": PropertyMetadata(
+            owners=("node", "cdxml_root"),
+            name="show_sequence_termini",
+            xml_name="ShowSequenceTermini",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="boolean",
+            codec="bool",
+            required=False,
+            default=True,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(
+                cite("chemdraw26_samples", "Samples/Human Insulin.cdxml: n ShowSequenceTermini=no"),
+                cite("revvity_dtd", "<!ATTLIST CDXML ShowSequenceTermini>"),
             ),
             xml_aliases=(),
             resource_reference=None,
@@ -3128,7 +3314,18 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             resource_reference=None,
         ),
         "text.ignore_warnings": PropertyMetadata(
-            owners=("alt_group", "arrow", "bond", "curve", "graphic", "node", "spectrum", "text"),
+            owners=(
+                "embedded_object",
+                "plasmid_map",
+                "alt_group",
+                "arrow",
+                "bond",
+                "curve",
+                "graphic",
+                "node",
+                "spectrum",
+                "text",
+            ),
             name="ignore_warnings",
             xml_name="IgnoreWarnings",
             storage="attribute",
@@ -3145,6 +3342,9 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
+                cite(
+                    "chemdraw26_samples", "Samples/Alkenes and Codon Triplets: IgnoreWarnings=yes"
+                ),
                 cite("revvity_dtd", "t IgnoreWarnings (yes|no) default no"),
                 cite("sdk_page_t", "table[2]/row[8]"),
                 cite("revvity_dtd", "<!ATTLIST n IgnoreWarnings>"),

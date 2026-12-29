@@ -226,8 +226,15 @@ class FieldWriter:
             else:
                 value = self._reference_id_for_wrapper(value, property_id, prop.reference_target)
 
+        return self.encode_scalar(property_id, value, context_attributes)
+
+    @staticmethod
+    def encode_scalar(
+        property_id: str, value: object, context_attributes: Mapping[str, str] | None
+    ) -> str:
+        """Check a non-null value after any document references have been resolved."""
         try:
-            raw_value = encode_property_value(
+            return encode_property_value(
                 property_id, value, context_attributes=context_attributes, coerce=True
             )
         except (OverflowError, ValueError) as exc:
@@ -236,7 +243,6 @@ class FieldWriter:
             ) from exc
         except CodecError as exc:
             raise MutationError(str(exc), property_id=property_id) from exc
-        return raw_value
 
     @staticmethod
     def _validate_tag_type(element: etree.Element, raw_value: str | None) -> None:

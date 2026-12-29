@@ -31,10 +31,16 @@ ENUM_METADATA_ENTRY = EnumMetadata(
             xml_value="Wavy",
             cdx_value=None,
         ),
+        EnumValueMetadata(
+            name="DASHED_BOLD",
+            xml_value="Dashed Bold",
+            cdx_value=None,
+        ),
     ),
     status="known",
     provenance=(
         cite("revvity_dtd", "<!ATTLIST graphic LineType> enumeration"),
         cite("sdk_page_graphic", "table[2]/row[56]"),
+        cite("chemdraw26_samples", "Samples/Shortcuts Cheat Sheet.cdxml: LineType='Dashed Bold'"),
     ),
 )

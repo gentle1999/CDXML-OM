@@ -193,7 +193,7 @@ def text_values(scale: Scale, text: AtomText, origin: Point, color: int | None) 
         rotation_angle=text.rotation.degrees * ROTATION_UNITS_PER_DEGREE if text.rotation else None,
         line_height=text.line_height,
         line_starts=text.line_starts,
-        word_wrap_width=round(wrap) if wrap is not None else None,
+        word_wrap_width=wrap,
         label_alignment=text.alignment,
         justification=text.justification,
         label_font=scale.font(text.label),

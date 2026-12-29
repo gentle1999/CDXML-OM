@@ -54,6 +54,7 @@ def read_fragment(graph: Fragment) -> MoleculeSpec:
         reverse_sequence_nodes=reverse_nucleotides(graph),
         weight=explicit(graph, Fragment.weight),
         formula=graph.formula,
+        number_blocks=graph.number_residue_blocks,
     )
 
 
@@ -67,6 +68,7 @@ def fragment_values(spec: MoleculeSpec | None) -> FragmentValues:
         sequence_type=None if spec.sequence_inferred else spec.sequence,
         weight=spec.weight,
         formula=spec.formula,
+        number_residue_blocks=spec.number_blocks,
     )
 
 
@@ -118,6 +120,13 @@ def read_atom(
         elements=explicit(node, Node.element_list),
         alternatives=explicit(node, Node.generic_list),
         atom_id=explicit(node, Node.atom_id),
+        residue_id=node.residue_id,
+        show_residue_id=explicit(node, Node.show_residue_id),
+        show_termini=explicit(node, Node.show_sequence_termini),
+        length_cm=scale.length(node.bond_length),
+        bold_cm=scale.length(node.bold_width),
+        perspective=node.show_perspective,
+        highlight=scale.color(node.highlight_color),
         atom_map=_atom_map(node),
         number=node.atom_number,
         formula=node.formula,
@@ -225,6 +234,13 @@ def atom_values(
         element_list=spec.elements,
         generic_list=spec.alternatives,
         atom_id=spec.atom_id,
+        residue_id=spec.residue_id,
+        show_residue_id=spec.show_residue_id,
+        show_sequence_termini=spec.show_termini,
+        bond_length=scale.points(spec.length_cm),
+        bold_width=scale.points(spec.bold_cm),
+        show_perspective=spec.perspective,
+        highlight_color=scale.index(spec.highlight),
         atom_number=spec.number,
         formula=spec.formula,
         node_geometry=stereo.shape(spec),
@@ -323,6 +339,8 @@ def read_bond(ctx: Projection, link: Bond, zoom: float, *, reversed: bool) -> Bo
         show_query=explicit(link, Bond.show_bond_query),
         show_reaction=explicit(link, Bond.show_bond_rxn),
         show_stereo=explicit(link, Bond.show_bond_stereo),
+        perspective=link.show_perspective,
+        highlight=scale.color(link.highlight_color),
         spacing=explicit(link, Bond.bond_spacing),
         spacing_cm=scale.length(explicit(link, Bond.bond_spacing_abs)),
         length_cm=scale.length(explicit(link, Bond.bond_length)),
@@ -363,6 +381,8 @@ def detail_bond(ctx: Projection, values: BondValues, spec: BondSpec, zoom: float
     values["show_bond_query"] = spec.show_query
     values["show_bond_rxn"] = spec.show_reaction
     values["show_bond_stereo"] = spec.show_stereo
+    values["show_perspective"] = spec.perspective
+    values["highlight_color"] = scale.index(spec.highlight)
     values["bond_spacing"] = spec.spacing
     values["bond_spacing_abs"] = scale.points(spec.spacing_cm)
     values["bond_length"] = scale.points(spec.length_cm)

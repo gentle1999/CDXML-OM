@@ -100,6 +100,13 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "chemdraw.residue_id": PROPERTY_METADATA["chemdraw.residue_id"],
+            "chemdraw.show_perspective": PROPERTY_METADATA["chemdraw.show_perspective"],
+            "chemdraw.highlight_color": PROPERTY_METADATA["chemdraw.highlight_color"],
+            "dtd.CDXML.bold_width": PROPERTY_METADATA["dtd.CDXML.bold_width"],
+            "dtd.CDXML.bond_length": PROPERTY_METADATA["dtd.CDXML.bond_length"],
+            "dtd.CDXML.show_residue_id": PROPERTY_METADATA["dtd.CDXML.show_residue_id"],
+            "dtd.CDXML.show_sequence_termini": PROPERTY_METADATA["dtd.CDXML.show_sequence_termini"],
             "dtd.n.abnormal_valence": PROPERTY_METADATA["dtd.n.abnormal_valence"],
             "dtd.page.z": PROPERTY_METADATA["dtd.page.z"],
             "dtd.n.xyz": PROPERTY_METADATA["dtd.n.xyz"],

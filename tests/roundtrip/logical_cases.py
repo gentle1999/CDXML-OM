@@ -3,10 +3,37 @@
 from __future__ import annotations
 
 from collections import deque
+from enum import Enum
+from gc import get_referents
+from types import FunctionType, ModuleType
 from xml.etree import ElementTree
 
+from cdxml_om import BoundingBox, CDXMLDocument, CDXMLElement, Point2D, Point3D
 from cdxml_om._generated._metadata import OBJECT_METADATA, PROPERTY_METADATA
+from cdxml_om.canvas import Canvas
 from cdxml_om.geometry.coordinates.bindings import COORDINATES, DIMENSIONS, MODES
+
+
+def assert_logical_pages(canvas: Canvas) -> None:
+    """Walk stored values, including slots and cycles, without evaluating any properties."""
+    # The canvas owns a projection. Its pages must also work in a fresh session.
+    stack: list[object] = list(canvas.pages)
+    seen: set[int] = set()
+    while stack:
+        value = stack.pop()
+        if id(value) in seen:
+            continue
+        seen.add(id(value))
+        if isinstance(
+            value, (int, float, str, bytes, type(None), Enum, type, FunctionType, ModuleType)
+        ):
+            continue
+        assert not isinstance(value, (CDXMLDocument, CDXMLElement, Point2D, Point3D, BoundingBox))
+        assert not type(value).__module__.startswith(
+            ("lxml.", "cdxml_om.layout.", "cdxml_om.geometry.", "cdxml_om.canvas.adapters.")
+        ), type(value)
+        stack.extend(get_referents(value))
+
 
 _VALUES = {
     "point_2d": "14 13",

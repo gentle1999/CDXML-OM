@@ -46,12 +46,15 @@ DATATYPE_CODECS = MappingProxyType(
     {
         "object_id": CodecSpec("integer", "int"),
         "integer": CodecSpec("integer", "int"),
-        "line_height": _integer_or_enum("LineHeight", "LineHeightMode"),
-        "caption_line_height": _integer_or_enum("CaptionLineHeight", "LineHeightMode"),
+        "line_height": CodecSpec("float", "LineHeight", module="values", symbols="LineHeightMode"),
+        "caption_line_height": CodecSpec(
+            "float", "CaptionLineHeight", module="values", symbols="LineHeightMode"
+        ),
         "enhanced_stereo_type": _integer_or_enum("EnhancedStereoType", "EnhancedStereoGroup"),
         "rectangle_type": _integer_or_enum("RectangleType", "RectangleStyle"),
         "oval_type": _integer_or_enum("OvalType", "OvalStyle"),
         "represent_attribute": CodecSpec("integer", "RepresentAttribute", module="values"),
+        "number": CodecSpec("float", "int | float"),
         "angular_size": CodecSpec("float", "int | float"),
         "string": CodecSpec("string", "str"),
         "hex_bytes": CodecSpec("structured", "bytes"),

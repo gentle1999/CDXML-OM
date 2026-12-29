@@ -42,7 +42,7 @@ from ..solve import Delta as Delta
 from ..solve import Displacement
 from ..structure import Atom, Bond, Molecule
 from ..style import RGB, Align, TextFlow
-from .appearance import apply_defaults, palette
+from .appearance import apply_defaults, configure, palette
 from .dependencies import FONT_LOOKUP, NONE, RESOURCES, Ports, Relation
 from .roles import Relations
 from .targets import Bindings, Sources, Targets
@@ -225,6 +225,7 @@ class Projection(LiveHandle):
             RGB(0, 0, 0): BuiltinColor.BLACK.index,
             RGB(255, 255, 255): BuiltinColor.WHITE.index,
         }
+        self._swatches: Mapping[RGB, tuple[float, float, float]] = {}
         self._fonts: dict[str, int] = {}
         self._base = 0
         self._rule: Ports | None = None
@@ -613,9 +614,10 @@ class Projection(LiveHandle):
     def defaults(self, units: Units) -> None:
         """Install initial document controls once per newly created projection."""
         self._require_unscoped()
-        apply_defaults(self, units)
         if presentation := units.presentation:
+            self._swatches = presentation.swatches
             self._base = presentation.layer_offset
+        apply_defaults(self, units)
 
     def bind(self, item: Handle, native: T) -> T:
         self._require(Relation.MEMBERS)
@@ -629,6 +631,8 @@ class Projection(LiveHandle):
         if (style := units.presentation) and item in style.layers:
             cast(_Layered, native).z = style.layers[item]
         if isinstance(item, Space):
+            if style and (settings := style.settings.get(item)):
+                configure(self, native, settings)
             self._staged.append(item)
             self._pages.setdefault(item.sheet, []).append(item)
         return native
@@ -872,7 +876,10 @@ class Projection(LiveHandle):
         self._require(Relation.RESOURCES)
         self.require_inputs(RESOURCES)
         if color not in self._colors:
-            resource = self.doc.get_or_create_color(*(component / 255 for component in color))
+            components = self._swatches.get(color)
+            if components is None:
+                components = color.red / 255, color.green / 255, color.blue / 255
+            resource = self.doc.get_or_create_color(*components)
             self._colors[color] = self.doc.__cdxml_index__(resource)
         return self._colors[color]
 

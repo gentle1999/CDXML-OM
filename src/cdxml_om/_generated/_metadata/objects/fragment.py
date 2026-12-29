@@ -205,6 +205,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "chemdraw.number_residue_blocks": PROPERTY_METADATA["chemdraw.number_residue_blocks"],
             "dtd.fragment.absolute": PROPERTY_METADATA["dtd.fragment.absolute"],
             "dtd.page.z": PROPERTY_METADATA["dtd.page.z"],
             "dtd.fragment.weight": PROPERTY_METADATA["dtd.fragment.weight"],

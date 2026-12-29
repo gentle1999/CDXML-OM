@@ -77,7 +77,7 @@ class StrokePen(NamedTuple):
 
     @property
     def bold(self) -> bool:
-        return self.pattern is LinePattern.BOLD
+        return self.pattern in (LinePattern.BOLD, LinePattern.DASHED_BOLD)
 
 
 class Outline(Colored):
@@ -162,7 +162,7 @@ class Shaft(Outline, ABC):
         # A bold equilibrium shaft keeps the current ordinary width for its
         # gap and heads, even if the user changes the bold pen before layout.
         spacing = None
-        if pattern is LinePattern.BOLD:
+        if pattern in (LinePattern.BOLD, LinePattern.DASHED_BOLD):
             spacing = SpacingPen(self.pen.width_cm, True)
         self._set_pen(pattern, spacing)
 

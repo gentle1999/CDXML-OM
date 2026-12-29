@@ -26,7 +26,7 @@ from .coordinates import (
     number,
     positive,
 )
-from .parts import Association, CrossingRows, Decoration, Illustration
+from .parts import Association, CrossingRows, Decoration, Illustration, Part
 from .pens import DEFAULT_PEN, FLAT, PAIR_HEADS, ArrowStyle, BondPen, Depths
 from .reactions import Reaction
 from .shapes import AxisGuide, Rectangle, Shaft, Stroke, StrokeKind, StrokePen
@@ -572,6 +572,7 @@ class EquilibriumArrow(Shaft):
         *,
         pen: StrokePen | None = None,
         arrow_style: ArrowStyle = PAIR_HEADS,
+        grouped: bool = True,
         depths: Depths = FLAT,
         guide: AxisGuide | None = None,
         margins: EdgeMargins | None = None,
@@ -588,9 +589,14 @@ class EquilibriumArrow(Shaft):
         self._length = self._units.length(positive(length))
         self.rotate(angle)
         self.color = self.units.stylesheet.ink if color is None else color
+        self._grouped = grouped
         self._labels: list[Attachment] = []
         self._sides: dict[Side, int] = {}
         self._previous: list[int | None] = []
+
+    @property
+    def grouped(self) -> bool:
+        return self._grouped or bool(self._labels)
 
     @property
     def labels(self) -> tuple[Attachment, ...]:
@@ -1062,15 +1068,22 @@ class Page(Surface):
         origin_cm: Point = ORIGIN,
         settings: tuple[Setting, ...] = (),
         paper: Paper | None = None,
+        parts: tuple[Part, ...] = (),
     ) -> None:
         super().__init__(units, None)
         self._size = units.point((positive(width), positive(height)))
         self._origin_cm = origin_cm
         self._settings = settings
         self._paper = paper or Paper(*self._size)
+        self._parts = parts
         self._decorations: tuple[Decoration, ...] = ()
         self._associations: tuple[Association, ...] = ()
         self._crossings = CrossingRows(units)
+
+    @property
+    def parts(self) -> tuple[Part, ...]:
+        """Independent parts created with this page, separate from editable handles."""
+        return self._parts
 
     @property
     def crossings(self) -> CrossingRows:

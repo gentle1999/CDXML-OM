@@ -215,6 +215,11 @@ class AtomSpec:
     elements: ElementList | None = None
     alternatives: GenericList | None = None
     atom_id: int | None = None
+    residue_id: int | None = None
+    show_residue_id: bool | None = None
+    show_termini: bool | None = None
+    length_cm: float | None = None
+    bold_cm: float | None = None
     atom_map: int | None = None
     number: str | None = None
     formula: str | None = None
@@ -259,6 +264,8 @@ class AtomSpec:
     line_cm: float | None = None
     margin_cm: float | None = None
     background: RGB | None = None
+    highlight: RGB | None = None
+    perspective: bool | None = None
     alpha: float | None = None
     visible: bool | None = None
     ignore_warnings: bool | None = None
@@ -314,6 +321,8 @@ class BondSpec:
     length_cm: float | None = None
     label: TypeStyle = TypeStyle()
     background: RGB | None = None
+    highlight: RGB | None = None
+    perspective: bool | None = None
     alpha: float | None = None
     visible: bool | None = None
     replaced: bool = False
@@ -331,6 +340,7 @@ class MoleculeSpec:
     weight: float | None = None
     sequence_inferred: bool = False
     reverse_sequence_nodes: bool = False
+    number_blocks: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

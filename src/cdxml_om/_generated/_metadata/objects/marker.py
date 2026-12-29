@@ -92,6 +92,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "dtd.CDXML.caption_line_height": PROPERTY_METADATA["dtd.CDXML.caption_line_height"],
             "dtd.CDXML.caption_justification": PROPERTY_METADATA["dtd.CDXML.caption_justification"],
             "dtd.objecttag.value": PROPERTY_METADATA["dtd.objecttag.value"],
             "dtd.objecttag.tag_type": PROPERTY_METADATA["dtd.objecttag.tag_type"],

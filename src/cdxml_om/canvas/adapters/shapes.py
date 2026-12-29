@@ -376,12 +376,13 @@ def _pair_motion(item: EquilibriumArrow, delta: Delta) -> bool:
 
 
 def equilibrium(item: EquilibriumArrow, ctx: Projection, parent: Container) -> None:
-    group = parent.groups.create(z=group_layer(item))
+    group = parent.groups.create(z=group_layer(item)) if item.grouped else parent
     style = cast(ArrowValues, initial_fields(item, ctx))
     style.update(ArrowValues(color=ctx.color(item.color), z=ctx.z(item.layer)))
     _bind_shaft(item, ctx, group.arrows.create(**style))
     _shaft_role(item, ctx)
-    ctx.alias(item, group)
+    if group is not parent:
+        ctx.alias(item, group)
     ctx.bind_captions(item)
     _arrange(ctx, item)
 

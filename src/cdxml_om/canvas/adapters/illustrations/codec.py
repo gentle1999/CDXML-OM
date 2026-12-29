@@ -7,7 +7,7 @@ from typing import cast
 
 from cdxml_om._generated._metadata import OBJECT_METADATA
 from cdxml_om._generated._metadata.types import PropertyMetadata
-from cdxml_om._generated.models import AltGroup, Annotation, Bond, Fragment, Node, Page, Text
+from cdxml_om._generated.models import AltGroup, Annotation, Arrow, Bond, Fragment, Node, Page, Text
 from cdxml_om.core.errors import CodecError, ReferenceResolutionError
 from cdxml_om.core.markers import Hint
 from cdxml_om.core.models import CDXMLElement
@@ -24,6 +24,8 @@ from .values import local
 
 # Resolve ordered rows through the same member addresses as composite drawings.
 _SHARED = (
+    Arrow.arrow_source.property_id,
+    Arrow.arrow_target.property_id,
     Page.splitter_positions.property_id,
     Fragment.connection_order.property_id,
     Node.attachments.property_id,

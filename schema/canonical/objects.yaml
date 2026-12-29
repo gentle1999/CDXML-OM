@@ -48,6 +48,8 @@ objects:
     min_occurs: 0
     max_occurs: 1
   properties:
+  - chemdraw.residue_zig_zag
+  - chemdraw.number_residue_blocks
   - dtd.CDXML.alpha
   - dtd.CDXML.show_residue_id
   - chemdraw.CDXML.show_prime_labels
@@ -833,6 +835,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - chemdraw.number_residue_blocks
   - dtd.fragment.absolute
   - dtd.page.z
   - dtd.fragment.weight
@@ -898,6 +901,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - dtd.CDXML.chem_prop_name
   - dtd.CDXML.alpha
   - dtd.page.z
   - dtd.t.word_wrap_width
@@ -1005,6 +1009,13 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - chemdraw.residue_id
+  - chemdraw.show_perspective
+  - chemdraw.highlight_color
+  - dtd.CDXML.bold_width
+  - dtd.CDXML.bond_length
+  - dtd.CDXML.show_residue_id
+  - dtd.CDXML.show_sequence_termini
   - dtd.n.abnormal_valence
   - dtd.page.z
   - dtd.n.xyz
@@ -1101,6 +1112,8 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - chemdraw.show_perspective
+  - chemdraw.highlight_color
   - dtd.CDXML.alpha
   - dtd.page.z
   - dtd.t.warning
@@ -1754,6 +1767,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - text.ignore_warnings
   - dtd.CDXML.alpha
   - dtd.page.z
   - dtd.embeddedobject.windows_metafile
@@ -2384,6 +2398,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - dtd.CDXML.caption_line_height
   - dtd.CDXML.caption_justification
   - dtd.objecttag.value
   - dtd.objecttag.tag_type
@@ -2607,6 +2622,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - text.ignore_warnings
   - dtd.CDXML.alpha
   - dtd.page.z
   - common.visible
@@ -2666,6 +2682,7 @@ objects:
     min_occurs: 0
     max_occurs: null
   properties:
+  - dtd.CDXML.line_width
   - dtd.CDXML.alpha
   - dtd.page.z
   - arrow.tail_3d

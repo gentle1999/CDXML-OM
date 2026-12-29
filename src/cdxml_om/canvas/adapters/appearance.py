@@ -8,7 +8,7 @@ from enum import Enum
 from typing import TYPE_CHECKING
 
 from cdxml_om._generated._metadata import OBJECT_METADATA
-from cdxml_om._generated.models import CDXMLRoot, Page
+from cdxml_om._generated.models import Arrow, Graphic, Group, Page, Text
 from cdxml_om.core.errors import CodecError, ReferenceResolutionError, ResourceResolutionError
 from cdxml_om.core.geometry import BoundingBox, Point2D
 from cdxml_om.core.models import CDXMLElement
@@ -18,6 +18,7 @@ from ..appearance import Frame, Ink, Length, Offset, Setting, Typeface, Value
 from ..coordinates import Unit, Units
 from ..style import RGB
 from ..stylesheet import StyleSettings
+from .dependencies import COMPONENT_IDS
 from .readers import optional
 
 if TYPE_CHECKING:
@@ -28,7 +29,7 @@ if TYPE_CHECKING:
 
 _PORTABLE = frozenset(f.name for f in fields(StyleSettings)) | {"color", "bgcolor"}
 _BACKGROUND = frozenset(("alpha", "bgalpha", "color", "bgcolor"))
-_PAPER = _BACKGROUND | {
+PAPER_FIELDS = _BACKGROUND | {
     "bounds_in_parent",
     "drawing_space",
     "page_definition",
@@ -43,6 +44,8 @@ _PAPER = _BACKGROUND | {
 }
 _DEFAULTS = _BACKGROUND | {
     "show_residue_id",
+    "residue_zig_zag",
+    "number_residue_blocks",
     "show_prime_labels",
     "show_sequence_unlinked_branches",
     "show_sequence_termini",
@@ -59,6 +62,10 @@ _DEFAULTS = _BACKGROUND | {
     "window_position",
     "magnification",
     "print_margins",
+    # On reopen the Mac application wraps captions to the printable area,
+    # even when the CDXML page already declares its width and height.
+    "mac_print_info",
+    "win_print_info",
     "label_font",
     "label_color",
     "label_face",
@@ -144,9 +151,38 @@ def parameter(ctx: Projection, value: Value) -> float | int | str | Enum:
     return value
 
 
-def _read(native: CDXMLRoot | Page, *, strict: bool = False) -> Iterable[Setting]:
-    names = _PAPER if isinstance(native, Page) else _DEFAULTS
-    for key, prop in OBJECT_METADATA[native.__spec_id__].properties.items():
+# Options with no independent placement or editing control. Read only
+# declared fields, resolving colours and typefaces before leaving the source.
+_PEN = frozenset({"ignore_warnings", "fade_percent"})
+_OPTIONS: dict[type[CDXMLElement], frozenset[str]] = {
+    Group: frozenset({"integral"}),
+    Graphic: _PEN,
+    Arrow: _PEN,
+    Text: frozenset(
+        {
+            "warning",
+            "ignore_warnings",
+            "chem_prop_name",
+            "caption_font",
+            "caption_face",
+            "label_face",
+            "label_alignment",
+            "label_justification",
+            "label_line_height",
+        }
+    ),
+}
+
+
+def component_settings(native: CDXMLElement) -> tuple[Setting, ...]:
+    names = _OPTIONS.get(type(native))
+    return tuple(_read(native, names)) if names else ()
+
+
+def _read(
+    native: CDXMLElement, names: frozenset[str], *, strict: bool = False
+) -> Iterable[Setting]:
+    for key, prop in OBJECT_METADATA[COMPONENT_IDS[type(native)]].properties.items():
         if strict and prop.name not in _PORTABLE:
             continue
         if prop.name not in names or not native.is_explicit(getattr(type(native), prop.name)):
@@ -170,7 +206,7 @@ def _read(native: CDXMLRoot | Page, *, strict: bool = False) -> Iterable[Setting
                     prop.name,
                     Frame(cm(value.left), cm(value.top), cm(value.right), cm(value.bottom)),
                 )
-            elif isinstance(value, (Length, Ink, Typeface, Enum, str, int, float)):
+            elif isinstance(value, (Length, Ink, Typeface, Enum, str, bytes, int, float)):
                 yield Setting(prop.name, value)
         except (CodecError, ReferenceResolutionError):
             if strict:
@@ -180,7 +216,7 @@ def _read(native: CDXMLRoot | Page, *, strict: bool = False) -> Iterable[Setting
 
 
 def page_settings(page: Page) -> tuple[Setting, ...]:
-    return tuple(_read(page))
+    return tuple(_read(page, PAPER_FIELDS))
 
 
 def read_defaults(
@@ -189,7 +225,7 @@ def read_defaults(
     root = doc.root
     line = root.line_width if strict else optional(lambda: root.line_width)
     width = cm(line) if line is not None and (strict or line > 0) else None
-    return width, tuple(_read(root, strict=strict))
+    return width, tuple(_read(root, _DEFAULTS, strict=strict))
 
 
 def configure(ctx: Projection, native: CDXMLElement, settings: Iterable[Setting]) -> None:
@@ -202,6 +238,8 @@ def configure(ctx: Projection, native: CDXMLElement, settings: Iterable[Setting]
                 setting.name,
                 Point2D(*lengths) if isinstance(value, Offset) else BoundingBox(*lengths),
             )
+        elif isinstance(value, bytes):
+            setattr(native, setting.name, value)
         else:
             setattr(native, setting.name, parameter(ctx, value))
 

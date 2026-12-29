@@ -107,6 +107,10 @@ SOURCES = {
         "chemdraw25_n01",
         "urn:sha256:1830956f0b8ac93849f988fb58c17862ee8434d42f1603246fe63b36e5b0c984",
     ),
+    "chemdraw26_samples": Source(
+        "chemdraw26_samples",
+        "urn:sha256:05568ef70335f496040d0e6a379d2cca0787bb7311fa70dcf5d567b5dcb9ac5c",
+    ),
     "chemdraw13_cyclic_peptide": Source(
         "chemdraw13_cyclic_peptide",
         "urn:sha256:a6e9bf0776e7f8f0f742d6adc1b52a1494b7a2457bc00e5cf17cd2dffa24eef5",

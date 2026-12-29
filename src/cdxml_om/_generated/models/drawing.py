@@ -172,8 +172,8 @@ class Arrow(CDXMLElement):
         BoundingBox | None, tuple[float, float, float, float] | list[float]
     ] = InputField(property_id="geometry.bounding_box")
     bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
-    arrow_target: Field[str | None] = Field(property_id="dtd.arrow.arrow_target")
-    arrow_source: Field[str | None] = Field(property_id="dtd.arrow.arrow_source")
+    arrow_target: RefField[CDXMLElement | None] = RefField(property_id="dtd.arrow.arrow_target")
+    arrow_source: RefField[CDXMLElement | None] = RefField(property_id="dtd.arrow.arrow_source")
     arrow_shaft_spacing: Field[float | None] = Field(property_id="dtd.arrow.arrow_shaft_spacing")
     arrowhead_type: Field[ArrowheadType | None] = Field(property_id="arrow.arrowhead_type")
     arrowhead_tail: Field[ArrowheadSide | None] = Field(property_id="arrow.arrowhead_tail")
@@ -349,6 +349,7 @@ class Constraint(CDXMLElement):
 class EmbeddedObject(CDXMLElement):
     __spec_id__: ClassVar[str] = "embedded_object"
     __slots__ = ()
+    ignore_warnings: InputField[bool, None] = InputField(property_id="text.ignore_warnings")
     alpha: Field[float | None] = Field(property_id="dtd.CDXML.alpha")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     windows_metafile: Field[str | None] = Field(property_id="dtd.embeddedobject.windows_metafile")

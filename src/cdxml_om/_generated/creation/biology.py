@@ -23,6 +23,7 @@ class SequenceValues(TypedDict, total=False):
 
 
 class PlasmidMapValues(TypedDict, total=False):
+    ignore_warnings: bool | None
     alpha: float | None
     z: int | None
     visible: bool | None
@@ -42,6 +43,7 @@ class PlasmidMapValues(TypedDict, total=False):
 
 
 class PlasmidRegionValues(TypedDict, total=False):
+    line_width: float | None
     alpha: float | None
     z: int | None
     tail_3d: Point3D | tuple[float, float, float] | list[float] | None

@@ -32,9 +32,10 @@ from .resources import Color, Font
 class Text(CDXMLElement):
     __spec_id__: ClassVar[str] = "text"
     __slots__ = ()
+    chem_prop_name: Field[str | None] = Field(property_id="dtd.CDXML.chem_prop_name")
     alpha: Field[float | None] = Field(property_id="dtd.CDXML.alpha")
     z: Field[int | None] = Field(property_id="dtd.page.z")
-    word_wrap_width: Field[int | None] = Field(property_id="dtd.t.word_wrap_width")
+    word_wrap_width: Field[int | float | None] = Field(property_id="dtd.t.word_wrap_width")
     warning: Field[str | None] = Field(property_id="dtd.t.warning")
     visible: InputField[bool, None] = InputField(property_id="common.visible")
     superseded_by: RefField[CDXMLElement | None] = RefField(property_id="dtd.t.superseded_by")

@@ -52,6 +52,7 @@ from .text import Annotation, ObjectTag, RegistryNumber, Text, TextRun
 class Fragment(CDXMLElement):
     __spec_id__: ClassVar[str] = "fragment"
     __slots__ = ()
+    number_residue_blocks: Field[bool | None] = Field(property_id="chemdraw.number_residue_blocks")
     absolute: InputField[bool, None] = InputField(property_id="dtd.fragment.absolute")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     weight: Field[float | None] = Field(property_id="dtd.fragment.weight")
@@ -109,6 +110,18 @@ class Fragment(CDXMLElement):
 class Node(CDXMLElement):
     __spec_id__: ClassVar[str] = "node"
     __slots__ = ()
+    residue_id: Field[int | None] = Field(property_id="chemdraw.residue_id")
+    show_perspective: Field[bool | None] = Field(property_id="chemdraw.show_perspective")
+    highlight_color: Field[int | None] = Field(property_id="chemdraw.highlight_color")
+    highlight_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="chemdraw.highlight_color"
+    )
+    bold_width: Field[float | None] = Field(property_id="dtd.CDXML.bold_width")
+    bond_length: Field[float | None] = Field(property_id="dtd.CDXML.bond_length")
+    show_residue_id: InputField[bool, None] = InputField(property_id="dtd.CDXML.show_residue_id")
+    show_sequence_termini: InputField[bool, None] = InputField(
+        property_id="dtd.CDXML.show_sequence_termini"
+    )
     abnormal_valence: InputField[bool, None] = InputField(property_id="dtd.n.abnormal_valence")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     xyz: InputField[Point3D | None, tuple[float, float, float] | list[float]] = InputField(
@@ -227,6 +240,11 @@ class Node(CDXMLElement):
 class Bond(CDXMLElement):
     __spec_id__: ClassVar[str] = "bond"
     __slots__ = ()
+    show_perspective: Field[bool | None] = Field(property_id="chemdraw.show_perspective")
+    highlight_color: Field[int | None] = Field(property_id="chemdraw.highlight_color")
+    highlight_color_resource: ResourceRefField[Color | BuiltinColor | None] = ResourceRefField(
+        property_id="chemdraw.highlight_color"
+    )
     alpha: Field[float | None] = Field(property_id="dtd.CDXML.alpha")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     warning: Field[str | None] = Field(property_id="dtd.t.warning")

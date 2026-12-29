@@ -32,7 +32,7 @@ from ...changes import Change, Control
 from ...coordinates import ORIGIN, Placed, Point, Space
 from ...drawing import Component, Page, Surface, descendants
 from ...parts import Association, BodyAnchor, Decoration, Illustration, Part, Sector, Target
-from ...structure import Atom, Bond
+from ...structure import Atom, Bond, Condensed
 from .. import reactions
 from ..context import Delta, Handle, MemberContainer, Projection, points
 from ..dependencies import COMPONENT_IDS
@@ -120,7 +120,11 @@ def _claim(ctx: Projection, parent: Handle, child: CDXMLElement) -> _DrawingPart
     # edited or another object addresses a member. This graph never receives
     # a gesture applied to the label on the outer sheet.
     if isinstance(parent, Atom) and isinstance(child, Fragment):
-        if parent.spec and parent.spec.explicit_definition:
+        # The primary expansion is a live molecule. An anonymous alternative
+        # may also have further, independent definition planes.
+        if handle is None and (
+            isinstance(parent, Condensed) or parent.spec and parent.spec.explicit_definition
+        ):
             return _DrawingPart(parent, child, parent.sheet)
         return None
     # A specialized adapter owns each bound child, including labels and

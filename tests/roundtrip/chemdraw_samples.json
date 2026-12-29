@@ -1,0 +1,603 @@
+{
+  "Alcohol Metabolism.cdxml": {
+    "elements": {
+      "arrow": 42,
+      "b": 69,
+      "fragment": 14,
+      "graphic": 66,
+      "n": 80,
+      "page": 1,
+      "s": 94,
+      "scheme": 14,
+      "step": 46,
+      "t": 81
+    },
+    "sha256": "80db3f38b4622e3d33ddad9533bd53ece78abd05ea348adca78e3baa8c87e89e"
+  },
+  "Alkenes.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 20,
+      "b": 228,
+      "embeddedobject": 2,
+      "fragment": 74,
+      "graphic": 22,
+      "group": 6,
+      "n": 298,
+      "page": 1,
+      "s": 168,
+      "scheme": 1,
+      "step": 20,
+      "t": 160
+    },
+    "sha256": "ab0fa2cd247bb24156d8e1ed7117512b2ffac977241a1f0e0e9f0c85255ba9b4"
+  },
+  "Alkynes Internal.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 20,
+      "b": 151,
+      "embeddedobject": 2,
+      "fragment": 85,
+      "graphic": 24,
+      "group": 5,
+      "n": 238,
+      "page": 1,
+      "represent": 1,
+      "s": 175,
+      "scheme": 1,
+      "step": 20,
+      "t": 155
+    },
+    "sha256": "af8d072e2ddc29e33e2ac4ee0ffac108f01a00a5e477f65999e3ba870f1c89d4"
+  },
+  "Alkynes Terminal.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 20,
+      "b": 271,
+      "embeddedobject": 2,
+      "fragment": 74,
+      "graphic": 22,
+      "group": 5,
+      "n": 335,
+      "page": 1,
+      "s": 153,
+      "scheme": 2,
+      "step": 20,
+      "t": 140
+    },
+    "sha256": "46c02ad959d4c7286de45d1608d448796fe830576db4189f0d5a071d81a550b4"
+  },
+  "Antigen Pathway.cdxml": {
+    "elements": {
+      "arrow": 15,
+      "b": 5,
+      "bioshape": 7,
+      "curve": 4,
+      "fragment": 5,
+      "graphic": 31,
+      "group": 1,
+      "n": 9,
+      "objecttag": 2,
+      "page": 1,
+      "s": 31,
+      "scheme": 3,
+      "step": 4,
+      "t": 29
+    },
+    "sha256": "be48a1fe104b5d789a0636ec738cd23c0897677bf1238949fe2927cfee0dda81"
+  },
+  "Carbon Hybridization.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 16,
+      "b": 205,
+      "embeddedobject": 2,
+      "fragment": 68,
+      "graphic": 303,
+      "group": 149,
+      "n": 267,
+      "page": 1,
+      "represent": 64,
+      "s": 163,
+      "scheme": 5,
+      "step": 10,
+      "t": 135
+    },
+    "sha256": "fe94d543a9252f0a8fe65da04e46bf406cb9e567535b08c42840d1e37c51645a"
+  },
+  "Catecholamines.cdxml": {
+    "elements": {
+      "arrow": 5,
+      "b": 65,
+      "chemicalproperty": 5,
+      "curve": 3,
+      "fragment": 7,
+      "graphic": 5,
+      "group": 5,
+      "n": 67,
+      "page": 1,
+      "s": 41,
+      "scheme": 1,
+      "step": 5,
+      "t": 39
+    },
+    "sha256": "745d46d616eee29f586ef9f64af9547c7c45fe0b8ac6c8fdd562c7d56dcf2a7e"
+  },
+  "Cell Structure.cdxml": {
+    "elements": {
+      "arrow": 15,
+      "bioshape": 26,
+      "curve": 229,
+      "graphic": 30,
+      "group": 81,
+      "page": 1,
+      "s": 16,
+      "t": 16
+    },
+    "sha256": "6c13371361b291eaf51e25f34afaf1d8a777f3e3279fdf7b4550e39f953f6515"
+  },
+  "Citric Acid Cycle.cdxml": {
+    "elements": {
+      "arrow": 29,
+      "b": 300,
+      "chemicalproperty": 6,
+      "curve": 10,
+      "fragment": 27,
+      "graphic": 47,
+      "group": 7,
+      "n": 315,
+      "page": 1,
+      "s": 246,
+      "scheme": 9,
+      "step": 32,
+      "t": 220
+    },
+    "sha256": "a33148eccd8fad5b37a361c186982e49b9356ccae4e44716caeb75e735086473"
+  },
+  "Codon Triplets.cdxml": {
+    "elements": {
+      "arrow": 27,
+      "graphic": 37,
+      "group": 2,
+      "page": 1,
+      "plasmidmap": 1,
+      "plasmidregion": 84,
+      "s": 112,
+      "t": 112
+    },
+    "sha256": "a6820da33b13c309a3b16340b00a43e785eca5c7c4442b4841e5a9c643b313e4"
+  },
+  "Condensation.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 18,
+      "b": 282,
+      "curve": 1,
+      "embeddedobject": 2,
+      "fragment": 74,
+      "graphic": 37,
+      "n": 346,
+      "page": 1,
+      "represent": 2,
+      "s": 256,
+      "scheme": 2,
+      "step": 15,
+      "t": 230
+    },
+    "sha256": "18c4d340e7c9d2222d10e11d79d27f51b857607711a3923189f477e5ec189047"
+  },
+  "Constitutional Isomerism.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 21,
+      "b": 261,
+      "chemicalproperty": 14,
+      "embeddedobject": 2,
+      "fragment": 47,
+      "graphic": 39,
+      "group": 2,
+      "n": 280,
+      "page": 1,
+      "represent": 2,
+      "s": 142,
+      "scheme": 6,
+      "step": 16,
+      "t": 126
+    },
+    "sha256": "bc0ba8b94ef80df5f60a078a755f14d01b85ff8c0e201d54d9878e24e9d8b956"
+  },
+  "Creatine Synthesis.cdxml": {
+    "elements": {
+      "arrow": 10,
+      "b": 50,
+      "chemicalproperty": 5,
+      "fragment": 6,
+      "graphic": 10,
+      "n": 55,
+      "page": 1,
+      "s": 50,
+      "scheme": 2,
+      "step": 11,
+      "t": 50
+    },
+    "sha256": "1e65e1aa1a5163283cee69d97a3837ee1d4bbd1a4eee858918fa049dd5073722"
+  },
+  "Cyclic Peptide.cdxml": {
+    "elements": {
+      "annotation": 4,
+      "b": 224,
+      "chemicalproperty": 4,
+      "fragment": 8,
+      "graphic": 11,
+      "n": 208,
+      "objecttag": 16,
+      "page": 1,
+      "s": 86,
+      "t": 82
+    },
+    "sha256": "d866c413b4184fca230827a77edecaaaea9974c438f51d593d1ce339350b1666"
+  },
+  "Endocrine System.cdxml": {
+    "elements": {
+      "arrow": 16,
+      "curve": 1496,
+      "graphic": 24,
+      "group": 42,
+      "page": 1,
+      "s": 18,
+      "t": 18
+    },
+    "sha256": "93ce85586f9b677a24acd48dc87e101fd55f4e269e19c74301eb6a627e9390fd"
+  },
+  "GPCR Pathway.cdxml": {
+    "elements": {
+      "arrow": 18,
+      "bioshape": 12,
+      "curve": 17,
+      "graphic": 46,
+      "group": 16,
+      "page": 1,
+      "s": 29,
+      "t": 25
+    },
+    "sha256": "02de19e4d81b78968cbcb4f7585a9c6f99c9f98505cfaac3c75118b5e72d3e6e"
+  },
+  "Grignard C-C.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 20,
+      "b": 169,
+      "embeddedobject": 2,
+      "fragment": 73,
+      "graphic": 43,
+      "group": 6,
+      "n": 239,
+      "page": 1,
+      "represent": 1,
+      "s": 204,
+      "scheme": 2,
+      "step": 20,
+      "t": 193
+    },
+    "sha256": "6386f6d3232d3417b469e2cf0673059fc77770b87a982c4d949760f12d4f621f"
+  },
+  "Grignard C-X.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 20,
+      "b": 111,
+      "embeddedobject": 2,
+      "fragment": 119,
+      "graphic": 43,
+      "group": 6,
+      "n": 229,
+      "page": 1,
+      "represent": 1,
+      "s": 231,
+      "scheme": 2,
+      "step": 20,
+      "t": 214
+    },
+    "sha256": "3a9e07c0a56f1fcb914f3f5f724369972468ad51ba9f78d0bc1db5a35a54aded"
+  },
+  "HIV Infections.cdxml": {
+    "elements": {
+      "arrow": 488,
+      "bioshape": 2,
+      "curve": 136,
+      "graphic": 781,
+      "group": 31,
+      "page": 1,
+      "s": 33,
+      "t": 31
+    },
+    "sha256": "b19326612ee50ad84bfe633cd4d1395e657a04c9fcf6c9d79d9b7205d97b81ee"
+  },
+  "Hotkeys Cheat Sheet for macOS.cdxml": {
+    "elements": {
+      "arrow": 80,
+      "b": 397,
+      "curve": 1,
+      "embeddedobject": 11,
+      "fragment": 116,
+      "graphic": 202,
+      "group": 72,
+      "n": 473,
+      "page": 1,
+      "s": 184,
+      "scheme": 6,
+      "step": 8,
+      "t": 175
+    },
+    "sha256": "5ed80194c6793355f43f0466cdb14cebc6dc2656d48e5fe5d4897fa76e03aaeb"
+  },
+  "Hotkeys Cheat Sheet.cdxml": {
+    "elements": {
+      "arrow": 80,
+      "b": 397,
+      "curve": 1,
+      "embeddedobject": 11,
+      "fragment": 116,
+      "graphic": 202,
+      "group": 72,
+      "n": 473,
+      "page": 1,
+      "s": 184,
+      "scheme": 6,
+      "step": 8,
+      "t": 175
+    },
+    "sha256": "51ac147db0a32eaed5f238a024c4460fcf637e7ae23f4df777a4c6ee7a09852f"
+  },
+  "Human Insulin.cdxml": {
+    "elements": {
+      "annotation": 59,
+      "arrow": 13,
+      "b": 569,
+      "embeddedobject": 1,
+      "fragment": 56,
+      "gepband": 16,
+      "geplane": 2,
+      "gepplate": 1,
+      "graphic": 4,
+      "marker": 11,
+      "n": 614,
+      "objecttag": 57,
+      "page": 1,
+      "s": 294,
+      "t": 294
+    },
+    "sha256": "a7bb5c760eff420b1b8f0ea8e0ced9e3300c019d4e4f83fe99f4752355c421e7"
+  },
+  "JAK STAT Pathway.cdxml": {
+    "elements": {
+      "arrow": 8,
+      "bioshape": 5,
+      "curve": 2,
+      "fragment": 2,
+      "graphic": 42,
+      "objecttag": 3,
+      "page": 1,
+      "s": 40,
+      "scheme": 1,
+      "step": 1,
+      "t": 40
+    },
+    "sha256": "d9654e45780003292cb5f112c0c99ecad19ea34cc0ba007232e9d538e00fc01e"
+  },
+  "Nucleophilic Substitution Sn2.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 20,
+      "b": 208,
+      "embeddedobject": 2,
+      "fragment": 129,
+      "graphic": 30,
+      "group": 8,
+      "n": 336,
+      "page": 1,
+      "represent": 8,
+      "s": 204,
+      "scheme": 3,
+      "step": 20,
+      "t": 191
+    },
+    "sha256": "8ae19c5e9f7428fb8bdf45c731a8fee6238ab4b6e63e0d029b2ab9119fe268df"
+  },
+  "PTEN Pathway.cdxml": {
+    "elements": {
+      "arrow": 17,
+      "bioshape": 5,
+      "curve": 5,
+      "fragment": 6,
+      "graphic": 38,
+      "group": 5,
+      "objecttag": 4,
+      "page": 1,
+      "s": 30,
+      "scheme": 4,
+      "step": 7,
+      "t": 26
+    },
+    "sha256": "04cde06381e383e5ed0a7b6e6fd41974d795a488ef3d23bc1c428e58fede2791"
+  },
+  "Pituitary Hormones.cdxml": {
+    "elements": {
+      "annotation": 18,
+      "b": 338,
+      "chemicalproperty": 22,
+      "fragment": 26,
+      "graphic": 8,
+      "n": 354,
+      "page": 1,
+      "s": 161,
+      "t": 161
+    },
+    "sha256": "3a06a2f6522c4fca4971919193a19bd6a3e649d9df81e263596180c2386fd0fe"
+  },
+  "RTKRAS Pathway.cdxml": {
+    "elements": {
+      "arrow": 23,
+      "bioshape": 5,
+      "curve": 2,
+      "graphic": 64,
+      "group": 11,
+      "page": 1,
+      "s": 32,
+      "t": 32
+    },
+    "sha256": "6de180e9112f27750f58658c9ea3b3b9a6651826c11aa5c477ed1ed5e04007d1"
+  },
+  "Shortcuts Cheat Sheet for macOS.cdxml": {
+    "elements": {
+      "ColoredMolecularArea": 34,
+      "arrow": 30,
+      "b": 479,
+      "embeddedobject": 4,
+      "fragment": 66,
+      "graphic": 80,
+      "group": 2,
+      "n": 481,
+      "page": 1,
+      "s": 220,
+      "scheme": 8,
+      "step": 33,
+      "t": 169
+    },
+    "sha256": "7cea18cf7cd93640df20d37f170b85bc6aed9986c340bf556c0a7b23a720e9ed"
+  },
+  "Shortcuts Cheat Sheet.cdxml": {
+    "elements": {
+      "ColoredMolecularArea": 34,
+      "arrow": 30,
+      "b": 479,
+      "embeddedobject": 4,
+      "fragment": 66,
+      "graphic": 80,
+      "group": 2,
+      "n": 481,
+      "page": 1,
+      "s": 220,
+      "scheme": 7,
+      "step": 33,
+      "t": 169
+    },
+    "sha256": "0bb8e05cf1462d2929fafec41a1d1363aafc6a13e12d67c730efdec68a7bac83"
+  },
+  "Solid-phase Peptide Synthesis.cdxml": {
+    "elements": {
+      "arrow": 6,
+      "b": 134,
+      "curve": 4,
+      "fragment": 4,
+      "graphic": 11,
+      "n": 124,
+      "page": 1,
+      "represent": 3,
+      "s": 34,
+      "scheme": 1,
+      "step": 3,
+      "t": 32
+    },
+    "sha256": "5c17cb0612c81ea28464a58365a56200a6f6cad84a57cffe6ebc394dda6af1ce"
+  },
+  "Stereoisomerism.cdxml": {
+    "elements": {
+      "annotation": 2,
+      "arrow": 6,
+      "b": 430,
+      "chemicalproperty": 2,
+      "embeddedobject": 2,
+      "fragment": 90,
+      "graphic": 36,
+      "group": 10,
+      "n": 501,
+      "page": 1,
+      "represent": 2,
+      "s": 396,
+      "scheme": 1,
+      "step": 2,
+      "t": 302
+    },
+    "sha256": "75c9ecd5851ea9e749eeaf605429a53f807f994a8e8e2f7cf0fba6f0ea3d57a2"
+  },
+  "Vasopressin Peptides.cdxml": {
+    "elements": {
+      "annotation": 195,
+      "arrow": 19,
+      "b": 1606,
+      "border": 204,
+      "curve": 1332,
+      "fragment": 170,
+      "graphic": 36,
+      "group": 28,
+      "n": 1720,
+      "objecttag": 74,
+      "page": 52,
+      "s": 775,
+      "t": 775,
+      "table": 1
+    },
+    "sha256": "c1216895a6ab4b96c6d184ad9b294caa34e690387ae8561667cbc16d787e5b16"
+  },
+  "b-Cypermethrin (stereochemistry).cdxml": {
+    "elements": {
+      "b": 150,
+      "bracketattachment": 2,
+      "bracketedgroup": 1,
+      "fragment": 5,
+      "graphic": 2,
+      "n": 140,
+      "objecttag": 18,
+      "page": 1,
+      "s": 48,
+      "t": 48
+    },
+    "sha256": "666121cb1d1b9532f6b6bdff15887332b85f9b3a30aaedf7ccabeb94df8a7f55"
+  },
+  "mTor Signalling.cdxml": {
+    "elements": {
+      "arrow": 62,
+      "bioshape": 8,
+      "curve": 43,
+      "graphic": 112,
+      "group": 10,
+      "page": 1,
+      "s": 73,
+      "t": 58
+    },
+    "sha256": "3cbdc8940be5f261e66d05ce3a8274fd7df671ed1c71362e8d687ee266e51542"
+  },
+  "p53 Pathway.cdxml": {
+    "elements": {
+      "arrow": 36,
+      "bioshape": 10,
+      "curve": 8,
+      "fragment": 3,
+      "graphic": 66,
+      "group": 7,
+      "objecttag": 9,
+      "page": 1,
+      "s": 37,
+      "scheme": 6,
+      "step": 16,
+      "t": 37
+    },
+    "sha256": "4a15e1cf183d22cc434ff4a9e18074625efefa6773c80bdaaaab9ae6e8697db4"
+  },
+  "pBI Plasmid.cdxml": {
+    "elements": {
+      "curve": 16,
+      "graphic": 1,
+      "page": 1,
+      "plasmidmap": 1,
+      "plasmidmarker": 16,
+      "plasmidregion": 11,
+      "s": 18,
+      "t": 18
+    },
+    "sha256": "e5d814e8a178ce5691503868f3ca34246309d3f4674644c34f563feae82f1e9e"
+  }
+}

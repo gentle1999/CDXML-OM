@@ -4,45 +4,21 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import astuple
-from enum import Enum
-from gc import get_referents
 from pathlib import Path
-from types import FunctionType, ModuleType
 
 import pytest
 from examples.feng_s31.draw import PREVIEW, SIZE_CM, build, draw_on
 from examples.feng_s31.edit import edit
 from tests.exports import marked_cdxml
 from tests.paths import FIXTURES
-from tests.roundtrip.logical_cases import binding_cases
+from tests.roundtrip.logical_cases import assert_logical_pages, binding_cases
 from tools.svg_compare import svg_without_cdxml_ids
 
-from cdxml_om import BoundingBox, CDXMLDocument, CDXMLElement, Node, Point2D, Point3D, Text
+from cdxml_om import CDXMLDocument, CDXMLElement, Node, Text
 from cdxml_om.canvas import Canvas, EnergyProfile, Rectangle
 
 FILES = tuple(sorted(FIXTURES.rglob("*.cdxml")))
 LITERATURE = FIXTURES / "literature/feng-2026"
-
-
-def _assert_logical_pages(canvas: Canvas) -> None:
-    """Walk stored values, including slots and cycles, without evaluating any properties."""
-    # The canvas owns a projection. Its pages must also work in a fresh session.
-    stack: list[object] = list(canvas.pages)
-    seen: set[int] = set()
-    while stack:
-        value = stack.pop()
-        if id(value) in seen:
-            continue
-        seen.add(id(value))
-        if isinstance(
-            value, (int, float, str, bytes, type(None), Enum, type, FunctionType, ModuleType)
-        ):
-            continue
-        assert not isinstance(value, (CDXMLDocument, CDXMLElement, Point2D, Point3D, BoundingBox))
-        assert not type(value).__module__.startswith(
-            ("lxml.", "cdxml_om.layout.", "cdxml_om.geometry.", "cdxml_om.canvas.adapters.")
-        ), type(value)
-        stack.extend(get_referents(value))
 
 
 @pytest.mark.parametrize(
@@ -56,7 +32,7 @@ def test_each_declared_field_survives_a_fresh_projection_on_every_owner(owner, f
     board = Canvas.from_string(source, unit="pt")
     retained = board.layout()
     rebuilt = board.rebuild()
-    _assert_logical_pages(board)
+    assert_logical_pages(board)
     fresh = rebuilt.to_document()
     assert not fresh.validate().errors
     actual = fresh.find(owner)[0]
@@ -74,7 +50,7 @@ def test_opening_is_lossless_for_every_native_fixture(path: Path) -> None:
     """Include malformed links, unsupported extensions, alternate spellings and empty books."""
     doc = CDXMLDocument.from_file(path)
     canvas = Canvas.from_file(path)
-    _assert_logical_pages(canvas)
+    assert_logical_pages(canvas)
     assert canvas.to_cdxml() == marked_cdxml(doc)
     assert not canvas.last_layout.controls and not canvas.last_layout.additions
     for index in range(1, len(doc.pages) + 1):
@@ -93,7 +69,7 @@ def test_opening_is_lossless_for_every_native_fixture(path: Path) -> None:
 
     retained = canvas.layout()
     independent = canvas.rebuild()
-    _assert_logical_pages(canvas)
+    assert_logical_pages(canvas)
     assert not independent.to_document().validate().errors
     for index in range(1, len(doc.pages) + 1):
         for frame in ("auto", "content", "page"):
@@ -261,9 +237,9 @@ def test_same_recipe_moves_exactly_three_nodes_and_two_captions(source, tmp_path
             canvas = build()
     before = canvas.to_document()
     moved = edit(canvas)
-    _assert_logical_pages(canvas)
+    assert_logical_pages(canvas)
     prior = canvas.layout()
-    _assert_logical_pages(canvas)
+    assert_logical_pages(canvas)
     assert not canvas.last_layout.additions
     previous = canvas.object_id(moved)
     out = tmp_path / "edited.cdxml"

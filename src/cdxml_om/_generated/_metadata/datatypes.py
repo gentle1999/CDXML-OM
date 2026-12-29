@@ -32,12 +32,19 @@ DATATYPE_METADATA: Final[Mapping[str, DatatypeMetadata]] = MappingProxyType(
         ),
         "line_height": DatatypeMetadata(
             python_type="LineHeight",
-            kind="integer",
+            kind="float",
             codec="line_height",
             minimum=None,
             maximum=None,
             status="known",
             provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    (
+                        "Samples/Hotkeys Cheat Sheet.cdxml: fractional LabelLineHeight "
+                        "and LineHeight"
+                    ),
+                ),
                 cite(
                     "sdk_line_height_property",
                     (
@@ -73,12 +80,15 @@ DATATYPE_METADATA: Final[Mapping[str, DatatypeMetadata]] = MappingProxyType(
         ),
         "caption_line_height": DatatypeMetadata(
             python_type="CaptionLineHeight",
-            kind="integer",
+            kind="float",
             codec="caption_line_height",
             minimum=None,
             maximum=None,
             status="known",
             provenance=(
+                cite(
+                    "chemdraw26_samples", "Samples/Condensation.cdxml: fractional CaptionLineHeight"
+                ),
                 cite(
                     "sdk_caption_line_height_property",
                     "CaptionLineHeight property page: numeric screen-unit values",
@@ -132,6 +142,14 @@ DATATYPE_METADATA: Final[Mapping[str, DatatypeMetadata]] = MappingProxyType(
             status="known",
             provenance=(
                 cite(
+                    "chemdraw26_samples",
+                    (
+                        "Samples/Shortcuts Cheat Sheet, Alcohol Metabolism, "
+                        "Constitutional Isomerism, Cyclic Peptide, GPCR Pathway and "
+                        "RTKRAS Pathway: shadow, shading and bold combinations"
+                    ),
+                ),
+                cite(
                     "chemdraw25_f11",
                     (
                         "tests/fixtures/chemdraw/experiments/01/saved/F11.cdxml: "
@@ -153,6 +171,17 @@ DATATYPE_METADATA: Final[Mapping[str, DatatypeMetadata]] = MappingProxyType(
                         "Dashed'"
                     ),
                 ),
+            ),
+        ),
+        "number": DatatypeMetadata(
+            python_type="int | float",
+            kind="float",
+            codec="number",
+            minimum=None,
+            maximum=None,
+            status="known",
+            provenance=(
+                cite("chemdraw26_samples", "Samples/Condensation.cdxml: fractional WordWrapWidth"),
             ),
         ),
         "angular_size": DatatypeMetadata(
@@ -181,6 +210,13 @@ DATATYPE_METADATA: Final[Mapping[str, DatatypeMetadata]] = MappingProxyType(
             maximum=None,
             status="known",
             provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    (
+                        "Samples/Cell Structure, Alcohol Metabolism: Filled and Shaded "
+                        "with and without Circle"
+                    ),
+                ),
                 cite(
                     "chemdraw25_f12",
                     ("tests/fixtures/chemdraw/experiments/01/saved/F12.cdxml: OvalType=''"),

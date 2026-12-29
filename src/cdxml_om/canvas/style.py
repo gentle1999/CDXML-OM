@@ -199,6 +199,11 @@ class Paragraph:
     wrap_width_cm: float | None = None
     default_flow: TextFlow | None = None
     default_leading: float | Leading | None = None
+    # ChemDraw also writes fractional point pitches and explicit overrides
+    # that happen to equal the current default.
+    fractional_leading: bool = False
+    explicit_leading: bool = False
+    justified: bool = False
     # Local defaults apply to future labels and captions. A gesture changes
     # the visible runs, preserving these explicit fallback sizes.
     label_size_cm: float | None = None

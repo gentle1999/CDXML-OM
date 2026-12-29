@@ -101,28 +101,32 @@ class IntegerCodec(Codec[int]):
         return str(value)
 
 
-class IntegerOrEnumCodec(Codec[int | StrEnum]):
+class NumberOrEnumCodec(Codec[int | float | StrEnum]):
     """Decode known spellings to named members and retain legacy integer codes."""
 
-    def __init__(self, first: StrEnum, *others: StrEnum) -> None:
+    def __init__(self, first: StrEnum, *others: StrEnum, fractional: bool = False) -> None:
         self._enum = type(first)
         self._members = {member.value: member for member in (first, *others)}
-        self._integer = IntegerCodec()
+        self._number = NumberCodec() if fractional else IntegerCodec()
 
-    def parse_xml(self, raw_value: str, property_id: str, prop: PropertyMetadata) -> int | StrEnum:
+    def parse_xml(
+        self, raw_value: str, property_id: str, prop: PropertyMetadata
+    ) -> int | float | StrEnum:
         member = self._members.get(raw_value)
         if member is not None:  # An explicitly empty oval style is a valid member.
             return member
-        return self._integer.parse_xml(raw_value, property_id, prop)
+        return self._number.parse_xml(raw_value, property_id, prop)
 
     def format_xml(self, value: object, property_id: str, prop: PropertyMetadata) -> str:
         if isinstance(value, StrEnum) and self._members.get(value.value) is value:
             return value.value
         if isinstance(value, (str, Enum)):
             raise encode_error(
-                property_id, prop, f"expected an integer or a valid {self._enum.__name__} member"
+                property_id,
+                prop,
+                f"expected a numeric code or a valid {self._enum.__name__} member",
             )
-        return self._integer.format_xml(value, property_id, prop)
+        return self._number.format_xml(value, property_id, prop)
 
 
 class RepresentAttributeCodec(Codec[RepresentAttribute]):
@@ -183,8 +187,8 @@ class FloatCodec(Codec[float]):
         return repr(numeric)
 
 
-class AngularSizeCodec(Codec[object]):
-    """Keep integer angles intact while accepting finite fractional degrees."""
+class NumberCodec(Codec[int | float]):
+    """Keep integer spellings integral while accepting finite fractional values."""
 
     _integer = IntegerCodec()
     _float = FloatCodec()

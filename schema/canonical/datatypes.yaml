@@ -20,10 +20,12 @@ datatypes:
         locator: "CDXML properties are quoted text values"
   - id: line_height
     python_type: LineHeight
-    kind: integer
+    kind: float
     codec: line_height
     status: known
     provenance:
+      - source: chemdraw26_samples
+        locator: "Samples/Hotkeys Cheat Sheet.cdxml: fractional LabelLineHeight and LineHeight"
       - source: sdk_line_height_property
         locator: "LineHeight property page: numeric screen-unit values; automatic height is numeric 1 in the SDK representation"
       - source: sdk_label_line_height_property
@@ -34,10 +36,12 @@ datatypes:
         locator: "tests/fixtures/chemdraw/manual/molecules/mol-salt-multi-fragment.cdxml, SHA-256 f18e1d99d31bdfffdba283c264c991e823b5bce58ba24d8ad217d3b365f435b9: CDXML LabelLineHeight and text LineHeight use the literal token 'auto'"
   - id: caption_line_height
     python_type: CaptionLineHeight
-    kind: integer
+    kind: float
     codec: caption_line_height
     status: known
     provenance:
+      - source: chemdraw26_samples
+        locator: "Samples/Condensation.cdxml: fractional CaptionLineHeight"
       - source: sdk_caption_line_height_property
         locator: "CaptionLineHeight property page: numeric screen-unit values"
       - source: chemdraw25_f01
@@ -60,12 +64,22 @@ datatypes:
     codec: rectangle_type
     status: known
     provenance:
+      - source: chemdraw26_samples
+        locator: "Samples/Shortcuts Cheat Sheet, Alcohol Metabolism, Constitutional Isomerism, Cyclic Peptide, GPCR Pathway and RTKRAS Pathway: shadow, shading and bold combinations"
       - source: chemdraw25_f11
         locator: "tests/fixtures/chemdraw/experiments/01/saved/F11.cdxml: RectangleType='Plain'"
       - source: chemdraw25_r01
         locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R01.cdxml: RectangleType='Filled'"
       - source: chemdraw25_r02
         locator: "tests/fixtures/chemdraw/experiments/03/controls/saved/R02.cdxml: RectangleType='RoundEdge', 'Dashed', 'RoundEdge Dashed'"
+  - id: number
+    python_type: int | float
+    kind: float
+    codec: number
+    status: known
+    provenance:
+      - source: chemdraw26_samples
+        locator: "Samples/Condensation.cdxml: fractional WordWrapWidth"
   - id: angular_size
     python_type: int | float
     kind: float
@@ -80,6 +94,8 @@ datatypes:
     codec: oval_type
     status: known
     provenance:
+      - source: chemdraw26_samples
+        locator: "Samples/Cell Structure, Alcohol Metabolism: Filled and Shaded with and without Circle"
       - source: chemdraw25_f12
         locator: "tests/fixtures/chemdraw/experiments/01/saved/F12.cdxml: OvalType=''"
       - source: chemdraw25_n49

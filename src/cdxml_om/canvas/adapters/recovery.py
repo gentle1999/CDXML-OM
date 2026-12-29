@@ -7,17 +7,19 @@ from types import MappingProxyType
 from cdxml_om._generated.models import Bond as NativeBond
 from cdxml_om._generated.models import Curve, Fragment, Graphic, Group, Text
 from cdxml_om.core.document import CDXMLDocument
+from cdxml_om.core.errors import CodecError
 from cdxml_om.core.models import CDXMLElement
 from cdxml_om.geometry.visibility import Representable, sheet, visible
 
 from ..appearance import Presentation, Setting
 from ..bounds import EdgeMargins, ReservedFrame
 from ..coordinates import Space, Units
+from ..drawing import Component, Item, Page, Surface
 from ..drawing import Group as Collection
-from ..drawing import Item, Page, Surface
 from ..structure import Condensed, Molecule
+from ..style import RGB
 from . import bounds, page_links
-from .appearance import read_defaults
+from .appearance import component_settings, read_defaults
 from .context import Container, Projection
 from .dependencies import Relation, ports
 from .equilibrium import member_layers
@@ -107,6 +109,47 @@ def _resolve_aliases(ctx: Projection, aliases: dict[CDXMLElement, CDXMLElement])
             ctx.alias(ctx.logical[other], *chain)
 
 
+def _swatches(doc: CDXMLDocument) -> dict[RGB, tuple[float, float, float]]:
+    """Keep original channel precision for unambiguous logical colours.
+
+    Two values that quantize to the same RGB can produce different native
+    gradients. Do not guess between them when rebuilding a fresh palette.
+    """
+    values: dict[RGB, tuple[float, float, float]] = {}
+    ambiguous: set[RGB] = set()
+    for row in doc.colors:
+        try:
+            precise = row.r, row.g, row.b
+        except CodecError:
+            continue
+        if not all(0 <= c <= 1 for c in precise):
+            continue
+        key = RGB(*(round(c * 255) for c in precise))
+        if values.setdefault(key, precise) != precise:
+            ambiguous.add(key)
+    return {key: value for key, value in values.items() if key not in ambiguous}
+
+
+def template_units(doc: CDXMLDocument, initial: Units) -> Units:
+    """Read drawing defaults only. Leave pages, object keys and crop behind."""
+    with doc.__cdxml_operation__():
+        width, defaults = read_defaults(doc)
+        sheet = read_style(type(initial.stylesheet), width, defaults)
+        settings = Presentation(
+            defaults=defaults,
+            swatches=MappingProxyType(_swatches(doc)),
+            paper=True,
+            crop=None,
+            grids=(),
+            settings=MappingProxyType({}),
+            layers=MappingProxyType({}),
+            layer_offset=0,
+            frames=MappingProxyType({}),
+            linked_pages=MappingProxyType({}),
+        )
+        return Units.from_source(initial, sheet, lambda _: settings)
+
+
 def __cdxml_open_owned__(
     doc: CDXMLDocument, initial: Units
 ) -> tuple[Projection, list[Page], Units]:
@@ -155,15 +198,21 @@ def _recover(
     ctx.above(highest, units.__cdxml_changes__.last_layer)
     paper, crop = bounds.capture_crop(ctx)
     layers = member_layers(ctx)
+    settings: dict[Space, tuple[Setting, ...]] = {}
     for item, obj in ctx.objects.items():
+        if isinstance(item, Space) and not isinstance(item, Component):
+            if options := component_settings(obj):
+                settings[item] = options
         if hasattr(type(obj), "z"):
             layers[item] = z(obj)
     ctx.caption_order.clear()
     return Presentation(
         defaults=defaults,
+        swatches=MappingProxyType(_swatches(doc)),
         paper=paper,
         crop=crop,
         grids=grids,
+        settings=MappingProxyType(settings),
         layers=MappingProxyType(layers),
         layer_offset=max(0, highest) - units.__cdxml_changes__.last_layer,
         frames=MappingProxyType(frames),

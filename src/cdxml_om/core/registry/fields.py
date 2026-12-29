@@ -179,6 +179,14 @@ class FieldReader:
         try:
             result = self._objects.by_id(object_id, target_type)
         except ReferenceResolutionError as exc:
+            # Some ChemDraw stereo tags reuse small IDs, including a node's
+            # ID. Only the node can be a bond endpoint. Keep global lookup,
+            # validation and mutation checks strict about the duplicate.
+            if property_id in ("bond.begin", "bond.end"):
+                matches = self._objects.ids.__cdxml_matches__(object_id)
+                candidates = [row for row in matches if spec_id_for(row) != "object_tag"]
+                if len(candidates) == 1 and spec_id_for(candidates[0]) == "node":
+                    return self._objects.wrap(candidates[0])
             raise ReferenceResolutionError(f"{property_id}: {exc}") from exc
         if result is None:
             target_name = target_type.__name__ if target_type is not None else "document object"

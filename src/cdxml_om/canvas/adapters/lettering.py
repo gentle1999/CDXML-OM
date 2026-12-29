@@ -41,15 +41,15 @@ _MODES = {
 
 
 def _height(raw: CaptionLineHeight | None) -> float | Leading:
-    if isinstance(raw, int) and raw > 0:
+    if isinstance(raw, (int, float)) and raw > 0:
         return cm(raw)
     return Leading.AUTO if raw is LineHeightMode.AUTO else Leading.VARIABLE
 
 
-def _native_height(value: float | Leading) -> CaptionLineHeight:
+def _native_height(value: float | Leading, fractional: bool) -> CaptionLineHeight:
     if isinstance(value, Leading):
         return LineHeightMode(value.value)
-    return max(1, round(pt(value)))
+    return pt(value) if fractional else max(1, round(pt(value)))
 
 
 def paragraph(text: Text) -> Paragraph:
@@ -65,6 +65,9 @@ def paragraph(text: Text) -> Paragraph:
     return Paragraph(
         wraps=text.line_starts or (),
         leading=_height(height),
+        fractional_leading=isinstance(height, float) or isinstance(default_leading, float),
+        explicit_leading=text.is_explicit(Text.line_height),
+        justified=text.justification is Justification.FULL,
         opacity=opacity(text.alpha),
         margins=padding,
         chemical=text.interpret_chemically if text.is_explicit(Text.interpret_chemically) else None,
@@ -80,6 +83,8 @@ def caption_fields(style: Lettering | TextStyle, inherited: CaptionLineHeight | 
     """Solve effective typography and paragraph fallbacks as independent inputs."""
     value = style.paragraph
     row = TextValues(justification=Justification[style.align.name])
+    if value.justified and style.align is Align.LEFT:
+        row["justification"] = Justification.FULL
     if value.label_size_cm is not None:
         row["label_size"] = pt(value.label_size_cm)
     if value.caption_size_cm is not None:
@@ -89,9 +94,9 @@ def caption_fields(style: Lettering | TextStyle, inherited: CaptionLineHeight | 
     if value.default_flow is not None:
         row["caption_justification"] = CaptionJustification[value.default_flow.name]
     if value.default_leading is not None:
-        row["caption_line_height"] = _native_height(value.default_leading)
-    if value.leading != value.default_leading:
-        height = _native_height(value.leading)
+        row["caption_line_height"] = _native_height(value.default_leading, value.fractional_leading)
+    if value.explicit_leading or value.leading != value.default_leading:
+        height = _native_height(value.leading, value.fractional_leading)
         if height is not LineHeightMode.VARIABLE:
             row["line_height"] = height
         elif value.default_leading is not None or inherited not in (None, LineHeightMode.VARIABLE):
@@ -101,7 +106,7 @@ def caption_fields(style: Lettering | TextStyle, inherited: CaptionLineHeight | 
     if value.chemical is not None:
         row["interpret_chemically"] = value.chemical
     if value.wrap_width_cm is not None:
-        row["word_wrap_width"] = round(pt(value.wrap_width_cm))
+        row["word_wrap_width"] = pt(value.wrap_width_cm)
     return row
 
 
@@ -121,9 +126,9 @@ def update_caption(
     # must not move the visible anchor recovered into the logical style.
     start = alignment_input(previous, box)
     end = alignment_input(style, box)
-    if start != end:
+    if start != end or before.justified != after.justified:
         target = new.get("justification")
-        if ctx.caption_origin:
+        if ctx.caption_origin and before.justified == after.justified:
             original, stored = ctx.caption_origin(text, start)
             if original == end:
                 target = stored
@@ -144,7 +149,12 @@ def update_caption(
         text.line_starts = new.get("line_starts")
     if before.default_flow != after.default_flow:
         text.caption_justification = new.get("caption_justification")
-    if before.leading != after.leading or before.default_leading != after.default_leading:
+    if (
+        before.leading != after.leading
+        or before.default_leading != after.default_leading
+        or before.fractional_leading != after.fractional_leading
+        or before.explicit_leading != after.explicit_leading
+    ):
         # Equal leading and default leading need only one field on creation. A
         # retained caption can still have an explicit override of the old default.
         if text.line_height != new.get("line_height"):

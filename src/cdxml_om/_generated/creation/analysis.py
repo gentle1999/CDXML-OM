@@ -5,6 +5,7 @@ from typing import Required, TypedDict
 
 from cdxml_om.core.geometry import BoundingBox, Point2D
 from cdxml_om.core.models import CDXMLElement
+from cdxml_om.core.values import CaptionLineHeight
 
 from ..enums import CaptionJustification, SpectrumClass, SpectrumXType, SpectrumYType, TagType
 
@@ -135,6 +136,7 @@ class GEPBandValues(TypedDict, total=False):
 
 
 class MarkerValues(TypedDict, total=False):
+    caption_line_height: CaptionLineHeight | None
     caption_justification: CaptionJustification | None
     value: int | float | str | None
     tag_type: TagType | None

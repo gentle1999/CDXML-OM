@@ -59,7 +59,7 @@ class Ink:
 
 
 Value: TypeAlias = Length | Ink | Typeface | Enum | bool | int | float | str
-SettingValue: TypeAlias = Value | Offset | Frame
+SettingValue: TypeAlias = Value | Offset | Frame | bytes
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,9 +75,11 @@ class Presentation:
     """Shared input recovered once from the source, with no native identities."""
 
     defaults: tuple[Setting, ...]
+    swatches: Mapping[RGB, tuple[float, float, float]]
     paper: bool
     crop: EdgeMargins | ReservedFrame | None
     grids: tuple[Part, ...]
+    settings: Mapping[Space, tuple[Setting, ...]]
     layers: Mapping[object, int]
     layer_offset: int
     frames: Mapping[Space, EdgeMargins | ReservedFrame]

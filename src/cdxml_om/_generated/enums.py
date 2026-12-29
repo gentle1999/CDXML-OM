@@ -74,6 +74,7 @@ class CaptionJustification(StrEnum):
 class AminoAcidTermini(StrEnum):
     HOH = "HOH"
     NH2_COOH = "NH2COOH"
+    H_OH = "H/OH"
 
 
 class PageDefinition(StrEnum):
@@ -346,6 +347,7 @@ class LineType(StrEnum):
     DASHED = "Dashed"
     BOLD = "Bold"
     WAVY = "Wavy"
+    DASHED_BOLD = "Dashed Bold"
 
 
 class BracketUsage(StrEnum):

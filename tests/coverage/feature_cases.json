@@ -12428,19 +12428,21 @@
       "marker": "feature:arrow@ArrowTarget",
       "xml_attribute": "ArrowTarget",
       "field_name": "arrow_target",
-      "source_xml": "source329",
+      "source_xml": "60659",
       "expected": {
-        "type": "str",
-        "value": "source329"
+        "type": "reference",
+        "model": "Node",
+        "id": 60659
       },
-      "mutation_xml": "changed329",
+      "mutation_xml": "60660",
       "mutation": {
-        "type": "str",
-        "value": "changed329"
+        "type": "reference",
+        "model": "Node",
+        "id": 60660
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "chemdraw_sample_object_id_reference_contract",
+        "model": "Node"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12450,6 +12452,17 @@
         "mutation_lexical_value",
         "serialization_reload_readback",
         "unknown_content_and_order_preserved"
+      ],
+      "source_context": {},
+      "reference_targets": [
+        {
+          "model": "Node",
+          "id": 60659
+        },
+        {
+          "model": "Node",
+          "id": 60660
+        }
       ]
     },
     {
@@ -12460,19 +12473,21 @@
       "marker": "feature:arrow@ArrowSource",
       "xml_attribute": "ArrowSource",
       "field_name": "arrow_source",
-      "source_xml": "source330",
+      "source_xml": "60661",
       "expected": {
-        "type": "str",
-        "value": "source330"
+        "type": "reference",
+        "model": "Node",
+        "id": 60661
       },
-      "mutation_xml": "changed330",
+      "mutation_xml": "60662",
       "mutation": {
-        "type": "str",
-        "value": "changed330"
+        "type": "reference",
+        "model": "Node",
+        "id": 60662
       },
       "source_profile": {
-        "kind": "pinned_dtd_cdata_lexical",
-        "dtd_type": "cdata"
+        "kind": "chemdraw_sample_object_id_reference_contract",
+        "model": "Node"
       },
       "assertions": [
         "exact_wrapper_type",
@@ -12482,6 +12497,17 @@
         "mutation_lexical_value",
         "serialization_reload_readback",
         "unknown_content_and_order_preserved"
+      ],
+      "source_context": {},
+      "reference_targets": [
+        {
+          "model": "Node",
+          "id": 60661
+        },
+        {
+          "model": "Node",
+          "id": 60662
+        }
       ]
     },
     {

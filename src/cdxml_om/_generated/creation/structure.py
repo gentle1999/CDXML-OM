@@ -37,6 +37,7 @@ from ..models import Bond, Node
 
 
 class FragmentValues(TypedDict, total=False):
+    number_residue_blocks: bool | None
     absolute: bool | None
     z: int | None
     weight: float | None
@@ -50,6 +51,13 @@ class FragmentValues(TypedDict, total=False):
 
 
 class NodeValues(TypedDict, total=False):
+    residue_id: int | None
+    show_perspective: bool | None
+    highlight_color: int | None
+    bold_width: float | None
+    bond_length: float | None
+    show_residue_id: bool | None
+    show_sequence_termini: bool | None
     abnormal_valence: bool | None
     z: int | None
     xyz: Point3D | tuple[float, float, float] | list[float] | None
@@ -115,6 +123,8 @@ class NodeValues(TypedDict, total=False):
 
 
 class BondValues(TypedDict, total=False):
+    show_perspective: bool | None
+    highlight_color: int | None
     alpha: float | None
     z: int | None
     warning: str | None

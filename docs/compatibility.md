@@ -237,6 +237,12 @@ PNG and Mac print settings use hexadecimal byte pairs in XML, uppercase on
 write. The model never decompresses or executes those bytes. The existing
 floating-point `TextRun.alpha` interface stays the same.
 
+`Arrow.arrow_source` and `Arrow.arrow_target` now link to objects in the
+same document. For example, assign a `Bond` to `arrow.arrow_target`.
+The link follows a change to the target ID. `Text.word_wrap_width` and
+the three line height fields below also accept fractional measurements
+alongside the existing integers and symbolic values.
+
 The fields below accept integer codes or specific `StrEnum` members.
 Use `graphic.rectangle_type = RectangleStyle.FILLED` for assignment and
 `page.graphics.create(rectangle_type=RectangleStyle.FILLED)` for creation.
@@ -248,8 +254,8 @@ Python API raises `MutationError`.
 | `line_height`, `label_line_height` | `LineHeightMode.AUTO` | `"auto"` |
 | `caption_line_height` | `LineHeightMode` | `"auto"`, `"variable"` |
 | `enhanced_stereo_type` | `EnhancedStereoGroup` | `"Absolute"`, `"And"`, `"Or"` |
-| `rectangle_type` | `RectangleStyle` | `"Plain"`, `"Filled"`, `"RoundEdge"`, `"Dashed"`, `"RoundEdge Dashed"` |
-| `oval_type` | `OvalStyle` | `""`, `"Circle"` |
+| `rectangle_type` | `RectangleStyle` | `"Plain"`, `"Filled"`, `"RoundEdge"`, `"Dashed"`, `"RoundEdge Dashed"`, `"Shadow Bold"`, `"RoundEdge Shaded"` and other combinations |
+| `oval_type` | `OvalStyle` | `""`, `"Circle"`, `"Filled"`, `"Shaded"`, `"Circle Filled"`, `"Circle Shaded"` |
 
 `OvalType=""` reads as `OvalStyle.EMPTY`. An absent oval type reads as `None`.
 Both are false in a boolean context, so use `value is None` to test for absence.

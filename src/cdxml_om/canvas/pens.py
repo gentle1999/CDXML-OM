@@ -13,6 +13,7 @@ class LinePattern(StrEnum):
     DASHED = "dashed"
     WAVY = "wavy"
     BOLD = "bold"
+    DASHED_BOLD = "dashed-bold"
 
 
 class HeadSide(StrEnum):

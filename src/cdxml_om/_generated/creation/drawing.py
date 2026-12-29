@@ -96,8 +96,8 @@ class ArrowValues(TypedDict, total=False):
     caption_face: int | None
     bounding_box: BoundingBox | tuple[float, float, float, float] | list[float] | None
     bold_width: float | None
-    arrow_target: str | None
-    arrow_source: str | None
+    arrow_target: CDXMLElement | None
+    arrow_source: CDXMLElement | None
     arrow_shaft_spacing: float | None
     arrowhead_type: ArrowheadType | None
     arrowhead_tail: ArrowheadSide | None
@@ -183,6 +183,7 @@ class ConstraintValues(TypedDict, total=False):
 
 
 class EmbeddedObjectValues(TypedDict, total=False):
+    ignore_warnings: bool | None
     alpha: float | None
     z: int | None
     windows_metafile: str | None

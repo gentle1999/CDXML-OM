@@ -63,7 +63,7 @@ from .models import (
     TLCSpot,
 )
 
-SCHEMA_HASH: Final[str] = "9ae7fd9b61409e6c525866b507e07cb98448a78b12ee297332b693757f447439"
+SCHEMA_HASH: Final[str] = "de595228621ad33c3fffbd5cbc9cd89f85267636b36f6f5176cc3efdbfb2cc94"
 OBJECT_BY_SPEC_ID: Final[Mapping[str, type[CDXMLElement]]] = MappingProxyType(
     {
         "alt_group": AltGroup,

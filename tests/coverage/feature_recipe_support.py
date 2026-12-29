@@ -342,6 +342,11 @@ def _source_family(
             "sdk_type": "varies",
             "tag_type": "Long",
         }
+    if pair in {("arrow", "ArrowSource"), ("arrow", "ArrowTarget")}:
+        return "reference", {
+            "kind": "chemdraw_sample_object_id_reference_contract",
+            "model": "Node",
+        }
     if pair in EXPLICIT_REFERENCE_PAIRS or pair in REFERENCE_ARRAY_PAIRS:
         return ("references" if pair in REFERENCE_ARRAY_PAIRS else "reference"), {
             "kind": "sdk_object_id_reference_contract",

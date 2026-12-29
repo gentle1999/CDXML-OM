@@ -91,8 +91,8 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=1795,
             cdx_constant="kCDXProp_WordWrapWidth",
-            datatype="integer",
-            codec="integer",
+            datatype="number",
+            codec="number",
             required=False,
             default=None,
             cardinality="one",
@@ -102,6 +102,7 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             enum=None,
             status="known",
             provenance=(
+                cite("chemdraw26_samples", "Samples/Condensation.cdxml: fractional WordWrapWidth"),
                 cite("revvity_dtd", "<!ATTLIST t WordWrapWidth>"),
                 cite("sdk_page_t", "table[2]/row[35]"),
             ),

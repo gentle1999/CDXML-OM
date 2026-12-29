@@ -58,6 +58,8 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "chemdraw.show_perspective": PROPERTY_METADATA["chemdraw.show_perspective"],
+            "chemdraw.highlight_color": PROPERTY_METADATA["chemdraw.highlight_color"],
             "dtd.CDXML.alpha": PROPERTY_METADATA["dtd.CDXML.alpha"],
             "dtd.page.z": PROPERTY_METADATA["dtd.page.z"],
             "dtd.t.warning": PROPERTY_METADATA["dtd.t.warning"],

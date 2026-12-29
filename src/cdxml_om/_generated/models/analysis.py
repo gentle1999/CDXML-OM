@@ -16,6 +16,7 @@ from cdxml_om.core.fields import (
 from cdxml_om.core.geometry import BoundingBox, Point2D
 from cdxml_om.core.models import CDXMLElement
 from cdxml_om.core.resources import BuiltinColor
+from cdxml_om.core.values import CaptionLineHeight
 from cdxml_om.core.views import NumericValue, SpectrumSamples
 
 from ..enums import CaptionJustification, SpectrumClass, SpectrumXType, SpectrumYType, TagType
@@ -301,6 +302,9 @@ class GEPBand(CDXMLElement):
 class Marker(CDXMLElement):
     __spec_id__: ClassVar[str] = "marker"
     __slots__ = ()
+    caption_line_height: Field[CaptionLineHeight | None] = Field(
+        property_id="dtd.CDXML.caption_line_height"
+    )
     caption_justification: InputField[CaptionJustification, None] = InputField(
         property_id="dtd.CDXML.caption_justification"
     )

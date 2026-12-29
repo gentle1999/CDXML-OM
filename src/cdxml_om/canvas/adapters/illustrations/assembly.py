@@ -28,7 +28,9 @@ def create_body(
 ) -> CDXMLElement:
     """Create one record, using the generated codecs and a fresh document identity."""
     children = OBJECT_METADATA[COMPONENT_IDS[type(parent)]].children
-    route = next(entry for entry in children if entry.object_type == part.kind)
+    route = next((entry for entry in children if entry.object_type == part.kind), None)
+    if route is None:
+        raise ValueError(f"{part.kind} is not allowed in {type(parent).__name__}")
     kind = OBJECT_BY_SPEC_ID[part.kind]
     values: dict[str, object] = dict(required or {})
     for key, value in part.fields:
@@ -69,6 +71,8 @@ class Assembly:
 
     def add(self, native: CDXMLElement, part: Part, origin: Point) -> None:
         if part.identity:
+            if part.identity in self.keys:
+                raise ValueError("duplicate logical part key")
             self.keys[part.identity] = native
         for key, value in part.fields:
             if isinstance(value, (Target, Links)) and not PROPERTY_METADATA[key].required:

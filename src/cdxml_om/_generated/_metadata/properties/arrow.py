@@ -40,17 +40,26 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="object_id",
+            codec="object_id",
             required=False,
             default=None,
             cardinality="one",
-            reference_target=None,
+            reference_target="*",
             reference_many=False,
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(cite("revvity_dtd", "<!ATTLIST arrow ArrowSource>"),),
+            provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    (
+                        "Samples/Carbon Hybridization.cdxml: arrow 10926 "
+                        "ArrowSource=9276 (lone pair graphic)"
+                    ),
+                ),
+                cite("revvity_dtd", "<!ATTLIST arrow ArrowSource>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),
@@ -61,17 +70,26 @@ PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyTyp
             storage="attribute",
             cdx_id=None,
             cdx_constant=None,
-            datatype="string",
-            codec="string",
+            datatype="object_id",
+            codec="object_id",
             required=False,
             default=None,
             cardinality="one",
-            reference_target=None,
+            reference_target="*",
             reference_many=False,
             reference_null_sentinel=None,
             enum=None,
             status="known",
-            provenance=(cite("revvity_dtd", "<!ATTLIST arrow ArrowTarget>"),),
+            provenance=(
+                cite(
+                    "chemdraw26_samples",
+                    (
+                        "Samples/Carbon Hybridization.cdxml: arrow 10926 "
+                        "ArrowTarget=9271 (double bond)"
+                    ),
+                ),
+                cite("revvity_dtd", "<!ATTLIST arrow ArrowTarget>"),
+            ),
             xml_aliases=(),
             resource_reference=None,
         ),

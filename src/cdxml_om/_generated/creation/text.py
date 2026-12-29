@@ -17,9 +17,10 @@ from ..enums import (
 
 
 class TextValues(TypedDict, total=False):
+    chem_prop_name: str | None
     alpha: float | None
     z: int | None
-    word_wrap_width: int | None
+    word_wrap_width: int | float | None
     warning: str | None
     visible: bool | None
     superseded_by: CDXMLElement | None

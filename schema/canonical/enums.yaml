@@ -202,11 +202,15 @@ enums:
   provenance:
   - source: revvity_dtd
     locator: <!ATTLIST CDXML AminoAcidTermini> enumeration
+  - source: chemdraw26_samples
+    locator: "Samples/RTKRAS Pathway.cdxml: AminoAcidTermini='H/OH'"
   values:
   - name: HOH
     xml_value: HOH
   - name: NH2_COOH
     xml_value: NH2COOH
+  - name: H_OH
+    xml_value: H/OH
 - id: dtd.page_definition.5d48b9f1
   python_name: PageDefinition
   underlying_datatype: string
@@ -870,6 +874,8 @@ enums:
     locator: <!ATTLIST graphic LineType> enumeration
   - source: sdk_page_graphic
     locator: table[2]/row[56]
+  - source: chemdraw26_samples
+    locator: "Samples/Shortcuts Cheat Sheet.cdxml: LineType='Dashed Bold'"
   values:
   - name: SOLID
     xml_value: Solid
@@ -879,6 +885,8 @@ enums:
     xml_value: Bold
   - name: WAVY
     xml_value: Wavy
+  - name: DASHED_BOLD
+    xml_value: Dashed Bold
 - id: dtd.bracket_usage.df42ccc5
   python_name: BracketUsage
   underlying_datatype: string

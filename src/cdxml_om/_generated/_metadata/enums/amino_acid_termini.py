@@ -21,7 +21,15 @@ ENUM_METADATA_ENTRY = EnumMetadata(
             xml_value="NH2COOH",
             cdx_value=None,
         ),
+        EnumValueMetadata(
+            name="H_OH",
+            xml_value="H/OH",
+            cdx_value=None,
+        ),
     ),
     status="known",
-    provenance=(cite("revvity_dtd", "<!ATTLIST CDXML AminoAcidTermini> enumeration"),),
+    provenance=(
+        cite("revvity_dtd", "<!ATTLIST CDXML AminoAcidTermini> enumeration"),
+        cite("chemdraw26_samples", "Samples/RTKRAS Pathway.cdxml: AminoAcidTermini='H/OH'"),
+    ),
 )

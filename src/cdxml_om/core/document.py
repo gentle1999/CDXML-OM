@@ -1026,6 +1026,12 @@ class CDXMLDocument:
                 unwrap(owner), self.__cdxml_attributes__(owner), allowed
             )
 
+    @staticmethod
+    def __cdxml_check_scalar__(property_id: str, value: object, tag_type: object = None) -> None:
+        """Validate a detached component's typed input before any document is allocated."""
+        context = {"TagType": str(tag_type)} if tag_type is not None else None
+        FieldWriter.encode_scalar(property_id, value, context)
+
     def __cdxml_input__(self, owner: CDXMLElement, property_id: str) -> object:
         """Typed authored control, before any gestures still waiting for layout."""
         generation = self._access.generation

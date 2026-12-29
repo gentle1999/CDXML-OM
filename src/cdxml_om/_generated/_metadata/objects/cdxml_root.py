@@ -100,6 +100,8 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "chemdraw.residue_zig_zag": PROPERTY_METADATA["chemdraw.residue_zig_zag"],
+            "chemdraw.number_residue_blocks": PROPERTY_METADATA["chemdraw.number_residue_blocks"],
             "dtd.CDXML.alpha": PROPERTY_METADATA["dtd.CDXML.alpha"],
             "dtd.CDXML.show_residue_id": PROPERTY_METADATA["dtd.CDXML.show_residue_id"],
             "chemdraw.CDXML.show_prime_labels": PROPERTY_METADATA[

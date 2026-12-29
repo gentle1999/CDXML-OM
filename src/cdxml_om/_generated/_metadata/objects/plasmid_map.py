@@ -142,6 +142,7 @@ OBJECT_METADATA_ENTRY = ObjectMetadata(
     ),
     properties=MappingProxyType(
         {
+            "text.ignore_warnings": PROPERTY_METADATA["text.ignore_warnings"],
             "dtd.CDXML.alpha": PROPERTY_METADATA["dtd.CDXML.alpha"],
             "dtd.page.z": PROPERTY_METADATA["dtd.page.z"],
             "common.visible": PROPERTY_METADATA["common.visible"],

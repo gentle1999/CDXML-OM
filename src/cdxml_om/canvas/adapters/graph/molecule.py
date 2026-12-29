@@ -60,7 +60,20 @@ def _extend(ctx: Projection, item: Molecule, graph: Fragment, change: Change | N
                     if target.cumulene:
                         target.complete(ctx, node)
     if not change:
-        initialize_contacts(ctx, bonds)
+        # A projected stereochemical view can put two distinct vertices
+        # exactly on top of one another. Keep the edge, but it has no line
+        # segment for the intersection index. A newly collapsed edge must
+        # still be rejected, including an edit of a previously valid bond.
+        initialize_contacts(
+            ctx,
+            [
+                bond
+                for edge, bond in zip(new_edges, bonds, strict=True)
+                if edge.spec is None
+                or edge.start.world.origin != edge.end.world.origin
+                or edge.start.reference_world.origin != edge.end.reference_world.origin
+            ],
+        )
 
 
 def molecule(item: Molecule, ctx: Projection, parent: Container | Node) -> None:

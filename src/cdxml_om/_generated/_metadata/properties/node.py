@@ -12,6 +12,27 @@ from ..types import PropertyMetadata
 
 PROPERTY_METADATA_GROUP: Final[Mapping[str, PropertyMetadata]] = MappingProxyType(
     {
+        "chemdraw.residue_id": PropertyMetadata(
+            owners=("node",),
+            name="residue_id",
+            xml_name="ResidueID",
+            storage="attribute",
+            cdx_id=None,
+            cdx_constant=None,
+            datatype="integer",
+            codec="integer",
+            required=False,
+            default=None,
+            cardinality="one",
+            reference_target=None,
+            reference_many=False,
+            reference_null_sentinel=None,
+            enum=None,
+            status="known",
+            provenance=(cite("chemdraw26_samples", "Samples/Human Insulin.cdxml: n ResidueID=1"),),
+            xml_aliases=(),
+            resource_reference=None,
+        ),
         "dtd.n.abnormal_valence": PropertyMetadata(
             owners=("node",),
             name="abnormal_valence",

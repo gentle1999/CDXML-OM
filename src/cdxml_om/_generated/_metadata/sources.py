@@ -72,6 +72,9 @@ SOURCE_URIS: Final[Mapping[str, str]] = MappingProxyType(
         "chemdraw25_r02": (
             "urn:sha256:e1ec2c8cec0369de268a5e4d662f11802fab2a2545c1f5d3e741de4339f8be8f"
         ),
+        "chemdraw26_samples": (
+            "urn:sha256:05568ef70335f496040d0e6a379d2cca0787bb7311fa70dcf5d567b5dcb9ac5c"
+        ),
         "revvity_dtd": "https://static.chemistry.revvitycloud.com/cdxml/CDXML.dtd",
         "sdk_arrow": "https://chemapps.stolaf.edu/iupac/cdx/sdk/Arrow.htm",
         "sdk_atom_charge": ("https://chemapps.stolaf.edu/iupac/cdx/sdk/properties/Atom_Charge.htm"),

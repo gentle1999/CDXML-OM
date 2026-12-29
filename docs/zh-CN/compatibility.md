@@ -166,6 +166,10 @@ CDXML 里的角度和百分比可带小数，二进制文件里的整数缩放�
 中用十六进制字节对保存，写入时使用大写。OM 不解压或执行这些字节。
 旧的文本片段 `TextRun.alpha` 已经是浮点数，其接口保持不变。
 
+`Arrow.arrow_source` 和 `Arrow.arrow_target` 现在读写同一文档中的对象引用。
+例如可直接将一个 `Bond` 赋给 `arrow.arrow_target`，更改目标编号时引用会同步更新。
+`Text.word_wrap_width` 与下表的三种行高字段也支持小数，保留原有整数和枚举值。
+
 下列字段接受整数编码或指定的 `StrEnum` 成员。赋值时可写
 `graphic.rectangle_type = RectangleStyle.FILLED`，创建时可写
 `page.graphics.create(rectangle_type=RectangleStyle.FILLED)`。末列是 XML 中的值。
@@ -176,8 +180,8 @@ CDXML 里的角度和百分比可带小数，二进制文件里的整数缩放�
 | `line_height`、`label_line_height` | `LineHeightMode.AUTO` | `"auto"` |
 | `caption_line_height` | `LineHeightMode` | `"auto"`、`"variable"` |
 | `enhanced_stereo_type` | `EnhancedStereoGroup` | `"Absolute"`、`"And"`、`"Or"` |
-| `rectangle_type` | `RectangleStyle` | `"Plain"`、`"Filled"`、`"RoundEdge"`、`"Dashed"`、`"RoundEdge Dashed"` |
-| `oval_type` | `OvalStyle` | `""`、`"Circle"` |
+| `rectangle_type` | `RectangleStyle` | `"Plain"`、`"Filled"`、`"RoundEdge"`、`"Dashed"`、`"RoundEdge Dashed"`、`"Shadow Bold"`、`"RoundEdge Shaded"` 等 |
+| `oval_type` | `OvalStyle` | `""`、`"Circle"`、`"Filled"`、`"Shaded"`、`"Circle Filled"`、`"Circle Shaded"` |
 
 `OvalType=""` 读成 `OvalStyle.EMPTY`，缺失时返回 `None`。两者在布尔判断中都为假。
 请用 `value is None` 判断缺失。

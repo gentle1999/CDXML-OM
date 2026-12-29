@@ -40,6 +40,8 @@ from .text import Annotation, CrossReference, ObjectTag, Text
 class CDXMLRoot(CDXMLElement):
     __spec_id__: ClassVar[str] = "cdxml_root"
     __slots__ = ()
+    residue_zig_zag: Field[bool | None] = Field(property_id="chemdraw.residue_zig_zag")
+    number_residue_blocks: Field[bool | None] = Field(property_id="chemdraw.number_residue_blocks")
     alpha: Field[float | None] = Field(property_id="dtd.CDXML.alpha")
     show_residue_id: InputField[bool, None] = InputField(property_id="dtd.CDXML.show_residue_id")
     show_prime_labels: Field[bool | None] = Field(property_id="chemdraw.CDXML.show_prime_labels")

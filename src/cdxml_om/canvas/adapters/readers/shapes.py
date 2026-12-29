@@ -113,6 +113,16 @@ def read_line(native: Graphic, ctx: Projection, parent: Space) -> Stroke | None:
 def read_rectangle(native: Graphic, ctx: Projection, parent: Space) -> Rectangle | None:
     if native.graphic_type is not GraphicType.RECTANGLE:
         return None
+    # Decorations with shadows, shading or a bold edge need the complete
+    # graphic pen. The editable rectangle controls cannot express them.
+    selector = native.rectangle_type
+    if isinstance(selector, RectangleStyle) and selector not in (
+        RectangleStyle.compose(
+            rounded=selector.rounded, filled=selector.filled, dashed=selector.dashed
+        ),
+        RectangleStyle.FILLED_ROUND_EDGE,
+    ):
+        return None
     plan = ctx.doc.__cdxml_drawing__(native).page(native)
     shape = plan.resolve(native)
     if (
@@ -140,11 +150,25 @@ def read_rectangle(native: Graphic, ctx: Projection, parent: Space) -> Rectangle
     zoom = magnification(native)
     k = Unit.PT.convert(1, parent.units.unit) / (ctx.zoom(parent) * zoom)
     order = plan.style.coords.handles(native)
-    selector = native.rectangle_type
     rounding = None
     if axes and (saved := plan.style.coords.box(native)):
         if discrepancy := rectangle_residual(axes, saved):
             rounding = bounds.margins(*discrepancy)
+        elif axes.major.y or axes.minor.x:
+            # A tilted frame can store two diagonally opposite control
+            # points instead of its enclosing box. Its independent minor
+            # axis and the ordered handles must survive as one unit.
+            a, b = axes.point(1, 1), axes.point(-1, -1)
+            if (
+                max(
+                    abs(a.x - saved.left),
+                    abs(a.y - saved.top),
+                    abs(b.x - saved.right),
+                    abs(b.y - saved.bottom),
+                )
+                < 1e-9
+            ):
+                return None
     guide = RectangleGuide(
         order.reverse_x if order else False,
         order.reverse_y if order else False,
@@ -182,7 +206,9 @@ def read_rectangle(native: Graphic, ctx: Projection, parent: Space) -> Rectangle
     return box
 
 
-def pair_shape(arrow: Arrow, ctx: Projection, parent: Space) -> EquilibriumArrow | None:
+def pair_shape(
+    arrow: Arrow, ctx: Projection, parent: Space, *, grouped: bool = False
+) -> EquilibriumArrow | None:
     style = pens.read_heads(arrow)
     if arrow.angular_size or not style.paired or hint(arrow, Hint.ROLE) == Role.FLEXIBLE_SHAFT:
         return None
@@ -201,6 +227,7 @@ def pair_shape(arrow: Arrow, ctx: Projection, parent: Space) -> EquilibriumArrow
         hypot(dx, dy) / zoom,
         ctx.ink(arrow),
         frame.angle,
+        grouped=grouped,
         pen=pens.read_pen(arrow, ctx, parent, style),
         depths=pens.read_depths(arrow),
         arrow_style=style,

@@ -46,6 +46,7 @@ class Sequence(CDXMLElement):
 class PlasmidMap(CDXMLElement):
     __spec_id__: ClassVar[str] = "plasmid_map"
     __slots__ = ()
+    ignore_warnings: InputField[bool, None] = InputField(property_id="text.ignore_warnings")
     alpha: Field[float | None] = Field(property_id="dtd.CDXML.alpha")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     visible: InputField[bool, None] = InputField(property_id="common.visible")
@@ -101,6 +102,7 @@ class PlasmidMap(CDXMLElement):
 class PlasmidRegion(CDXMLElement):
     __spec_id__: ClassVar[str] = "plasmid_region"
     __slots__ = ()
+    line_width: Field[float | None] = Field(property_id="dtd.CDXML.line_width")
     alpha: Field[float | None] = Field(property_id="dtd.CDXML.alpha")
     z: Field[int | None] = Field(property_id="dtd.page.z")
     tail_3d: InputField[Point3D | None, tuple[float, float, float] | list[float]] = InputField(

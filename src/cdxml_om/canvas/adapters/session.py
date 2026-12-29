@@ -20,12 +20,14 @@ from ..changes import Change, Control, Journal, Publication
 from ..coordinates import Space
 from ..drawing import Page
 from ..observations import ProjectionInputs
+from ..parts import Part
 from . import bounds, page_links
 from .context import Handle, Projection
 from .edits import Submission
 from .graph.captions import synchronize_labels
 from .history import Amendments, Origins
 from .illustrations import complete
+from .illustrations.assembly import Assembly
 from .protocol import accept_bindings, page_header
 from .revisions import Drawing as Drawing
 from .revisions import Frame as Frame
@@ -359,6 +361,13 @@ class Session(LiveHandle):
                     else:
                         controls += sum(len(delta.before) for delta in edits.values())
                 submission.apply(edits, initial=initial)
+                if initial and source.parts:
+                    with ctx.doc.__cdxml_constructing__():
+                        assembly = Assembly(ctx)
+                        assembly.add(
+                            ctx.native(source, Sheet), Part("page", (), source.parts), (0, 0)
+                        )
+                        assembly.finish()
                 if initial and source.units.presentation is not None:
                     imported.append(source)
             submission.finish()

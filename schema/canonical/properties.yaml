@@ -574,6 +574,8 @@ properties:
   default: false
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Alkenes and Codon Triplets: IgnoreWarnings=yes"
   - source: revvity_dtd
     locator: t IgnoreWarnings (yes|no) default no
   - source: sdk_page_t
@@ -607,6 +609,8 @@ properties:
   cdx_id: 15
   cdx_constant: kCDXProp_IgnoreWarnings
   owners:
+  - embedded_object
+  - plasmid_map
   - alt_group
   - arrow
   - bond
@@ -1219,12 +1223,15 @@ properties:
     locator: "FigS27.cdxml: CDXML ShowPrimeLabels='no'"
 - id: dtd.CDXML.show_residue_id
   owners:
+  - node
   - cdxml_root
   name: show_residue_id
   xml_name: ShowResidueID
   datatype: boolean
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Human Insulin.cdxml: n ShowResidueID=yes"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ShowResidueID>
   default: false
@@ -1420,12 +1427,15 @@ properties:
   default: false
 - id: dtd.CDXML.show_sequence_termini
   owners:
+  - node
   - cdxml_root
   name: show_sequence_termini
   xml_name: ShowSequenceTermini
   datatype: boolean
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Human Insulin.cdxml: n ShowSequenceTermini=no"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ShowSequenceTermini>
   default: true
@@ -1755,6 +1765,8 @@ properties:
   datatype: float
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Codon Triplets.cdxml: plasmidregion LineWidth=2"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML LineWidth>
   - source: sdk_document
@@ -1810,6 +1822,7 @@ properties:
   cdx_id: 2055
   cdx_constant: kCDXProp_LineWidth
   owners:
+  - plasmid_region
   - arrow
   - bio_shape
   - bond
@@ -2299,12 +2312,15 @@ properties:
     locator: <!ATTLIST CDXML ChemProptPSA>
 - id: dtd.CDXML.chem_prop_name
   owners:
+  - text
   - cdxml_root
   name: chem_prop_name
   xml_name: ChemPropName
   datatype: string
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Stereoisomerism.cdxml: t ChemPropName=(E)-entgegen"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML ChemPropName>
 - id: dtd.CDXML.chem_prop_mr
@@ -2544,6 +2560,8 @@ properties:
   codec: caption_line_height
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Human Insulin.cdxml: marker CaptionLineHeight=variable"
   - source: chemdraw25_f01
     locator: "tests/fixtures/chemdraw/experiments/01/saved/F01.cdxml: CaptionLineHeight='variable'"
   - source: revvity_dtd
@@ -2557,6 +2575,7 @@ properties:
   cdx_id: 1799
   cdx_constant: kCDXProp_CaptionLineHeight
   owners:
+  - marker
   - cdxml_root
   - text
 - id: dtd.CDXML.caption_justification
@@ -2723,6 +2742,8 @@ properties:
   datatype: float
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Hotkeys Cheat Sheet.cdxml: n BondLength=15"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML BondLength>
   - source: sdk_document
@@ -2742,6 +2763,7 @@ properties:
   cdx_id: 2053
   cdx_constant: kCDXProp_BondLength
   owners:
+  - node
   - bond
   - cdxml_root
   - constraint
@@ -2752,6 +2774,8 @@ properties:
   datatype: float
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Shortcuts Cheat Sheet.cdxml: n BoldWidth=1.57"
   - source: revvity_dtd
     locator: <!ATTLIST CDXML BoldWidth>
   - source: sdk_document
@@ -2791,6 +2815,7 @@ properties:
   cdx_id: 2054
   cdx_constant: kCDXProp_BoldWidth
   owners:
+  - node
   - arrow
   - bio_shape
   - bond
@@ -3366,9 +3391,11 @@ properties:
   - text
   name: word_wrap_width
   xml_name: WordWrapWidth
-  datatype: integer
+  datatype: number
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Condensation.cdxml: fractional WordWrapWidth"
   - source: revvity_dtd
     locator: <!ATTLIST t WordWrapWidth>
   - source: sdk_page_t
@@ -4690,9 +4717,12 @@ properties:
   - arrow
   name: arrow_target
   xml_name: ArrowTarget
-  datatype: string
+  datatype: object_id
+  reference: '*'
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Carbon Hybridization.cdxml: arrow 10926 ArrowTarget=9271 (double bond)"
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowTarget>
 - id: dtd.arrow.arrow_source
@@ -4700,9 +4730,12 @@ properties:
   - arrow
   name: arrow_source
   xml_name: ArrowSource
-  datatype: string
+  datatype: object_id
+  reference: '*'
   status: known
   provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Carbon Hybridization.cdxml: arrow 10926 ArrowSource=9276 (lone pair graphic)"
   - source: revvity_dtd
     locator: <!ATTLIST arrow ArrowSource>
 - id: dtd.arrow.arrow_shaft_spacing
@@ -7051,3 +7084,67 @@ properties:
     locator: 'table[2]/row[38]: PointIsDirected / kCDXProp_PointIsDirected / 0x0B88 (CDXBooleanImplied)'
   - source: revvity_dtd
     locator: Pinned DTD has no declared geometry@PointIsDirected attribute pair
+- id: chemdraw.highlight_color
+  owners:
+  - node
+  - bond
+  name: highlight_color
+  xml_name: highlightColor
+  datatype: integer
+  status: known
+  provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Shortcuts Cheat Sheet.cdxml: n and b highlightColor=29"
+  resource_reference:
+    field_name: highlight_color_resource
+    target: color
+    scope: color_table
+    selector: position
+    index_offset: 2
+    provenance:
+    - source: sdk_page_colortable
+      locator: color indexes 0-1 are reserved; rows begin at index 2
+    - source: chemdraw26_samples
+      locator: Shortcuts Cheat Sheet.cdxml highlightColor values index the drawing palette
+- id: chemdraw.show_perspective
+  owners:
+  - node
+  - bond
+  name: show_perspective
+  xml_name: ShowPerspective
+  datatype: boolean
+  status: known
+  provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Shortcuts Cheat Sheet.cdxml: n and b ShowPerspective=yes"
+- id: chemdraw.residue_id
+  owners:
+  - node
+  name: residue_id
+  xml_name: ResidueID
+  datatype: integer
+  status: known
+  provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Human Insulin.cdxml: n ResidueID=1"
+- id: chemdraw.number_residue_blocks
+  owners:
+  - cdxml_root
+  - fragment
+  name: number_residue_blocks
+  xml_name: NumberResidueBlocks
+  datatype: boolean
+  status: known
+  provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Human Insulin.cdxml: fragment NumberResidueBlocks=yes, Cyclic Peptide.cdxml: CDXML NumberResidueBlocks=no"
+- id: chemdraw.residue_zig_zag
+  owners:
+  - cdxml_root
+  name: residue_zig_zag
+  xml_name: ResidueZigZag
+  datatype: boolean
+  status: known
+  provenance:
+  - source: chemdraw26_samples
+    locator: "Samples/Alkenes.cdxml: CDXML ResidueZigZag=yes"

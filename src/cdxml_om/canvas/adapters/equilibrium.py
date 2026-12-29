@@ -134,7 +134,7 @@ def recover_equilibrium(group: Group, ctx: Projection, parent: Surface) -> Equil
     frame = arrow.geometry.bounds
     if frame is None:
         return None
-    item = pair_shape(arrow, ctx, parent)
+    item = pair_shape(arrow, ctx, parent, grouped=True)
     if item is None:
         return None
     stack = CaptionStack(arrow, item.world.zoom)

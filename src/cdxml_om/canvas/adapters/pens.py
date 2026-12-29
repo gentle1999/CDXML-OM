@@ -53,6 +53,7 @@ _LINES = {
     LinePattern.DASHED: LineType.DASHED,
     LinePattern.WAVY: LineType.WAVY,
     LinePattern.BOLD: LineType.BOLD,
+    LinePattern.DASHED_BOLD: LineType.DASHED_BOLD,
 }
 _FILLS = {
     FillStyle.AUTO: FillType.UNSPECIFIED,
@@ -91,10 +92,10 @@ def read_pen(
 ) -> StrokePen:
     """Widths are local. Fixed dash and wave pitch use the page's physical scale."""
     equilibrium = style.equilibrium and not native.angular_size
-    # A change of heads can activate the ordinary width even if the imported
-    # arrow used only its bold width. While dormant it retains its physical size.
+    # A legacy graphic with heads still needs its ordinary pen for their
+    # dimensions. Modern arrows may acquire heads after import as well.
     widths = ShapePen.scaled(
-        ctx.doc.root, 1, native, equilibrium=equilibrium or isinstance(native, Arrow)
+        ctx.doc.root, 1, native, equilibrium=not style.headless or isinstance(native, Arrow)
     )
     zoom = ctx.zoom(parent) * magnification(native)
     width = Unit.PT.convert(widths.width, Unit.CM) / zoom

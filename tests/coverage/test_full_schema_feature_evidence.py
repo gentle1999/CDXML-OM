@@ -173,6 +173,13 @@ SDK_BINARY_TYPE_XML_OVERRIDES: dict[tuple[str, str], dict[str, str]] = {
         "source_locator": 'CDXML example <font id="3" charset="iso-8859-1" name="Arial"/>',
         "provenance_locator": "CDXFontTable datatype page: CDXML charset values are encoding names",
     },
+    ("t", "WordWrapWidth"): {
+        "sdk_type": "INT16",
+        "xml_python_type": "int | float",
+        "source_uri": "urn:sha256:05568ef70335f496040d0e6a379d2cca0787bb7311fa70dcf5d567b5dcb9ac5c",
+        "source_locator": "Samples/Condensation.cdxml: fractional WordWrapWidth",
+        "expected_case_types": "int",
+    },
     ("t", "LineHeight"): {
         "sdk_type": "UINT16",
         "xml_python_type": "LineHeight",

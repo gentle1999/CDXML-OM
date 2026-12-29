@@ -23,6 +23,13 @@ class EnhancedStereoGroup(StrEnum):
 
 class RectangleStyle(StrEnum):
     PLAIN = "Plain"
+    SHADED = "Shaded"
+    SHADOW = "Shadow"
+    SHADOW_BOLD = "Shadow Bold"
+    SHADOW_SHADED = "Shadow Shaded"
+    ROUND_EDGE_SHADED = "RoundEdge Shaded"
+    ROUND_EDGE_SHADOW = "RoundEdge Shadow"
+    ROUND_EDGE_DASHED_BOLD = "RoundEdge Dashed Bold"
     FILLED = "Filled"
     ROUND_EDGE = "RoundEdge"
     DASHED = "Dashed"
@@ -36,6 +43,9 @@ class RectangleStyle(StrEnum):
     def rounded(self) -> bool:
         return self in (
             self.ROUND_EDGE,
+            self.ROUND_EDGE_SHADED,
+            self.ROUND_EDGE_SHADOW,
+            self.ROUND_EDGE_DASHED_BOLD,
             self.ROUND_EDGE_DASHED,
             self.ROUND_EDGE_FILLED,
             self.FILLED_ROUND_EDGE,
@@ -56,6 +66,7 @@ class RectangleStyle(StrEnum):
     def dashed(self) -> bool:
         return self in (
             self.DASHED,
+            self.ROUND_EDGE_DASHED_BOLD,
             self.ROUND_EDGE_DASHED,
             self.FILLED_DASHED,
             self.ROUND_EDGE_FILLED_DASHED,
@@ -75,14 +86,18 @@ class RectangleStyle(StrEnum):
 class OvalStyle(StrEnum):
     EMPTY = ""
     CIRCLE = "Circle"
+    FILLED = "Filled"
+    SHADED = "Shaded"
+    CIRCLE_FILLED = "Circle Filled"
+    CIRCLE_SHADED = "Circle Shaded"
 
 
 RepresentAttribute: TypeAlias = str | int
 """A CDXML property name or numeric legacy value for ``represent@attribute``."""
 
 # Numeric codes have no assumed correspondence with symbolic CDXML values.
-LineHeight: TypeAlias = int | Literal[LineHeightMode.AUTO]
-CaptionLineHeight: TypeAlias = int | LineHeightMode
+LineHeight: TypeAlias = int | float | Literal[LineHeightMode.AUTO]
+CaptionLineHeight: TypeAlias = int | float | LineHeightMode
 EnhancedStereoType: TypeAlias = int | EnhancedStereoGroup
 RectangleType: TypeAlias = int | RectangleStyle
 OvalType: TypeAlias = int | OvalStyle

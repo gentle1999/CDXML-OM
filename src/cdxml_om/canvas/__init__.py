@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Mapping, Sequence
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass
 from itertools import chain
@@ -18,7 +18,8 @@ from .adapters import INPUT_PLANS, Drawing, Frame, LayoutStats, Session
 from .adapters.graph import measurements
 from .adapters.graph.orientation import choose
 from .adapters.graph.sequences import sequence_drawing
-from .adapters.recovery import __cdxml_open_owned__
+from .adapters.illustrations.authoring import make_part, sheet_settings, validate_parts
+from .adapters.recovery import __cdxml_open_owned__, template_units
 from .adapters.stylesheet import extract_style
 from .changes import Journal
 from .chemistry import BondKind, BondStyle
@@ -33,6 +34,7 @@ from .drawing import (
     Text,
     descendants,
 )
+from .parts import Part, PartKey
 from .pens import ArrowStyle, FillStyle, HeadShape, HeadSide, LinePattern, ShaftMark
 from .reactions import Reaction
 from .shapes import Rectangle, Stroke
@@ -69,6 +71,8 @@ __all__ = [
     "Molecule",
     "Page",
     "Paragraph",
+    "Part",
+    "PartKey",
     "Point",
     "Reaction",
     "Rectangle",
@@ -151,6 +155,18 @@ class Canvas(LiveHandle):
         return cls._open(CDXMLDocument.from_string(source), unit)
 
     @classmethod
+    def from_template(cls, document: CDXMLDocument, *, unit: str = "cm") -> Canvas:
+        """Create an empty canvas with the source print layout, palette and drawing defaults.
+
+        No pages, object identities or source document are retained. Use
+        from_stylesheet for portable drawing standards without printer settings.
+        """
+        canvas = cls()
+        canvas._units = template_units(document, canvas._units)
+        canvas.unit = unit
+        return canvas
+
+    @classmethod
     def from_stylesheet(cls, path: str | Path, *, unit: str = "cm") -> Canvas:
         """Start an empty drawing with settings from a .cds file or a CDXML template."""
         return cls(stylesheet=StyleSheet.from_file(path), unit=unit)
@@ -207,9 +223,31 @@ class Canvas(LiveHandle):
                 self._sheets = tuple(self._pages)
             return self._sheets
 
-    def add_page(self, *, width: float, height: float) -> Page:
+    def part(
+        self, kind: str, *children: Part, key: PartKey | None = None, **fields: object
+    ) -> Part:
+        """Describe one reusable component. Points and boxes use the current canvas unit.
+
+        Use logical keys for links, names for fonts and colours, and the model's
+        Python field names. Scalar style parameters use the model's units.
+        """
+        return make_part(self.unit, kind, children, key, fields)
+
+    def add_page(
+        self,
+        *,
+        width: float,
+        height: float,
+        parts: Sequence[Part] = (),
+        settings: Mapping[str, object] | None = None,
+    ) -> Page:
+        """Start a page, optionally with explicit sheet settings and self-contained parts."""
         with self._transactions.access.operation():
-            page = Page(self._units, width, height)
+            options = sheet_settings(self.unit, settings) if settings else ()
+            content = tuple(parts)
+            if content:
+                validate_parts(content)
+            page = Page(self._units, width, height, parts=content, settings=options)
             self._units.__cdxml_changes__.append(self._pages, page)
             return page
 
