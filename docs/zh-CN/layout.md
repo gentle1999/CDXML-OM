@@ -398,7 +398,8 @@ git diff --no-index tests/fixtures/svg/layout.json build/layout-candidate.json
 逐例检查保存再读取后的原子、文字、分子和文档边界，以及默认画幅和内容画幅的 SVG。
 随后分别在原文档和重读的文档中把原子移回起点。两条路径都要求所有类型化坐标和 SVG
 与原稿一致。再从外移位置改到中点，比较连续编辑、重读后编辑、关闭再开启自动排版这三种路径。
-496 次中点编辑的坐标和 SVG 均一致。
+496 次中点编辑的坐标和 SVG 均一致。常规回归对每个方向测试 1 和 40 点，在 B03、B16、B17、B18 和 B43
+上也测试 10 和 20 点。加 `--exhaustive` 可重放全部 496 次移动。
 
 B03、B16、B17 和 B18 包含跟随相邻键转动的立体标注。
 [标注定位](../../src/cdxml_om/layout/followers/anchors.py)按两条相邻键的角平分线和文字尺寸计算参考位置，
@@ -414,7 +415,7 @@ B03、B16、B17 和 B18 包含跟随相邻键转动的立体标注。
 回归测试，并用 Chromium 重新测量。
 
 ```bash
-python -m pytest -q tests/roundtrip/test_layout_movements.py tests/roundtrip/test_edited_geometry.py
+python -m pytest -q --exhaustive tests/roundtrip/test_layout_movements.py tests/roundtrip/test_edited_geometry.py
 uv run --with playwright==1.61.0 python -m tools.svg_coverage measure --movements -o build/movements-candidate.json
 git diff --no-index tests/fixtures/svg/movements.json build/movements-candidate.json
 ```
@@ -440,16 +441,17 @@ git diff --no-index tests/fixtures/svg/movements.json build/movements-candidate.
 16 点，使用前述每点 4 像素、容差 0.5 点的检查方法。所有记录均有前景，超出容差的像素为零。
 这项检查只比较同一绘图的两种画幅。ChemDraw 独立原图对照见上面的 39 组受控编辑。
 
-[入口对照](../../tests/roundtrip/test_geometry_entries.py)复用其中 1,770 项。
+其中 1,770 项还对照几何编辑入口，共用字段编辑产生的 XML 和 SVG 作为预期结果。
 1,754 项可用几何编辑器独立完成，逐一比较两种写法产生的坐标和 SVG。
 另外 16 个文字位置由原子、色谱斑点或质粒图控制，测试要求拒绝单独移动且文档保持原样。
 
-`check` 核对用例清单、测量环境和记录格式。pytest 会重放全部编辑，核对源文件、编辑后的
+`check` 核对用例清单、测量环境和记录格式。常规回归保留每份原稿中每种操作的首尾对象、
+全部受控文字和全部图形及曲线编辑。加 `--exhaustive` 可重放全部编辑，核对源文件、编辑后的
 CDXML 和两种 SVG 的组合摘要。使用 `-k FigS31` 可只重放 S31 的用例。
 
 ```bash
 python -m tools.svg_coverage check
-python -m pytest -q tests/roundtrip/test_layout_sweep.py
+python -m pytest -q --exhaustive tests/roundtrip/test_layout_sweep.py
 uv run --with playwright==1.61.0 python -m tools.svg_coverage measure --sweep -o build/sweep-candidate.json
 git diff --no-index tests/fixtures/svg/sweep.json build/sweep-candidate.json
 ```

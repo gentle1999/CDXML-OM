@@ -37,10 +37,10 @@ Add a tag ruleset for `v*` that limits tag creation, updates, and deletion to
 release maintainers. The workflow independently checks that the tagged commit
 is already reachable from the default branch.
 
-Protect the default branch with required pull requests and successful CI
-checks for Python 3.11, 3.12, 3.13, and 3.14. Prevent force pushes and branch
-deletion. These repository settings require a maintainer to configure them;
-the checked-in workflow does not change settings.
+Protect the default branch with required pull requests and the automatic
+`checks (3.12)` job. Prevent force pushes and branch deletion. Maintainers
+configure these settings in GitHub. Before tagging, run the
+[Python 3.11–3.14 matrix](developer-guide.md#choose-a-test-run) on the release candidate.
 
 ## What the workflow does
 
@@ -92,7 +92,7 @@ uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
 uv run --no-sync pyright
 uv run --no-sync mypy
-uv run --no-sync pytest
+uv run --no-sync pytest tests --exhaustive
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.schema_compiler build
 # Only generated outputs must be unchanged; _version.py and uv.lock may contain

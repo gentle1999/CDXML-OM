@@ -31,8 +31,9 @@ sdist 不包含 DTD。GitHub 源码归档仍需外部确认其再分发权利。
 可信审核者批准。添加适用于 `v*` 的标签规则集，限制发布维护者以外的人员创建、更新或删除标签。
 工作流还会检查标签指向的提交已经包含在默认分支历史中。
 
-为默认分支启用保护：要求通过 pull request 合并，并要求 Python 3.11、3.12、3.13 和 3.14 的 CI 检查
-全部成功；禁止强制推送和删除分支。此类仓库设置需要维护者在 GitHub 中配置，仓库工作流不会修改这些设置。
+建议维护者在 GitHub 为默认分支启用保护，要求通过 pull request 合并并通过自动运行的 `checks (3.12)`，
+禁止强制推送和删除分支。打标签前，在候选提交上手动运行
+[Python 3.11 至 3.14 的版本矩阵](developer-guide.md#选择测试范围)。
 
 ## 工作流步骤
 
@@ -74,7 +75,7 @@ uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
 uv run --no-sync pyright
 uv run --no-sync mypy
-uv run --no-sync pytest
+uv run --no-sync pytest tests --exhaustive
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.schema_compiler build
 # 只要求生成产物保持不变；上文所述的 _version.py 和 uv.lock 版本更新是有意修改。

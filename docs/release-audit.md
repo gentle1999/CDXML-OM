@@ -69,8 +69,8 @@ full checkout. The package runtime never downloads or opens it.
 
 No GitHub repository settings were changed during this audit. Configure
 protection for the default branch to require pull requests and successful CI
-checks for every supported Python version, and to prevent force pushes and
-branch deletion. Keep release tags under a separate `v*` tag ruleset limited to
+checks on Python 3.12, and to prevent force pushes and branch deletion.
+Run the [full version matrix](developer-guide.md#choose-a-test-run) before tagging. Keep release tags under a separate `v*` tag ruleset limited to
 release maintainers, as described in the
 [release workflow guide](releasing.md). Apply settings in GitHub after review;
 the checked-in workflow cannot enable repository protection by itself.

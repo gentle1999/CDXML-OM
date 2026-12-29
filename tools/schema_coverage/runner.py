@@ -160,7 +160,16 @@ def run_feature_tests(
                 tempfile.TemporaryDirectory(prefix="cdxml-om-feature-tests-")
             )
             junit_output = Path(directory) / "junit.xml"
-        command = [sys.executable, "-m", "pytest", *pytest_arguments, f"--junitxml={junit_output}"]
+        # Feature evidence must cover the catalog even when bare pytest runs a short suite.
+        command = [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-o",
+            "testpaths=tests/coverage",
+            *pytest_arguments,
+            f"--junitxml={junit_output}",
+        ]
         result = subprocess.run(command, cwd=root, check=False)
         if start != fingerprints(root, catalog):
             raise CoverageError(

@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,9 +18,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        python-version: >-
+          ${{ fromJSON(github.event_name == 'workflow_dispatch'
+              && '["3.11", "3.12", "3.13", "3.14"]' || '["3.12"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: ${{ matrix.python-version }}
@@ -26,33 +32,41 @@ jobs:
         with:
           version: "0.9.13"
       - name: Install locked development dependencies
-        run: uv sync --locked --extra dev
-      - name: Ruff lint
-        run: uv run --no-sync ruff check .
-      - name: Ruff format
-        run: uv run --no-sync ruff format --check .
-      - name: Pyright
-        run: uv run --no-sync pyright
-      - name: Mypy
-        run: uv run --no-sync mypy
-      - name: Enable molecule and reaction inputs on Python 3.12
+        run: uv sync --locked --extra dev ${{ matrix.python-version == '3.12' && '--extra rdkit' || '' }}
+      - name: Lint and formatting
         if: matrix.python-version == '3.12'
-        run: uv sync --locked --extra dev --extra rdkit
-      - name: Pytest
-        run: uv run --no-sync pytest
-      - name: Execute and check tutorial notebooks
-        run: uv run --no-sync python -m tools.run_notebooks --check
-      - name: Validate ChemDraw corpus manifest and evidence
-        run: uv run --no-sync python -m tools.chemdraw_corpus validate
-      - name: Verify SVG feature matrix and native reference hashes
-        run: uv run --no-sync python -m tools.svg_coverage check
-      - name: Check schema and generated artifacts
-        run: uv run --no-sync python -m tools.schema_compiler check
-      - name: Rebuild schema artifacts
-        run: uv run --no-sync python -m tools.schema_compiler build
-      - name: Reject stale generated artifacts
         run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+      - name: Pytest for changed files
+        id: scope
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: uv run --no-sync python -m tests.ci "$BASE_SHA"
+      - name: Full pytest suite
+        if: github.event_name == 'workflow_dispatch'
+        run: uv run --no-sync pytest tests --durations=10
+      - name: Type checks
+        if: matrix.python-version == '3.12' && steps.scope.outputs.mode != 'docs'
+        run: |
+          uv run --no-sync pyright
+          uv run --no-sync mypy
+      - name: Execute and check tutorial notebooks
+        if: matrix.python-version == '3.12' && steps.scope.outputs.mode != 'docs'
+        run: uv run --no-sync python -m tools.run_notebooks --check
+      - name: Verify ChemDraw corpus and SVG reference hashes
+        if: matrix.python-version == '3.12' && steps.scope.outputs.mode != 'docs'
+        run: |
+          uv run --no-sync python -m tools.chemdraw_corpus validate
+          uv run --no-sync python -m tools.svg_coverage check
+      - name: Check schema and reject stale generated artifacts
+        if: matrix.python-version == '3.12' && steps.scope.outputs.mode != 'docs'
+        run: |
+          uv run --no-sync python -m tools.schema_compiler check
+          uv run --no-sync python -m tools.schema_compiler build
           git diff --exit-code
           test -z "$(git ls-files --others --exclude-standard -- src/cdxml_om/_generated)"
       - name: Verify built package
+        if: steps.scope.outputs.mode != 'docs'
         run: uv run --no-sync python tools/check_package.py

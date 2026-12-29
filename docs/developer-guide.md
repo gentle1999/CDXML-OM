@@ -10,13 +10,34 @@ below from the repository root.
 
 ```sh
 uv sync --locked --extra dev
-uv run --no-sync pytest -q tests/unit/tooling/test_documentation.py
+uv run --no-sync pytest -q
 ```
 
 For RDKit inputs, structure cleanup and all drawing guides, use
 `uv sync --locked --extra dev --extra rdkit`. Keep `--no-sync` on subsequent
-`uv run` commands to use that environment. The [CI workflow](../.github/workflows/ci.yml)
-checks Python 3.11–3.14 and installs RDKit for the 3.12 test run.
+`uv run` commands to use that environment.
+
+## Choose a test run
+
+| Command after `uv run --no-sync` | Scope |
+| --- | --- |
+| `pytest` | Fast parsing, Canvas, editing, layout, SVG and round-trip checks |
+| `pytest tests/unit/svg` | An explicit directory, file or test ID replaces the default selection |
+| `python -m tests.ci HEAD^` | Reproduce the automatic test selection for the last commit |
+| `pytest tests` | All suites with representative object edits, movement distances and SVG views |
+| `pytest tests --exhaustive` | All suites with every recorded edit and rendering combination |
+
+The [CI workflow](../.github/workflows/ci.yml) runs once on Python 3.12 with RDKit
+for pull requests and pushes to `main`. Documentation-only changes run Ruff and
+the bilingual guide, badge and drawing checks. For code changes the
+[selector](../tests/ci.py) adds relevant suites and changed unit tests to the
+core run. CI also checks types, notebooks, ChemDraw and SVG evidence, generated
+files and built packages. A mixed change includes the documentation tests.
+
+Run `gh workflow run ci.yml --ref main` for the Python 3.11–3.14 matrix.
+Only 3.12 installs RDKit. The [release workflow](../.github/workflows/release.yml)
+explicitly requests exhaustive tests. The 36 installed ChemDraw samples still
+require the [local sample directory](chemdraw-corpus.md).
 
 ## Find the code and its tests
 
@@ -161,7 +182,7 @@ uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
 uv run --no-sync pyright
 uv run --no-sync mypy
-uv run --no-sync pytest
+uv run --no-sync pytest tests
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.run_notebooks --check
 uv run --no-sync python -m tools.chemdraw_corpus validate

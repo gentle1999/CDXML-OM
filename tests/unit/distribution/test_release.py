@@ -163,6 +163,32 @@ def _write_asset(
         path.write_bytes(payload)
 
 
+def _invoke_release(
+    project: Path, tag: str, bundle: Path, github_output: Path
+) -> subprocess.CompletedProcess[str]:
+    # The fixture checkout owns its tools and version even if the parent sets PYTHONPATH.
+    return subprocess.run(
+        [
+            sys.executable,
+            "-E",
+            "-m",
+            "tools.release",
+            "--tag",
+            tag,
+            "--packages-dir",
+            str(bundle / "packages"),
+            "--bundle-dir",
+            str(bundle),
+            "--github-output",
+            str(github_output),
+        ],
+        cwd=project,
+        capture_output=True,
+        check=False,
+        text=True,
+    )
+
+
 def _run_release_helper(
     tmp_path: Path,
     *,
@@ -177,8 +203,8 @@ def _run_release_helper(
 ) -> tuple[subprocess.CompletedProcess[str], Path, Path, Path]:
     project = tmp_path / "checkout"
     (project / "tools").mkdir(parents=True)
-    shutil.copy2(TOOLS / "release.py", project / "tools" / "release.py")
-    shutil.copy2(TOOLS / "check_package.py", project / "tools" / "check_package.py")
+    for name in ("__init__.py", "release.py", "check_package.py"):
+        shutil.copy2(TOOLS / name, project / "tools" / name)
     _prepare_sdist_tree(project, source_version)
 
     bundle = tmp_path / "release-bundle"
@@ -206,25 +232,7 @@ def _run_release_helper(
             (tmp_path / "github-output-original").write_bytes(aliased_package.read_bytes())
             os.link(aliased_package, github_output)
 
-    result = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "tools.release",
-            "--tag",
-            tag,
-            "--packages-dir",
-            str(packages),
-            "--bundle-dir",
-            str(bundle),
-            "--github-output",
-            str(github_output),
-        ],
-        cwd=project,
-        capture_output=True,
-        check=False,
-        text=True,
-    )
+    result = _invoke_release(project, tag, bundle, github_output)
     return result, bundle, packages, github_output
 
 
@@ -235,8 +243,9 @@ def _read_outputs(path: Path) -> dict[str, str]:
 
 
 def test_release_helper_writes_sorted_checksums_and_outputs_without_runtime_import(
-    tmp_path: Path,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.setenv("PYTHONPATH", str(ROOT))
     wheel_name, sdist_name = _artifact_names("1.2.3")
     result, bundle, packages, github_output = _run_release_helper(
         tmp_path,
@@ -434,25 +443,7 @@ def test_release_helper_rejects_nested_or_symlinked_package_entries_atomically(
     # A second invocation must not replace a published manifest or append outputs.
     manifest_before = (bundle / "SHA256SUMS").read_bytes()
     output_before = github_output.read_bytes()
-    rerun = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "tools.release",
-            "--tag",
-            "v1.2.3",
-            "--packages-dir",
-            str(packages),
-            "--bundle-dir",
-            str(bundle),
-            "--github-output",
-            str(github_output),
-        ],
-        cwd=tmp_path / "checkout",
-        capture_output=True,
-        check=False,
-        text=True,
-    )
+    rerun = _invoke_release(tmp_path / "checkout", "v1.2.3", bundle, github_output)
     assert rerun.returncode != 0
     assert (bundle / "SHA256SUMS").read_bytes() == manifest_before
     assert github_output.read_bytes() == output_before
@@ -460,25 +451,7 @@ def test_release_helper_rejects_nested_or_symlinked_package_entries_atomically(
     (bundle / "SHA256SUMS").unlink()
     nested = packages / "nested"
     nested.mkdir()
-    nested_result = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "tools.release",
-            "--tag",
-            "v1.2.3",
-            "--packages-dir",
-            str(packages),
-            "--bundle-dir",
-            str(bundle),
-            "--github-output",
-            str(github_output),
-        ],
-        cwd=tmp_path / "checkout",
-        capture_output=True,
-        check=False,
-        text=True,
-    )
+    nested_result = _invoke_release(tmp_path / "checkout", "v1.2.3", bundle, github_output)
     assert nested_result.returncode != 0
     assert not (bundle / "SHA256SUMS").exists()
     assert github_output.read_bytes() == output_before
@@ -486,25 +459,7 @@ def test_release_helper_rejects_nested_or_symlinked_package_entries_atomically(
     nested.rmdir()
     link = packages / "extra.whl"
     link.symlink_to(packages / wheel_name)
-    linked_result = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "tools.release",
-            "--tag",
-            "v1.2.3",
-            "--packages-dir",
-            str(packages),
-            "--bundle-dir",
-            str(bundle),
-            "--github-output",
-            str(github_output),
-        ],
-        cwd=tmp_path / "checkout",
-        capture_output=True,
-        check=False,
-        text=True,
-    )
+    linked_result = _invoke_release(tmp_path / "checkout", "v1.2.3", bundle, github_output)
     assert linked_result.returncode != 0
     assert not (bundle / "SHA256SUMS").exists()
     assert github_output.read_bytes() == output_before

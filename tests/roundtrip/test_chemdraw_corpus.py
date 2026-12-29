@@ -6,12 +6,17 @@ import hashlib
 import json
 import shutil
 import tempfile
-from io import BytesIO
 from pathlib import Path
 from typing import Any
 
 import pytest
-from lxml import etree
+from tests.paths import ROOT
+from tests.roundtrip.xml_fidelity import (
+    document_fingerprint,
+    element_fingerprint,
+    round_trips,
+    safe_tree,
+)
 from tools.chemdraw_corpus import (
     CorpusError,
     load_corpus,
@@ -23,129 +28,36 @@ from tools.chemdraw_corpus import (
 
 from cdxml_om import CDXMLDocument, Point2D
 
-ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tests/fixtures/chemdraw/manifest.json"
 EVIDENCE = ROOT / "tests/fixtures/chemdraw/application-evidence.json"
 CORPUS = load_corpus(MANIFEST, repository_root=ROOT)
 
 
-def _safe_tree(source: bytes) -> etree._ElementTree:
-    parser = etree.XMLParser(
-        resolve_entities=False,
-        load_dtd=False,
-        no_network=True,
-        recover=False,
-        remove_blank_text=False,
-        remove_comments=False,
-        remove_pis=False,
-        strip_cdata=False,
-    )
-    return etree.parse(BytesIO(source), parser)
-
-
-def _fingerprint(
-    element: etree._Element, *, ignore_first_node_position: bool = False
-) -> tuple[object, ...]:
-    if isinstance(element, etree._Comment):
-        tag = "#comment"
-    elif isinstance(element, etree._ProcessingInstruction):
-        tag = f"#pi:{element.target}"
-    elif isinstance(element, etree._Entity):
-        tag = f"#entity:{element.name}"
-    else:
-        tag = element.tag
-    attributes = dict(element.attrib)
-    if ignore_first_node_position and tag == "n" and attributes.get("id") == "22":
-        attributes.pop("p", None)
-    return (
-        tag,
-        tuple(sorted(attributes.items())),
-        element.text,
-        element.tail,
-        tuple(
-            _fingerprint(child, ignore_first_node_position=ignore_first_node_position)
-            for child in element
-        ),
-    )
-
-
-def _document_fingerprint(
-    tree: etree._ElementTree, *, ignore_first_node_position: bool = False
-) -> tuple[object, ...]:
-    info = tree.docinfo
-    dtd = info.internalDTD
-    entities = (
-        ()
-        if dtd is None
-        else tuple(
-            sorted(
-                (
-                    entity.name,
-                    entity.content,
-                    entity.orig,
-                    entity.system_url,
-                )
-                for entity in dtd.iterentities()
-            )
-        )
-    )
-    preceding: list[tuple[object, ...]] = []
-    sibling = tree.getroot().getprevious()
-    while sibling is not None:
-        preceding.append(_fingerprint(sibling))
-        sibling = sibling.getprevious()
-    preceding.reverse()
-    following: list[tuple[object, ...]] = []
-    sibling = tree.getroot().getnext()
-    while sibling is not None:
-        following.append(_fingerprint(sibling))
-        sibling = sibling.getnext()
-    doctype = (info.doctype, info.root_name, info.public_id, info.system_url, entities)
-    return (
-        doctype,
-        tuple(preceding),
-        _fingerprint(tree.getroot(), ignore_first_node_position=ignore_first_node_position),
-        tuple(following),
-    )
-
-
 def test_structural_fingerprint_includes_entity_names_and_top_level_nodes() -> None:
-    first = _safe_tree(
+    first = safe_tree(
         b'<?before first?><!DOCTYPE CDXML [<!ENTITY one "same">]>'
         b"<CDXML>&one;</CDXML><!--after--><?after first?>"
     )
-    other_entity = _safe_tree(
+    other_entity = safe_tree(
         b'<?before first?><!DOCTYPE CDXML [<!ENTITY two "same">]>'
         b"<CDXML>&two;</CDXML><!--after--><?after first?>"
     )
-    other_pi = _safe_tree(
+    other_pi = safe_tree(
         b'<?before second?><!DOCTYPE CDXML [<!ENTITY one "same">]>'
         b"<CDXML>&one;</CDXML><!--after--><?after first?>"
     )
-    other_post_node = _safe_tree(
+    other_post_node = safe_tree(
         b'<?before first?><!DOCTYPE CDXML [<!ENTITY one "same">]>'
         b"<CDXML>&one;</CDXML><!--changed--><?after first?>"
     )
-    assert _fingerprint(first.getroot()) != _fingerprint(other_entity.getroot())
-    assert _document_fingerprint(first) != _document_fingerprint(other_pi)
-    assert _document_fingerprint(first) != _document_fingerprint(other_post_node)
+    assert element_fingerprint(first.getroot()) != element_fingerprint(other_entity.getroot())
+    assert document_fingerprint(first) != document_fingerprint(other_pi)
+    assert document_fingerprint(first) != document_fingerprint(other_post_node)
 
 
 @pytest.mark.parametrize("fixture", CORPUS.fixtures, ids=lambda fixture: fixture.fixture_id)
 def test_every_registered_source_fixture_survives_two_structural_round_trips(fixture: Any) -> None:
-    source_path = ROOT / fixture.file
-    source_tree = _safe_tree(source_path.read_bytes())
-    source_fingerprint = _document_fingerprint(source_tree)
-
-    document = CDXMLDocument.from_file(source_path)
-    first_output = document.to_string()
-    reparsed = CDXMLDocument.from_string(first_output)
-    second_output = reparsed.to_string()
-
-    first_tree = _safe_tree(first_output.encode("utf-8"))
-    second_tree = _safe_tree(second_output.encode("utf-8"))
-    assert _document_fingerprint(first_tree) == source_fingerprint
-    assert _document_fingerprint(second_tree) == source_fingerprint
+    round_trips(ROOT / fixture.file)
 
 
 def test_source_application_metadata_is_not_independent_chemdraw_verification() -> None:
@@ -178,7 +90,7 @@ def test_embedded_metadata_alone_leaves_a_fixture_unverified(tmp_path: Path) -> 
 
 def test_controlled_typed_edit_reloads_and_preserves_other_source_structure() -> None:
     source_path = ROOT / "tests/fixtures/corpus/mol1.cdxml"
-    source_tree = _safe_tree(source_path.read_bytes())
+    source_tree = safe_tree(source_path.read_bytes())
     source_root = source_tree.getroot()
     original_position = source_root.xpath(".//n[@id='22']")[0].get("p")
     assert original_position == "131.35 270"
@@ -195,10 +107,10 @@ def test_controlled_typed_edit_reloads_and_preserves_other_source_structure() ->
     restored_node = restored.pages[0].fragments[0].nodes[0]
     assert restored_node.position == Point2D(132.35, 270.0)
 
-    changed_tree = _safe_tree(restored.to_string().encode("utf-8"))
-    assert _document_fingerprint(
-        changed_tree, ignore_first_node_position=True
-    ) == _document_fingerprint(source_tree, ignore_first_node_position=True)
+    changed_tree = safe_tree(restored.to_string().encode("utf-8"))
+    assert document_fingerprint(changed_tree, moved_node="22") == document_fingerprint(
+        source_tree, moved_node="22"
+    )
 
 
 def test_candidate_preparation_writes_two_non_evidence_files(tmp_path: Path) -> None:
@@ -640,13 +552,13 @@ def test_experiment_saved_files_validate_and_retain_the_complete_tree(case: str)
     path = EXPERIMENT_01 / "saved" / f"{case}.cdxml"
     data = path.read_bytes()
     assert hashlib.sha256(data).hexdigest() == EXPERIMENT_CHECKSUMS["tasks"][case]["output_sha256"]
-    initial = _document_fingerprint(_safe_tree(data))
+    initial = document_fingerprint(safe_tree(data))
     for _ in range(2):
         doc = CDXMLDocument.from_string(data)
         assert not doc.validate().issues
         assert doc.root.creation_program == "ChemDraw 25.5.0.5789"
         data = doc.to_string().encode()
-        assert _document_fingerprint(_safe_tree(data)) == initial
+        assert document_fingerprint(safe_tree(data)) == initial
 
 
 def test_experiment_pairs_preserve_connectivity_and_flag_the_extra_query_label() -> None:
@@ -655,8 +567,8 @@ def test_experiment_pairs_preserve_connectivity_and_flag_the_extra_query_label()
     for num in range(1, 14):
         for scenario in "bc":
             record = by_id[f"experiment-01-{scenario}{num:02}"]
-            source = _safe_tree((ROOT / record["input_file"]).read_bytes())
-            output = _safe_tree((ROOT / record["output_file"]).read_bytes())
+            source = safe_tree((ROOT / record["input_file"]).read_bytes())
+            output = safe_tree((ROOT / record["output_file"]).read_bytes())
             assert record["version"] == "25.5.0.5789"
             assert record["outcome"] == ("failed" if num == 13 else "passed")
             for tag, attributes in (

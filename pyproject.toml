@@ -77,7 +77,17 @@ default = true
 "src/cdxml_om/py.typed" = "cdxml_om/py.typed"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+# The no-argument run covers the editing loop. Pass "tests" for the full suite.
+testpaths = [
+  "tests/unit/runtime/test_runtime.py",
+  "tests/unit/runtime/test_parser_security.py",
+  "tests/unit/canvas/test_canvas_drawing.py",
+  "tests/unit/editing/test_mutation.py",
+  "tests/unit/layout/test_solver.py",
+  "tests/unit/svg/test_document.py",
+  "tests/roundtrip/test_canvas_parts.py",
+  "tests/roundtrip/test_corpus.py",
+]
 addopts = "--strict-markers"
 pythonpath = ["."]
 

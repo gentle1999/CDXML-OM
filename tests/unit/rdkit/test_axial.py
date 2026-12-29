@@ -19,11 +19,6 @@ BIARYLS = (
 )
 
 
-@pytest.fixture(scope="module")
-def chem():
-    return pytest.importorskip("rdkit.Chem")
-
-
 def _axes(mol):
     return [b for b in mol.GetBonds() if "ATROP" in str(b.GetStereo())]
 

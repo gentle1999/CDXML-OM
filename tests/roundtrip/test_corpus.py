@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from io import BytesIO
-from pathlib import Path
 
 import pytest
-from lxml import etree
+from tests.paths import FIXTURES
+from tests.roundtrip.xml_fidelity import round_trips
 
 from cdxml_om import Bond, BondOrder, CDXMLDocument, CDXMLElement, Node, Point2D
 
-CORPUS_DIR = Path(__file__).resolve().parents[1] / "fixtures" / "corpus"
+CORPUS_DIR = FIXTURES / "corpus"
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,36 +100,6 @@ CASES = (
 )
 
 
-def _safe_tree(source: bytes) -> etree._ElementTree:
-    parser = etree.XMLParser(
-        resolve_entities=False,
-        load_dtd=False,
-        no_network=True,
-        recover=False,
-        remove_blank_text=False,
-        remove_comments=False,
-        remove_pis=False,
-        strip_cdata=False,
-    )
-    return etree.parse(BytesIO(source), parser)
-
-
-def _fingerprint(element: etree._Element) -> tuple[object, ...]:
-    if isinstance(element, etree._Comment):
-        tag = "#comment"
-    elif isinstance(element, etree._ProcessingInstruction):
-        tag = f"#pi:{element.target}"
-    else:
-        tag = element.tag
-    return (
-        tag,
-        tuple(sorted(element.attrib.items())),
-        element.text,
-        element.tail,
-        tuple(_fingerprint(child) for child in element),
-    )
-
-
 def _assert_typed_graph(document: CDXMLDocument, case: CorpusCase) -> None:
     assert len(document.pages) == 1
     page = document.pages[0]
@@ -191,23 +160,8 @@ def test_real_world_corpus_round_trips_without_losing_structure(case: CorpusCase
     source_bytes = source_path.read_bytes()
     assert hashlib.sha256(source_bytes).hexdigest() == case.sha256
 
-    source_tree = _safe_tree(source_bytes)
-    source_fingerprint = _fingerprint(source_tree.getroot())
-
-    document = CDXMLDocument.from_file(source_path)
-    _assert_typed_graph(document, case)
-    first_output = document.to_string()
-
-    reparsed = CDXMLDocument.from_string(first_output)
-    _assert_typed_graph(reparsed, case)
-    second_output = reparsed.to_string()
-
-    first_tree = _safe_tree(first_output.encode("utf-8"))
-    second_tree = _safe_tree(second_output.encode("utf-8"))
-    assert _fingerprint(first_tree.getroot()) == source_fingerprint
-    assert _fingerprint(second_tree.getroot()) == source_fingerprint
-
-    for tree in (source_tree, first_tree, second_tree):
+    for document, tree in round_trips(source_path):
+        _assert_typed_graph(document, case)
         tags = [element.tag for element in tree.getroot().iter() if isinstance(element.tag, str)]
         assert tags.count("fonttable") == 1
         assert tags.count("colortable") == 1

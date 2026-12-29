@@ -529,24 +529,24 @@ pass. The views share the same drawing, so a mark missing from both can escape
 detection. This sweep has no additional ChemDraw reference images.
 
 `check` replays the moves and verifies the [records](../tests/fixtures/svg/movements.json).
-Run the tests separately or collect fresh browser measurements with the following commands.
+The standard suite replays 1 and 40 pt on every side, plus 10 and 20 pt on the
+four stereo-tag drawings and B43. Use `--exhaustive` for all 496 movements.
 
 ```bash
-python -m pytest -q tests/roundtrip/test_layout_movements.py tests/roundtrip/test_edited_geometry.py
+python -m pytest -q --exhaustive tests/roundtrip/test_layout_movements.py tests/roundtrip/test_edited_geometry.py
 uv run --with playwright==1.61.0 python -m tools.svg_coverage measure --movements -o build/movements-candidate.json
 git diff --no-index tests/fixtures/svg/movements.json build/movements-candidate.json
 ```
 
 ## 3381 independent edits
 
-[Entry point comparisons](../tests/roundtrip/test_geometry_entries.py) reuse
-1,770 operations from this sweep. For 1,754 independent edits the tests compare
-typed assignments and geometry gestures on separate copies, checking coordinates
-and SVG. The remaining 16 captions are positioned by atoms, TLC spots or a
-plasmid map. An independent move must fail and leave the document intact.
+The [edit sweep](../tests/roundtrip/test_layout_sweep.py) checks both entry
+points for 1,770 operations. For 1,754 of them the geometry gesture runs on a
+separate copy and must reproduce the coordinates and SVG of the typed edit.
+The remaining 16 captions are positioned by atoms, TLC spots or a plasmid map.
+An independent move must fail and leave the document intact.
 
-The [regression tests](../tests/roundtrip/test_layout_sweep.py) fix the target
-objects, fields and new values across 107 drawings. Every edit starts with a
+The tests fix the target objects, fields and new values across 107 drawings. Every edit starts with a
 fresh document. S27 contributes 964 cases and S31 contributes 789.
 
 | Operation | Count |
@@ -571,12 +571,14 @@ pixels outside the allowance. This compares two viewports on the same drawing.
 The 39 controlled edits above use independent ChemDraw images.
 
 `check` verifies the case list, measurement environment and record format.
-Pytest replays every case and checks the combined digest of the source,
-edited CDXML and both SVGs. Use `-k FigS31` to select only S31.
+The standard suite keeps the first and last target of each operation per
+drawing, all controlled captions and all graphic and curve edits. The exhaustive
+run checks the combined digest of the source, edited CDXML and both SVGs for
+every edit. Use `-k FigS31` to select only S31.
 
 ```bash
 python -m tools.svg_coverage check
-python -m pytest -q tests/roundtrip/test_layout_sweep.py
+python -m pytest -q --exhaustive tests/roundtrip/test_layout_sweep.py
 uv run --with playwright==1.61.0 python -m tools.svg_coverage measure --sweep -o build/sweep-candidate.json
 git diff --no-index tests/fixtures/svg/sweep.json build/sweep-candidate.json
 ```

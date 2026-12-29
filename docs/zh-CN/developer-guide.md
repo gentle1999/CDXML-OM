@@ -9,12 +9,30 @@
 
 ```sh
 uv sync --locked --extra dev
-uv run --no-sync pytest -q tests/unit/tooling/test_documentation.py
+uv run --no-sync pytest -q
 ```
 
 测试 RDKit 输入、结构整理和全部绘图示例时，用 `uv sync --locked --extra dev --extra rdkit`。
 之后的 `uv run` 命令保留 `--no-sync`，继续使用已经安装的依赖。
-[CI 工作流](../../.github/workflows/ci.yml)覆盖 Python 3.11 至 3.14，在 3.12 的测试阶段安装 RDKit。
+
+## 选择测试范围
+
+| 在 `uv run --no-sync` 后执行 | 范围 |
+| --- | --- |
+| `pytest` | 快速检查解析、画布、编辑、布局、SVG 和保存重读 |
+| `pytest tests/unit/svg` | 指定目录、文件或用例 ID 时，只运行指定范围 |
+| `python -m tests.ci HEAD^` | 按最近一次提交的差异复现自动选测 |
+| `pytest tests` | 运行所有测试组，对逐对象编辑、移动距离和 SVG 画幅组合选取代表用例 |
+| `pytest tests --exhaustive` | 运行所有测试组，并重放所有登记的编辑和渲染组合 |
+
+[CI 工作流](../../.github/workflows/ci.yml)在 pull request 和推送到 `main` 时用 Python 3.12 和 RDKit 跑一次。
+只改文档时运行 Ruff 和双语指南、徽章、绘图示例检查。涉及代码时，[选测脚本](../../tests/ci.py)在核心用例上
+补充相关模块和已改的单元测试，同时检查类型、Notebook、ChemDraw 与 SVG 证据、生成文件和安装包。
+混合提交也会检查文档。
+
+用 `gh workflow run ci.yml --ref main` 手动运行 Python 3.11 至 3.14 的版本矩阵，只有 3.12 安装 RDKit。
+[发布流程](../../.github/workflows/release.yml)会显式开启穷举测试。36 份 ChemDraw 安装样例仍需
+[本地样例目录](chemdraw-corpus.md)。
 
 ## 定位代码与测试
 
@@ -125,7 +143,7 @@ uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
 uv run --no-sync pyright
 uv run --no-sync mypy
-uv run --no-sync pytest
+uv run --no-sync pytest tests
 uv run --no-sync python -m tools.schema_compiler check
 uv run --no-sync python -m tools.run_notebooks --check
 uv run --no-sync python -m tools.chemdraw_corpus validate

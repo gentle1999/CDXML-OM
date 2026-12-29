@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections import Counter
 
-import pytest
 from tools.svg_coverage.movements import Movement, Viewports, movements
 
 from cdxml_om import BoundingBox, CDXMLDocument, CDXMLElement, Fragment, Node, Point2D
@@ -36,7 +35,19 @@ def _coordinates(doc: CDXMLDocument):
     ]
 
 
-@pytest.mark.parametrize("move", CASES, ids=lambda m: m.name)
+def pytest_generate_tests(metafunc):
+    if "move" in metafunc.fixturenames:
+        # Always replay the intermediate steps for rotating stereo tags and the clipped CH3.
+        cases = CASES
+        if not metafunc.config.getoption("--exhaustive"):
+            cases = tuple(
+                m
+                for m in CASES
+                if m.distance in (1, 40) or m.source.stem in {"B03", "B16", "B17", "B18", "B43"}
+            )
+        metafunc.parametrize("move", cases, ids=lambda m: m.name)
+
+
 def test_outward_edit_keeps_atom_and_label_inside_persisted_and_drawn_frames(move: Movement):
     document = move.edit()
     assert document.auto_layout and not document.validate().errors
@@ -88,6 +99,8 @@ def test_outward_edit_keeps_atom_and_label_inside_persisted_and_drawn_frames(mov
         assert drawing.to_string() == before
         drawing.get(Node, move.atom).position = midpoint
         assert not drawing.validate().errors
+    expected = _coordinates(live)
+    svg = live.to_svg(strict=True)
     for drawing in (resumed, reset):
-        assert _coordinates(drawing) == _coordinates(live)
-        assert drawing.to_svg(strict=True) == live.to_svg(strict=True)
+        assert _coordinates(drawing) == expected
+        assert drawing.to_svg(strict=True) == svg

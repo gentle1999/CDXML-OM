@@ -1,17 +1,20 @@
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from typing import cast
 
 import yaml
+from tests.ci import DOC_TESTS, FOCUS, select
 from tests.paths import ROOT
 
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / "release.yml"
 PINNED_ACTION = re.compile(r"[^@\s]+@[0-9a-f]{40}\Z")
 
 
-def _workflow() -> dict[str, object]:
-    parsed: object = yaml.load(WORKFLOW_PATH.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+def _workflow(path: Path = WORKFLOW_PATH) -> dict[str, object]:
+    parsed: object = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     assert isinstance(parsed, dict)
     return cast(dict[str, object], parsed)
 
@@ -105,7 +108,9 @@ def test_build_job_runs_all_quality_and_package_gates_against_its_built_artifact
         "ruff format --check",
         "pyright",
         "mypy",
-        "pytest",
+        "pytest tests --exhaustive --ignore=tests/coverage",
+        "schema_compiler test-features",
+        "-- tests/coverage",
         "tools.run_notebooks --check",
         "tools.chemdraw_corpus validate",
         "schema_compiler check",
@@ -133,15 +138,21 @@ def test_build_job_runs_all_quality_and_package_gates_against_its_built_artifact
     assert _mapping(release_step["env"]).get("RELEASE_TAG") == "${{ github.ref_name }}"
 
 
-def test_ci_matrix_runs_required_checks_on_supported_python_versions() -> None:
-    ci_path = ROOT / ".github" / "workflows" / "ci.yml"
-    workflow: object = yaml.load(ci_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    ci = _mapping(workflow)
-    jobs = _mapping(ci["jobs"])
-    checks = _mapping(jobs["checks"])
+def test_ci_runs_one_python_by_default_and_the_full_matrix_on_request() -> None:
+    ci = _workflow(WORKFLOW_PATH.with_name("ci.yml"))
+    triggers = _mapping(ci["on"])
+    assert set(triggers) == {"push", "pull_request", "workflow_dispatch"}
+    assert _mapping(triggers["push"]) == {"branches": ["main"]}
+    assert _mapping(ci["permissions"]) == {"contents": "read"}
+    checks = _job(ci, "checks")
+    assert all(PINNED_ACTION.fullmatch(str(s["uses"])) for s in _steps(checks) if "uses" in s)
     strategy = _mapping(checks["strategy"])
     matrix = _mapping(strategy["matrix"])
-    assert _list(matrix["python-version"]) == ["3.11", "3.12", "3.13", "3.14"]
+    versions = str(matrix["python-version"])
+    assert "github.event_name == 'workflow_dispatch'" in versions
+    full, quick = re.findall(r"'(\[.*?\])'", versions)
+    assert json.loads(full) == ["3.11", "3.12", "3.13", "3.14"]
+    assert json.loads(quick) == ["3.12"]
 
     command_text = "\n".join(_run_scripts(checks)).lower()
     for required in (
@@ -149,15 +160,45 @@ def test_ci_matrix_runs_required_checks_on_supported_python_versions() -> None:
         "ruff format --check",
         "pyright",
         "mypy",
-        "pytest",
+        "pytest tests",
+        'python -m tests.ci "$base_sha"',
+        "--extra rdkit",
         "tools.run_notebooks --check",
         "tools.chemdraw_corpus validate",
+        "tools.svg_coverage check",
         "schema_compiler check",
         "schema_compiler build",
         "git diff --exit-code",
         "tools/check_package.py",
     ):
         assert required in command_text
+
+
+def test_ci_selects_docs_only_for_an_exclusively_documentation_diff() -> None:
+    docs = [
+        "README.md",
+        "docs/zh-CN/index.md",
+        "docs/assets/en/x.svg",
+        "examples/documentation/diagrams.py",
+    ]
+    assert select(docs) == ("docs", list(DOC_TESTS))
+    mode, core = select([])
+    assert mode == "quick" and "tests/roundtrip/test_canvas_parts.py" in core
+    mode, mixed = select([*docs, "src/cdxml_om/svg/_page.py"])
+    assert mode == "quick"
+    assert set(DOC_TESTS) | {"tests/unit/svg", "tests/roundtrip/test_canvas_parts.py"} <= set(mixed)
+    assert "tests/unit/svg/test_document.py" not in mixed
+    assert "tests/coverage" not in mixed
+    assert "tests/coverage" in select(["schema/canonical/objects.yaml"])[1]
+
+
+def test_ci_focused_suites_exist_and_include_changed_unit_tests() -> None:
+    test = "tests/unit/geometry/test_page.py"
+    deleted = "tests/unit/geometry/test_removed.py"
+    _, targets = select([test, deleted])
+    assert test in targets and deleted not in targets
+    for path in [*targets, *DOC_TESTS, *(p for group in FOCUS.values() for p in group)]:
+        assert (ROOT / path.split("::")[0]).exists(), path
 
 
 def test_privileged_jobs_only_receive_scoped_permissions_after_upstream_success() -> None:

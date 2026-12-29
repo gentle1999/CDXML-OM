@@ -96,8 +96,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.command == "check":
                 print(summary(check_layout(read_json(LAYOUT_BASELINE))))
                 print(check_movements(read_json(MOVEMENT_BASELINE)))
-                # The per-case round-trip tests verify every live digest as
-                # part of their independent edits, including both viewports.
+                # The exhaustive round-trip suite verifies every live digest
+                # as part of its independent edits, including both viewports.
                 records = checked_digests(read_json(SWEEP_BASELINE), viewport_cases())
                 print(f"Edit sweep {len(records)} viewport records, no clipped foreground")
         return 0

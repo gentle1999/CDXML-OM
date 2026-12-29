@@ -9,44 +9,15 @@ from math import cos, radians, sin
 from xml.etree import ElementTree as ET
 
 import pytest
-from tests.exports import marked_cdxml
 from tests.paths import FIXTURES
-from tools.svg_compare import svg_without_cdxml_ids
+from tests.unit.observation.drawings import checked_pair, open_canvas, svg
 
 from cdxml_om import CDXMLDocument, Fragment, Node, ObjectTag
 from cdxml_om.canvas import Canvas, EnergyProfile, EquilibriumArrow, Level, Stroke
 
 
-def _svg(source):
-    return svg_without_cdxml_ids(source.to_svg(frame="page", padding=0, strict=True))
-
-
 def _words(source):
-    return tuple(node.text for node in ET.fromstring(_svg(source)).findall(".//{*}tspan"))
-
-
-def _open(body):
-    xml = f'<CDXML><page id="1" BoundingBox="0 0 280 170">{body}</page></CDXML>'
-    source = CDXMLDocument.from_string(xml)
-    assert not source.validate().errors
-    canvas = Canvas.from_string(xml, unit="pt")
-    assert canvas.layout().to_cdxml() == marked_cdxml(source)
-    assert _svg(canvas.layout()) == _svg(source)
-    return canvas
-
-
-def _pair(canvas):
-    fresh = canvas.rebuild()
-    current = canvas.layout()
-    assert _svg(fresh) == _svg(canvas.rebuild())
-    for drawing in (current, fresh):
-        native = drawing.to_document()
-        assert not native.validate().errors
-        assert _svg(native) == _svg(drawing)
-        native.clear_geometry_cache()
-        assert _svg(native) == _svg(drawing)
-        assert _svg(Canvas.from_string(drawing.to_cdxml(), unit="pt").layout()) == _svg(drawing)
-    return current, fresh
+    return tuple(node.text for node in ET.fromstring(svg(source)).findall(".//{*}tspan"))
 
 
 def _tracked(host, *, tracking=True):
@@ -61,7 +32,7 @@ def _tracked(host, *, tracking=True):
             f'<t id="7" p="{x} 45"><s size="10">X</s></t></objecttag>'
         )
 
-    return _open(
+    return open_canvas(
         f'<group id="8"><fragment id="2"><n id="3" p="50 40">{tag("node")}</n>'
         f'<n id="4" p="100 40"/><b id="5" B="3" E="4">{tag("bond")}</b>'
         f"{tag('fragment')}</fragment>{tag('group')}</group>"
@@ -78,7 +49,7 @@ def _tag_values(drawing):
 @pytest.mark.parametrize("action", ["rotate", "scale", "translate", "stationary"])
 def test_molecular_offset_vector_and_upright_text(host, action):
     canvas = _tracked(host, tracking=action != "stationary")
-    assert _svg(canvas.layout()) == _svg(canvas.rebuild())
+    assert svg(canvas.layout()) == svg(canvas.rebuild())
     x = 53 if host == "node" else 78
     if action == "rotate":
         canvas.get(2).rotate(90, origin=canvas.get(8).from_page((50, 40)))
@@ -92,32 +63,28 @@ def test_molecular_offset_vector_and_upright_text(host, action):
     else:
         canvas.get(8).translate(9, 4)
         expected = (3, 5, x + 9, 49, 10)
-    current, fresh = _pair(canvas)
+    current, fresh = checked_pair(canvas)
     assert _tag_values(current) == pytest.approx(expected)
     assert _tag_values(fresh) == pytest.approx(expected)
-    assert _svg(fresh) == _svg(current)
 
 
 @pytest.mark.parametrize("host", ["group", "fragment"])
 def test_container_offset_follows_body_when_only_one_child_moves(host):
     canvas = _tracked(host)
-    assert _svg(canvas.layout()) == _svg(canvas.rebuild())
+    assert svg(canvas.layout()) == svg(canvas.rebuild())
     canvas.get(3).translate(12, 8)
-    current, fresh = _pair(canvas)
+    current, fresh = checked_pair(canvas)
     expected = (3, 5, 84, 49, 10)
     for drawing in (current, fresh):
         (tag,) = drawing.to_document().find(ObjectTag)
         assert astuple(tag.parent.geometry.position) == pytest.approx((81, 44))
         assert _tag_values(drawing) == pytest.approx(expected)
-    assert _svg(fresh) == _svg(current)
 
 
 def test_dragging_one_endpoint_moves_the_midpoint_but_does_not_turn_the_bond_offset():
     canvas = _tracked("bond")
     canvas.get(3).translate(12, 8)
-    current, fresh = _pair(canvas)
-    assert _svg(fresh) == _svg(current)
-    for drawing in (current, fresh):
+    for drawing in checked_pair(canvas):
         assert _tag_values(drawing) == pytest.approx((3, 5, 84, 49, 10))
 
 
@@ -126,7 +93,7 @@ def _asymmetric(host):
         '<objecttag Name="Tag" PositioningType="offset" PositioningOffset="3 5">'
         '<t id="7" p="78 45"><s size="10">X</s></t></objecttag>'
     )
-    return _open(
+    return open_canvas(
         '<group id="8"><fragment id="2"><n id="3" p="50 40"/><n id="4" p="100 40"/>'
         '<n id="9" p="45 23"/><b id="5" B="3" E="4"/><b id="6" B="3" E="9"/>'
         f"{tag if host == 'fragment' else ''}</fragment>{tag if host == 'group' else ''}</group>"
@@ -164,8 +131,7 @@ def test_offset_pivot_is_independent_of_a_preview_between_child_and_host_edits(h
         if mode != "single":
             canvas.layout()
         turn(canvas)
-    current, fresh = _pair(canvas)
-    assert _svg(fresh) == _svg(current)
+    current, fresh = checked_pair(canvas)
     fx, fy = _body(current)
     for drawing in (current, fresh):
         assert _tag_values(drawing) == pytest.approx(
@@ -180,12 +146,11 @@ def test_rollback_keeps_the_same_body_anchor_for_a_later_turn():
     with pytest.raises(RuntimeError, match="abort"):
         with canvas.transaction():
             canvas.get(8).rotate(37, origin=(50, 40))
-            assert _svg(canvas.layout()) == _svg(canvas.rebuild())
+            assert svg(canvas.layout()) == svg(canvas.rebuild())
             raise RuntimeError("abort")
     assert canvas.layout().to_cdxml() == baseline
     canvas.get(8).rotate(37, origin=(50, 40))
-    current, fresh = _pair(canvas)
-    assert _svg(current) == _svg(fresh)
+    current, fresh = checked_pair(canvas)
     assert _tag_values(current) == pytest.approx(_tag_values(fresh))
 
 
@@ -244,10 +209,9 @@ def test_labels_on_nonprimary_native_members_are_visible_before_any_edit(kind, m
     assert not doc.validate().errors
     canvas = Canvas.from_document(doc, unit="pt")
     assert isinstance(canvas.get(owner.id), (Level, EnergyProfile, Stroke, EquilibriumArrow))
-    current, fresh = _pair(canvas)
+    current, fresh = checked_pair(canvas)
     assert "Probe0" in _words(current)
     assert "Probe0" in _words(fresh)
-    assert _svg(fresh) == _svg(current)
 
 
 @pytest.mark.parametrize("kind", ["inferred", "divider", "equilibrium"])
@@ -261,9 +225,7 @@ def test_member_caption_keeps_its_specific_host_across_two_translations(kind):
     canvas = Canvas.from_document(source, unit="pt")
     for i in (1, 2):
         canvas.get(host.id).translate(6, 3)
-        current, fresh = _pair(canvas)
-        assert _svg(fresh) == _svg(current)
-        for drawing in (current, fresh):
+        for drawing in checked_pair(canvas):
             doc = drawing.to_document()
             (tag,) = doc.find(ObjectTag)
             if kind == "equilibrium":
@@ -280,8 +242,7 @@ def test_all_member_depth_coordinates_survive_reconstruction(kind):
         node.xyz = (node.position.x + 5, node.position.y + 9, 7 + index)
     assert not source.validate().errors
     canvas = Canvas.from_string(source.to_string(), unit="pt")
-    current, fresh = _pair(canvas)
-    assert _svg(current) == _svg(fresh)
+    current, fresh = checked_pair(canvas)
     expected = [n.xyz for n in source.find(Node)]
     assert [n.xyz for n in current.to_document().find(Node)] == expected
     assert [n.xyz for n in fresh.to_document().find(Node)] == expected
@@ -302,9 +263,7 @@ def test_each_member_has_its_own_spatial_origin_after_resizing_and_turning(kind)
         owner.width = 60
     owner.rotate(90)
     owner.scale(2)
-    current, fresh = _pair(canvas)
-    assert _svg(current) == _svg(fresh)
-    for drawing in (current, fresh):
+    for drawing in checked_pair(canvas):
         for index, node in enumerate(drawing.to_document().find(Node)[:count]):
             x, y = astuple(node.position)
             assert astuple(node.xyz) == pytest.approx((x - 18, y + 2 * (index + 5), index + 7))
@@ -319,31 +278,30 @@ def test_s31_with_one_extra_native_label_on_an_energy_endpoint():
     canvas = Canvas.from_document(doc, unit="pt")
     assert isinstance(canvas.get(tip.id), Level)
     assert canvas.object_id(canvas.get(tip.id)) != tip.id
-    current, fresh = _pair(canvas)
+    current, fresh = checked_pair(canvas)
     assert "Probe0" in _words(current)
     assert "Probe0" in _words(fresh)
 
 
 @pytest.mark.parametrize("owner", [None, 3, 2, 8], ids=["no-edit", "atom", "fragment", "group"])
 def test_first_2d_motion_controls_the_next_3d_assignment_after_reopen(owner):
-    canvas = _open(
+    canvas = open_canvas(
         '<group id="8"><fragment id="2"><n id="3" xyz="50 40 9"/>'
         '<n id="4" p="100 40"/><b id="5" B="3" E="4"/></fragment></group>'
     )
     if owner is not None:
         canvas.get(owner).translate(8, 6)
-    current, fresh = _pair(canvas)
-    assert _svg(fresh) == _svg(current)
+    current, fresh = checked_pair(canvas)
 
     def next_edit(drawing):
         doc = CDXMLDocument.from_string(drawing.to_cdxml())
         doc.clear_geometry_cache()
         node = doc.find(Node)[0]
         node.xyz = (70, 30, 20)
-        visible = _svg(doc)
+        visible = svg(doc)
         doc.clear_geometry_cache()
-        assert _svg(doc) == visible
-        assert _svg(CDXMLDocument.from_string(doc.to_string())) == visible
+        assert svg(doc) == visible
+        assert svg(CDXMLDocument.from_string(doc.to_string())) == visible
         assert not doc.validate().errors
         return astuple(node.geometry.position), visible
 
@@ -356,12 +314,12 @@ def test_first_2d_motion_controls_the_next_3d_assignment_after_reopen(owner):
 
 @pytest.mark.parametrize("accepted", [True, False])
 def test_only_an_applied_planar_gesture_materializes_an_isolated_atom(accepted):
-    canvas = _open('<fragment id="2"><n id="3" xyz="50 40 9" Element="8"/></fragment>')
+    canvas = open_canvas('<fragment id="2"><n id="3" xyz="50 40 9" Element="8"/></fragment>')
     canvas.get(2).translate(8, 6)
     if accepted:
         canvas.layout()
     canvas.get(2).translate(-8, -6)
-    for drawing in _pair(canvas):
+    for drawing in checked_pair(canvas):
         (node,) = drawing.to_document().find(Node)
         assert astuple(node.xyz) == pytest.approx((50, 40, 9))
         if accepted:
@@ -377,8 +335,7 @@ def test_member_xyz_is_a_live_fallback_after_clearing_p(kind):
     expected = (vertex.position.x - 11, vertex.position.y + 7)
     vertex.xyz = (*expected, 9)
     assert not doc.validate().errors
-    current, fresh = _pair(Canvas.from_document(doc, unit="pt"))
-    assert _svg(fresh) == _svg(current)
+    current, fresh = checked_pair(Canvas.from_document(doc, unit="pt"))
     output = []
     for drawing in (current, fresh):
         native = CDXMLDocument.from_string(drawing.to_cdxml())
@@ -388,7 +345,7 @@ def test_member_xyz_is_a_live_fallback_after_clearing_p(kind):
         assert not native.validate().errors
         assert node.geometry.position is not None
         assert astuple(node.geometry.position) == pytest.approx(expected)
-        output.append(_svg(native))
+        output.append(svg(native))
     assert output[0] == output[1]
 
 
@@ -399,13 +356,12 @@ def test_continuing_after_saving_either_projection_preserves_the_same_attached_t
         canvas.get(2).rotate(90, origin=canvas.get(8).from_page((50, 40)))
     else:
         canvas.get(3).translate(12, 8)
-    current, fresh = _pair(canvas)
+    current, fresh = checked_pair(canvas)
 
     def next_edit(drawing):
         saved = Canvas.from_string(drawing.to_cdxml(), unit="pt")
         saved.pages[0].children[0].translate(5, 10)
-        result, rebuilt = _pair(saved)
-        assert _svg(result) == _svg(rebuilt)
+        result, _ = checked_pair(saved)
         return _tag_values(result)
 
     expected = (-5, 3, 50, 53, 10) if host == "node" else (3, 5, 89, 59, 10)
@@ -421,8 +377,8 @@ def test_distinct_native_label_coordinates_must_remain_distinct(index):
         text = node.object_tags.create(name="Tag").texts.create(position=(x, 27))
         text.runs.create(size=10, content="Mark")
         assert not source.validate().errors
-        current, fresh = _pair(Canvas.from_document(source, unit="pt"))
-        return _svg(current), _svg(fresh)
+        current, fresh = checked_pair(Canvas.from_document(source, unit="pt"))
+        return svg(current), svg(fresh)
 
     left, right = views(15), views(85)
     assert left[0] != right[0]

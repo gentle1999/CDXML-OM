@@ -16,16 +16,6 @@ from cdxml_om.canvas.importers.formats import molecule_from_smiles
 SAVED = FIXTURES / "rdkit" / "stereochemistry.cdxml"
 
 
-@pytest.fixture(scope="module")
-def chem():
-    return pytest.importorskip("rdkit.Chem")
-
-
-@pytest.fixture(scope="module")
-def layout():
-    return pytest.importorskip("rdkit.Chem.rdDepictor")
-
-
 def _labels(mol):
     return [
         item.GetProp("_CIPCode")

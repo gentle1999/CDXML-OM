@@ -29,11 +29,6 @@ PERMUTATIONS = [
 ]
 
 
-@pytest.fixture(scope="module")
-def chem():
-    return pytest.importorskip("rdkit.Chem")
-
-
 def _configuration(mol, index=1):
     atom = mol.GetAtomWithIdx(index)
     return str(atom.GetChiralTag()), atom.GetIntProp("_chiralPermutation")

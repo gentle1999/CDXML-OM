@@ -18,18 +18,8 @@ from cdxml_om.canvas.importers.formats import (
 
 
 @pytest.fixture(scope="module")
-def chem():
-    return pytest.importorskip("rdkit.Chem")
-
-
-@pytest.fixture(scope="module")
 def reactions():
     return pytest.importorskip("rdkit.Chem.rdChemReactions")
-
-
-@pytest.fixture(scope="module")
-def layout():
-    return pytest.importorskip("rdkit.Chem.rdDepictor")
 
 
 def _graph_snapshot(chem, reaction):

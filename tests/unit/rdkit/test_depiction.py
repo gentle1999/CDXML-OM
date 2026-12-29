@@ -16,11 +16,6 @@ from cdxml_om.canvas.importers import Depiction, DepictionAtom, DepictionBond, d
 from cdxml_om.canvas.importers.model import normalize
 
 
-@pytest.fixture(scope="module")
-def chem():
-    return pytest.importorskip("rdkit.Chem")
-
-
 def test_importing_the_adapter_does_not_load_or_require_rdkit():
     script = """
 import sys

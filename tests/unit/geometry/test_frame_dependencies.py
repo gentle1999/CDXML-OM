@@ -25,9 +25,12 @@ def move(host, operation, back):
 
 
 @pytest.mark.parametrize("level", ["group", "fragment", "page"])
-@pytest.mark.parametrize("amount", [1, 10, 100, -100])
 @pytest.mark.parametrize("operation", ["drag", "scale", 90, 33])
-@pytest.mark.parametrize("sequence", ["host", "nested", "interleaved"])
+@pytest.mark.parametrize(
+    "sequence,amount",
+    [("host", None)]
+    + [(seq, dx) for seq in ("nested", "interleaved") for dx in (1, 10, 100, -100)],
+)
 def test_member_and_frame_can_be_restored_in_either_order(level, amount, operation, sequence):
     molecule = MOLECULE.replace('p="0 0"', 'p="20 20"').replace('p="50 0"', 'p="80 20"')
     doc, host, frame = framed(level, molecule if level == "fragment" else LINE)

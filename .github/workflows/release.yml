@@ -62,8 +62,8 @@ jobs:
       - name: Mypy
         run: uv run --no-sync mypy
 
-      - name: Test suite
-        run: uv run --no-sync pytest
+      - name: Exhaustive tests (catalog cases run in the evidence step)
+        run: uv run --no-sync pytest tests --exhaustive --ignore=tests/coverage
 
       - name: Execute and check tutorial notebooks
         run: uv run --no-sync python -m tools.run_notebooks --check

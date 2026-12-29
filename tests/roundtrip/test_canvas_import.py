@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import astuple
+from itertools import product
 from pathlib import Path
 
 import pytest
@@ -45,13 +46,22 @@ def test_each_declared_field_survives_a_fresh_projection_on_every_owner(owner, f
         ) == svg_without_cdxml_ids(retained.to_svg(frame=frame, strict=False))
 
 
+@pytest.fixture(scope="module")
+def views(pytestconfig):
+    pixels = (1550, 910)
+    if pytestconfig.getoption("--exhaustive"):
+        return tuple(product(("auto", "content", "page"), (None, pixels)))
+    return (("auto", None), ("content", pixels), ("page", None))
+
+
 @pytest.mark.parametrize("path", FILES, ids=lambda p: str(p.relative_to(FIXTURES)))
-def test_opening_is_lossless_for_every_native_fixture(path: Path) -> None:
+def test_opening_is_lossless_for_every_native_fixture(path: Path, views) -> None:
     """Include malformed links, unsupported extensions, alternate spellings and empty books."""
     doc = CDXMLDocument.from_file(path)
     canvas = Canvas.from_file(path)
     assert_logical_pages(canvas)
-    assert canvas.to_cdxml() == marked_cdxml(doc)
+    original = marked_cdxml(doc)
+    assert canvas.to_cdxml() == original
     assert not canvas.last_layout.controls and not canvas.last_layout.additions
     for index in range(1, len(doc.pages) + 1):
         assert canvas.to_svg(page=index, frame="auto", padding=2, strict=False) == doc.to_svg(
@@ -72,19 +82,18 @@ def test_opening_is_lossless_for_every_native_fixture(path: Path) -> None:
     assert_logical_pages(canvas)
     assert not independent.to_document().validate().errors
     for index in range(1, len(doc.pages) + 1):
-        for frame in ("auto", "content", "page"):
-            for size in (None, (1550, 910)):
-                expected, actual = (
-                    svg_without_cdxml_ids(
-                        result.to_svg(
-                            page=index, frame=frame, raster_size=size, padding=2, strict=False
-                        )
+        for frame, size in views:
+            expected, actual = (
+                svg_without_cdxml_ids(
+                    result.to_svg(
+                        page=index, frame=frame, raster_size=size, padding=2, strict=False
                     )
-                    for result in (retained, independent)
                 )
-                assert expected == actual, (index, frame, size)
+                for result in (retained, independent)
+            )
+            assert expected == actual, (index, frame, size)
     assert canvas.layout() is retained
-    assert canvas.to_cdxml() == marked_cdxml(doc)
+    assert canvas.to_cdxml() == original
 
 
 @pytest.mark.parametrize(
