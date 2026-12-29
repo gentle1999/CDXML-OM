@@ -19,6 +19,7 @@ from cdxml_om._generated.models import (
     Curve,
     EmbeddedObject,
     Fragment,
+    GEPPlate,
     Graphic,
     Group,
     Node,
@@ -51,6 +52,7 @@ _FOLLOWERS = frozenset(
     for kind in (
         Arrow,
         BioShape,
+        GEPPlate,
         Curve,
         Graphic,
         Node,

@@ -24,6 +24,22 @@ def _other(atom: Atom, bond: Bond) -> Atom:
     return bond.end if bond.start is atom else bond.start
 
 
+def _labeled(atom: Atom, degree: int) -> bool:
+    spec = atom.spec
+    if spec and spec.letters:
+        return any(label.visible is not False and label.glyphs for label in spec.letters)
+    if atom.symbol != "C" or not degree or (spec and (spec.charge or spec.isotope or spec.radical)):
+        return True
+    if spec:
+        override = spec.show_terminal if degree == 1 else spec.show_non_terminal
+        if override is not None:
+            return override
+    sheet = atom.units.stylesheet
+    return bool(
+        sheet.show_terminal_carbon_labels if degree == 1 else sheet.show_non_terminal_carbon_labels
+    )
+
+
 def _terminal(atom: Atom, bond: Bond, pose: Transform) -> tuple[Vec, Vec]:
     """Midline and normal half-width of a terminal stroke at the atom."""
     center = Vec(*pose.apply(atom.local.origin))
@@ -46,12 +62,13 @@ def _terminal(atom: Atom, bond: Bond, pose: Transform) -> tuple[Vec, Vec]:
         percent = sheet.bond_spacing
     gap = track_gap(axis.length, width, fixed * pose.zoom if fixed else None, percent)
     arms = atom.molecule.incident(neighbor)
-    branch = None
-    if len(arms) == 2:
-        other = arms[0] if arms[1] is bond else arms[1]
-        other_end = _other(neighbor, other)
-        branch = Vec(*pose.apply(other_end.local.origin)) - join
-    side = double_side(axis, branch, spec.side if spec else None)
+    branches: list[Vec] = []
+    if len(arms) in (2, 3) and not (_labeled(atom, 1) and _labeled(neighbor, len(arms))):
+        for other in arms:
+            if other is not bond:
+                other_end = _other(neighbor, other)
+                branches.append(Vec(*pose.apply(other_end.local.origin)) - join)
+    side = double_side(axis, branches, spec.side if spec else None)
     if spec and spec.side is not None and ((bond.start is atom) != spec.reversed):
         side = -side
     # Crossed double bonds exchange the two tracks but retain their midline.
@@ -243,19 +260,13 @@ def molecule_bounds(molecule: Molecule, pose: Transform) -> tuple[float, float, 
                 top = min(top, y + scale * (dy + y0))
                 bottom = max(bottom, y + scale * (dy + y1))
             continue
-        marked = spec and (spec.letters or spec.charge or spec.isotope or spec.radical)
-        show = (
-            sheet.show_terminal_carbon_labels
-            if degree == 1
-            else sheet.show_non_terminal_carbon_labels
-        )
         before = after = ascent = descent = 0.5 * molecule.units.stroke_cm * pose.zoom
         if degree == 1:
             mid, normal = _terminal(atom, incident[0], pose)
             x, y = mid.x, mid.y
             before = after = abs(normal.x)
             ascent = descent = abs(normal.y)
-        if symbol != "C" or not degree or marked or show:
+        if _labeled(atom, degree):
             before = after = text_advance(symbol, size, sheet.label_font, sheet.label_face or 0) / 2
             # Round capitals extend beyond the flat cap line.
             rounded = symbol.startswith(("C", "O", "G", "S"))

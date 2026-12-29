@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from lxml import etree
 
 from cdxml_om._generated.enums import Justification
-from cdxml_om._generated.models import Node, Text
+from cdxml_om._generated.models import Node, ObjectTag, Text
 from cdxml_om.core.geometry import BoundingBox
-from cdxml_om.geometry.primitives import number
+from cdxml_om.geometry.primitives import Vec, number
 from cdxml_om.geometry.text.ink import LabelInk
 from cdxml_om.geometry.text.metrics import TextLine
 from cdxml_om.geometry.text.placement import (
@@ -21,6 +21,7 @@ from cdxml_om.geometry.text.styles import arial_advance
 
 from .._canvas import Canvas, opacity
 from .._xml import SPACE, child, group, rotate
+from .raster import RasterLine
 
 
 def _family(name: str) -> str:
@@ -65,7 +66,7 @@ def _caption_offsets(canvas: Canvas, item: etree.Element, content: list[list[Spa
             if span.font == "Symbol" and span.text == "γ" and key == (10.0, 65):
                 correction = -1.25
             if correction != pixels:
-                canvas.caption_offsets.append((run, span.shift - shift, correction - pixels))
+                canvas.caption_offsets.append((run, span.shift - shift, correction - pixels, 0.0))
             shift, pixels = span.shift, correction
 
 
@@ -88,14 +89,21 @@ def draw_line(parent: etree.Element, row: TextLine) -> None:
     offset = advance = 0.0
     for span in spans:
         outline = span.symbol_stroke
+        # Scaling a nested one-glyph tspan after another font can pull
+        # it across the preceding run in SVG readers. Let the original
+        # Symbol font advance inline Greek letters in mixed captions.
+        inline = span.font == "Symbol" and len(text) and not (span.face & 1)
+        family = _family(span.font)
+        width = None if inline else span.fixed_width
+        bearing = 0.0 if inline else span.symbol_bearing
         part = child(
             text,
             "tspan",
-            font_family=_family(span.font),
+            font_family=f"Symbol, {family}" if inline else family,
             font_size=span.em,
-            textLength=span.fixed_width,
-            lengthAdjust="spacingAndGlyphs" if span.fixed_width else None,
-            letter_spacing=span.em / 18 if span.text.startswith("·") else None,
+            textLength=width,
+            lengthAdjust="spacingAndGlyphs" if width else None,
+            letter_spacing=span.em / 18 if span.text == "·" else None,
             fill=span.color,
             stroke=span.color if outline else None,
             stroke_width=outline or None,
@@ -104,12 +112,12 @@ def draw_line(parent: etree.Element, row: TextLine) -> None:
             font_style="italic" if span.face & 2 else None,
             text_decoration="underline" if span.face & 4 else None,
             opacity=span.alpha if span.alpha != 1 else None,
-            dx=(advance + span.symbol_bearing) or None,
+            dx=(advance + bearing) or None,
             dy=(span.shift - offset) or None,
         )
         part.text = span.text
         offset = span.shift
-        advance = outline * len(span.text) - span.symbol_bearing
+        advance = outline * len(span.text) - bearing
 
 
 def _saved_width(item: etree.Element, content: list[list[Span]], width: float) -> None:
@@ -131,13 +139,35 @@ def paint_label(canvas: Canvas, source: Text | Node, plan: Placement) -> Label:
         item.set("opacity", number(opacity(source.alpha)))
     for line in plan.rows:
         draw_line(item, line)
+    if plan.ink.glyphs and plan.ink.glyphs.pair_offsets:
+        item[0].set("font-kerning", "normal")
     if plan.rotation:
         origin, angle = plan.rotation
         rotate(item, angle, origin)
+    if canvas.raster:
+        node = source if isinstance(source, Node) else source.parent
+        position = canvas.style.coords.anchor(node) if isinstance(node, Node) else None
+        center = plan.track_center or (Vec.of(position) if position else None)
+        for element, row in zip(item, plan.rows, strict=True):
+            canvas.raster_placements.append(
+                RasterLine(element, row, center, plan.rotation, plan.saved_width)
+            )
     if plan.saved_width is not None or plan.calibrate:
         content = [row.spans for row in plan.rows]
         if plan.saved_width is not None:
             _saved_width(item, content, plan.saved_width)
+            # Native 600 dpi italic stereo tags have their own placement
+            # relative to the saved point, independent of regular captions.
+            if (
+                isinstance(source, Text)
+                and isinstance(tag := source.parent, ObjectTag)
+                and tag.is_explicit(ObjectTag.name)
+                and tag.name == "stereo"
+                and len(content) == len(content[0]) == 1
+                and (span := content[0][0]).text in ("(E)", "(Z)", "(R)", "(S)")
+                and (span.font, span.size, span.face) == ("Arial", 7.5, 2)
+            ):
+                canvas.caption_offsets.append((item[0][0], 0.0, 1.0, -0.5))
         if plan.calibrate:
             _caption_offsets(canvas, item, content)
     return Label(item, plan.frame, plan.ink, plan.draft_ink)

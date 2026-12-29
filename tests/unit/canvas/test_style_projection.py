@@ -664,3 +664,32 @@ def test_related_targets_validate_the_entire_assignment_before_the_first_write(c
     with pytest.raises(ValueError, match="single parent|undeclared"), doc.__cdxml_batch__():
         doc.__cdxml_project_geometry__(target, writes=(POSITION,) if cause == "parent" else (BOX,))
     assert doc.to_string() == saved
+
+
+def test_plain_font_run_keeps_its_baseline_when_an_unrelated_trait_changes():
+    board = imported(
+        '<t id="2" p="25 35"><s font="3" size="10">CD3</s></t>',
+        defaults='CaptionFace="97" CaptionFont="3" CaptionSize="10"',
+        resources='<fonttable><font id="3" name="Arial"/></fonttable>',
+    )
+    title = board.get(2)
+    assert title.lettering.spans[0] == Span("CD3")
+    title.lettering = replace(title.lettering, italic=True)
+    assert board.to_document().texts[0].runs[0].face == 2
+    compare(board)
+    title.lettering = replace(title.lettering, italic=False)
+    assert not board.to_document().texts[0].runs[0].face
+    compare(board)
+
+
+def test_editing_a_mixed_caption_does_not_promote_its_sentinel_to_a_run_face():
+    board = imported(
+        '<t id="2" p="25 35" CaptionFace="65535"><s>CD3</s></t>',
+        defaults='CaptionFace="1" CaptionFont="3" CaptionSize="10"',
+        resources='<fonttable><font id="3" name="Arial"/></fonttable>',
+    )
+    title = board.get(2)
+    assert title.lettering.bold and title.lettering.spans == (Span("CD3"),)
+    title.lettering = replace(title.lettering, italic=True)
+    assert board.to_document().texts[0].runs[0].face == 3
+    compare(board)

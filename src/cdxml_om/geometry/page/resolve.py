@@ -17,6 +17,7 @@ from cdxml_om._generated.models import (
     Curve,
     Graphic,
     Node,
+    ObjectTag,
     Page,
     Table,
     Text,
@@ -405,6 +406,18 @@ class PagePlan:
                 return bond_geometry(self.style, self.graph, edge, self._foreground)
             return None
         if isinstance(item, Text):
+            tag = item.parent
+            # A saved E/Z tag survives in CDXML even when ChemDraw omits
+            # the designation on a double bond in a ring smaller than eight.
+            if (
+                isinstance(tag, ObjectTag)
+                and isinstance(tag.parent, Bond)
+                and tag.is_explicit(ObjectTag.name)
+                and tag.name == "stereo"
+                and item.plain_text in ("(E)", "(Z)")
+                and 0 < len(self.graph.ring(tag.parent)) < 6
+            ):
+                return None
             return place_text(self.style, item)
         if isinstance(item, (Arrow, Curve, Graphic)):
             return graphic_geometry(item, self.style)

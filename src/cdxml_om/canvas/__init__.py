@@ -7,7 +7,7 @@ from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass
 from itertools import chain
 from pathlib import Path
-from typing import TypeVar
+from typing import Literal, TypeVar
 from weakref import ref
 
 from cdxml_om.core.document import CDXMLDocument
@@ -387,6 +387,8 @@ class Canvas(LiveHandle):
         *,
         page: int = 1,
         raster_size: tuple[int, int] | None = None,
+        transparent_background: bool = False,
+        source_color_space: Literal["srgb", "mac-generic-rgb"] = "srgb",
         frame: Frame = "page",
         padding: float = 0,
         strict: bool = True,
@@ -394,7 +396,13 @@ class Canvas(LiveHandle):
         return self._export(
             page,
             lambda drawing: drawing.to_svg(
-                page=page, raster_size=raster_size, frame=frame, padding=padding, strict=strict
+                page=page,
+                raster_size=raster_size,
+                transparent_background=transparent_background,
+                source_color_space=source_color_space,
+                frame=frame,
+                padding=padding,
+                strict=strict,
             ),
         )
 
@@ -404,6 +412,8 @@ class Canvas(LiveHandle):
         *,
         page: int = 1,
         raster_size: tuple[int, int] | None = None,
+        transparent_background: bool = False,
+        source_color_space: Literal["srgb", "mac-generic-rgb"] = "srgb",
         frame: Frame = "page",
         padding: float = 0,
         strict: bool = True,
@@ -418,6 +428,8 @@ class Canvas(LiveHandle):
                 target,
                 page=page,
                 raster_size=raster_size,
+                transparent_background=transparent_background,
+                source_color_space=source_color_space,
                 frame=frame,
                 padding=padding,
                 strict=strict,

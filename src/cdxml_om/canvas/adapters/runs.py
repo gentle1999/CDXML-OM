@@ -13,8 +13,7 @@ from cdxml_om.geometry.coordinates.state import Parameter
 from cdxml_om.geometry.operations.context import FollowerTarget, RetainedRuns
 from cdxml_om.geometry.style import opacity, scaled_length
 from cdxml_om.geometry.text.runs import SYMBOL_CODEPOINTS
-from cdxml_om.geometry.text.styles import first as first_value
-from cdxml_om.geometry.text.styles import styles
+from cdxml_om.geometry.text.styles import default_face, has_run_colors, inherited_face, styles
 
 from ..style import RGB, FontFace, Lettering, Script, Span, align_spans
 from . import bounds, lettering
@@ -134,6 +133,7 @@ def read(text: Text, ctx: Projection) -> tuple[Span, ...]:
     """Recover printable content independently of position or parent membership."""
     parts: list[Span] = []
     parent = text.parent
+    local = not isinstance(parent, Node) and has_run_colors(text)
     for run, style in styles(text, parent if isinstance(parent, Node) else None):
         if not run.content:
             continue
@@ -151,7 +151,8 @@ def read(text: Text, ctx: Projection) -> tuple[Span, ...]:
             FontFace.SUPER: Script.SUPER,
             FontFace.CHEMICAL: Script.FORMULA,
         }.get(rise, Script.BASE)
-        color = ctx.ink(run) if run.color is not None and run.color != text.color else None
+        explicit = run.color is not None or local
+        color = ctx.ink(run) if explicit and run.color != text.color else None
         parts.append(
             Span(
                 value,
@@ -212,10 +213,11 @@ def _changed_face(
         mask |= int(FontFace.CHEMICAL)
     # Apply the delta to the inherited face too. An explicit zero cancels
     # a document or caption default without clearing unrelated bits.
-    face = first_value(run.face, text.caption_face, ctx.doc.root.caption_face) or 0
+    fallback = default_face(run, inherited_face(text.caption_face, ctx.doc.root.caption_face))
+    face = run.face if run.face is not None else fallback
     target = (face & ~mask) | (requested & mask)
     inherited = ctx.inherited_face is not None and ctx.inherited_face(run)
-    if inherited and target == (first_value(text.caption_face, ctx.doc.root.caption_face) or 0):
+    if inherited and target == fallback:
         return None
     return target
 

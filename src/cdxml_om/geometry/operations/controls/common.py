@@ -13,6 +13,7 @@ from cdxml_om._generated.models import (
     EmbeddedObject,
     Font,
     Fragment,
+    GEPPlate,
     Graphic,
     Group,
     ObjectTag,
@@ -110,7 +111,7 @@ class Controls(Dependencies[Owner]):
         return None
 
     def attachments(self) -> Iterator[Attachment]:
-        if isinstance(self.item, Drawable):
+        if isinstance(self.item, Drawable) and not isinstance(self.item, GEPPlate):
             yield from self.item.object_tags
 
     def places_automatic_caption(self, view: GeometrySource) -> bool:
@@ -303,6 +304,7 @@ class FontControls(Controls[Font]):
 
 class ContainerControls(Controls[Group | Fragment]):
     inherited_defaults = Effect.MOLECULE
+    effects = affects(Effect.VISIBILITY, Fragment.number_residue_blocks, Fragment.sequence_type)
     authored_bounds = True
     inheritance = Inheritance((BOX,), similarity=True, independent_points=True, fixed_frame=BOX)
     frame_role = Role.BOUNDS

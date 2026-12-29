@@ -11,6 +11,7 @@ from cdxml_om._generated.models import (
     Bond,
     Border,
     BracketedGroup,
+    ChemicalProperty,
     ColoredMolecularArea,
     Curve,
     EmbeddedObject,
@@ -30,7 +31,15 @@ from cdxml_om.core.revisions import RevisionMap
 
 from ..cache import CacheHistory, Patch, commit
 from ..style import DrawingStyle
-from ..visibility import Drawable, Representable, Scope, attached_texts, containers, visible
+from ..visibility import (
+    Drawable,
+    Representable,
+    Scope,
+    attached_texts,
+    containers,
+    residue_block,
+    visible,
+)
 
 Item: TypeAlias = Drawable | ColoredMolecularArea | EmbeddedObject
 Member: TypeAlias = Item | Group | Fragment
@@ -203,9 +212,24 @@ class Contents:
         # An unreadable visibility flag need not hide the rest of a supported item.
         return True
 
+    def _captions(self, obj: Drawable, numbers: set[int]) -> Iterator[Text]:
+        for text in attached_texts(obj, style=self.style):
+            if not self._visible(text):
+                continue
+            # Multiple chains in one biopolymer can restart the numbering.
+            # Only the first visible copy of each automatic block number prints.
+            with self.style.reading(text):
+                node = residue_block(text)
+                if node is not None and node.residue_id is not None:
+                    if node.residue_id in numbers:
+                        continue
+                    numbers.add(node.residue_id)
+            yield text
+
     def _select(
         self, parent: Scope | ObjectTag, additions: Iterable[CDXMLElement] | None = None
     ) -> Iterator[Member]:
+        numbers: set[int] = set()
         for obj in parent.iter_children() if additions is None else additions:
             if isinstance(obj, (Fragment, Group, ColoredMolecularArea)):
                 yield obj
@@ -213,9 +237,7 @@ class Contents:
                 if self._visible(obj):
                     yield obj
                     if isinstance(obj, Drawable):
-                        for text in attached_texts(obj, style=self.style):
-                            if self._visible(text):
-                                yield text
+                        yield from self._captions(obj, numbers)
                 elif isinstance(parent, Scope):
                     if isinstance(obj, Independent | Bond):
                         self._suppressed[obj] = True
@@ -237,6 +259,8 @@ class Contents:
                     ReactionScheme,
                     ReactionStep,
                     BracketedGroup,
+                    # The separate display text supplies the visible ink.
+                    ChemicalProperty,
                     RegistryNumber,
                     Represent,
                 ),

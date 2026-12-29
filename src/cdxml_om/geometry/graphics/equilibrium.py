@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from cdxml_om._generated.enums import ArrowheadSide as Side
 from cdxml_om.geometry.primitives import Vec, bounds
 
-from ..paths import Cubic, Line, Path
-from .heads import Arrowhead, Head
+from ..paths import Line
+from .heads import Arrowhead
 from .strokes import Drawing, Stroke
 
 
@@ -46,12 +46,8 @@ class Equilibrium:
         axis = self.head - self.tail
         direction = axis.unit()
         length = axis.length
-        # ChemDraw scales all three head dimensions together on short arrows.
-        scale = min(1.0, 2 * length / (3 * self.arrowhead.length))
-        depth = self.arrowhead.length * scale
-        center = self.arrowhead.center * scale
-        span = self.arrowhead.half_width * scale
-        bend = span * (self.arrowhead.center / self.arrowhead.length) / 2
+        fitted = self.arrowhead.fitted(length)
+        center = fitted.center
         points: list[Vec] = []
         for forward in (True, False):
             along = direction if forward else direction * -1
@@ -67,19 +63,11 @@ class Equilibrium:
             from_head = self.side == Side.HALF_LEFT
             shaft = Line(join, start) if dash is None or from_head else Line(start, join)
 
-            # The flat edge follows the inner edge of the shaft. The curved
-            # return at its root has a tangent normal to the shaft.
             half = out * (width / 2)
-            tip, root = end - half, join - half
-            wing = end - along * depth + out * span
-            control = root + out * bend
-            if left:
-                control += half
-            elif not forward:
-                control -= half
-            boundary = (start - half, start + half, join + half, tip, root, wing, control)
-            points.extend(boundary)
-            head = Head(Path(tip, (root, Cubic(control, wing, wing)), closed=True), boundary, None)
+            head = fitted.half(
+                end, along, out, width, bend_offset=1 if left else 0 if forward else -1
+            )
+            points.extend((start - half, start + half, join + half, *head.points))
             strokes.append(Stroke(shaft, (head,), rounded=dash is not None, under_head=from_head))
         box = bounds(points)
         return Drawing(tuple(strokes), width, box, dash, equilibrium=True, outline=box)

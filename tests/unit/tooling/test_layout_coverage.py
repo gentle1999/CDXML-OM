@@ -21,8 +21,8 @@ def test_every_operation_has_both_inputs_and_a_matching_control() -> None:
     assert len(scores) == 78
     assert set(Counter(s.trial.target.name for s in scores).values()) == {2}
     for stage, passed, misses, extras in (
-        ("original", 14, 33241, 33426),
-        ("saved", 15, 28867, 27159),
+        ("original", 14, 33184, 33417),
+        ("saved", 15, 28810, 27151),
     ):
         items = [s for s in scores if s.trial.name.startswith(stage + "/")]
         assert len(items) == 39

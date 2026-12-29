@@ -7,7 +7,7 @@ from dataclasses import astuple
 import pytest
 from tests.unit.svg.support import SAVED
 
-from cdxml_om import Arrow, BoundingBox, CDXMLDocument, Curve, Graphic, Point3D
+from cdxml_om import Arrow, BoundingBox, CDXMLDocument, Curve, Graphic, OvalStyle, Point3D
 from cdxml_om.svg import render_page
 
 
@@ -143,6 +143,22 @@ def test_reverse_radius_order_and_pen_only_edits():
     _assert_edges(doc, BoundingBox(-31, -1, 51, 11))
 
 
+def test_circle_fill_changes_painted_extents_without_moving_the_handles():
+    doc = _drawing(
+        '<graphic GraphicType="Oval" OvalType="Circle" BoundingBox="20 10 10 10" '
+        'Center3D="10 10 0" MajorAxisEnd3D="20 10 0" MinorAxisEnd3D="10 20 0"/>',
+        "-0.3 -0.3 20.3 20.3",
+    )
+    circle = doc.find(Graphic)[0]
+    circle.oval_type = OvalStyle.CIRCLE_FILLED
+    _assert_edges(doc, BoundingBox(0, 0, 20, 20))
+    circle.line_width = 2
+    _assert_edges(doc, BoundingBox(0, 0, 20, 20))
+    circle.oval_type = OvalStyle.CIRCLE_SHADED
+    _assert_edges(doc, BoundingBox(-1, -1, 21, 21))
+    assert circle.bounding_box == BoundingBox(20, 10, 10, 10)
+
+
 @pytest.mark.parametrize("kind", ["Oval", "Rectangle"])
 def test_complete_axes_are_sufficient_without_saved_handles(kind):
     doc = _drawing(
@@ -154,8 +170,13 @@ def test_complete_axes_are_sufficient_without_saved_handles(kind):
     assert _ink(doc) == BoundingBox(-0.3, -0.3, 20.3, 10.3)
     shape.major_axis_end_3d = (16, 13, 3)
     assert shape.bounding_box is None
-    # A 6-8-10 major axis and a perpendicular 4-3-5 minor axis.
     if kind == "Oval":
+        # The stored minor handle is still (0, 5) relative to the center.
+        # The affine ellipse has half-extents hypot(6, 0) and hypot(8, 5).
+        assert shape.minor_axis_end_3d == Point3D(10, 10, 3)
+        _assert_edges(doc, BoundingBox(3.7, -4.73, 16.3, 14.73))
+        # Turning the minor handle as well makes the axes perpendicular.
+        shape.minor_axis_end_3d = (6, 8, 3)
         _assert_edges(doc, BoundingBox(2.49, -3.84, 17.51, 13.84))
     else:
         _assert_edges(doc, BoundingBox(-0.3, -6.3, 20.3, 16.3))

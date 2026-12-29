@@ -126,6 +126,8 @@ def _member(
         anchor = point if framed else None
         labels = plan.resolve(item)
         if isinstance(labels, NodeLabels):
+            if labels.highlight:
+                yield anchor_frame(labels.highlight.frame, anchor)
             if labels.generated:
                 yield anchor_frame(labels.generated.frame, anchor)
             for text, placed in labels.explicit:

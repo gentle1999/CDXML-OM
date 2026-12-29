@@ -5,11 +5,12 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
+from itertools import groupby
 from types import MappingProxyType
 
 from cdxml_om._generated.models import Node, Text
 from cdxml_om.core.elements import SYMBOLS
-from cdxml_om.geometry.text.styles import line_runs, scripts
+from cdxml_om.geometry.text.styles import has_run_colors, line_runs, scripts
 
 from ..style import DrawingStyle, opacity
 from .styles import ElementLabel, elemental_text, first
@@ -25,6 +26,7 @@ SYMBOL_CODEPOINTS = MappingProxyType(
 # Approximate advance of common Greek symbols in the legacy Symbol encoding.
 # Unicode substitutes in serif fonts have noticeably different widths.
 _SYMBOL_WIDTH = {"Δ": 0.612, "α": 0.631, "β": 0.549, "γ": 0.412}
+_ARIAL_FACES = {"Arial Bold": 1, "Arial Italic": 2, "Arial Bold Italic": 3}
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,18 +82,20 @@ class Span:
             return self.em * 0.67
         return None
 
-    def parts(self, text: str) -> Iterator[Span]:
+    def parts(self, roles: bytearray | None) -> Iterator[Span]:
+        text = self.text
         if self.font == "Symbol":
             text = text.translate(SYMBOL_CODEPOINTS)
-        if self.face & 1 and "·" in text:
-            for token in re.findall("·+|[^·]+", text):
-                yield from self._format(token)
+        if roles is None and not (self.face & 1 and "·" in text):
+            yield replace(self, text=text)
             return
-        yield from self._format(text)
 
-    def _format(self, text: str) -> Iterator[Span]:
-        for token, face in scripts(text, self.face):
-            yield replace(self, text=token, face=face)
+        def style(i: int) -> tuple[int, bool]:
+            face = (self.face & ~96) | roles[i] if roles is not None else self.face
+            return face, bool(face & 1 and text[i] == "·")
+
+        for (face, _), indices in groupby(range(len(text)), key=style):
+            yield replace(self, text="".join(text[i] for i in indices), face=face)
 
 
 def _advance(ch: str) -> float:
@@ -114,23 +118,69 @@ def lines(drawing: DrawingStyle, text: Text, node: Node | None) -> list[list[Spa
     root = drawing.root
     if node is not None:
         color = first(text.color, node.color, text.label_color, root.label_color)
+    elif has_run_colors(text):
+        color = None
     else:
         color = first(text.color, text.caption_color, root.caption_color)
     result: list[list[Span]] = []
+    roles = None
     for row in line_runs(text, node, drawing.coords):
         line: list[Span] = []
-        for run, style, content in row:
+        for run, style, content, start in row:
+            font = drawing.font(text, style.font_id)
+            traits = _ARIAL_FACES.get(font, 0)
             span = Span(
                 content,
-                drawing.font(text, style.font_id),
+                "Arial" if traits else font,
                 style.size,
-                style.face,
+                style.face | traits,
                 drawing.color(text, first(run.color, color)),
                 opacity(run.alpha),
             )
-            line.extend(span.parts(content))
+            script = None
+            if style.face & 96 == 96:
+                if roles is None:
+                    roles = scripts(text.plain_text)
+                script = roles[start : start + len(content)]
+            line.extend(span.parts(script))
         result.append(line)
     return result
+
+
+# Condensed labels are stored attachment-first. Keep an element or shorthand
+# together with primes and counts, including a count after a closing bracket.
+_UNIT = re.compile(
+    r"""(?:C6H5|[ntsi](?:Bu|Pr)|[A-Z](?:[a-z](?![BP][ur]))*|\))['"′″0-9]*|[(=+#−–-]"""
+)
+
+
+def right_aligned_group(row: list[Span]) -> list[Span]:
+    """Display CO2Me as MeO2C, carrying the original style of each glyph."""
+    text = "".join(span.text for span in row)
+    groups: list[list[list[int]]] = [[]]
+    start = 0
+    for match in _UNIT.finditer(text):
+        if match.start() != start:
+            return row
+        indices = list(range(start, match.end()))
+        if text[start] == "(":
+            groups.append([indices])
+        elif text[start] == ")":
+            if len(groups) == 1:
+                return row
+            opening, *body = groups.pop()
+            groups[-1].append(opening + [i for unit in reversed(body) for i in unit] + indices)
+        else:
+            groups[-1].append(indices)
+        start = match.end()
+    if start != len(text) or len(groups) != 1:
+        return row
+    source = [span for span in row for _ in span.text]
+    order = (i for unit in reversed(groups[0]) for i in unit)
+    return [
+        replace(span, text="".join(text[i] for i in group))
+        for span, group in groupby(order, key=source.__getitem__)
+    ]
 
 
 def charge_text(charge: int) -> str:

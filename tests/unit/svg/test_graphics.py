@@ -53,6 +53,27 @@ def test_content_frame_includes_arc_extrema_after_edits(angle: int, viewbox: str
     assert svg.get("viewBox") == viewbox
 
 
+@pytest.mark.parametrize("clockwise", [False, True])
+def test_long_circular_arrow_uses_full_native_quarters_and_a_partial_turn(clockwise):
+    sweep = -240 if clockwise else 240
+    y = -86.6 if clockwise else 86.6
+    svg = render(
+        f'<arrow id="2" Tail3D="100 0 0" Head3D="-50 {y} 0" Center3D="0 0 0" '
+        f'MajorAxisEnd3D="100 0 0" MinorAxisEnd3D="0 100 0" AngularSize="{sweep}"/>'
+    )
+    path = by_id(svg, 2)[0].get("d").split(" C ")
+    assert len(path) == 4 and path[0] == "M 100 0"
+    pieces = [list(map(float, segment.split())) for segment in path[1:]]
+    assert pieces[-1][-2:] == [-50, y]
+    if clockwise:
+        assert pieces[0][-2:] == pytest.approx([50, 86.60254])
+        assert pieces[1][-2:] == pytest.approx([-86.60254, 50])
+    else:
+        assert pieces[0][:2] == pytest.approx([100, -55.197])
+        assert pieces[0][-2:] == [0, -100]
+        assert pieces[1][-2:] == [-100, 0]
+
+
 def test_cubic_handles_and_closed_shape() -> None:
     svg = render(
         '<curve Closed="yes" id="4" CurvePoints="1 2 3 4 5 6 7 8 9 10 11 12" FillType="Solid"/>'
@@ -85,6 +106,33 @@ def test_brackets_ovals_and_oriented_rectangles() -> None:
     assert rect.get("rx") == "3.6" and rect.get("stroke-dasharray") == "2.5 2.5"
     ellipse = by_id(svg, 5)[0]
     assert ellipse.get("rx") == "20" and ellipse.get("ry") == "10"
+
+
+def test_affine_oval_preserves_both_nonorthogonal_handles() -> None:
+    # The Hotkeys Cheat Sheet oval has one handle almost 120° from the other.
+    svg = render(
+        '<graphic id="1" GraphicType="Oval" BoundingBox="579.76 63.31 578.4 57.52" '
+        'Center3D="578.4 57.52 0" MajorAxisEnd3D="579.76 63.31 0" '
+        'MinorAxisEnd3D="574.22 56.27 0" LineWidth="0.95"/>'
+    )
+    group = by_id(svg, 1)
+    assert group.get("transform") == "rotate(60.51829 578.4 57.52)"
+    (ellipse,) = group
+    assert ellipse.get("rx") == "6.51862" and ellipse.get("ry") == "3.45199"
+    assert ellipse.get("stroke-width") == "0.95"
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_curly_brace_scales_both_arms_and_the_cusp_with_the_shaft(reverse: bool) -> None:
+    ends = "153 538.5 452 538.5" if reverse else "452 538.5 153 538.5"
+    svg = render(
+        '<graphic id="2" GraphicType="Bracket" BracketType="Curly" '
+        f'BoundingBox="{ends}" LipSize="60"/>'
+    )
+    path = by_id(svg, 2)[0].get("d")
+    assert path.count(" C ") == 4 and path.count(" L ") == 2
+    assert path.startswith("M 153 560.0625 " if reverse else "M 452 516.9375 ")
+    assert ("302.5 516.9375" if reverse else "302.5 560.0625") in path
 
 
 def test_sru_bracket_arms_face_inward_and_have_independent_caps() -> None:

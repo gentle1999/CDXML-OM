@@ -238,9 +238,12 @@ class AtomControls(MolecularControls[Node]):
     reference = True
     effects = combine(
         ATOMS,
+        affects(Effect.VISIBILITY, Node.residue_id, Node.show_residue_id),
         GLYPH_COLOR,
         LABELS,
-        affects(Effect.MOLECULE, Node.margin_width, Node.external_connection_type),
+        affects(
+            Effect.MOLECULE, Node.margin_width, Node.external_connection_type, Node.label_display
+        ),
         affects(
             Effect.ATOM_LABEL,
             Node.element,
@@ -351,14 +354,13 @@ class BondControls(MolecularControls[Bond]):
         PAINT,
         affects(Effect.ENDPOINTS, Bond.begin, Bond.end),
         affects(Effect.ATTACHMENT, Bond.begin_attach, Bond.end_attach),
-        affects(Effect.TOPOLOGY, Bond.order, Bond.display),
+        affects(Effect.TOPOLOGY, Bond.order, Bond.display, Bond.display2),
         affects(Effect.LAYER, Bond.z),
         affects(
             Effect.FRAME,
             Bond.crossing_bonds,
             Bond.crossing_bonds_text,
             Bond.connectivity,
-            Bond.display2,
             Bond.double_position,
         ),
     )

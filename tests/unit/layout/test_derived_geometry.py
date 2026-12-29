@@ -21,7 +21,13 @@ from cdxml_om.svg import render_page
 
 
 @pytest.mark.parametrize(
-    "shape,field", [("curve", "head_size"), ("curve", "head_width"), ("arrow", "head_size")]
+    "shape,field",
+    [
+        ("curve", "head_size"),
+        ("curve", "head_width"),
+        ("arrow", "head_size"),
+        ("arrow", "arrowhead_width"),
+    ],
 )
 @pytest.mark.parametrize("has_frame", [True, False])
 def test_arrow_extent_follows_head_dimensions(shape, field, has_frame):
@@ -30,14 +36,21 @@ def test_arrow_extent_follows_head_dimensions(shape, field, has_frame):
         if shape == "curve"
         else 'Head3D="110 100 0" Tail3D="10 100 0"'
     )
-    frame = 'BoundingBox="9 94 111 106"' if has_frame else ""
+    # Curve anchors sit at the notch, while Arrow handles locate the tip.
+    right = 124.5 if shape == "curve" else 111
+    frame = f'BoundingBox="9 94 {right} 106"' if has_frame else ""
     doc = CDXMLDocument.from_string(
-        f'<CDXML LineWidth="2" BoundingBox="9 94 111 106"><page>'
+        f'<CDXML LineWidth="2" BoundingBox="9 94 {right} 106"><page>'
         f'<{shape} {frame} {placement} ArrowheadHead="Full" HeadSize="1000"/></page></CDXML>'
     )
     item = doc.pages[0].children[0]
     assert doc.root.bounding_box == item.geometry.bounds
     setattr(item, field, 3000 if field == "head_size" else 750)
+    if shape == "curve":
+        # ChemDraw scales a curve decoration solely with the pen.
+        assert item.geometry.bounds.right == right
+        item.line_width = 3
+        assert item.geometry.bounds.right == 131.75
     assert not doc.validate().errors
     assert doc.root.bounding_box == item.geometry.bounds
     if has_frame:

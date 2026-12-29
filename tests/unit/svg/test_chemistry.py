@@ -19,10 +19,10 @@ def molecule(attrs: str, nodes: str = "") -> str:
     [
         ("", [0]),
         ('Order="2"', [-1.8, 1.8]),
-        ('Order="2" DoublePosition="Right"', [0, 3.6]),
-        ('Order="2" DoublePosition="Left" BondSpacingAbs="2"', [0, -2]),
+        ('Order="2" DoublePosition="Right"', [0, -3.6]),
+        ('Order="2" DoublePosition="Left" BondSpacingAbs="2"', [0, 2]),
         ('Order="3" BondSpacing="20"', [0, -4, 4]),
-        ('Order="1.5"', [-1.8, 1.8]),
+        ('Order="1.5" Display2="Dash" DoublePosition="Center"', [-1.8, 1.8]),
     ],
 )
 def test_bond_order_and_spacing(attrs: str, heights: list[float]) -> None:
@@ -39,6 +39,97 @@ def test_ring_stroke_follows_the_polygon_and_stops_at_angle_bisectors() -> None:
     )
     second = by_id(render(molecule('Order="2"', nodes)), 4)[1]
     assert coords(second) == pytest.approx((3.6, 3.6, 16.4, 3.6))
+
+
+@pytest.mark.parametrize("mirror", [1, -1])
+@pytest.mark.parametrize("reverse", [True, False])
+def test_second_track_of_a_folded_ring_does_not_flip_when_the_lobes_cancel(mirror, reverse):
+    # Projection of an eight-membered ring with the opposite edge
+    # crossing the double bond. The two signed areas nearly cancel.
+    pts = [(0, 0), (11, 9), (23, 2), (23, -12.1), (18, -3), (-7, 12), (-12, 21), (-12, 7)]
+    nodes = "".join(f'<n id="{i}" p="{x} {mirror * y}"/>' for i, (x, y) in enumerate(pts, 1))
+    bonds = "".join(f'<b B="{i}" E="{i % 8 + 1}"/>' for i in range(2, 9))
+    ends = 'B="2" E="1"' if reverse else 'B="1" E="2"'
+    svg = render(
+        f'<fragment>{nodes}{bonds}<b id="9" {ends} Order="2" BondSpacingAbs="2"/></fragment>'
+    )
+    axis, offset = map(coords, by_id(svg, 9))
+    for x, y in (axis[:2], axis[2:]):
+        assert 11 * y * mirror - 9 * x == pytest.approx(0, abs=0.001)
+    for x, y in (offset[:2], offset[2:]):
+        assert 11 * y * mirror - 9 * x > 0
+
+
+@pytest.mark.parametrize("explicit", [True, False])
+@pytest.mark.parametrize("reverse", [True, False])
+def test_double_bond_centers_between_two_symbols_unless_inside_a_ring(explicit, reverse):
+    def symbol(i, x):
+        text = "<t><s>N</s></t>" if explicit else ""
+        return f'<n id="{i}" Element="7" p="{x} 0" NumHydrogens="0">{text}</n>'
+
+    labels = [symbol(2, 0), symbol(3, 30)]
+    if reverse:
+        labels.reverse()
+
+    def positions(extra="", attrs=""):
+        svg = render(
+            f'<fragment>{"".join(labels)}<n p="-10 -17" id="5"/><b B="5" E="2"/>'
+            f'<b id="4" B="2" E="3" Order="2" BondSpacingAbs="4" {attrs}/>{extra}</fragment>'
+        )
+        return [coords(line)[1] for line in by_id(svg, 4)]
+
+    assert positions() == [-2, 2]
+    assert positions(attrs='DoublePosition="Right"') == [0, -4]
+    assert positions('<n p="40 -17" id="6"/><b B="3" E="6"/><b B="6" E="5"/>') == [0, -4]
+
+
+@pytest.mark.parametrize(("start", "end", "side"), [(1, 2, "Right"), (2, 1, "Left")])
+def test_explicit_second_stroke_centers_on_saved_oxygen_in_alcohol_metabolism(start, end, side):
+    svg = render(
+        '<fragment><n id="1" p="485.02 389.86"><t p="480.69 394.56"><s>C</s></t></n>'
+        '<n id="2" p="485.02 366.21" Element="8" NumHydrogens="0">'
+        '<t p="478.93 370.91" BoundingBox="478.93 360.76 488.27 371.06"><s>O</s></t></n>'
+        f'<b id="3" B="{start}" E="{end}" Order="2" DoublePosition="{side}"/></fragment>',
+        root='LabelSize="12" LineWidth="1" BondSpacing="12"',
+    )
+    # The native PNG has its rails at 485.02 and 482.18 pt. The midpoint
+    # coincides with the center of the saved O ink at 483.60 pt.
+    assert [coords(line)[0] for line in by_id(svg, 3)] == pytest.approx([485.02, 482.182])
+
+
+def test_cumulene_keeps_a_continuous_midline_past_an_off_axis_substituent():
+    svg = render(
+        '<fragment><n id="1" p="5 5"/><n id="2" p="20 30"/><n id="3" p="50 30"/>'
+        '<n id="4" p="80 31"/><b B="1" E="2"/>'
+        '<b id="5" B="2" E="3" Order="2" BondSpacingAbs="3"/>'
+        '<b id="6" B="3" E="4" Order="2" BondSpacingAbs="3"/></fragment>'
+    )
+    assert [coords(line)[1] for line in by_id(svg, 5)] == [28.5, 31.5]
+    assert sum(coords(line)[1] for line in by_id(svg, 6)) == pytest.approx(60)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("four_branches", [False, True])
+@pytest.mark.parametrize("steep", [False, True])
+def test_balanced_substituents_keep_one_double_bond_stroke_on_the_axis(
+    reverse, four_branches, steep
+):
+    points = [(15, 30), (45, 30), (0, 55), (0, 5), (60, 5), (60, 55)]
+    if steep:
+        points = [(y, x) for x, y in points]
+    nodes = "".join(f'<n id="{i}" p="{x} {y}"/>' for i, (x, y) in enumerate(points, 1))
+    arms = '<b B="1" E="3"/><b B="2" E="5"/>'
+    if four_branches:
+        arms += '<b B="1" E="4"/><b B="2" E="6"/>'
+    ends = 'B="2" E="1"' if reverse else 'B="1" E="2"'
+    svg = render(
+        f'<fragment>{nodes}{arms}<b id="7" {ends} Order="2" BondSpacingAbs="4"/></fragment>'
+    )
+    axis, parallel = map(coords, by_id(svg, 7))
+    i = 0 if steep else 1
+    assert axis[i] == axis[i + 2] == 30
+    assert parallel[i] == parallel[i + 2] == 26
+    assert abs(parallel[3 - i] - parallel[1 - i]) < abs(axis[3 - i] - axis[1 - i])
 
 
 @pytest.mark.parametrize("code", ["B15", "B27"])
@@ -91,6 +182,51 @@ def test_stereo_bond_paths(display: str) -> None:
     else:
         assert path.get("fill") == "#000000"
         assert path.attrib["d"].startswith("M 0 " if display == "WedgeBegin" else "M 20 ")
+
+
+@pytest.mark.parametrize(
+    "first,last,anchor,frame,label,pen,expected",
+    [
+        (
+            "404.68 516.66",
+            'p="381.12 530.26" Element="7" NumHydrogens="1" NeedsClean="yes"',
+            'p="377.84 533.78" LineStarts="2 3" LabelAlignment="Below"',
+            "377.84 526.26 384.39 541.31",
+            '<s font="1" face="96" size="9.05">NH</s>',
+            'LineWidth="2" MarginWidth="1.81" BoldWidth="3.63"',
+            (385.98, 527.43),
+        ),
+        (
+            "849.98 228.34",
+            'p="819.99 229.16" NodeType="GenericNickname" GenericNickname="R"',
+            'p="822.76 233.06" LabelAlignment="Right" Justification="Right"',
+            "811.37 224.72 822.76 235.26",
+            '<s font="1" face="96" size="10">R1</s>',
+            'LineWidth="1" MarginWidth="2" BoldWidth="4"',
+            (822.718, 229.086),
+        ),
+    ],
+)
+def test_wide_wedge_clears_the_facing_glyph_in_a_stacked_or_indexed_label(
+    first: str,
+    last: str,
+    anchor: str,
+    frame: str,
+    label: str,
+    pen: str,
+    expected: tuple[float, float],
+) -> None:
+    # Broad-end midpoints from the native peptide drawings.
+    svg = render(
+        f'<fragment><n id="1" p="{first}"/><n id="2" {last}>'
+        f'<t {anchor} BoundingBox="{frame}">{label}</t></n>'
+        '<b id="3" B="1" E="2" Display="WedgeBegin"/></fragment>',
+        root=pen,
+        resources='<fonttable><font id="1" name="Arial"/></fonttable>',
+    )
+    _, a, b, _ = by_id(svg, 3)[0].attrib["d"].split(" L ")
+    middle = tuple((float(x) + float(y)) / 2 for x, y in zip(a.split(), b.split(), strict=True))
+    assert middle == pytest.approx(expected, abs=0.2)
 
 
 def test_hashed_wedge_is_tapered_and_work_is_bounded() -> None:
@@ -209,3 +345,59 @@ def test_area_uses_a_connected_perimeter_before_the_bond_layer() -> None:
     result = render_page(doc.pages[0])
     assert len(result.issues) == 1 and result.issues[0].object_id == "10"
     assert "<polygon" not in result.svg
+
+
+@pytest.mark.parametrize(("layer", "in_front"), [("", True), ('Z="0"', False), ('Z="7"', True)])
+def test_atom_stereo_tag_inherits_the_atom_layer_unless_explicit(layer, in_front):
+    svg = render(
+        '<graphic id="2" GraphicType="Rectangle" RectangleType="Filled" '
+        'BoundingBox="1 1 60 40" Z="3"/><fragment><n id="3" p="20 18" Z="5">'
+        f'<objecttag Name="stereo"><t id="4" {layer} p="30 22"><s>(R)</s></t></objecttag>'
+        "</n></fragment>"
+    )
+    assert "".join(by_id(svg, 4).itertext()) == "(R)"
+    assert (svg.index(by_id(svg, 4)) > svg.index(by_id(svg, 2))) == in_front
+
+
+@pytest.mark.parametrize(
+    ("symbol", "atom", "origin", "box", "expected"),
+    [
+        ("S", "287.64 551.71", "282.61 546.92", "282.61 540.56 292.62 548.47", (282.516, 544.723)),
+        ("R", "365.59 536.71", "368.14 535.64", "368.14 529.29 378.55 537.19", (369.206, 534.079)),
+        # A moved caption and a newer ink box already have their final origin.
+        ("S", "287.64 551.71", "282.61 540.92", "282.61 534.56 292.62 542.47", (282.61, 540.92)),
+        ("R", "253.65 99.28", "248.37 92.32", "249 86.86 258.35 93.90", (248.37, 92.32)),
+    ],
+)
+def test_stereo_placement_recognizes_only_the_old_automatic_arial_frame(
+    symbol, atom, origin, box, expected
+):
+    svg = render(
+        f'<fragment><n id="1" p="{atom}" AS="{symbol}" ShowAtomStereo="yes">'
+        f'<objecttag Name="stereo"><t id="2" p="{origin}" BoundingBox="{box}">'
+        f'<s font="3" size="7.5" face="2">({symbol})</s></t></objecttag></n></fragment>',
+        resources='<fonttable><font id="3" name="Arial" charset="iso-8859-1"/></fonttable>',
+    )
+    line = by_id(svg, 2)[0]
+    assert (float(line.get("x")), float(line.get("y"))) == pytest.approx(expected, abs=0.012)
+
+
+@pytest.mark.parametrize("size", [3, 6, 7, 8, 12])
+def test_native_bond_stereo_label_requires_an_open_chain_or_at_least_eight_atoms(size):
+    from math import cos, sin, tau
+
+    nodes = "".join(
+        f'<n id="{i + 1}" p="{40 * cos(i * tau / size):.4f} {40 * sin(i * tau / size):.4f}"/>'
+        for i in range(size)
+    )
+    rest = "".join(
+        f'<b id="{i + 30}" B="{i + 1}" E="{(i + 1) % size + 1}"/>' for i in range(1, size)
+    )
+    first = (
+        '<b id="30" B="1" E="2" Order="2" BS="Z" ShowBondStereo="yes">'
+        '<objecttag Name="stereo"><t p="12 3"><s>(Z)</s></t></objecttag>'
+        '<objecttag Name="other"><t p="20 3"><s>note</s></t></objecttag></b>'
+    )
+    svg = render(f"<fragment>{nodes}{first}{rest}</fragment>")
+    assert "note" in set(svg.itertext())
+    assert ("(Z)" in set(svg.itertext())) == (size >= 8)

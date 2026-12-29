@@ -5,7 +5,14 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TypeAlias, TypeGuard
 
-from cdxml_om._generated.enums import BondDisplay, BondOrder, Radical
+from cdxml_om._generated.enums import (
+    BondDisplay,
+    BondOrder,
+    ExternalConnectionType,
+    PositioningType,
+    Radical,
+    SequenceType,
+)
 from cdxml_om._generated.models import (
     Arrow,
     BioShape,
@@ -13,6 +20,7 @@ from cdxml_om._generated.models import (
     Curve,
     EmbeddedObject,
     Fragment,
+    GEPPlate,
     Graphic,
     Group,
     Node,
@@ -36,6 +44,7 @@ Drawable = (
     | Bond
     | Curve
     | Graphic
+    | GEPPlate
     | Node
     | PlasmidMap
     | Spectrum
@@ -49,6 +58,54 @@ Representable = Drawable | EmbeddedObject
 
 
 Scope: TypeAlias = Page | Group | Fragment
+
+
+def hidden_terminus(node: Node) -> bool:
+    """Saved terminal atoms and their bonds can be suppressed independently of residues."""
+    if node.external_connection_type != ExternalConnectionType.TERMINUS:
+        return False
+    source = node if node.is_explicit(Node.show_sequence_termini) else node.document.root
+    return not source.show_sequence_termini
+
+
+def residue_block(text: Text) -> Node | None:
+    """Identify a generated block number, leaving ordinary residue captions alone."""
+    tag = text.parent
+    if (
+        not isinstance(tag, ObjectTag)
+        or not tag.is_explicit(ObjectTag.name)
+        or tag.name != "residueID"
+        or tag.positioning_type != PositioningType.OFFSET
+        or not tag.tracking
+    ):
+        return None
+    node = tag.parent
+    if not isinstance(node, Node) or not node.show_residue_id or node.residue_id is None:
+        return None
+    fragment = node.parent
+    if (
+        isinstance(fragment, Fragment)
+        and fragment.sequence_type == SequenceType.BIOPOLYMER
+        and fragment.number_residue_blocks
+        and text.plain_text == str(node.residue_id)
+    ):
+        return node
+    return None
+
+
+def bond_stroke_order(bond: Bond) -> BondOrder:
+    """Resolve painted multiplicity without changing the document's chemical order."""
+    order = bond.order
+    # ChemDraw can store fractional orders on ordinary strokes, stereo
+    # wedges and rings with a separate circle. A half step does not draw
+    # a dash by itself. An aromatic pair is identified by its second pen.
+    if order == BondOrder.AROMATIC and bond.display2 == BondDisplay.SOLID:
+        return BondOrder.SINGLE
+    if order == BondOrder.TWO_AND_HALF:
+        return BondOrder.DOUBLE
+    if order == BondOrder.HALF:
+        return BondOrder.SINGLE
+    return order
 
 
 def bond_display(bond: Bond) -> BondDisplay:
@@ -189,7 +246,7 @@ def attached_texts(
     """Captions drawn separately from the primary symbol or atom label."""
     if isinstance(item, (Graphic, Fragment, ObjectTag)):
         yield from item.texts
-    if isinstance(item, ObjectTag):
+    if isinstance(item, (ObjectTag, GEPPlate)):
         return
     for tag in item.object_tags:
         if style:

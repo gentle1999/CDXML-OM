@@ -48,7 +48,9 @@ def symbol_geometry(kind: SymbolType | None, a: Vec, b: Vec, width: float) -> Sy
         return _dagger(a, axis, kind == SymbolType.DOUBLE_DAGGER, width)
     if kind in (SymbolType.ELECTRON, SymbolType.LONE_PAIR):
         points = (a, b) if kind == SymbolType.LONE_PAIR else (a,)
-        dot = width * 1.6 if kind == SymbolType.LONE_PAIR else axis.length / 9
+        # For a pair the two handles are the dot centers. The diameter
+        # follows their separation, independently of the document pen.
+        dot = axis.length * (2 if kind == SymbolType.LONE_PAIR else 1) / 9
         return Symbol(
             (),
             tuple(Circle(p, dot) for p in points),

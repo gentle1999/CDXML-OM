@@ -84,9 +84,9 @@ The default tests check the hashes and retained evidence. Only `verify` runs a n
 | 可见键的端点、键级、楔形方向和交叉 / Visible bonds | 254 / 254 |
 | 嵌套片段 / Expandable fragments | 31 |
 | 600 dpi PNG / Native crop | 5512 × 3484 |
-| 整图前景 F1 / Foreground F1 | 97.131190% exact, 100% at 2 px |
+| 整图前景 F1 / Foreground F1 | 97.168860% exact, 100% at 2 px |
 | 局部对照 / Local regions | 8 / 8 at 2 px, no missed or extra foreground |
-| 负对照 / Shift the profile 0.15 cm right | 75.960411% at 2 px |
+| 负对照 / Shift the profile 0.15 cm right | 75.955304% at 2 px |
 
 2 像素容差允许前景在水平和垂直方向各偏移 2 像素。比较基于前景掩膜，不能证明逐像素颜色相等。
 重绘保留了可见内容和相应的结构，未复刻原文档的对象编号、应用警告、打印信息、旧版备用图形或自动识别的反应步骤。

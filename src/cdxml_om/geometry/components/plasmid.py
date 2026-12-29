@@ -20,11 +20,12 @@ from cdxml_om.core.geometry import BoundingBox, Point2D, Point3D
 
 from ..coordinates.bindings import CENTER, LABEL_SIZE, MAJOR, RADIUS, TAIL
 from ..graphics import stroke_geometry
-from ..graphics.strokes import Drawing
-from ..paths import Line
+from ..graphics.strokes import Drawing, Stroke
+from ..paths import Cubic, Line, Path
 from ..primitives import Vec, bounds, corners, expand, union
 from ..style import DrawingStyle
-from ..text.metrics import TextLine
+from ..text.kerning import advances
+from ..text.metrics import TextLine, anchor_fraction
 from ..text.placement import Placement, place_text
 from ..text.runs import Span, lines
 from ..text.styles import first
@@ -188,9 +189,79 @@ def _leader_end(point: Vec, ink: BoundingBox) -> Vec:
     center = Vec((ink.left + ink.right) / 2, ink.bottom - 0.325 * em)
     half_width = (ink.right - ink.left) / 2 + 2
     half_height = 0.4 * em + 2
+    return _contact(point, center, half_width, half_height)
+
+
+def _contact(point: Vec, center: Vec, half_width: float, half_height: float) -> Vec:
     delta = point - center
     scale = max(1.0, abs(delta.x) / half_width, abs(delta.y) / half_height)
     return center + delta * (1 / scale)
+
+
+def _marker_ink(caption: Caption) -> BoundingBox:
+    """Ink bounds of a marker, excluding saved line spacing and side bearings."""
+    content = caption.content
+    if isinstance(content, Placement):
+        if len(content.rows) != 1 or content.rotation:
+            return caption.ink
+        row = content.rows[0]
+    else:
+        row = content
+    if len(row.spans) != 1:
+        return caption.ink
+    span = row.spans[0]
+    s = span.text
+    if not s or span.font not in ("Times New Roman", "Arial") or span.face or not s.isascii():
+        return caption.ink
+    width = sum(advances(s, span.font, span.face, span.em))
+    x = row.origin.x - anchor_fraction(row.anchor) * width
+    # The marker line touches the printed type, including descenders and
+    # parentheses. Approximate common side bearings in units of 1/2048 em.
+    if span.font == "Times New Roman":
+        left = {"A": 16, "C": 74, "E": 42, "I": 51, "N": -27, "O": 72, "S": 128}.get(s[0], 34)
+        right = {")": 84, "I": 50, "A": 23, "a": 4}.get(s[-1], 50)
+        ascent = 1356 if any(c.isupper() for c in s) else 943
+        if any(c in "bdfhjkl()" for c in s):
+            ascent = 1422
+        elif any(c in "ACGOSQ" or c.isdigit() for c in s):
+            ascent = 1387
+        descent = 442 if any(c in "gjy" for c in s) else 438 if any(c in "pq()" for c in s) else 0
+    else:
+        left = {"A": -3, "C": 102, "I": 191, "O": 99, "S": 92}.get(s[0], 150)
+        right = {")": 74, "I": 184, "A": -3, "a": 87}.get(s[-1], 100)
+        ascent = 1466 if any(c.isupper() or c in "bdhijkl" for c in s) else 1086
+        if any(c in "CGOQSf()" for c in s):
+            ascent = 1491
+        descent = 431 if any(c in "gjpqy()" for c in s) else 0
+    unit = span.em / 2048
+    return BoundingBox(
+        x + left * unit,
+        row.origin.y - ascent * unit,
+        x + width - right * unit,
+        row.origin.y + descent * unit,
+    )
+
+
+def _attached_leader(drawing: Drawing, point: Vec, caption: Caption) -> Drawing:
+    """Reconstruct a straight marker leader. Preserve any authored control handles."""
+    (stroke,) = drawing.strokes
+    path = stroke.shape
+    if (
+        not isinstance(path, Path)
+        or path.closed
+        or len(path.segments) != 1
+        or not isinstance(edge := path.segments[0], Cubic)
+        or edge.first != path.start
+        or edge.second != edge.end
+        or stroke.heads
+        or drawing.filled
+    ):
+        return drawing
+    lo, hi = corners(expand(_marker_ink(caption), 0.125))
+    center, half = (lo + hi) * 0.5, (hi - lo) * 0.5
+    tip = _contact(point, center, half.x, half.y)
+    box = expand(bounds((point, tip)), drawing.width / 2)
+    return Drawing((Stroke(Line(point, tip)),), drawing.width, box, drawing.dash, outline=box)
 
 
 def _marker(style: DrawingStyle, obj: PlasmidMap, ring: Ring, marker: PlasmidMarker) -> Marker:
@@ -212,6 +283,8 @@ def _marker(style: DrawingStyle, obj: PlasmidMap, ring: Ring, marker: PlasmidMar
             if curve.visible:
                 with style.reading(curve):
                     drawing = stroke_geometry(curve, style)
+                    if caption and marker.marker_offset is not None and len(marker.curves) == 1:
+                        drawing = _attached_leader(drawing, point, caption)
                     curves.append((curve, drawing))
                     extent.append(drawing.frame)
     elif marker.arrows:

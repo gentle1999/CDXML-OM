@@ -34,7 +34,7 @@ def _narrow_ring(document: CDXMLDocument) -> None:
 
 
 def _outer_track(document: CDXMLDocument) -> None:
-    target(document, Bond, 86797).double_position = DoublePosition.RIGHT
+    target(document, Bond, 86797).double_position = DoublePosition.LEFT
 
 
 def _literal_delta(document: CDXMLDocument) -> None:

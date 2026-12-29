@@ -862,6 +862,8 @@ class CDXMLDocument:
         padding: float = 2.0,
         strict: bool = False,
         raster_size: tuple[int, int] | None = None,
+        transparent_background: bool = False,
+        source_color_space: Literal["srgb", "mac-generic-rgb"] = "srgb",
     ) -> str:
         """Render a logical page (numbered from 1) to standalone SVG in points.
 
@@ -869,7 +871,10 @@ class CDXMLDocument:
         and hydrogen dots to a ChemDraw export. The automatic frame also
         accounts for graphic margins and pen widths on a known pixel grid.
         A BoundingBox frame uses fixed coordinates in points. Use padding=0
-        to preserve an already padded frame across edits.
+        to preserve an already padded frame across edits. Set transparent_background
+        to omit the paper colour while retaining object and cell fills.
+        Select source_color_space="mac-generic-rgb" for ChemDraw Mac paints.
+        The default interprets the document RGB values as sRGB.
         """
         self.__cdxml_check_unrestricted__()
         from cdxml_om.svg import render_page
@@ -882,6 +887,8 @@ class CDXMLDocument:
             frame=frame,
             strict=strict,
             raster_size=raster_size,
+            transparent_background=transparent_background,
+            source_color_space=source_color_space,
         ).svg
 
     @operation

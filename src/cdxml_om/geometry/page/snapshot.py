@@ -116,6 +116,8 @@ Entry = tuple[CDXMLElement, ResolvedItem]
 
 def _nodes(owner: Scope, node: Node, labels: NodeLabels, center: Vec) -> Iterator[Entry]:
     boxes = [bounds((center,))]
+    if labels.highlight:
+        boxes.append(labels.highlight.frame)
     value = None
     for text, placed in labels.explicit:
         yield text, _label(owner, text, placed)

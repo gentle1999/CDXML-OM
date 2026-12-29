@@ -180,7 +180,7 @@ def test_a_branch_can_change_the_far_label_without_moving_either_double_bond_ato
         with doc.transaction():
             branch.geometry.position = (30, 58)
             assert baseline() == 45.7
-            edge.double_position = DoublePosition.LEFT
+            edge.double_position = DoublePosition.RIGHT
             assert baseline() == 42.1
             edge.bond_spacing = 25
             assert baseline() == 41.4
@@ -190,6 +190,63 @@ def test_a_branch_can_change_the_far_label_without_moving_either_double_bond_ato
     assert baseline() == 42.1
     branch.geometry.position = (30, 58)
     assert baseline() == 45.7
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize(
+    ("dy", "manual", "automatic"),
+    [(0, False, True), (0, True, False), (-1.8, False, False), (3, False, False)],
+)
+def test_terminal_oxygen_follows_the_rail_midline_only_from_the_atom_anchor(
+    reverse, dy, manual, automatic
+):
+    begin, end = (5, 4) if reverse else (4, 5)
+    note = '<annotation Keyword="cdxml-om.role" Content="manual-label"/>' if manual else ""
+    doc = CDXMLDocument.from_string(
+        '<CDXML LineWidth=".6" BondSpacing="18"><page><fragment id="2">'
+        '<n id="3" p="30 22"/><n id="4" p="40 40"/>'
+        '<n id="5" p="60 40" Element="8" NumHydrogens="0">'
+        f'<t p="56.11 {43.9 + dy}" BoundingBox="56.11 {35.38 + dy} 63.89 {44 + dy}" '
+        f'LabelAlignment="Left"><s size="10" face="96">O</s>{note}</t></n>'
+        f'<b B="3" E="4" id="6"/><b B="{begin}" E="{end}" Order="2" id="7"/>'
+        "</fragment></page></CDXML>"
+    )
+
+    def baseline():
+        return float(_warm(doc).find(".//{*}text").get("y"))
+
+    raw = doc.to_string()
+    assert baseline() == pytest.approx(42.1 if automatic else 43.9 + dy)
+    assert doc.to_string() == raw
+    doc.get(Node, 3).geometry.position = (30, 58)
+    assert baseline() == pytest.approx(45.7 if automatic else 43.9 + dy)
+    doc.get(Bond, 7).double_position = DoublePosition.CENTER
+    assert baseline() == pytest.approx(43.9 + dy)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_cyclic_return_and_branch_on_one_side_of_a_terminal_double(reverse):
+    begin, end = (2, 1) if reverse else (1, 2)
+    doc = CDXMLDocument.from_string(
+        '<CDXML BondLength="30" BondSpacing="12" LineWidth="1" LabelSize="10">'
+        '<page><fragment><n id="1" p="417.55 536.71"/>'
+        '<n id="2" p="417.55 506.71" Element="8" NumHydrogens="0"/>'
+        '<n id="3" p="391.57 551.71"/><n id="4" p="71.76 551.71"/>'
+        '<b B="1" E="4" Connectivity="Cyclic"/><b B="1" E="3"/>'
+        f'<b id="5" B="{begin}" E="{end}" Order="2"/></fragment></page></CDXML>'
+    )
+
+    def check(left, right):
+        page = _warm(doc)
+        rails = page.findall(".//*[@data-cdxml-id='5']/{*}line")
+        assert sorted(float(line.get("x1")) for line in rails) == pytest.approx([left, right])
+        assert float(page.find(".//{*}text").get("x")) == pytest.approx((left + right) / 2)
+
+    check(413.95, 417.55)
+    doc.get(Node, 3).geometry.position = (443.53, 551.71)
+    check(415.75, 419.35)
+    doc.get(Node, 4).geometry.position = (671.76, 551.71)
+    check(417.55, 421.15)
 
 
 def test_generic_pitch_and_chain_type_invalidate_an_existing_return():

@@ -9,14 +9,16 @@ from lxml import etree
 
 from cdxml_om._generated.enums import ArrowheadType
 from cdxml_om.core.geometry import BoundingBox
+from cdxml_om.geometry.graphics.arcs import QUARTER_REACH
 from cdxml_om.geometry.graphics.heads import Head
-from cdxml_om.geometry.primitives import number
+from cdxml_om.geometry.paths import Cubic, Path
+from cdxml_om.geometry.primitives import Vec, number
 from cdxml_om.geometry.structure.patterns import UNITS_PER_POINT, fixed
 
-from ._xml import child, path, path_data
+from ._xml import SVG, child, path, path_data
 
 
-def _pixel_step(points: float, scale: float) -> float:
+def pixel_step(points: float, scale: float) -> float:
     # Whole-pixel viewport dimensions slightly perturb the effective density.
     # Recover whole dots per inch for rounding, then place the interval with
     # the actual SVG scale. Native half pixels round up after 16.16 truncation.
@@ -44,8 +46,10 @@ class GraphicOutline:
     rounded: bool = False
 
     def apply(self, dpi: int) -> None:
-        if self.stroke is not None:
-            self.apply_pen(_pixel_step(self.width, dpi / 72), dpi)
+        # Zero is a fill-only silhouette. Quantising it as a thin pen
+        # would add a one-pixel outline to every solid curve.
+        if self.stroke is not None and self.width > 0:
+            self.apply_pen(pixel_step(self.width, dpi / 72), dpi)
 
     def apply_pen(self, width: float, dpi: int) -> None:
         assert self.stroke is not None
@@ -62,19 +66,21 @@ class FixedDashes:
     corner_radius: float = 0
     under_head: bool = False
 
-    def apply(self, scale: float | None) -> None:
+    def apply(self, scale: float | None, *, tangent_start: bool = False) -> None:
         step = max(0.1, self.step)
         diameter = self.cap_width
         if scale is not None:
             # ChemDraw rounds one on/off interval in pixels before repeating it.
-            step = _pixel_step(step, scale)
+            step = pixel_step(step, scale)
             if diameter:
-                diameter = _pixel_step(diameter, scale)
+                diameter = pixel_step(diameter, scale)
             if self.under_head:
                 # A dashed equilibrium shaft starts one pixel inside the head.
                 self.element.set("stroke-dashoffset", number(1 / scale))
+            elif self.corner_radius and tangent_start:
+                self._tangent_path()
             elif self.corner_radius:
-                # The raster stroke begins one flattened segment before the
+                # On older grids the stroke begins one flattened segment before the
                 # tangent. Subdivide until the sagitta is below 1/6 pixel.
                 angle = pi / 2
                 while self.corner_radius * scale * (1 - cos(angle / 2)) > 1 / 6:
@@ -85,6 +91,31 @@ class FixedDashes:
         ink = max(0, step - self.cap_width)
         gap = step + max(step, diameter) - ink
         self.element.set("stroke-dasharray", f"{number(ink)} {number(gap)}")
+
+    def _tangent_path(self) -> None:
+        """Keep a continuous dash phase through the four native rounded corners."""
+        # The local rect starts at (0, 0) and its transform sets the seam.
+        # SVG engines measure long corners with different chord tolerances.
+        # Sixteen cubic pieces per corner keep the cumulative drift below a
+        # pixel on the 300 dpi export grid without flattening the outline.
+        rect = self.element
+        w, h = float(rect.attrib.pop("width")), float(rect.attrib.pop("height"))
+        r = min(self.corner_radius, w / 2, h / 2)
+        pos, direction = Vec(r, 0), Vec(1, 0)
+        parts: list[Vec | Cubic] = []
+        for length in (w, h, w, h):
+            pos += direction * (length - 2 * r)
+            parts.append(pos)
+            normal = direction.right()
+            end = pos + (direction + normal) * r
+            reach = r * QUARTER_REACH
+            arc = Cubic(pos + direction * reach, end - normal * reach, end)
+            parts.extend(arc.subdivide(pos, 4))
+            pos, direction = end, normal
+        rect.tag = f"{{{SVG}}}path"
+        for key in ("x", "y", "rx"):
+            del rect.attrib[key]
+        rect.set("d", path_data(Path(Vec(r, 0), tuple(parts), closed=True)))
 
     def _leading_segment(self, angle: float, step: float) -> None:
         # An SVG rect starts at the tangent. The offset above advances the
@@ -121,7 +152,7 @@ def paint_head(
         path(item, d, color, width)
     elif head.kind is ArrowheadType.HOLLOW:
         path(item, d, color, width, fill="#ffffff")
-    elif head.curved:
+    elif head.solid:
         shape = path(item, d, color, 0, fill=color)
         if full_heads is not None:
             # A miter would extend the one-pixel outline beyond the tip.

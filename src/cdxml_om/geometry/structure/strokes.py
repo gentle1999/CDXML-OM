@@ -14,12 +14,53 @@ from cdxml_om.core.geometry import BoundingBox
 from ..graphics.heads import Arrowhead, Head
 from ..paths import Line, Path, wave
 from ..primitives import Vec, bounds, expand, grid_units
-from ..style import DrawingStyle
+from ..style import DrawingStyle, fixed_bond_spacing
 from ..text.ink import LabelInk
 from .crossings import Crossing, clipped_outline, segments
 from .patterns import wavy_bond
 
 HASHED = (Display.WEDGED_HASH_BEGIN, Display.WEDGED_HASH_END, Display.HASH)
+
+
+@dataclass(frozen=True, slots=True)
+class Highlight:
+    """Background ink for a bond, an atom, or an entire multi-letter label."""
+
+    start: Vec
+    end: Vec
+    radius: float
+    cap: Vec | None = None
+
+    @property
+    def frame(self) -> BoundingBox:
+        if self.cap:
+            return bounds((self.start - self.cap, self.end + self.cap))
+        return expand(bounds((self.start, self.end)), self.radius)
+
+    @staticmethod
+    def pen(style: DrawingStyle, width: float, bold: float) -> float:
+        # All highlights share the document's nominal double-bond pitch,
+        # including those on unusually long, short or single bonds.
+        root = style.root
+        gap = fixed_bond_spacing(root.bond_spacing_abs, root.bond_spacing)
+        if not gap and root.bond_length and root.bond_spacing:
+            gap = root.bond_length * root.bond_spacing / 100
+        return (3 * gap + width) / 2 if gap else max(2 * bold, 3 * width)
+
+    @classmethod
+    def atom(cls, point: Vec, radius: float, box: BoundingBox | None, *, single: bool) -> Highlight:
+        if not box:
+            return cls(point, point, radius)
+        center = Vec((box.left + box.right) / 2, (box.top + box.bottom) / 2)
+        dx, dy = (box.right - box.left) / 2, (box.bottom - box.top) / 2
+        if single:
+            return cls(center, center, max(dx, dy) + radius / 2 + 0.6)
+        # The semicircles on long formulas are compressed along the line.
+        # Stacked H labels use the same construction turned through 90°.
+        half = min(dx, dy) + radius / 2
+        axis = Vec(dx, 0) if dx >= dy else Vec(0, dy)
+        cap = Vec(half / 2, half) if dx >= dy else Vec(half, half / 2)
+        return cls(center - axis, center + axis, half, cap)
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,6 +128,7 @@ class Contact:
     label: LabelInk | None
     gap: float
     joined: bool
+    width: float
 
     @property
     def point(self) -> Vec:

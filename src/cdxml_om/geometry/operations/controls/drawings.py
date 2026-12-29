@@ -39,7 +39,7 @@ from ...coordinates.bindings import (
 )
 from ...coordinates.state import ControlKey, Handle
 from ...graphics.arrows import Shaft, arc_center, companion_shaft
-from ...graphics.shapes import Shape, rectangle_residual
+from ...graphics.shapes import Shape, oval_axes, rectangle_residual
 from ...page.bounds import FrameOrigin, drawing_frame
 from ...primitives import Vec, bounds, corners, displaced_edges, rounded
 from ...structure.labels import NodeLabels
@@ -96,8 +96,21 @@ class BioShapeControls(Controls[BioShape]):
         BioShape.line_width,
         BioShape.bold_width,
         BioShape.line_type,
+        BioShape.fill_type,
         BioShape.neck_width,
         BioShape.enzyme_receptor_size,
+        BioShape.membrane_element_size,
+        BioShape.membrane_start_angle,
+        BioShape.membrane_end_angle,
+        BioShape.dna_wave_length,
+        BioShape.dna_wave_height,
+        BioShape.dna_wave_offset,
+        BioShape.dna_wave_width,
+        BioShape.pipe_width,
+        BioShape.cylinder_width,
+        BioShape.cylinder_height,
+        BioShape.cylinder_distance,
+        BioShape.helix_protein_extra,
     )
 
     def box_role(self, present: Presence) -> Role:
@@ -424,7 +437,10 @@ class ShaftControls(DrawingControls[Arrow | Graphic]):
             Graphic.bracket_type,
             Graphic.lip_size,
             Graphic.rectangle_type,
+            Graphic.oval_type,
             Graphic.corner_radius,
+            Graphic.orbital_type,
+            Graphic.shadow_size,
         ),
     )
 
@@ -432,9 +448,10 @@ class ShaftControls(DrawingControls[Arrow | Graphic]):
         item = self.item
         if slot is BOX and isinstance(item, Graphic) and view.coords.role(item) is Role.HANDLES:
             if axes := view.coords.axes(item):
-                oriented = axes.perpendicular()
                 bounds = (
-                    oriented.ellipse_box if item.graphic_type is GraphicType.OVAL else oriented.box
+                    oval_axes(axes).perpendicular().ellipse_box
+                    if item.graphic_type is GraphicType.OVAL
+                    else axes.perpendicular().box
                 )
                 return Reference(bounds, (item,))
             return None
@@ -635,6 +652,8 @@ class CurveControls(DrawingControls[Curve]):
         affects(
             Effect.DRAWING,
             Curve.closed,
+            Curve.curve_type,
+            Curve.fill_type,
             Curve.head_size,
             Curve.head_center_size,
             Curve.head_width,

@@ -180,6 +180,7 @@ class TextControls(Controls[Text]):
             Text.label_alignment,
             Text.line_height,
             Text.line_starts,
+            Text.word_wrap_width,
         ),
     )
 
@@ -391,7 +392,7 @@ class TagControls(Controls[ObjectTag]):
     def effect(self, key: str) -> Effect:
         result = super().effect(key)
         if result is Effect.PLATE and not isinstance(self.item.parent, TLCSpot):
-            return Effect.NONE
+            return Effect.VISIBILITY if isinstance(self.item.parent, Node) else Effect.NONE
         return result
 
     def anchor(self, view: Selection) -> Vec | None:

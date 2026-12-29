@@ -173,7 +173,8 @@ def test_nonpaired_heads_do_not_gain_equilibrium_extensions() -> None:
         root='LineWidth="1"',
     )
     assert len(by_id(svg, 2)) == 2 and len(by_id(svg, 3)) == 4
-    for shape in svg.iter(NS + "path"):
+    assert _tip(by_id(svg, 2)[1]) == (220, 120.5)
+    for shape in by_id(svg, 3).iter(NS + "path"):
         assert " C " not in shape.attrib["d"]
         assert "L 220 " in shape.attrib["d"] or "L 100 " in shape.attrib["d"]
 
@@ -182,3 +183,15 @@ def test_malformed_ratio_is_reported() -> None:
     doc = _pair(attributes='ArrowEquilibriumRatio="-1"')
     with pytest.raises(SVGRenderError, match="arrow dimension"):
         doc.to_svg(strict=True)
+
+
+@pytest.mark.parametrize("end,tip_y,join", [("Head", 10.5, 2.5), ("Tail", 9.5, 3.5)])
+@pytest.mark.parametrize("side", ["HalfLeft", "HalfRight"])
+def test_short_spin_heads_leave_a_shaft_and_meet_one_edge(end, tip_y, join, side):
+    svg = render(f"""<arrow id="6" Tail3D="0 10 0" Head3D="6 10 0"
+        Arrowhead{end}="{side}" ArrowheadType="Solid" HeadSize="1000"
+        ArrowheadCenterSize="875" ArrowheadWidth="250" LineWidth="1"/>""")
+    shaft, head = by_id(svg, 6)
+    assert coords(shaft) == (0 if end == "Head" else 6, 10, join, 10)
+    assert _tip(head) == (6 if end == "Head" else 0, tip_y if side == "HalfLeft" else 20 - tip_y)
+    assert " C " in head.get("d")

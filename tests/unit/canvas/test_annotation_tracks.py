@@ -21,9 +21,11 @@ SOURCE = (
 
 
 @pytest.mark.parametrize("reopen", [False, True])
-@pytest.mark.parametrize("order", ["2", "3", "1.5"])
-def test_scaling_uses_each_ends_own_minimum_track_gap(order, reopen):
-    board = Canvas.from_string(SOURCE.replace('Order="2"', f'Order="{order}"'), unit="pt")
+@pytest.mark.parametrize(
+    "attrs", ['Order="2"', 'Order="3"', 'Order="1.5" Display2="Dash"', 'Order="2.5"']
+)
+def test_scaling_uses_each_ends_own_minimum_track_gap(attrs, reopen):
+    board = Canvas.from_string(SOURCE.replace('Order="2"', attrs), unit="pt")
     for factor, y in ((1.2, 92.28), (1 / 1.2, 93)):
         # At 18% the gap increases from 3.60 to 4.32 pt. Using the scaled
         # pen for the old stroke would incorrectly raise its minimum to 3.90.

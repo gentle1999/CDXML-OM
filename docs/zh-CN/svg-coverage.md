@@ -45,7 +45,7 @@
 
 | 原图前景 | SVG 前景 | 重合 | 超容差漏画 | 超容差多画 | 零容差 F1 | 2 px F1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4,026,950 | 4,008,633 | 3,883,383 | 0 | 0 | 96.65% | 100.00% |
+| 4,026,950 | 4,009,476 | 3,885,042 | 0 | 0 | 96.69% | 100.00% |
 
 ## 局部对照
 
@@ -56,7 +56,7 @@ Chromium `149.0.7827.55`
 | 样例 | 检查范围 | 零容差 F1 | 2 px F1 | 负对照 | 负对照结果 |
 | --- | --- | --- | --- | --- | --- |
 | mol-basic-linear | 单键与末端 OH | 94.69% | 100.00% | 去掉 OH 中的 H | 68.01% |
-| mol-basic-branched | 支链骨架的 20 条键线 | 100.00% | 100.00% | 隐藏下方支链 | 16.12% |
+| mol-basic-branched | 支链骨架的 20 条键线 | 100.00% | 100.00% | 隐藏下方支链 | 0.00% |
 | mol-salt-multi-fragment | Na、Cl 与独立正负号 | 96.90% | 100.00% | 隐藏独立的正号 | 0.00% |
 | mol-formal-charge-zwitterion | 两性离子的带圈正负号 | 92.58% | 100.00% | 隐藏带圈正号 | 0.00% |
 | mol-isotope-13c | ¹³CH₂ 的上标与下标 | 86.15% | 100.00% | 将 13 移到基线 | 26.54% |
@@ -66,12 +66,12 @@ Chromium `149.0.7827.55`
 | mol-radical-methyl | 甲基自由基点 | 93.79% | 100.00% | 将自由基点移到基线 | 0.00% |
 | mol-query-atom-element-list | 元素包含和排除列表 | 87.91% | 100.00% | 去掉排除列表中的 NOT | 41.81% |
 | mol-query-atom-wildcard | X、M、CYC、A 查询标签 | 91.99% | 100.00% | CYC 改为 X | 20.88% |
-| B13 | 单键或双键查询标签 S/D | 85.15% | 100.00% | S/D 改为 S | 60.08% |
+| B13 | 单键或双键查询标签 S/D | 84.98% | 100.00% | S/D 改为 S | 60.08% |
 | B14 | 稠环骨架的 11 条键线 | 95.24% | 100.00% | 漏画两环的共用边 | 0.00% |
 | B01 | 实心楔形键 | 99.46% | 100.00% | 改成普通单键 | 83.79% |
 | B02 | 虚线楔形键 | 98.70% | 100.00% | 改成普通单键 | 68.44% |
-| B03 | 已保存的 (R) 与 (S) 标签 | 92.50% | 100.00% | 漏画保存的立体标签 | 82.17% |
-| B04 | 双键的 (E) 与 (Z) 标签 | 94.15% | 100.00% | 漏画保存的立体标签 | 88.47% |
+| B03 | 已保存的 (R) 与 (S) 标签 | 94.94% | 100.00% | 漏画保存的立体标签 | 82.17% |
+| B04 | 双键的 (E) 与 (Z) 标签 | 95.80% | 100.00% | 漏画保存的立体标签 | 88.47% |
 | B15 | 异侧布局的交叉双键 | 99.18% | 100.00% | 改成平行双键 | 41.02% |
 | B16 | 绝对立体标记 abs | 94.65% | 100.00% | 漏画 abs | 58.85% |
 | B17 | 两个 &1 立体组标签 | 94.60% | 100.00% | 两处 &1 都改为 or1 | 81.01% |
@@ -124,11 +124,11 @@ Chromium `149.0.7827.55`
 | SDK | SDK 光谱探针的四个等间距采样点 | 98.71% | 100.00% | 对调中间两个采样值 | 44.19% |
 | N48 | 通路箭头左侧的单底物酶轮廓 | 99.33% | 100.00% | 隐藏酶图形 | 0.00% |
 | N48 | 通路箭头右侧的受体轮廓 | 98.42% | 100.00% | 隐藏受体图形 | 0.00% |
-| N49 | 质粒圆环与 54° 空心区段箭头 | 98.91% | 100.00% | 将区段缩短至 18° | 63.39% |
-| N49 | 圆环上方的 M1 标记与引线 | 97.10% | 100.00% | 去掉 M1 与引线 | 44.35% |
-| FigS27 | ColoredMolecularArea 104198 填色轮廓 | 99.56% | 100.00% | 去掉填色 | 28.48% |
+| N49 | 质粒圆环与 54° 空心区段箭头 | 99.69% | 100.00% | 将区段缩短至 18° | 63.39% |
+| N49 | 圆环上方的 M1 标记与引线 | 96.99% | 100.00% | 去掉 M1 与引线 | 44.35% |
+| FigS27 | ColoredMolecularArea 104198 填色轮廓 | 99.54% | 100.00% | 去掉填色 | 28.46% |
 | FigS27 | 过渡态双剑号 ‡ 81927 | 93.70% | 100.00% | 隐藏双剑号 | 0.00% |
-| FigS27 | 弧形箭头 104219 的方向 | 88.18% | 100.00% | 反转弧线的弯曲方向 | 43.92% |
+| FigS27 | 弧形箭头 104219 的方向 | 88.42% | 100.00% | 反转弧线的弯曲方向 | 43.92% |
 | FigS27 | 箭头 104212 替代旧图形 104137 | 96.15% | 100.00% | 去掉替代箭头 104212 的尖端 | 76.37% |
 | FigS27 | 环内双键 3112 的 2.43 点间距 | 94.97% | 100.00% | 双键间距减至 1.5 点 | 58.94% |
 | FigS27 | 通向 Li 的键 81807 分成三段虚线 | 88.67% | 100.00% | 改成四段虚线 | 60.50% |
@@ -139,7 +139,7 @@ Chromium `149.0.7827.55`
 | FigS31 | 虚线圆角框 63929 的左边 | 97.86% | 100.00% | 框线间距增至 2.7 点 | 61.78% |
 | FigS31 | 虚线圆角框 63929 的右边 | 100.00% | 100.00% | 框线间距增至 2.7 点 | 35.33% |
 | FigS31 | 虚线圆角框 63929 的顶边 | 90.83% | 100.00% | 框线间距增至 2.7 点 | 70.38% |
-| FigS31 | ΔG、kcal/mol 与希腊字母 | 91.91% | 100.00% | 将 Δ 误画成拉丁字母 D | 53.29% |
+| FigS31 | ΔG、kcal/mol 与希腊字母 | 92.58% | 100.00% | 将 Δ 误画成拉丁字母 D | 53.34% |
 
 ## 分子与标签
 
@@ -182,7 +182,7 @@ Chromium `149.0.7827.55`
 | 甲基自由基点<br>`mol-radical-methyl` | [CDXML](../../tests/fixtures/chemdraw/manual/molecules/mol-radical-methyl.cdxml) [PNG](../../tests/fixtures/svg/reference/mol-radical-methyl.png) | 回归通过 | 93.34% | 100.00% | mol-radical-methyl 100.00% |
 | 元素包含和排除列表<br>`mol-query-atom-element-list` | [CDXML](../../tests/fixtures/chemdraw/manual/molecules/mol-query-atom-element-list.cdxml) [PNG](../../tests/fixtures/svg/reference/mol-query-atom-element-list.png) | 回归通过 | 93.41% | 100.00% | mol-query-atom-element-list 100.00% |
 | X、M、CYC、A 查询标签<br>`mol-query-atom-wildcard` | [CDXML](../../tests/fixtures/chemdraw/manual/molecules/mol-query-atom-wildcard.cdxml) [PNG](../../tests/fixtures/svg/reference/mol-query-atom-wildcard.png) | 回归通过 | 96.36% | 100.00% | mol-query-atom-wildcard 100.00% |
-| 单键或双键查询标签 S/D<br>`mol-query-bond-order` | [B13](../../tests/fixtures/chemdraw/experiments/02/saved/B13.cdxml) [PNG](../../tests/fixtures/svg/reference/B13.png) · [C13](../../tests/fixtures/chemdraw/experiments/02/saved/C13.cdxml) [PNG](../../tests/fixtures/svg/reference/C13.png) | 回归通过 | 95.00% / 95.60% | 100.00% / 100.00% | B13 100.00% |
+| 单键或双键查询标签 S/D<br>`mol-query-bond-order` | [B13](../../tests/fixtures/chemdraw/experiments/02/saved/B13.cdxml) [PNG](../../tests/fixtures/svg/reference/B13.png) · [C13](../../tests/fixtures/chemdraw/experiments/02/saved/C13.cdxml) [PNG](../../tests/fixtures/svg/reference/C13.png) | 回归通过 | 94.95% / 95.52% | 100.00% / 100.00% | B13 100.00% |
 | 稠环骨架的 11 条键线<br>`mol-coordinate-ring-system` | [B14](../../tests/fixtures/chemdraw/experiments/02/saved/B14.cdxml) [PNG](../../tests/fixtures/svg/reference/B14.png) · [C14](../../tests/fixtures/chemdraw/experiments/02/saved/C14.cdxml) [PNG](../../tests/fixtures/svg/reference/C14.png) | 回归通过 | 97.96% / 98.29% | 100.00% / 100.00% | B14 100.00% |
 
 ## 立体化学
@@ -208,8 +208,8 @@ Chromium `149.0.7827.55`
 | --- | --- | --- | --- | --- | --- |
 | 实心楔形键<br>`stereo-wedge-bond` | [B01](../../tests/fixtures/chemdraw/experiments/02/saved/B01.cdxml) [PNG](../../tests/fixtures/svg/reference/B01.png) · [C01](../../tests/fixtures/chemdraw/experiments/02/saved/C01.cdxml) [PNG](../../tests/fixtures/svg/reference/C01.png) | 回归通过 | 97.16% / 97.22% | 100.00% / 100.00% | B01 100.00% |
 | 虚线楔形键<br>`stereo-hash-bond` | [B02](../../tests/fixtures/chemdraw/experiments/02/saved/B02.cdxml) [PNG](../../tests/fixtures/svg/reference/B02.png) · [C02](../../tests/fixtures/chemdraw/experiments/02/saved/C02.cdxml) [PNG](../../tests/fixtures/svg/reference/C02.png) | 回归通过 | 96.71% / 96.76% | 100.00% / 100.00% | B02 100.00% |
-| 已保存的 (R) 与 (S) 标签<br>`stereo-rs-labels` | [B03](../../tests/fixtures/chemdraw/experiments/02/saved/B03.cdxml) [PNG](../../tests/fixtures/svg/reference/B03.png) · [C03](../../tests/fixtures/chemdraw/experiments/02/saved/C03.cdxml) [PNG](../../tests/fixtures/svg/reference/C03.png) | 回归通过 | 94.83% / 94.67% | 100.00% / 100.00% | B03 100.00% |
-| 双键的 (E) 与 (Z) 标签<br>`stereo-ez-double-bonds` | [B04](../../tests/fixtures/chemdraw/experiments/02/saved/B04.cdxml) [PNG](../../tests/fixtures/svg/reference/B04.png) · [C04](../../tests/fixtures/chemdraw/experiments/02/saved/C04.cdxml) [PNG](../../tests/fixtures/svg/reference/C04.png) | 回归通过 | 95.28% / 97.02% | 100.00% / 100.00% | B04 100.00% |
+| 已保存的 (R) 与 (S) 标签<br>`stereo-rs-labels` | [B03](../../tests/fixtures/chemdraw/experiments/02/saved/B03.cdxml) [PNG](../../tests/fixtures/svg/reference/B03.png) · [C03](../../tests/fixtures/chemdraw/experiments/02/saved/C03.cdxml) [PNG](../../tests/fixtures/svg/reference/C03.png) | 回归通过 | 95.61% / 95.50% | 100.00% / 100.00% | B03 100.00% |
+| 双键的 (E) 与 (Z) 标签<br>`stereo-ez-double-bonds` | [B04](../../tests/fixtures/chemdraw/experiments/02/saved/B04.cdxml) [PNG](../../tests/fixtures/svg/reference/B04.png) · [C04](../../tests/fixtures/chemdraw/experiments/02/saved/C04.cdxml) [PNG](../../tests/fixtures/svg/reference/C04.png) | 回归通过 | 96.39% / 98.19% | 100.00% / 100.00% | B04 100.00% |
 | 异侧布局的交叉双键<br>`stereo-crossed-double-bond` | [B15](../../tests/fixtures/chemdraw/experiments/02/saved/B15.cdxml) [PNG](../../tests/fixtures/svg/reference/B15.png) · [C15](../../tests/fixtures/chemdraw/experiments/02/saved/C15.cdxml) [PNG](../../tests/fixtures/svg/reference/C15.png) | 回归通过 | 98.38% / 98.57% | 100.00% / 100.00% | B15 100.00% |
 | 绝对立体标记 abs<br>`stereo-enhanced-abs` | [B16](../../tests/fixtures/chemdraw/experiments/02/saved/B16.cdxml) [PNG](../../tests/fixtures/svg/reference/B16.png) · [C16](../../tests/fixtures/chemdraw/experiments/02/saved/C16.cdxml) [PNG](../../tests/fixtures/svg/reference/C16.png) | 回归通过 | 96.57% / 96.49% | 100.00% / 100.00% | B16 100.00% |
 | 两个 &1 立体组标签<br>`stereo-enhanced-and` | [B17](../../tests/fixtures/chemdraw/experiments/02/saved/B17.cdxml) [PNG](../../tests/fixtures/svg/reference/B17.png) · [C17](../../tests/fixtures/chemdraw/experiments/02/saved/C17.cdxml) [PNG](../../tests/fixtures/svg/reference/C17.png) | 回归通过 | 96.91% / 97.05% | 100.00% / 100.00% | B17 100.00% |
@@ -367,8 +367,8 @@ Chromium `149.0.7827.55`
 | SDK 光谱探针的四个等间距采样点<br>`advanced-spectrum` | [SDK](../../examples/render_samples/probe_spectrum_sdk_required_fields.cdxml) [PNG](../../tests/fixtures/svg/reference/SDK.png) | 回归通过 | 95.52% | 100.00% | SDK 100.00% |
 | 通路箭头左侧的单底物酶轮廓<br>`advanced-bio-shape-pathway` | [N48](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-bio-shape-pathway.cdxml) [PNG](../../tests/fixtures/svg/reference/N48.png) | 回归通过 | 97.83% | 100.00% | N48 100.00% |
 | 通路箭头右侧的受体轮廓<br>`advanced-bio-receptor` | [N48](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-bio-shape-pathway.cdxml) [PNG](../../tests/fixtures/svg/reference/N48.png) | 回归通过 | 97.83% | 100.00% | N48 100.00% |
-| 质粒圆环与 54° 空心区段箭头<br>`advanced-plasmid-map` | [N49](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../../tests/fixtures/svg/reference/N49.png) | 回归通过 | 97.20% | 100.00% | N49 100.00% |
-| 圆环上方的 M1 标记与引线<br>`advanced-plasmid-marker` | [N49](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../../tests/fixtures/svg/reference/N49.png) | 回归通过 | 97.20% | 100.00% | N49 100.00% |
+| 质粒圆环与 54° 空心区段箭头<br>`advanced-plasmid-map` | [N49](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../../tests/fixtures/svg/reference/N49.png) | 回归通过 | 97.58% | 100.00% | N49 100.00% |
+| 圆环上方的 M1 标记与引线<br>`advanced-plasmid-marker` | [N49](../../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../../tests/fixtures/svg/reference/N49.png) | 回归通过 | 97.58% | 100.00% | N49 100.00% |
 
 ## 势能面图
 
@@ -391,14 +391,14 @@ Feng et al. · © 2026 The Authors · [CC BY 4.0 · 来源和许可](../../tests
 | 箭头 104212 替代旧图形 104137<br>`energy-superseded` | [FigS27](../../tests/fixtures/literature/feng-2026/FigS27.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS27.png) | 回归通过 | 95.92% | 100.00% | FigS27 100.00% |
 | 环内双键 3112 的 2.43 点间距<br>`energy-ring-spacing` | [FigS27](../../tests/fixtures/literature/feng-2026/FigS27.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS27.png) | 回归通过 | 95.92% | 100.00% | FigS27 100.00% |
 | 通向 Li 的键 81807 分成三段虚线<br>`energy-dashed-bond` | [FigS27](../../tests/fixtures/literature/feng-2026/FigS27.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS27.png) | 回归通过 | 95.92% | 100.00% | FigS27 100.00% |
-| 蓝线 82027 在红线 82173 下方断开<br>`energy-crossing` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| 虚线键 85948 从粗双键 85952 下方穿过<br>`energy-dashed-crossing` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| 共轭环双键 86797 的内侧笔画<br>`energy-conjugation` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| 虚线圆角框 63929 的底边<br>`energy-dashed-frame` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| 虚线圆角框 63929 的左边<br>`energy-dashed-frame-side` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| 虚线圆角框 63929 的右边<br>`energy-dashed-frame-right` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| 虚线圆角框 63929 的顶边<br>`energy-dashed-frame-top` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
-| ΔG、kcal/mol 与希腊字母<br>`energy-labels` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.17% | 100.00% | FigS31 100.00% |
+| 蓝线 82027 在红线 82173 下方断开<br>`energy-crossing` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| 虚线键 85948 从粗双键 85952 下方穿过<br>`energy-dashed-crossing` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| 共轭环双键 86797 的内侧笔画<br>`energy-conjugation` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| 虚线圆角框 63929 的底边<br>`energy-dashed-frame` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| 虚线圆角框 63929 的左边<br>`energy-dashed-frame-side` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| 虚线圆角框 63929 的右边<br>`energy-dashed-frame-right` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| 虚线圆角框 63929 的顶边<br>`energy-dashed-frame-top` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
+| ΔG、kcal/mol 与希腊字母<br>`energy-labels` | [FigS31](../../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../../tests/fixtures/literature/feng-2026/FigS31.png) | 回归通过 | 97.18% | 100.00% | FigS31 100.00% |
 
 <!-- svg-coverage:end -->
 

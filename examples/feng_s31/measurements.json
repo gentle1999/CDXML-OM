@@ -1,7 +1,7 @@
 {
   "source": {
     "png_sha256": "36125360650cee5c4f2dfaebf0da5abb9617a1cfc3325582f8ca637c4c806de2",
-    "svg_sha256": "6161ef250be172b2b04683188692f28eb5cda86f42d1dbe37f6377079c466f7b",
+    "svg_sha256": "72ab4b2263a5a19b97a7f1d8afb2b6c1c7d6b725e54de6e984dca65ccbab511e",
     "algorithms": {
       "metrics.js": "cee594be0cc97b91fa73a87fe1e81841698c821168993b3a1d454d2363e126d9",
       "measure.js": "b363dd7b436655ac38b431ce2ded889f707e080fadafb2fb204feaf88b68109f"
@@ -64,8 +64,8 @@
   "chromium": "149.0.7827.55",
   "whole": {
     "ref": 651817,
-    "svg": 647014,
-    "shared": 630785,
+    "svg": 646918,
+    "shared": 630983,
     "missed": 0,
     "extra": 0
   },
@@ -96,8 +96,8 @@
     },
     "energy-labels": {
       "ref": 1837,
-      "svg": 1795,
-      "shared": 1669,
+      "svg": 1814,
+      "shared": 1690,
       "missed": 0,
       "extra": 0,
       "changed": 0
@@ -137,9 +137,9 @@
   },
   "displaced": {
     "ref": 651817,
-    "svg": 647348,
-    "shared": 465951,
-    "missed": 156340,
-    "extra": 155971
+    "svg": 647274,
+    "shared": 465957,
+    "missed": 156228,
+    "extra": 156130
   }
 }

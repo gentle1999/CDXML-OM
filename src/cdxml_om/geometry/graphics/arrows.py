@@ -17,7 +17,7 @@ from ..coordinates.bindings import CENTER, MAJOR, MINOR
 from ..paths import Line, Path, wave
 from ..style import DrawingStyle
 from ..visibility import sheet
-from .arcs import Arc
+from .arcs import Arc, End
 from .equilibrium import Equilibrium
 from .heads import Arrowhead
 from .strokes import Drawing, Stroke
@@ -179,7 +179,7 @@ def _stroke(
     box = bounds((a, b))
     shape: Line | Path
     rounded = False
-    dashed = obj.line_type == LineType.DASHED
+    dashed = obj.line_type in (LineType.DASHED, LineType.DASHED_BOLD)
     if shaft.angle and abs(shaft.angle) < 360:
         arc = Arc.between(a, b, shaft.angle, shaft.center, shaft.major, shaft.minor)
         box = arc.bounds(a, b)
@@ -187,12 +187,29 @@ def _stroke(
         front_end = arc.ending(b, head, tip, forward=True)
         start, end = back_end.direction * -1, front_end.direction
         front_head, back_head = front_end.head, back_end.head
-        shape = arc.path(back_end, front_end)
+        # Fixed dashes start at the head join, just as on straight shafts.
+        # Reverse the path and sweep together, keeping both heads in place.
+        shape = (
+            replace(arc, sweep=-arc.sweep).path(front_end, back_end)
+            if dashed
+            else arc.path(back_end, front_end)
+        )
         rounded = not dashed
     elif obj.line_type == LineType.WAVY:
         shape = wave(a, b, spacing, width * 1.4)
         box = expand(box, width * 1.4)
     else:
+        other = tail if tip == Side.FULL else tip
+        if (
+            isinstance(obj, Arrow)
+            and head.kind in (None, ArrowheadType.SOLID)
+            and Side.FULL in (tip, tail)
+            and other in (None, Side.VALUE_NONE, Side.UNSPECIFIED)
+            and head.length > 2 * vector.length / 3
+        ):
+            # Modern leaders leave a third of the span for the shaft.
+            # Legacy graphics retain a pen-relative tip even on short lines.
+            head = front_head = back_head = head.fitted(vector.length)
         inset = 0.0 if head.kind == ArrowheadType.ANGLE else min(head.center, vector.length * 0.42)
         if tip in (Side.FULL, Side.HALF_RIGHT, Side.HALF_LEFT):
             b -= end * inset
@@ -212,17 +229,95 @@ def _stroke(
     return extent, Stroke(shape, tips, rounded=rounded)
 
 
+def _hollow_shaft(
+    shaft: Shaft, head: Arrowhead, tip: Side | None, tail: Side | None, separation: float
+) -> Path:
+    """Trace one closed outline. Hollow heads use a 90° tip."""
+    a, b = shaft.start, shaft.end
+    radius = separation / 2
+    if shaft.angle and abs(shaft.angle) < 360:
+        arc = Arc.between(a, b, shaft.angle, shaft.center, shaft.major, shaft.minor)
+        back = arc.ending(a, head, tail, forward=False)
+        front = arc.ending(b, head, tip, forward=True)
+        left = arc.offset_points(back, front, -radius)
+        right = arc.offset_points(back, front, radius)
+    else:
+        axis = (b - a).unit()
+        offset = axis.right() * radius
+        back = End(a + axis * head.center if tail == Side.FULL else a, axis * -1, head)
+        front = End(b - axis * head.center if tip == Side.FULL else b, axis, head)
+        left = back.join - offset, front.join - offset
+        right = back.join + offset, front.join + offset
+
+    def wings(end: End, point: Vec) -> tuple[Vec, ...]:
+        base = point - end.direction * end.head.length
+        side = end.direction.right() * end.head.length
+        return base - side, point, base + side
+
+    points = [*left]
+    if tip == Side.FULL:
+        points.extend(wings(front, b))
+    points.extend(reversed(right))
+    if tail == Side.FULL:
+        points.extend(wings(back, a))
+    return Path(points[0], tuple(points[1:]), closed=True)
+
+
 def arrow_geometry(obj: Arrow | Graphic, style: DrawingStyle) -> Drawing:
     shaft = Shaft.read(obj, style.coords)
     if not shaft or shaft.start == shaft.end:
         raise CodecError("missing or coincident arrow endpoints")
     endpoints = Line(shaft.start, shaft.end)
     line_width = obj.line_width or style.line_width
-    width = (obj.bold_width or style.bold_width) if obj.line_type == LineType.BOLD else line_width
-    head, tip, tail = _heads(obj, width)
-    separation = _double_shaft(obj, width)
+    width = (
+        (obj.bold_width or style.bold_width)
+        if obj.line_type in (LineType.BOLD, LineType.DASHED_BOLD)
+        else line_width
+    )
+    # Head dimensions and shaft separation are specified in hundredths
+    # of LineWidth. A bold shaft has a different pen, not a larger head.
+    head, tip, tail = _heads(obj, line_width)
+    separation = _double_shaft(obj, line_width)
     spacing = obj.hash_spacing or style.spacing
-    dash = spacing if obj.line_type is LineType.DASHED else None
+    dash = spacing if obj.line_type in (LineType.DASHED, LineType.DASHED_BOLD) else None
+    # A single spin arrow has no equilibrium separation or tip extension.
+    # Reverse the axis for a tail ornament before choosing its left/right side.
+    single, other = (tip, tail) if tip in (Side.HALF_LEFT, Side.HALF_RIGHT) else (tail, tip)
+    if (
+        isinstance(obj, Arrow)
+        and not separation
+        and not shaft.angle
+        and obj.line_type != LineType.WAVY
+        and single in (Side.HALF_LEFT, Side.HALF_RIGHT)
+        and other in (None, Side.VALUE_NONE, Side.UNSPECIFIED)
+        and head.kind in (None, ArrowheadType.SOLID)
+        and head.length > 0
+    ):
+        start, end = shaft.start, shaft.end
+        if single == tail:
+            start, end = end, start
+        along = (end - start).unit()
+        out = along.right() * (-1 if single == Side.HALF_LEFT else 1)
+        fitted = head.fitted((end - start).length)
+        ornament = fitted.half(end, along, out, width, bend_offset=1)
+        join = end - along * fitted.center
+        line = Line(join, start) if dash else Line(start, join)
+        half = out * (width / 2)
+        box = bounds((start - half, start + half, join + half, *ornament.points))
+        return Drawing(
+            (Stroke(line, (ornament,)),), width, box, dash, outline=box, endpoints=endpoints
+        )
+    if (
+        separation
+        and head.kind == ArrowheadType.HOLLOW
+        and head.length > 0
+        and Side.FULL in (tip, tail)
+        and not {Side.HALF_LEFT, Side.HALF_RIGHT}.intersection((tip, tail))
+    ):
+        path = _hollow_shaft(shaft, head, tip, tail, separation)
+        return Drawing(
+            (Stroke(path),), width, expand(path.box, width / 2), dash, endpoints=endpoints
+        )
     if (
         separation
         and not shaft.angle
@@ -232,11 +327,6 @@ def arrow_geometry(obj: Arrow | Graphic, style: DrawingStyle) -> Drawing:
         and head.length > 0
         and obj.line_type != LineType.WAVY
     ):
-        # Bold changes only the shafts of an equilibrium pair. Its spacing
-        # and head dimensions still refer to the ordinary line width.
-        if width != line_width:
-            head, _, _ = _heads(obj, line_width)
-            separation = _double_shaft(obj, line_width)
         ratio = _dimension(obj.arrow_equilibrium_ratio) if isinstance(obj, Arrow) else None
         pair = Equilibrium(shaft.start, shaft.end, separation, tip, head, (ratio or 100) / 100)
         return replace(pair.geometry(width, dash), endpoints=endpoints)

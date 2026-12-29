@@ -94,7 +94,7 @@ def test_rdkit_oblique_unknown_double_is_distinct_from_a_wavy_single_and_an_ez_d
     assert single.tag == NS + "path" and "C" in single.get("d")
 
 
-@pytest.mark.parametrize("position,x", [("Center", 20), ("Left", 26), ("Right", 14)])
+@pytest.mark.parametrize("position,x", [("Center", 20), ("Left", 14), ("Right", 26)])
 @pytest.mark.parametrize("upper_first", [False, True])
 @pytest.mark.parametrize("reverse", [False, True])
 def test_occlusion_is_cut_from_the_two_actual_diagonals(position, x, upper_first, reverse):

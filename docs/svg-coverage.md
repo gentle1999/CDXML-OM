@@ -50,7 +50,7 @@ All foreground pixels fall within two pixels on 107/107 pages. The foreground ma
 
 | Original | SVG | Shared | Missed beyond 2 px | Extra beyond 2 px | Exact F1 | 2 px F1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4,026,950 | 4,008,633 | 3,883,383 | 0 | 0 | 96.65% | 100.00% |
+| 4,026,950 | 4,009,476 | 3,885,042 | 0 | 0 | 96.69% | 100.00% |
 
 ## Regional comparisons
 
@@ -61,7 +61,7 @@ Chromium `149.0.7827.55`
 | Sample | Check | Exact F1 | 2 px F1 | Negative control | Result |
 | --- | --- | --- | --- | --- | --- |
 | mol-basic-linear | Single bond ending at OH | 94.69% | 100.00% | omit H | 68.01% |
-| mol-basic-branched | Branched skeleton, 20 strokes | 100.00% | 100.00% | hide the lower branch | 16.12% |
+| mol-basic-branched | Branched skeleton, 20 strokes | 100.00% | 100.00% | hide the lower branch | 0.00% |
 | mol-salt-multi-fragment | Na and Cl with separate + and − | 96.90% | 100.00% | hide the separate + | 0.00% |
 | mol-formal-charge-zwitterion | Circled + and − on a zwitterion | 92.58% | 100.00% | hide the circled + | 0.00% |
 | mol-isotope-13c | Raised 13 and lowered 2 in ¹³CH₂ | 86.15% | 100.00% | put 13 on the baseline | 26.54% |
@@ -71,12 +71,12 @@ Chromium `149.0.7827.55`
 | mol-radical-methyl | Methyl radical dot | 93.79% | 100.00% | put the dot on the baseline | 0.00% |
 | mol-query-atom-element-list | Element list and exclusion list | 87.91% | 100.00% | omit NOT | 41.81% |
 | mol-query-atom-wildcard | X, M, CYC and A labels | 91.99% | 100.00% | CYC to X | 20.88% |
-| B13 | S/D query label | 85.15% | 100.00% | S/D to S | 60.08% |
+| B13 | S/D query label | 84.98% | 100.00% | S/D to S | 60.08% |
 | B14 | Fused ring skeleton, 11 bonds | 95.24% | 100.00% | omit the shared ring edge | 0.00% |
 | B01 | Filled wedge | 99.46% | 100.00% | plain single bond | 83.79% |
 | B02 | Hashed wedge | 98.70% | 100.00% | plain single bond | 68.44% |
-| B03 | Stored (R) and (S) labels | 92.50% | 100.00% | omit the stored stereo labels | 82.17% |
-| B04 | Stored (E) and (Z) labels | 94.15% | 100.00% | omit the stored stereo labels | 88.47% |
+| B03 | Stored (R) and (S) labels | 94.94% | 100.00% | omit the stored stereo labels | 82.17% |
+| B04 | Stored (E) and (Z) labels | 95.80% | 100.00% | omit the stored stereo labels | 88.47% |
 | B15 | Crossed double bond, opposite sides | 99.18% | 100.00% | parallel strokes | 41.02% |
 | B16 | Absolute stereo label | 94.65% | 100.00% | omit abs | 58.85% |
 | B17 | Two &1 group labels | 94.60% | 100.00% | replace both &1 labels with or1 | 81.01% |
@@ -129,11 +129,11 @@ Chromium `149.0.7827.55`
 | SDK | Four equally spaced samples in the SDK spectrum probe | 98.71% | 100.00% | swap middle samples | 44.19% |
 | N48 | Single-substrate enzyme beside a pathway arrow | 99.33% | 100.00% | hide enzyme | 0.00% |
 | N48 | Receptor at the tip of the pathway arrow | 98.42% | 100.00% | hide receptor | 0.00% |
-| N49 | Plasmid ring with a 54° hollow region arrow | 98.91% | 100.00% | shorten region to 18° | 63.39% |
-| N49 | M1 marker and leader at the top of the ring | 97.10% | 100.00% | remove M1 and leader | 44.35% |
-| FigS27 | ColoredMolecularArea fill mask 104198 | 99.56% | 100.00% | omit fill | 28.48% |
+| N49 | Plasmid ring with a 54° hollow region arrow | 99.69% | 100.00% | shorten region to 18° | 63.39% |
+| N49 | M1 marker and leader at the top of the ring | 96.99% | 100.00% | remove M1 and leader | 44.35% |
+| FigS27 | ColoredMolecularArea fill mask 104198 | 99.54% | 100.00% | omit fill | 28.46% |
 | FigS27 | Transition-state ‡ 81927 | 93.70% | 100.00% | hide ‡ | 0.00% |
-| FigS27 | Arc direction of arrow 104219 | 88.18% | 100.00% | reverse the arc sweep | 43.92% |
+| FigS27 | Arc direction of arrow 104219 | 88.42% | 100.00% | reverse the arc sweep | 43.92% |
 | FigS27 | Arrow 104212 replaces graphic 104137 | 96.15% | 100.00% | omit the head of replacement 104212 | 76.37% |
 | FigS27 | Inner double-bond stroke 3112, 2.43 pt offset | 94.97% | 100.00% | reduce double-bond spacing to 1.5 pt | 58.94% |
 | FigS27 | Three dashes on bond 81807 ending at Li | 88.67% | 100.00% | four dashes | 60.50% |
@@ -144,7 +144,7 @@ Chromium `149.0.7827.55`
 | FigS31 | Dashed rounded frame 63929, left edge | 97.86% | 100.00% | increase frame spacing to 2.7 pt | 61.78% |
 | FigS31 | Dashed rounded frame 63929, right edge | 100.00% | 100.00% | increase frame spacing to 2.7 pt | 35.33% |
 | FigS31 | Dashed rounded frame 63929, upper edge | 90.83% | 100.00% | increase frame spacing to 2.7 pt | 70.38% |
-| FigS31 | ΔG, kcal/mol and Greek labels | 91.91% | 100.00% | render Symbol D as Latin D | 53.29% |
+| FigS31 | ΔG, kcal/mol and Greek labels | 92.58% | 100.00% | render Symbol D as Latin D | 53.34% |
 
 ## Molecules and labels
 
@@ -187,7 +187,7 @@ Chromium `149.0.7827.55`
 | Methyl radical dot<br>`mol-radical-methyl` | [CDXML](../tests/fixtures/chemdraw/manual/molecules/mol-radical-methyl.cdxml) [PNG](../tests/fixtures/svg/reference/mol-radical-methyl.png) | Regression passed | 93.34% | 100.00% | mol-radical-methyl 100.00% |
 | Element list and exclusion list<br>`mol-query-atom-element-list` | [CDXML](../tests/fixtures/chemdraw/manual/molecules/mol-query-atom-element-list.cdxml) [PNG](../tests/fixtures/svg/reference/mol-query-atom-element-list.png) | Regression passed | 93.41% | 100.00% | mol-query-atom-element-list 100.00% |
 | X, M, CYC and A labels<br>`mol-query-atom-wildcard` | [CDXML](../tests/fixtures/chemdraw/manual/molecules/mol-query-atom-wildcard.cdxml) [PNG](../tests/fixtures/svg/reference/mol-query-atom-wildcard.png) | Regression passed | 96.36% | 100.00% | mol-query-atom-wildcard 100.00% |
-| S/D query label<br>`mol-query-bond-order` | [B13](../tests/fixtures/chemdraw/experiments/02/saved/B13.cdxml) [PNG](../tests/fixtures/svg/reference/B13.png) · [C13](../tests/fixtures/chemdraw/experiments/02/saved/C13.cdxml) [PNG](../tests/fixtures/svg/reference/C13.png) | Regression passed | 95.00% / 95.60% | 100.00% / 100.00% | B13 100.00% |
+| S/D query label<br>`mol-query-bond-order` | [B13](../tests/fixtures/chemdraw/experiments/02/saved/B13.cdxml) [PNG](../tests/fixtures/svg/reference/B13.png) · [C13](../tests/fixtures/chemdraw/experiments/02/saved/C13.cdxml) [PNG](../tests/fixtures/svg/reference/C13.png) | Regression passed | 94.95% / 95.52% | 100.00% / 100.00% | B13 100.00% |
 | Fused ring skeleton, 11 bonds<br>`mol-coordinate-ring-system` | [B14](../tests/fixtures/chemdraw/experiments/02/saved/B14.cdxml) [PNG](../tests/fixtures/svg/reference/B14.png) · [C14](../tests/fixtures/chemdraw/experiments/02/saved/C14.cdxml) [PNG](../tests/fixtures/svg/reference/C14.png) | Regression passed | 97.96% / 98.29% | 100.00% / 100.00% | B14 100.00% |
 
 ## Stereochemistry
@@ -213,8 +213,8 @@ Chromium `149.0.7827.55`
 | --- | --- | --- | --- | --- | --- |
 | Filled wedge<br>`stereo-wedge-bond` | [B01](../tests/fixtures/chemdraw/experiments/02/saved/B01.cdxml) [PNG](../tests/fixtures/svg/reference/B01.png) · [C01](../tests/fixtures/chemdraw/experiments/02/saved/C01.cdxml) [PNG](../tests/fixtures/svg/reference/C01.png) | Regression passed | 97.16% / 97.22% | 100.00% / 100.00% | B01 100.00% |
 | Hashed wedge<br>`stereo-hash-bond` | [B02](../tests/fixtures/chemdraw/experiments/02/saved/B02.cdxml) [PNG](../tests/fixtures/svg/reference/B02.png) · [C02](../tests/fixtures/chemdraw/experiments/02/saved/C02.cdxml) [PNG](../tests/fixtures/svg/reference/C02.png) | Regression passed | 96.71% / 96.76% | 100.00% / 100.00% | B02 100.00% |
-| Stored (R) and (S) labels<br>`stereo-rs-labels` | [B03](../tests/fixtures/chemdraw/experiments/02/saved/B03.cdxml) [PNG](../tests/fixtures/svg/reference/B03.png) · [C03](../tests/fixtures/chemdraw/experiments/02/saved/C03.cdxml) [PNG](../tests/fixtures/svg/reference/C03.png) | Regression passed | 94.83% / 94.67% | 100.00% / 100.00% | B03 100.00% |
-| Stored (E) and (Z) labels<br>`stereo-ez-double-bonds` | [B04](../tests/fixtures/chemdraw/experiments/02/saved/B04.cdxml) [PNG](../tests/fixtures/svg/reference/B04.png) · [C04](../tests/fixtures/chemdraw/experiments/02/saved/C04.cdxml) [PNG](../tests/fixtures/svg/reference/C04.png) | Regression passed | 95.28% / 97.02% | 100.00% / 100.00% | B04 100.00% |
+| Stored (R) and (S) labels<br>`stereo-rs-labels` | [B03](../tests/fixtures/chemdraw/experiments/02/saved/B03.cdxml) [PNG](../tests/fixtures/svg/reference/B03.png) · [C03](../tests/fixtures/chemdraw/experiments/02/saved/C03.cdxml) [PNG](../tests/fixtures/svg/reference/C03.png) | Regression passed | 95.61% / 95.50% | 100.00% / 100.00% | B03 100.00% |
+| Stored (E) and (Z) labels<br>`stereo-ez-double-bonds` | [B04](../tests/fixtures/chemdraw/experiments/02/saved/B04.cdxml) [PNG](../tests/fixtures/svg/reference/B04.png) · [C04](../tests/fixtures/chemdraw/experiments/02/saved/C04.cdxml) [PNG](../tests/fixtures/svg/reference/C04.png) | Regression passed | 96.39% / 98.19% | 100.00% / 100.00% | B04 100.00% |
 | Crossed double bond, opposite sides<br>`stereo-crossed-double-bond` | [B15](../tests/fixtures/chemdraw/experiments/02/saved/B15.cdxml) [PNG](../tests/fixtures/svg/reference/B15.png) · [C15](../tests/fixtures/chemdraw/experiments/02/saved/C15.cdxml) [PNG](../tests/fixtures/svg/reference/C15.png) | Regression passed | 98.38% / 98.57% | 100.00% / 100.00% | B15 100.00% |
 | Absolute stereo label<br>`stereo-enhanced-abs` | [B16](../tests/fixtures/chemdraw/experiments/02/saved/B16.cdxml) [PNG](../tests/fixtures/svg/reference/B16.png) · [C16](../tests/fixtures/chemdraw/experiments/02/saved/C16.cdxml) [PNG](../tests/fixtures/svg/reference/C16.png) | Regression passed | 96.57% / 96.49% | 100.00% / 100.00% | B16 100.00% |
 | Two &1 group labels<br>`stereo-enhanced-and` | [B17](../tests/fixtures/chemdraw/experiments/02/saved/B17.cdxml) [PNG](../tests/fixtures/svg/reference/B17.png) · [C17](../tests/fixtures/chemdraw/experiments/02/saved/C17.cdxml) [PNG](../tests/fixtures/svg/reference/C17.png) | Regression passed | 96.91% / 97.05% | 100.00% / 100.00% | B17 100.00% |
@@ -372,8 +372,8 @@ Chromium `149.0.7827.55`
 | Four equally spaced samples in the SDK spectrum probe<br>`advanced-spectrum` | [SDK](../examples/render_samples/probe_spectrum_sdk_required_fields.cdxml) [PNG](../tests/fixtures/svg/reference/SDK.png) | Regression passed | 95.52% | 100.00% | SDK 100.00% |
 | Single-substrate enzyme beside a pathway arrow<br>`advanced-bio-shape-pathway` | [N48](../tests/fixtures/chemdraw/experiments/03/collected/advanced-bio-shape-pathway.cdxml) [PNG](../tests/fixtures/svg/reference/N48.png) | Regression passed | 97.83% | 100.00% | N48 100.00% |
 | Receptor at the tip of the pathway arrow<br>`advanced-bio-receptor` | [N48](../tests/fixtures/chemdraw/experiments/03/collected/advanced-bio-shape-pathway.cdxml) [PNG](../tests/fixtures/svg/reference/N48.png) | Regression passed | 97.83% | 100.00% | N48 100.00% |
-| Plasmid ring with a 54° hollow region arrow<br>`advanced-plasmid-map` | [N49](../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../tests/fixtures/svg/reference/N49.png) | Regression passed | 97.20% | 100.00% | N49 100.00% |
-| M1 marker and leader at the top of the ring<br>`advanced-plasmid-marker` | [N49](../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../tests/fixtures/svg/reference/N49.png) | Regression passed | 97.20% | 100.00% | N49 100.00% |
+| Plasmid ring with a 54° hollow region arrow<br>`advanced-plasmid-map` | [N49](../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../tests/fixtures/svg/reference/N49.png) | Regression passed | 97.58% | 100.00% | N49 100.00% |
+| M1 marker and leader at the top of the ring<br>`advanced-plasmid-marker` | [N49](../tests/fixtures/chemdraw/experiments/03/collected/advanced-plasmid-map.cdxml) [PNG](../tests/fixtures/svg/reference/N49.png) | Regression passed | 97.58% | 100.00% | N49 100.00% |
 
 ## Energy diagrams
 
@@ -396,14 +396,14 @@ Feng et al. · © 2026 The Authors · [CC BY 4.0 · Source and license](../tests
 | Arrow 104212 replaces graphic 104137<br>`energy-superseded` | [FigS27](../tests/fixtures/literature/feng-2026/FigS27.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS27.png) | Regression passed | 95.92% | 100.00% | FigS27 100.00% |
 | Inner double-bond stroke 3112, 2.43 pt offset<br>`energy-ring-spacing` | [FigS27](../tests/fixtures/literature/feng-2026/FigS27.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS27.png) | Regression passed | 95.92% | 100.00% | FigS27 100.00% |
 | Three dashes on bond 81807 ending at Li<br>`energy-dashed-bond` | [FigS27](../tests/fixtures/literature/feng-2026/FigS27.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS27.png) | Regression passed | 95.92% | 100.00% | FigS27 100.00% |
-| Blue path 82027 breaks under red 82173<br>`energy-crossing` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| Dashed bond 85948 under bold double bond 85952<br>`energy-dashed-crossing` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| Conjugated ring, inner stroke 86797<br>`energy-conjugation` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| Dashed rounded frame 63929, lower edge<br>`energy-dashed-frame` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| Dashed rounded frame 63929, left edge<br>`energy-dashed-frame-side` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| Dashed rounded frame 63929, right edge<br>`energy-dashed-frame-right` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| Dashed rounded frame 63929, upper edge<br>`energy-dashed-frame-top` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
-| ΔG, kcal/mol and Greek labels<br>`energy-labels` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.17% | 100.00% | FigS31 100.00% |
+| Blue path 82027 breaks under red 82173<br>`energy-crossing` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| Dashed bond 85948 under bold double bond 85952<br>`energy-dashed-crossing` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| Conjugated ring, inner stroke 86797<br>`energy-conjugation` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| Dashed rounded frame 63929, lower edge<br>`energy-dashed-frame` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| Dashed rounded frame 63929, left edge<br>`energy-dashed-frame-side` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| Dashed rounded frame 63929, right edge<br>`energy-dashed-frame-right` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| Dashed rounded frame 63929, upper edge<br>`energy-dashed-frame-top` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
+| ΔG, kcal/mol and Greek labels<br>`energy-labels` | [FigS31](../tests/fixtures/literature/feng-2026/FigS31.cdxml) [PNG](../tests/fixtures/literature/feng-2026/FigS31.png) | Regression passed | 97.18% | 100.00% | FigS31 100.00% |
 
 <!-- svg-coverage:end -->
 

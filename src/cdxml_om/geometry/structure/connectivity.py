@@ -10,6 +10,7 @@ from cdxml_om._generated.enums import BondOrder
 from cdxml_om._generated.models import Bond, Fragment, Node
 
 from ..cache import CacheHistory
+from ..visibility import bond_stroke_order
 
 
 class Connectivity:
@@ -33,7 +34,7 @@ class Connectivity:
 
     def add_bond(self, bond: Bond, begin: Node, end: Node) -> None:
         self.bonds[bond] = len(self.bonds)
-        if bond.order in (BondOrder.DOUBLE, BondOrder.AROMATIC):
+        if bond_stroke_order(bond) in (BondOrder.DOUBLE, BondOrder.AROMATIC):
             self.unsaturated.update((begin, end))
             self._pending[bond] = begin, end
         if bond.display == Display.DASH:
@@ -48,7 +49,7 @@ class Connectivity:
     def changed(self, bond: Bond) -> bool:
         """Only two style transitions can affect alternate paths through the graph."""
         return (bond in self._dashed) != (bond.display == Display.DASH) or self.multiple(bond) != (
-            bond.order in (BondOrder.DOUBLE, BondOrder.AROMATIC)
+            bond_stroke_order(bond) in (BondOrder.DOUBLE, BondOrder.AROMATIC)
         )
 
     def replace(self, component: Connectivity) -> None:

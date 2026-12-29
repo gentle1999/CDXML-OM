@@ -5,20 +5,22 @@ from __future__ import annotations
 from dataclasses import dataclass
 from math import sqrt
 
-from cdxml_om._generated.enums import BioShapeType, LineType
+from cdxml_om._generated.enums import BioShapeType, FillType, LineType
 from cdxml_om._generated.models import BioShape
 from cdxml_om.core.errors import CodecError
 from cdxml_om.core.geometry import BoundingBox
-from cdxml_om.geometry.primitives import Vec, bounds, corners, expand
+from cdxml_om.geometry.primitives import Vec, bounds, corners, expand, union
 
 from ..coordinates import Axes
 from ..paths import Cubic, Path
 from ..style import DrawingStyle
+from .membranes import Contour, dna, helix, membrane
+from .organelles import organelle
 
 
 @dataclass(frozen=True, slots=True)
 class BioDrawing:
-    outline: Path
+    contours: tuple[Contour, ...]
     rims: tuple[Path, ...]
     width: float
     frame: BoundingBox
@@ -100,12 +102,31 @@ def _rim(before: Vec, tip: Vec, after: Vec, width: float) -> Path | None:
 
 def _axes(shape: BioShape, style: DrawingStyle) -> Axes:
     if axes := style.coords.axes(shape):
+        if shape.bio_shape_type in (BioShapeType.MEMBRANE_LINE, BioShapeType.MEMBRANE_MICELLE):
+            # The minor handle locates the axis of the row or the center
+            # of the micelle, including a signed offset from xyz.
+            return Axes(axes.origin + axes.minor, axes.major, axes.minor)
         # Reversing only the minor handle keeps the silhouette facing the same way.
         return axes.perpendicular()
     if box := style.coords.box(shape):
         p, q = corners(bounds(corners(box)))
         return Axes((p + q) * 0.5, Vec((q.x - p.x) / 2, 0), Vec(0, (q.y - p.y) / 2))
     raise CodecError("bio shape needs axes or bounds")
+
+
+def export_contours(
+    shape: BioShape, style: DrawingStyle, drawing: BioDrawing, *, pixel: float
+) -> tuple[Contour, ...]:
+    """Position repeated heads on the export grid without altering the page plan."""
+    if shape.bio_shape_type in (
+        BioShapeType.MEMBRANE_ARC,
+        BioShapeType.MEMBRANE_ELLIPSE,
+        BioShapeType.MEMBRANE_MICELLE,
+    ):
+        return membrane(
+            shape, _axes(shape, style), shape.bold_width or style.bold_width, pixel=pixel
+        )
+    return drawing.contours
 
 
 def bio_geometry(shape: BioShape, style: DrawingStyle) -> BioDrawing | None:
@@ -117,28 +138,75 @@ def bio_geometry(shape: BioShape, style: DrawingStyle) -> BioDrawing | None:
         neck = shape.neck_width
         points = _receptor(0.25 if neck is None else neck / 100)
     else:
+        points = []
+    if kind in (
+        None,
+        BioShapeType.UNDEFINED,
+        BioShapeType.T_RNA,
+        BioShapeType.VALUE_2_SUBSTRATE_ENZYME,
+    ):
         style.issue(shape, f"unsupported bio shape {kind}")
         return None
     axes = _axes(shape, style)
-    if abs(axes.major.cross(axes.minor)) < 1e-8:
+    if axes.major.length < 1e-8 or (
+        abs(axes.major.cross(axes.minor)) < 1e-8
+        and kind
+        not in (
+            BioShapeType.MEMBRANE_LINE,
+            BioShapeType.MEMBRANE_MICELLE,
+            BioShapeType.HELIX_PROTEIN,
+            BioShapeType.DNA,
+        )
+    ):
         style.issue(shape, "degenerate bio shape axes")
         return None
+    width = shape.line_width or style.line_width
+    if shape.line_type in (LineType.BOLD, LineType.DASHED_BOLD):
+        width = shape.bold_width or style.bold_width
+    elif shape.line_type == LineType.WAVY:
+        style.issue(shape, "wavy bio shape outlines are unsupported")
+    if not points:
+        if kind in (
+            BioShapeType.MEMBRANE_ARC,
+            BioShapeType.MEMBRANE_ELLIPSE,
+            BioShapeType.MEMBRANE_LINE,
+            BioShapeType.MEMBRANE_MICELLE,
+        ):
+            contours = membrane(shape, axes, shape.bold_width or style.bold_width)
+        elif kind == BioShapeType.DNA:
+            contours = dna(shape, axes)
+        elif kind == BioShapeType.HELIX_PROTEIN:
+            contours = helix(shape, axes)
+        else:
+            filled = shape.fade_percent != 1000 or shape.fill_type in (
+                FillType.SOLID,
+                FillType.SHADED,
+            )
+            contours = organelle(kind, axes, filled=filled)
+        if not contours:
+            style.issue(shape, f"unsupported bio shape {kind}")
+            return None
+        frame = union(
+            expand(
+                bounds(v for path in part.paths for v in path.vertices()),
+                part.pen(shape, width) / 2,
+            )
+            for part in contours
+        )
+        return BioDrawing(contours, (), width, frame)
     coords = [axes.point(p.x, p.y) for p in points]
     outline = Path(
         coords[0],
         tuple(Cubic(coords[i], coords[i + 1], coords[i + 2]) for i in range(1, len(coords), 3)),
         closed=True,
     )
-    width = shape.line_width or style.line_width
-    if shape.line_type == LineType.BOLD:
-        width = shape.bold_width or style.bold_width
-    elif shape.line_type == LineType.WAVY:
-        style.issue(shape, "wavy bio shape outlines are unsupported")
     rims: tuple[Path, ...] = ()
-    if kind == BioShapeType.RECEPTOR and shape.line_type != LineType.DASHED:
+    body = Contour((outline,))
+    pen = body.pen(shape, width)
+    if pen and kind == BioShapeType.RECEPTOR and shape.line_type != LineType.DASHED:
         # Repeated cubic endpoints require the first nonzero tangents.
-        right = _rim(coords[7], coords[9], coords[10], width)
-        left = _rim(coords[-8], coords[-10], coords[-11], width)
+        right = _rim(coords[7], coords[9], coords[10], pen)
+        left = _rim(coords[-8], coords[-10], coords[-11], pen)
         if right and left:
             rims = (right, left)
-    return BioDrawing(outline, rims, width, expand(axes.box, width / 2))
+    return BioDrawing((body,), rims, width, expand(axes.box, pen / 2))

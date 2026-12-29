@@ -6,7 +6,7 @@ import pytest
 from lxml import etree
 from tests.unit.svg.support import COLLECTED, NS, by_id, coords, render
 
-from cdxml_om import CDXMLDocument, Page
+from cdxml_om import BoundingBox, CDXMLDocument, Page
 from cdxml_om.svg import SVGRenderError, render_page
 
 
@@ -81,3 +81,39 @@ def test_cell_bonds_cannot_link_to_the_outer_page() -> None:
     with pytest.raises(SVGRenderError) as error:
         doc.to_svg(strict=True)
     assert error.value.issues == result.issues
+
+
+@pytest.mark.parametrize(
+    ("width", "pen", "y"),
+    [(0.2, 0.24, 43.56), (0.6, 0.72, 43.56), (0.75, 0.96, 43.44), (1.0, 1.2, 43.56)],
+)
+def test_300_dpi_cell_origins_and_border_pens_use_separate_pixel_rounding(width, pen, y):
+    doc = CDXMLDocument.from_string(
+        f'<CDXML><page><table id="1" LineWidth="{width}">'
+        '<page id="2" BoundsInParent="12.15 43.50 88.5 83.5">'
+        '<t id="3" p="8 22.26"><s size="10">H</s></t>'
+        "</page></table></page></CDXML>"
+    )
+    before = doc.to_string()
+
+    def artwork(size):
+        return etree.fromstring(
+            doc.to_svg(
+                frame=BoundingBox(0, 0, 120, 96), raster_size=size, padding=0, strict=True
+            ).encode()
+        )
+
+    svg = artwork((500, 400))
+    assert by_id(svg, 2).get("transform") == "translate(12.24 43.44)"
+    top, left, right, bottom = by_id(svg, 1).findall(NS + "line")
+    assert coords(top)[1::2] == (y, y)
+    for line in (top, left, right, bottom):
+        assert float(line.get("stroke-width")) == pytest.approx(pen)
+    label = by_id(svg, 3)[0][0]
+    assert float(label.get("dy")) == pytest.approx(0.0)
+    for other in (artwork(None), artwork((1000, 800))):
+        assert by_id(other, 2).get("transform") == "translate(12.15 43.5)"
+        edge = by_id(other, 1).find(NS + "line")
+        assert float(edge.get("stroke-width")) == width
+        assert coords(edge)[1::2] == (43.5, 43.5)
+    assert doc.to_string() == before

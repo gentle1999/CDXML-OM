@@ -37,7 +37,11 @@ def _borders(style: DrawingStyle, page: Page, default: _Rule) -> dict[Side, _Rul
                 continue
             width = border.line_width
             if width is None:
-                width = style.bold_width if kind == LineType.BOLD else default.width
+                width = (
+                    style.bold_width
+                    if kind in (LineType.BOLD, LineType.DASHED_BOLD)
+                    else default.width
+                )
             color = default.color if border.color is None else style.color(border, border.color)
             rules[side] = _Rule(width, color, kind, border.alpha)
     return rules

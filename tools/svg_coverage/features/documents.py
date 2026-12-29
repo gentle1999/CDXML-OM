@@ -174,7 +174,8 @@ ADVANCED = (
         "质粒圆环与 54° 空心区段箭头",
         "//plasmidmap/plasmidregion[@RegionStart='250000' and @RegionEnd='400000']",
         "//s:g[@data-cdxml-tag='plasmidmap']//s:circle and "
-        "//s:g[@data-cdxml-tag='plasmidregion']/s:path[contains(substring-after(@d,' A '),' A ')] "
+        "//s:g[@data-cdxml-tag='plasmidregion']/s:path[contains(substring-after(@d,' C '),' C ') "
+        "and contains(@d,' Z')] "
         "and //s:text[.='Region R1'] and //s:text[.='1000000 bp']",
     ),
     Feature(

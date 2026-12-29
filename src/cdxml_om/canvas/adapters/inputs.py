@@ -16,7 +16,7 @@ ABBREVIATION = ports(
     POSITION, Node.node_type, Bond.begin, Bond.end, Bond.order, members=(Fragment, Node, Bond)
 )
 RUN_SIZES = ports(Relation.LABELS, TextRun.content, RUN_SIZE, Text.caption_size, members=(TextRun,))
-RUN_FACE = ports(TextRun.face, Text.caption_face)
+RUN_FACE = ports(TextRun.face, TextRun.font_id, Text.caption_face)
 
 # Instantiating the native drawing style resolves fonts, colours and stroke
 # defaults. The glyph defaults are selected independently for captions and atoms.
@@ -44,6 +44,7 @@ _METRICS = (
     )
 )
 CAPTION_METRICS = _METRICS | ports(
+    Text.word_wrap_width,
     Text.caption_font,
     Text.caption_size,
     Text.caption_color,

@@ -35,7 +35,7 @@ def raster_contact(end: Contact, pen: Pen) -> Vec:
     distance = end.offset
     if any("K" in span.text or "t" in span.text for span in glyphs.spans):
         adjusted = replace(label, contours=glyphs.profiles(_adjust_profile))
-        distance = adjusted.distance(end.origin, u, end.gap, pen.width)
+        distance = adjusted.distance(end.origin, u, end.gap, end.width)
     if label.subscript is None and (u.x == 0 or u.y == 0):
         # A fractional cap overshoot can shift every bar of a hashed wedge.
         flat = clearance(end.origin, u, LabelInk.estimate(glyphs.box).box, end.gap)

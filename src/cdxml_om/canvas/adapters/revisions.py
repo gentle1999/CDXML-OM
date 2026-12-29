@@ -165,6 +165,8 @@ class Drawing(LiveHandle):
         *,
         page: int = 1,
         raster_size: tuple[int, int] | None = None,
+        transparent_background: bool = False,
+        source_color_space: Literal["srgb", "mac-generic-rgb"] = "srgb",
         frame: Frame = "page",
         padding: float = 0,
         strict: bool = True,
@@ -178,6 +180,8 @@ class Drawing(LiveHandle):
                 frame=self._frames[page - 1] if frame == "page" else frame,
                 strict=strict,
                 raster_size=raster_size,
+                transparent_background=transparent_background,
+                source_color_space=source_color_space,
             )
 
     def save(
@@ -186,6 +190,8 @@ class Drawing(LiveHandle):
         *,
         page: int = 1,
         raster_size: tuple[int, int] | None = None,
+        transparent_background: bool = False,
+        source_color_space: Literal["srgb", "mac-generic-rgb"] = "srgb",
         frame: Frame = "page",
         padding: float = 0,
         strict: bool = True,
@@ -197,7 +203,13 @@ class Drawing(LiveHandle):
                 if flatten_reactions:
                     raise ValueError("flatten_reactions applies only to CDXML output")
                 content = self.to_svg(
-                    page=page, raster_size=raster_size, frame=frame, padding=padding, strict=strict
+                    page=page,
+                    raster_size=raster_size,
+                    transparent_background=transparent_background,
+                    source_color_space=source_color_space,
+                    frame=frame,
+                    padding=padding,
+                    strict=strict,
                 )
             case ".cdxml":
                 content = self.to_cdxml(flatten_reactions=flatten_reactions)

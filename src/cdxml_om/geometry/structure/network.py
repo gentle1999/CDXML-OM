@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, MutableMapping
 from dataclasses import dataclass
+from math import radians, sin
 from statistics import median
 
 from cdxml_om._generated.enums import BondDisplay as Display
@@ -23,7 +24,15 @@ from ..effects import Effect
 from ..primitives import Vec
 from ..style import DrawingStyle, fixed_bond_spacing
 from ..text.ink import LabelInk
-from ..visibility import above_crossing, sheet, visible
+from ..text.placement import implicit_name
+from ..visibility import (
+    above_crossing,
+    bond_stroke_order,
+    label_charge,
+    label_doublet,
+    sheet,
+    visible,
+)
 from .connectivity import Connectivity
 from .spatial import BondIndex
 
@@ -50,15 +59,22 @@ class Edge:
     @property
     def crossed(self) -> bool:
         """The Wavy code switches tracks only on a double bond."""
-        return self.bond.order == BondOrder.DOUBLE and self.bond.display == Display.WAVY
+        return self.stroke_order == BondOrder.DOUBLE and self.bond.display == Display.WAVY
 
     @property
     def stroke_order(self) -> BondOrder:
         """Select the paint style without changing the chemical order in CDXML."""
-        order = self.bond.order
-        if order in (BondOrder.IONIC, BondOrder.HYDROGEN, BondOrder.THREE_CENTER):
-            return BondOrder.SINGLE
-        return order
+        return bond_stroke_order(self.bond)
+
+    @property
+    def single_track(self) -> bool:
+        """Special chemical bonds use one pen and keep independent end faces."""
+        return self.stroke_order in (
+            BondOrder.SINGLE,
+            BondOrder.IONIC,
+            BondOrder.HYDROGEN,
+            BondOrder.THREE_CENTER,
+        )
 
 
 @dataclass(slots=True)
@@ -103,6 +119,18 @@ class Network:
         self._residue_pitches: MutableMapping[Fragment, tuple[float, tuple[Bond, ...]]] = (
             RevisionMap()
         )
+        self._closures: MutableMapping[Fragment, frozenset[Bond]] = RevisionMap()
+
+    def closure_points(self, edge: Edge) -> Iterator[Vec]:
+        """A sequence return has to clear even distant branches of this fragment."""
+        owner = edge.bond.parent
+        if isinstance(owner, Fragment):
+            registered = self._closures.get(owner, frozenset())
+            if edge.bond not in registered:
+                self._closures[owner] = registered | {edge.bond}
+            for node in owner.nodes:
+                if node in self.points:
+                    yield self.points[node]
 
     def residue_pitch(self, edge: Edge, default: float) -> float:
         """Generic chains use their own median span for wrap detection and turns."""
@@ -233,22 +261,25 @@ class Network:
         if nodes:
             marks.update(self._topology.dependents(nodes))
             # A changed pitch can turn even a distant diagonal into a return.
-            if self._residue_pitches:
+            if self._residue_pitches or self._closures:
                 for owner in {node.parent for node in nodes}:
-                    if isinstance(owner, Fragment) and owner in self._residue_pitches:
-                        marks.update(self._residue_pitches[owner][1])
+                    if isinstance(owner, Fragment):
+                        marks.update(self._closures.get(owner, ()))
+                        if owner in self._residue_pitches:
+                            marks.update(self._residue_pitches[owner][1])
         for node in tuple(nodes):
             for edge in self.incident.get(node, ()):
                 edges.add(edge.bond)
                 nodes.add(edge.opposite(node))
         # A branch across an unsaturated junction selects the alternate
-        # stroke, and hence the centre of the implicit label at the far end.
+        # stroke. Both implicit and automatically placed saved symbols
+        # at the far end can follow its new midline.
         for node in tuple(nodes):
-            if len(arms := self.incident.get(node, ())) == 2:
+            if len(arms := self.incident.get(node, ())) in (2, 3):
                 for arm in arms:
                     if self._topology.multiple(arm.bond):
                         tip = arm.opposite(node)
-                        if self.degree(tip) == 1 and not tip.texts:
+                        if self.degree(tip) == 1 and len(tip.texts) <= 1:
                             nodes.add(tip)
         for node in nodes:
             marks.update(e.bond for e in self.incident.get(node, ()))
@@ -269,6 +300,7 @@ class Network:
         if self._unpainted:
             result._segments = Patch(self._segments)
         self.labels, result.labels = fork(self.labels)
+        self._closures, result._closures = fork(self._closures)
         self._residue_pitches, result._residue_pitches = fork(self._residue_pitches)
         result.incident = Patch(self.incident)
         result._attachments = Patch(self._attachments)
@@ -426,7 +458,7 @@ class Network:
                     dirty.update(e.bond for e in self.incident[endpoint])
                     if (
                         self.degree(endpoint) == 1
-                        and not endpoint.texts
+                        and len(endpoint.texts) <= 1
                         and (self._topology.multiple(bond) or effect is Effect.TOPOLOGY)
                     ):
                         dirty.add(endpoint)
@@ -448,6 +480,7 @@ class Network:
     def preserve(self, history: CacheHistory) -> None:
         """Retain both sides of any endpoint, contact or ring being replaced."""
         history.watch(self.labels)
+        history.watch(self._closures)
         history.watch(self._residue_pitches)
         history.patch(self._segments)
         history.patch(self.points)
@@ -482,6 +515,7 @@ class Network:
         self.edges = commit(self.edges)
         self.incident = commit(self.incident)
         self.labels = commit(self.labels)
+        self._closures = commit(self._closures)
         self._residue_pitches = commit(self._residue_pitches)
         self._attachments = commit(self._attachments)
 
@@ -603,26 +637,54 @@ class Network:
         for edge in self.incident.get(node, ()):
             yield edge.opposite(node)
 
+    def ring(self, bond: Bond) -> list[Node]:
+        """Intermediate atoms on the alternate path around this drawn double bond."""
+        topology = self._topology
+        if self._replacement is not None and bond in self._replacement.bonds:
+            topology = self._replacement
+        return topology.cycle(bond)
+
+    def _has_symbol(self, node: Node) -> bool:
+        # Terminal symbols themselves depend on the midline. Consulting the
+        # partially built contact map here would make node order significant.
+        if node.texts:
+            return any(visible(t) and t.plain_text for t in node.texts)
+        return bool(implicit_name(node, self.degree(node), label_charge(node), label_doublet(node)))
+
     def side(self, edge: Edge) -> int:
         """Sign of the offset in screen coordinates. Zero centers both strokes."""
         override = edge.bond.double_position
         if override is not None:
-            return double_side(edge.vector, None, override)
-        if min(len(self.incident[n]) for n in (edge.begin, edge.end)) < 2:
-            if edge.bond.order == BondOrder.DOUBLE:
+            return double_side(edge.vector, override=override)
+        terminal = min(len(self.incident[n]) for n in (edge.begin, edge.end)) < 2
+        # Rings have their own inside track even between two labeled atoms.
+        ring = [] if terminal else self.ring(edge.bond)
+        if not ring and edge.stroke_order == BondOrder.DOUBLE:
+            if self._has_symbol(edge.begin) and self._has_symbol(edge.end):
+                return 0
+        if terminal:
+            if edge.stroke_order == BondOrder.DOUBLE:
                 for node in (edge.begin, edge.end):
-                    if len(arms := self.incident[node]) == 2:
-                        other = arms[0] if arms[1].bond is edge.bond else arms[1]
-                        branch = self.points[other.opposite(node)] - self.points[node]
-                        return double_side(edge.vector, branch)
+                    if len(arms := self.incident[node]) in (2, 3):
+                        branches = (
+                            self.points[arm.opposite(node)] - self.points[node]
+                            for arm in arms
+                            if arm.bond is not edge.bond
+                        )
+                        return double_side(edge.vector, branches)
             return 0
         # A shorter path through a coordinated metal can share an edge
         # with the conjugated ring on the opposite side.
-        topology = self._topology
-        if self._replacement is not None and edge.bond in self._replacement.bonds:
-            topology = self._replacement
-        ring = topology.cycle(edge.bond)
         if not ring:
+            # Adjacent, almost collinear double bonds share a continuous
+            # midline through the central atom of a cumulene.
+            for n in (edge.begin, edge.end):
+                for arm in self.incident[n]:
+                    if arm.bond is edge.bond or arm.stroke_order != BondOrder.DOUBLE:
+                        continue
+                    u, v = edge.direction(n), arm.direction(n)
+                    if u.dot(v) < 0 and abs(u.cross(v)) <= sin(radians(10)):
+                        return 0
             # An acyclic double bond can have substituents on only one side.
             signs = [
                 edge.vector.cross(self.points[v] - edge.a)
@@ -631,12 +693,25 @@ class Network:
                 if v is not edge.begin and v is not edge.end
             ]
             balance = sum(1 if s > 1e-6 else -1 if s < -1e-6 else 0 for s in signs)
-            if not balance and len(signs) == 2:
-                # For opposite substituents the second stroke starts on the
-                # same side as the substituent at the beginning of the bond.
-                return (signs[0] > 1e-6) - (signs[0] < -1e-6)
+            if not balance and len(signs) in (2, 4) and all(abs(s) > 1e-6 for s in signs):
+                # A balanced chain still has a full stroke on the axis.
+                # Put the shorter track above shallow bonds or to the left
+                # of steep ones, independently of endpoint or branch order.
+                axis = edge.vector
+                if abs(axis.x) >= abs(axis.y):
+                    return -1 if axis.x > 0 else 1
+                return 1 if axis.y > 0 else -1
             return (balance > 0) - (balance < 0)
         area = sum(edge.vector.cross(self.points[n] - edge.a) for n in ring)
+        # The two lobes of a folded ring can cancel to within the
+        # coordinate precision. Use the adjacent branch at the leftmost
+        # endpoint (topmost on a vertical) to break this tie. Reversing
+        # the bond or rounding a remote point must not flip the stroke.
+        if abs(area) <= 0.01 * edge.vector.dot(edge.vector) * len(ring):
+            near = edge.vector.cross(self.points[ring[-1]] - edge.a)
+            far = edge.vector.cross(self.points[ring[0]] - edge.b)
+            if near * far < 0:
+                area = near if (edge.a.x, edge.a.y) < (edge.b.x, edge.b.y) else far
         return 1 if area > 0 else -1
 
     def inset(self, node: Node, along: Vec, normal: Vec, distance: float) -> float:
@@ -651,17 +726,25 @@ class Network:
         return distance * min(max(ratios, default=0.0), 2.0)
 
 
-def double_side(axis: Vec, branch: Vec | None, override: DoublePosition | None = None) -> int:
-    """Place the second terminal stroke on the side of a single branch."""
+def double_side(
+    axis: Vec, branches: Iterable[Vec] = (), override: DoublePosition | None = None
+) -> int:
+    """Offset a terminal double only when the branches agree on a side."""
     if override is not None:
-        return {DoublePosition.LEFT: -1, DoublePosition.RIGHT: 1, DoublePosition.CENTER: 0}[
+        # In the page's downward y axis, a B-to-E bond pointing up has
+        # its Right track at the smaller x (e.g. the acetaldehyde C=O).
+        return {DoublePosition.LEFT: 1, DoublePosition.RIGHT: -1, DoublePosition.CENTER: 0}[
             override
         ]
-    if branch is None:
-        return 0
-    cross = axis.cross(branch)
-    tolerance = 1e-6 * axis.length * branch.length
-    return (cross > tolerance) - (cross < -tolerance)
+    # Both branches can be on one side, e.g. where a long sequence
+    # closure meets a carbonyl. A shallow bend is still drawn centered.
+    side = 0
+    for branch in branches:
+        cross = axis.cross(branch)
+        if abs(cross) <= sin(radians(12)) * axis.length * branch.length or cross * side < 0:
+            return 0
+        side = 1 if cross > 0 else -1
+    return side
 
 
 def track_gap(
@@ -690,13 +773,12 @@ def spacing(edge: Edge) -> float:
 def tracks(graph: Network, edge: Edge) -> Iterator[tuple[float, Display]]:
     """Positions of the tracks of a double, aromatic or triple bond."""
     bond = edge.bond
-    order = bond.order
+    order = edge.stroke_order
     gap = spacing(edge)
     if order in (BondOrder.DOUBLE, BondOrder.AROMATIC):
         side = graph.side(edge)
         yield (0.0 if side else -gap * 0.5), bond.display
-        second = Display.DASH if order == BondOrder.AROMATIC else bond.display2
-        yield (gap * side if side else gap * 0.5), second
+        yield (gap * side if side else gap * 0.5), bond.display2
     else:
         yield 0.0, bond.display
         yield -gap, bond.display2

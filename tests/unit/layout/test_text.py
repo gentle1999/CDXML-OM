@@ -66,7 +66,7 @@ def test_reflow_follows_baseline_alignment_rotation_and_explicit_line_height() -
     assert text.bounding_box == doc.root.bounding_box == BoundingBox(1.87, 15.15, 30, 42.7)
 
 
-def test_run_styles_soft_breaks_and_hard_breaks_share_character_offsets() -> None:
+def test_formula_context_survives_soft_wraps_but_resets_at_hard_breaks() -> None:
     doc = CDXMLDocument.new()
     text = doc.pages.create().texts.create(position=(50, 50))
     text.runs.create(content="Hi", size=12)
@@ -80,7 +80,16 @@ def test_run_styles_soft_breaks_and_hard_breaks_share_character_offsets() -> Non
     assert text.bounding_box.bottom < wrapped.bottom
     assert text.bounding_box.left < wrapped.left
     last.content = "\n2O"
-    assert text.bounding_box == wrapped
+    # After a soft wrap ChemDraw still lowers the count in Hi2O. A hard
+    # break starts a new term and leaves its leading coefficient full-size.
+    hard = text.bounding_box
+    assert hard.left < wrapped.left and hard.bottom < wrapped.bottom
+    assert hard == measure_text(text)
+    last.face = 0
+    assert text.bounding_box == hard
+    last.content = "2O"
+    text.line_starts = (0, 2)
+    assert text.bounding_box == hard
 
 
 def test_node_and_bond_callouts_obey_their_tracking_modes() -> None:

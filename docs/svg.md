@@ -139,6 +139,74 @@ pixel dimensions. After editing, call `doc.to_svg(frame=result.bounds, padding=0
 The bounds already include padding. Removing an outer mark keeps other objects in place.
 Graphic pens snap to the original grid when both spans fit the same whole DPI exactly.
 
+To match a transparent ChemDraw PNG, pass `transparent_background=True`
+to `render_page` or `to_svg`. This omits the page background while preserving
+paper-coloured fills inside objects. Set `source_color_space="mac-generic-rgb"`
+to convert Mac Generic RGB paints to sRGB after mixing tints. By default
+(`"srgb"`), the RGB values pass through unchanged. Embedded bitmaps keep
+their own colours. On a fixed 300 dpi frame, unrotated bitmaps cover whole
+pixel columns and start on the first row below their top edge. This only
+adjusts placement. The embedded PNG or JPEG bytes stay unchanged.
+The [installed sample comparison](chemdraw-corpus.md)
+uses both options with fixed 300 dpi frames and the original ChemDraw exports.
+
+## Fills, outlines and shading
+
+ChemDraw can store a solid shape and its outline as separate objects with
+different colours and stacking orders. Solid rectangles, circles, oblique
+ellipses and solid curves without arrowheads paint up to their boundary.
+An axis-aligned filled ellipse retains its pen. A saved `LineWidth` can
+still set the corner radius of a filled rectangle. Changing `raster_size`
+preserves fill-only silhouettes and scales hairline outlines to one pixel.
+
+On a fixed 300 dpi frame, the renderer uses the centre and axis ends for a
+rectangle's front face and shadow if its saved corners were rounded separately.
+On curved membranes, consecutive equal pixel steps can share a chord and its
+normal. The centres of the circular heads stay in page coordinates. These
+adjustments leave the editable document and the ordinary vector output intact.
+
+Shaded panels use nested rounded rectangles. Shaded curves reuse the
+original Bézier path at 32 levels and clip the highlight to its outline.
+Ellipses use a radial gradient in local coordinates so the light follows
+the page when the axes turn. Opposite orbital lobes use their full projected
+width to keep the same light direction. Highlight positions are approximate,
+especially for concave outlines. The Mac colour option also applies
+ChemDraw's channel rounding for graphic pens and faded interiors.
+
+## Subscripts, superscripts and chemical formulas
+
+The `face` attribute on an `<s>` run is a bit field. After resolving the run
+style, use `face & 0x60` to read the script mode independently of bold or italic.
+
+| Masked value (decimal) | Typesetting |
+| --- | --- |
+| 0 | Normal size and baseline |
+| 32 | Subscript the entire run, as in `<s face="32">2</s>` |
+| 64 | Superscript the entire run, as in `<s face="64">+</s>` |
+| 96 | Automatic chemical formatting for counts, charges and ordinary text |
+
+For example, `Alkenes.cdxml` stores `1. OsO4` in a single run with `face="96"`.
+The step number 1 stays on the baseline and the oxygen count 4 moves down.
+Only automatic formatting needs surrounding text to make this choice. A formula
+can span changes of colour or font. Explicit script settings take priority.
+A run with an explicit `font` and no `face` uses the plain face. Omitting both
+inherits the relevant label or caption style. The source text and styles stay intact.
+
+`Nucleophilic Substitution Sn2.cdxml` also uses automatic formatting for
+`PR'3 ( NR"3)`. Both quote marks denote primes on substituents. Each 3 is
+a subscript, and its baseline rotates with the caption. On an atom label
+with a saved horizontal `LabelAlignment`, an explicit left or right
+`LabelDisplay` on the node takes precedence. The amino group in
+`Solid-phase Peptide Synthesis.cdxml` therefore reads `NH₂`.
+
+Script position also affects bond clearance. In `Creatine Synthesis.cdxml`,
+a hashed wedge approaches the N of `NH₂` from below. The 2 sits to the right,
+so the wedge clears the N and retains all eight bars seen in ChemDraw.
+An explicit `<s face="32">2</s>` gives the same eight bars. When N and H
+are stacked, each row has its own contact bounds. For a rotated single-line
+atom label, the contact edges turn with the letters. In a centred Arial
+label such as `PAThr`, kerning also moves the endpoint of the connecting bond.
+
 ## Drawing support
 
 - Molecular drawings use stored 2D positions and resolved endpoints. Common
@@ -161,6 +229,15 @@ Graphic pens snap to the original grid when both spans fit the same whole DPI ex
   Adjacent strokes determine the end faces of bold bonds and solid wedges.
   A wavy bond uses cubic quarter ellipses with an amplitude of half the
   `BoldWidth`. The last quarter can end at a crest.
+- `DoublePosition` depends on the order of the endpoints `B` and `E`. In
+  the acetaldehyde in `Alcohol Metabolism`, the bond points up from C to O
+  and `Right` puts the second stroke at the smaller x coordinate. A single
+  capital still anchored to the atom follows the midpoint of both strokes.
+  A manually offset label retains its position.
+- Bond order and display are independent. `Order="1.5"` with an omitted
+  `Display2` or with `Display2="Solid"` draws one stroke. `Display2="Dash"`
+  requests a second dashed stroke. `Order="2.5"` draws a double bond.
+  The CDXML retains its chemical order.
 - A dative head takes at most ten line widths or two thirds of the visible
   distance between the labels, whichever is smaller. Hashed wedges use
   trapezoidal bars and leave one `HashSpacing` at each unlabeled junction.
@@ -188,6 +265,13 @@ Graphic pens snap to the original grid when both spans fit the same whole DPI ex
 - Abbreviations display their labels. Their internal fragments stay in the
   CDXML. A `ColoredMolecularArea` can fill a single closed perimeter.
   A visible replacement suppresses its legacy graphic.
+- A sequence terminus and its connecting bonds follow `ShowSequenceTermini`
+  on the node, falling back to the document setting. When a biopolymer
+  fragment uses `NumberResidueBlocks`, repeated automatic numbers across
+  its chains print once at their first visible occurrence. Separate fragments
+  and manual annotations remain independent. A stereo tag without
+  its own `Z` follows the layer of its owner. `ShowPerspective` uses depth
+  from the 3D coordinates to fade colours independently of layer order.
 - SVG `text` and `tspan` retain selectable characters, styled runs, subscripts,
   superscripts, line breaks and rotations. For a node without a saved label,
   the renderer can use its element, isotope, explicit hydrogen count and charge.
@@ -198,12 +282,15 @@ Graphic pens snap to the original grid when both spans fit the same whole DPI ex
   Chemical formatting raises radical dots (`•`). Plain bullets and hydrate
   separators (`·`) keep their original placement.
 - Common straight and curved arrows, cubic curves, rectangles, ellipses,
-  brackets and chemical symbols are supported. Existing embedded PNGs are
+  brackets and chemical symbols are supported. Embedded PNGs and JPEGs are
   carried as data URIs. The renderer never runs OLE objects or retrieves
   images or fonts from external locations.
   An elliptical arrow uses the chord from the shaft join to the tip to
-  orient each head independently. A circular arc up to 90° with both axes
-  saved uses a single cubic. Cubic bounds follow the extrema on the
+  orient each head independently. For arcs under 90° with both axes saved,
+  the tangents at both ends determine the cubic handles. Longer arcs can
+  span several quarter turns after the heads are trimmed. Ellipses with
+  oblique handles retain their shear, as in the red oval on the two Hotkeys
+  Cheat Sheets. Cubic bounds follow the extrema on the
   path, including its closing segment.
   Square bracket arms scale with the shaft length and follow its endpoint
   order. The three segments have separate ends at each corner.
@@ -225,7 +312,8 @@ Graphic pens snap to the original grid when both spans fit the same whole DPI ex
 | N37 table | Each cell is a page positioned by `BoundsInParent`, falling back to its `BoundingBox`. Cell contents use local coordinates and clip to the cell. Identical shared edges are drawn once. |
 | N46 TLC plate | The corners, origin and solvent front locate the lanes. Changing `Rf` moves the spot and updates its two-decimal label. Filled, outlined and tailed spots and side ticks are supported. Embedded spot images produce diagnostics. |
 | SDK spectrum | Draw equally spaced samples, ticks and an optional horizontal title using the plot bounds, `XLow` and `XSpacing`. |
-| N48 pathway | The major axis orients `1SubstrateEnzyme` and `Receptor`. `EnzymeReceptorSize` sets the opening and `NeckWidth` controls the stem. Other shape types produce diagnostics. |
+| N48 pathway | The major axis orients `1SubstrateEnzyme` and `Receptor`. `EnzymeReceptorSize` sets the opening and `NeckWidth` controls the stem. |
+| [ChemDraw 26 samples](chemdraw-corpus.md) | The sample renderer draws gel lanes and bands, orbitals, shadows and shading. Membranes, helices and organelles use approximate vector outlines. The bundle checks compare the original with both Canvas creations in page and content frames. |
 | N49 plasmid map | The center, radius and total length locate the ring, origin tick, marker leaders and region arcs with arrowheads. Map text and separate page captions remain visible. |
 
 In the [SDK probe](../examples/render_samples/probe_spectrum_sdk_required_fields.cdxml),
@@ -316,10 +404,29 @@ python -m cdxml_om.svg tests/fixtures/chemdraw/experiments/02/probes/inputs/E84.
 When all four saved edges match measured outlines, their positions can
 distinguish two adjacent candidate densities. For [B29](svg-coverage.md),
 601 dpi would require at least 777 columns. The 776-column export fits at
-600 dpi. Equilibrium shafts retain their original width. With `raster_size`,
-each half head gains a one-pixel outline at the target size.
-When both dimensions fit a common whole-number DPI, solid reaction heads
-with curved backs also gain a one-pixel outline. Dative heads use fill alone.
+600 dpi. On this grid, equilibrium shafts retain their original width.
+The renderer adds a one-pixel outline to equilibrium tips and to solid
+reaction heads with curved backs. Dative heads use fill alone.
+
+On a fixed 300 dpi frame, solid reaction heads use fill alone. A horizontal
+tip includes the top row of pixels and a vertical tip includes the left
+column. A tail ornament reverses this convention. A solid shaft overlaps
+the notch to avoid a seam. The flat side of a half head meets the edge of
+the shaft. For a slanted, solid rule or arrow shaft, ChemDraw rounds the
+two components of the pen width separately. The SVG uses a filled
+quadrilateral with those same offsets. Hollow and open heads keep their
+outlines.
+
+For an automatic or fixed single-page frame at 300 dpi, the renderer uses
+the ChemDraw 26 export grid for text placement, script baselines, spacing
+in selected fonts, table borders and biological outline widths. Where a
+kerning pair straddles a change of point size, the renderer positions the
+two runs separately and keeps the text selectable. A rounded
+rectangle starts its dash pattern at the tangent between its straight edge
+and the rounded corner. The renderer subdivides each corner into short
+cubic curves to keep the dashes aligned around the frame. Standalone
+SVG uses point coordinates when no
+target pixel size is provided.
 
 On a single page with an automatic or fixed frame consistent with a 600 dpi export,
 some horizontal captions, atom labels and scripts use baseline offsets measured

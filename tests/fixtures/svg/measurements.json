@@ -167,8 +167,8 @@
         "extra": 0,
         "missed": 0,
         "ref": 21663,
-        "shared": 20536,
-        "svg": 21649
+        "shared": 20759,
+        "svg": 21763
       },
       "png": "699f95759b7cc4fae240b15cb4901d46a1e5bf39239e00deff5b951f20069f04",
       "regions": {
@@ -193,12 +193,12 @@
             "extra": 0,
             "missed": 0,
             "ref": 8145,
-            "shared": 7575,
-            "svg": 8234
+            "shared": 7798,
+            "svg": 8282
           }
         }
       },
-      "svg": "eba39ce8468028b019c74ac4611f8550c651f37dffa083db001d6011da052d79"
+      "svg": "2025b8907dc829aa2542537e47049023254f6eaf30f1ed9870ec5aa6e35c9d5f"
     },
     "B04": {
       "cdxml": "014b6de8fd065945784f61b795b81d8b80ef4b96b39f7aa3deb6f3390ca0a8fa",
@@ -206,8 +206,8 @@
         "extra": 0,
         "missed": 0,
         "ref": 16256,
-        "shared": 15880,
-        "svg": 17078
+        "shared": 16074,
+        "svg": 17095
       },
       "png": "0fd75639aec598db233101be4accadf2e5334ed6d0969b1ea6860ed256ea4a0c",
       "regions": {
@@ -232,12 +232,12 @@
             "extra": 0,
             "missed": 0,
             "ref": 10876,
-            "shared": 10573,
-            "svg": 11585
+            "shared": 10767,
+            "svg": 11602
           }
         }
       },
-      "svg": "5aafacc72bab22f54b1cd1389a177cb68d0b537886966f66bac4a56b53e5f8d6"
+      "svg": "85e9ac65929b196a809c3ad62b9dd176278df7a9c59adf54e0b7489a79055082"
     },
     "B05": {
       "cdxml": "3654f2163ff09dbd0892da8ca59fd160ba0d9a055a6c8c8701044f212d476a2c",
@@ -506,7 +506,7 @@
         "missed": 0,
         "ref": 5133,
         "shared": 4940,
-        "svg": 5267
+        "svg": 5273
       },
       "png": "9754f5303ce99ad3ceaa2342b4105f812f331d12e4be3c687ccce04a0a60a19a",
       "regions": {
@@ -523,20 +523,20 @@
             "missed": 849,
             "ref": 1488,
             "shared": 574,
-            "svg": 672
+            "svg": 677
           },
-          "control_svg": "d1f913a56bbb20cb5554f0625a28f82058bb8b5076e687c6ed4349dab356d801",
+          "control_svg": "b613c2af41d97998f20a3dfd9523a354b290730cf3b0dd0f61548522be1b81e9",
           "pixels": {
             "changed": 0,
             "extra": 0,
             "missed": 0,
             "ref": 1488,
             "shared": 1313,
-            "svg": 1596
+            "svg": 1602
           }
         }
       },
-      "svg": "afaa49a258e25114a35684c12e45f3961864d92cf6fa946ebdddfe2202dadd6e"
+      "svg": "a103e608949f1783a393914cbd8b8d2ef7c7981c90685d3708ba51d26e2a0e53"
     },
     "B14": {
       "cdxml": "c44a3ad0e778b95adf0c967673d078350fc4f823982cd0fbc7f3dd609c55f389",
@@ -1582,12 +1582,12 @@
         "extra": 0,
         "missed": 0,
         "ref": 21556,
-        "shared": 20438,
-        "svg": 21622
+        "shared": 20639,
+        "svg": 21669
       },
       "png": "aa689576fc4a2bf4a5c5a5f586e6f7d7d5ee88568bff69e11954c3630baf70d8",
       "regions": {},
-      "svg": "015c94c2750daa307407932bf73c21afea3d91d8e8809552b5aaf7e97c3d05d8"
+      "svg": "7114577b483fc796c2ccdecc3d0b2251d08af91d83a620f6adde5be019937b8f"
     },
     "C04": {
       "cdxml": "ba64ee472b861c0cd1d783a55e5f3b81e4c15b1550129d82e5bb0c5e0f2a8c89",
@@ -1595,12 +1595,12 @@
         "extra": 0,
         "missed": 0,
         "ref": 16224,
-        "shared": 15774,
-        "svg": 16294
+        "shared": 15969,
+        "svg": 16304
       },
       "png": "80d37045e145837438c85de05043f1eded28704ca1c034cd30dd41729fa85720",
       "regions": {},
-      "svg": "cffe619f677d8ea5ae3d43640f00e022ade5bb21d36ad3591d4be2bd382097d6"
+      "svg": "59eee0ed3f0877c0067dfd0fc06584cb6e42b7f75797b449a8f4edaeb95068f5"
     },
     "C05": {
       "cdxml": "f642a897c43a544c51043a3e722a356e9c6977ae6c3bb6ce38f31895d5f26742",
@@ -1764,12 +1764,12 @@
         "extra": 0,
         "missed": 0,
         "ref": 5118,
-        "shared": 4937,
-        "svg": 5210
+        "shared": 4942,
+        "svg": 5230
       },
       "png": "56ceb7bf20925bbd147d55bddf13e53dfae0b9bc2a389dc6cc8270e27fb70c03",
       "regions": {},
-      "svg": "671f4aa5437a5c24c22ff87291b45c04d37224d2d420edb286fc35d8d7ea7db9"
+      "svg": "f43109884740a141aecbc59fe615ad25726b0b97867b5d72f661164314e61079"
     },
     "C14": {
       "cdxml": "0c7a621fda922c96ceb5a286f3316217ccadf9b85982ebabc3c8a9051a13f091",
@@ -2362,8 +2362,8 @@
         "extra": 0,
         "missed": 0,
         "ref": 775392,
-        "shared": 742095,
-        "svg": 771987
+        "shared": 742340,
+        "svg": 772498
       },
       "png": "bab16187684acb9f967bddebee3005a528b89bf33d24229a9c9c42a78dfdc5e3",
       "regions": {
@@ -2382,14 +2382,14 @@
             "shared": 516,
             "svg": 1054
           },
-          "control_svg": "14c9f25cea8a98fec0fc7d2676a71f3348ff9bbba6d36b5e66f5cdf43b79d516",
+          "control_svg": "25f7c212a0af6d8edb64e0d74bda92d2f1cf14306786e5ed5b8254c5b73fedf5",
           "pixels": {
             "changed": 0,
             "extra": 0,
             "missed": 0,
             "ref": 1701,
-            "shared": 1481,
-            "svg": 1658
+            "shared": 1489,
+            "svg": 1667
           }
         },
         "energy-colored-area": {
@@ -2400,21 +2400,21 @@
             868
           ],
           "control": {
-            "changed": 893,
+            "changed": 892,
             "extra": 0,
-            "missed": 85980,
+            "missed": 85990,
             "ref": 103098,
-            "shared": 12366,
-            "svg": 12645
+            "shared": 12313,
+            "svg": 12595
           },
-          "control_svg": "3df8dd55e853505838fecd175dce29c762b8e598f057b1aebf673b9e8ee397b8",
+          "control_svg": "f86dbf6f31a59c61759516dd841bdf6d30b0b93436313386d2576d5bd359a181",
           "pixels": {
-            "changed": 1774,
+            "changed": 1784,
             "extra": 0,
             "missed": 0,
             "ref": 103098,
-            "shared": 102614,
-            "svg": 103027
+            "shared": 102567,
+            "svg": 102983
           }
         },
         "energy-dashed-bond": {
@@ -2432,7 +2432,7 @@
             "shared": 188,
             "svg": 392
           },
-          "control_svg": "cc68bc88497b16f2bc60cb6ca0e7c08c0d85f8269547c3be24dd66554cd55901",
+          "control_svg": "5267e493a8a80187d0abc588e0c33a707a362e8c7b340a4fa4e13fb7d7e192f0",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2457,7 +2457,7 @@
             "shared": 0,
             "svg": 0
           },
-          "control_svg": "e533cc6074aac470eee2af8ce1c5a6c2e3662ca876dee39c1e3025dd8e308783",
+          "control_svg": "109a5bafe36dfc7c620aff90ae7a7dfddc919da004800b886d5f7febf94b9228",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2482,7 +2482,7 @@
             "shared": 458,
             "svg": 810
           },
-          "control_svg": "238dbfc983d380a6d16f0121c10ef184a9509c2debb5b6a4f8e1761d1b34188f",
+          "control_svg": "e067f3ee11574bee4006067ea919cee2ddad918e96f39e75f52620f517594a2b",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2507,7 +2507,7 @@
             "shared": 325,
             "svg": 344
           },
-          "control_svg": "1e842830608075f7a61d22e137bf0b3c11ac1ba7754c341d37fc8955acd09b54",
+          "control_svg": "b20270f0fd7b498240f566f80267b00f0e1efd488c59181f3724d090685eed0d",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2518,7 +2518,7 @@
           }
         }
       },
-      "svg": "053306ab621b0ace9764d428b92af4ab3a29f90231de0eeb1a60668a5e422d36"
+      "svg": "c65f21a034b931663f8d6e05a600cef3190dfe8023e8b60068238a9881104e5f"
     },
     "FigS31": {
       "cdxml": "c3c920757a2321ffd2eb52e4302d7c1d35ad78a26f2c65e8d1323f7038157004",
@@ -2526,8 +2526,8 @@
         "extra": 0,
         "missed": 0,
         "ref": 651817,
-        "shared": 631243,
-        "svg": 647394
+        "shared": 631239,
+        "svg": 647345
       },
       "png": "36125360650cee5c4f2dfaebf0da5abb9617a1cfc3325582f8ca637c4c806de2",
       "regions": {
@@ -2546,7 +2546,7 @@
             "shared": 783,
             "svg": 793
           },
-          "control_svg": "97b6a55166055b2fc15fb5eb747331cc3ddfd3f0ebbc4fb59eafd9a298261804",
+          "control_svg": "23c44956c209801f351c6566bb9bb5871c1c15d2633129c03d4491b9cbb2c657",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2571,7 +2571,7 @@
             "shared": 686,
             "svg": 1127
           },
-          "control_svg": "a44d94b7819afabf5d6ee50a9c6ad2a066c1829dc0880d99fee78ae906cc5b49",
+          "control_svg": "4996dd2ca6140f586b887a0ad88788d6031b5a0b27472ed0e150ab9f0f85008c",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2596,7 +2596,7 @@
             "shared": 41,
             "svg": 86
           },
-          "control_svg": "7ade50c666b8660bcf3a80b59e16ca9b811f50846b20ce3f7b624dfcd8a7e56e",
+          "control_svg": "2188f17760ac87bb70071f1ed19d67d56d8ad674baf6336ede5cc508404867e0",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2621,7 +2621,7 @@
             "shared": 760,
             "svg": 1669
           },
-          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "control_svg": "8d082c7d9b2577e836792812afe440123c724fa5392fb2cdd7870a481068820b",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2646,7 +2646,7 @@
             "shared": 230,
             "svg": 895
           },
-          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "control_svg": "8d082c7d9b2577e836792812afe440123c724fa5392fb2cdd7870a481068820b",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2671,7 +2671,7 @@
             "shared": 486,
             "svg": 918
           },
-          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "control_svg": "8d082c7d9b2577e836792812afe440123c724fa5392fb2cdd7870a481068820b",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2696,7 +2696,7 @@
             "shared": 1049,
             "svg": 1685
           },
-          "control_svg": "ec15f78065c3b97de43eecf05482dc54cdc8ba466b785b09bd676c522e007f69",
+          "control_svg": "8d082c7d9b2577e836792812afe440123c724fa5392fb2cdd7870a481068820b",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2715,24 +2715,24 @@
           ],
           "control": {
             "changed": 0,
-            "extra": 1042,
+            "extra": 1047,
             "missed": 820,
             "ref": 1837,
-            "shared": 609,
-            "svg": 2143
+            "shared": 621,
+            "svg": 2157
           },
-          "control_svg": "4f48c1c53d80a46ba390c7010aa81839f2f645c8dbdf031730477975746fc612",
+          "control_svg": "c80d0b417e1de0f2c1dbf1bcea95c3409f70343590b548cd9b1d0b25b63e19b5",
           "pixels": {
             "changed": 0,
             "extra": 0,
             "missed": 0,
             "ref": 1837,
-            "shared": 1669,
-            "svg": 1795
+            "shared": 1690,
+            "svg": 1814
           }
         }
       },
-      "svg": "7de79ceddd19be967f5a0421a1f79138c4ec5e79e6cd1410d7c6936081321107"
+      "svg": "1a478184aac2aa0ed27d4c56c2773fffe60626004dba31ad617b12ef5118f4ea"
     },
     "H02": {
       "cdxml": "d9a912f39451d32319872397f9ee8ac82af1466e902b3e5927dc78434f4feca6",
@@ -2922,8 +2922,8 @@
         "extra": 0,
         "missed": 0,
         "ref": 8761,
-        "shared": 8608,
-        "svg": 8749
+        "shared": 8607,
+        "svg": 8748
       },
       "png": "133e3371e14699724009369e35ae2facfc714d03726f53a60136729f9a24bb15",
       "regions": {
@@ -2942,7 +2942,7 @@
             "shared": 164,
             "svg": 288
           },
-          "control_svg": "6790952dd04c0f99a85e982b0764b097c6bc30f5af03efd402b973cf0fb0e835",
+          "control_svg": "a24e1a7855131e59045de319dca7d185aa7590574143e74e6fd5efb531df00a3",
           "pixels": {
             "changed": 0,
             "extra": 0,
@@ -2953,7 +2953,7 @@
           }
         }
       },
-      "svg": "4a70592def7129594d1b4c9184548e769c6a06fa11680e68322ad8ea09fe0c2d"
+      "svg": "d50a5c3c480b81139ef7cc8d202f89786f0a8fa4dc360051f2257a57682f6d3f"
     },
     "N46": {
       "cdxml": "1947d1aa171cf070d7a74784625d4e3e455495650645f53f1980da7278abf7e5",
@@ -3065,8 +3065,8 @@
         "extra": 0,
         "missed": 0,
         "ref": 138025,
-        "shared": 133303,
-        "svg": 136260
+        "shared": 133904,
+        "svg": 136428
       },
       "png": "bd267207af4fd4a0464048647bcaeb531bd83163169228cd704a936090f0c908",
       "regions": {
@@ -3085,14 +3085,14 @@
             "shared": 26583,
             "svg": 28355
           },
-          "control_svg": "3dda63de484ec7b49ea7c43c2a040c2563c9fbae27d86b590e5570dbdaf4f0e6",
+          "control_svg": "cef2cccacadc14c6a3248be434e4cf8bc9eb4647ac5d4d614dfbeab449c4b1d9",
           "pixels": {
-            "changed": 2407,
+            "changed": 1002,
             "extra": 0,
             "missed": 0,
             "ref": 62822,
-            "shared": 62115,
-            "svg": 62777
+            "shared": 62574,
+            "svg": 62712
           }
         },
         "advanced-plasmid-marker": {
@@ -3110,18 +3110,18 @@
             "shared": 2645,
             "svg": 2705
           },
-          "control_svg": "411140f8be93962fc463a0df87709b43d4833a51c5b052f29afd660348de1249",
+          "control_svg": "02d58dd3db85b0e93bb560c5c561903a0665ae74d46ae831330e1f0e65eb00f7",
           "pixels": {
             "changed": 0,
             "extra": 0,
             "missed": 0,
             "ref": 9724,
-            "shared": 9336,
-            "svg": 9506
+            "shared": 9338,
+            "svg": 9532
           }
         }
       },
-      "svg": "33bd460f9ae4dc604eae623b0d501cafdc22f4d17dfc167b5a29955b0a32ceef"
+      "svg": "586835f7950214d997bbc92ca4f903c714e6278060ecc22ee8cfbf03d5a628c6"
     },
     "SDK": {
       "cdxml": "8495b38484ca2545555cfd21569eada5f5555ec333a74e2168cb3647bf59e8d8",
@@ -3182,13 +3182,13 @@
           ],
           "control": {
             "changed": 0,
-            "extra": 258,
-            "missed": 996,
+            "extra": 0,
+            "missed": 1122,
             "ref": 1122,
-            "shared": 75,
-            "svg": 361
+            "shared": 0,
+            "svg": 0
           },
-          "control_svg": "2e562073480175dcc61594c9ff17452b59ff6067e3f4dd9299abf1c8db719176",
+          "control_svg": "4fd323d06b51d975034bd61bc68c0c7c3ca6c9a7ed31b02f335c8c3349bab366",
           "pixels": {
             "changed": 0,
             "extra": 0,

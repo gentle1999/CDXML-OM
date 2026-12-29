@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
+from itertools import pairwise
 
 from cdxml_om._generated.enums import BondDisplay as Display
 from cdxml_om._generated.enums import BondOrder, Connectivity
-from cdxml_om._generated.models import Bond, Node
+from cdxml_om._generated.models import Bond, ChemicalProperty, Node
 from cdxml_om.core.geometry import BoundingBox
 
 from ..graphics.heads import Head, dative_span
@@ -15,12 +16,12 @@ from ..paths import Path
 from ..primitives import Vec, bounds, expand, union
 from ..style import DrawingStyle
 from ..text.ink import LabelInk
-from ..visibility import bond_display
+from ..visibility import bond_display, hidden_terminus
 from .crossings import Crossing
 from .joins import bold_outline, centered_extension, outer_corner, overlap, wedge_outline
 from .network import Edge, Network
 from .network import tracks as parallel_tracks
-from .strokes import HASHED, Adjustment, Contact, Outline, Part, Pen, Stroke
+from .strokes import HASHED, Adjustment, Contact, Highlight, Outline, Part, Pen, Stroke
 
 _JOINED = (*HASHED, Display.BOLD, Display.SOLID)
 
@@ -31,6 +32,7 @@ class BondGeometry:
     strokes: tuple[Stroke | Outline, ...]
     frame: BoundingBox
     draft_ink: BoundingBox | None
+    highlight: Highlight | None = None
 
     def parts(self, adjust: Adjustment | None = None) -> Iterator[Part]:
         for stroke in self.strokes:
@@ -45,7 +47,8 @@ class BondGeometry:
         parts = tuple(self.parts())
         if not parts:
             return None
-        return union(bounds(part.points) if isinstance(part, Head) else part.ink for part in parts)
+        box = union(bounds(part.points) if isinstance(part, Head) else part.ink for part in parts)
+        return union((box, self.highlight.frame)) if self.highlight else box
 
 
 def _offsets(style: DrawingStyle, graph: Network, edge: Edge) -> Iterator[tuple[float, Display]]:
@@ -53,16 +56,14 @@ def _offsets(style: DrawingStyle, graph: Network, edge: Edge) -> Iterator[tuple[
     order = edge.stroke_order
     if order in (BondOrder.DOUBLE, BondOrder.AROMATIC, BondOrder.TRIPLE):
         yield from parallel_tracks(graph, edge)
-    elif order == BondOrder.SINGLE and bond.display2 == Display.DOTTED_HYDROGEN:
+    elif edge.single_track and bond.display2 == Display.DOTTED_HYDROGEN:
         # ChemDraw saves hydrogen bonds as a single Dash with this Display2.
         yield 0.0, Display.DOTTED_HYDROGEN
-    elif order == BondOrder.HALF:
-        yield 0.0, Display.DASH
     else:
         query = order == (BondOrder.SINGLE | BondOrder.DOUBLE) and any(
             tag.visible and tag.name == "query" and tag.texts for tag in bond.object_tags
         )
-        if order not in (BondOrder.SINGLE, BondOrder.DATIVE) and not query:
+        if not edge.single_track and order != BondOrder.DATIVE and not query:
             style.issue(bond, f"approximated bond order {order!s} by a single stroke")
         yield 0.0, bond_display(bond)
 
@@ -87,14 +88,24 @@ def _track_ends(
         if delta.length:
             if inset:
                 offset = graph.inset(node, along, delta.unit(), delta.length)
-            elif display is not None and edge.bond.order == BondOrder.DOUBLE:
+            elif display is not None and edge.stroke_order == BondOrder.DOUBLE:
                 offset = -centered_extension(graph, node, along, delta)
         minimum, gap = offset, margin
         joined = False
+        width = pen.width
         if label := graph.labels.get(node):
             # The center line sets one common contact plane for parallel tracks.
             gap = node.margin_width if node.margin_width is not None else margin
-            offset = max(offset, label.distance(point, along, gap, pen.width))
+            # A lone atom uses the regular contact strip. On a multi-letter
+            # label the broad flank can also meet the neighboring glyph.
+            broad = (
+                node is edge.end and display in (Display.WEDGE_BEGIN, Display.WEDGED_HASH_BEGIN)
+            ) or (node is edge.begin and display in (Display.WEDGE_END, Display.WEDGED_HASH_END))
+            if broad and label.glyphs and sum(len(s.text) for s in label.glyphs.spans) > 1:
+                width = 1.5 * pen.bold
+                if not label.contours:
+                    label = replace(label, contours=label.glyphs.profiles())
+            offset = max(offset, label.distance(point, along, gap, width))
         elif (
             not delta.length
             and display in _JOINED
@@ -108,7 +119,7 @@ def _track_ends(
             offset = (
                 pen.spacing if display in HASHED else -overlap(style, graph, node, edge, pen.width)
             )
-        return Contact(point, along, delta, offset, minimum, label, gap, joined)
+        return Contact(point, along, delta, offset, minimum, label, gap, joined, width)
 
     return endpoint(edge.begin, edge.a, shift), endpoint(edge.end, edge.b, end_shift)
 
@@ -153,7 +164,7 @@ def _fit_short_bond(
             return contact
         if node.margin_width is not None:
             return contact
-        distance = contact.label.distance(contact.origin, contact.along, gap, pen.width)
+        distance = contact.label.distance(contact.origin, contact.along, gap, contact.width)
         return replace(contact, offset=max(contact.minimum, distance), gap=gap)
 
     def at(gap: float) -> tuple[Contact, Contact]:
@@ -192,6 +203,8 @@ def _covers(
     """Reserve each higher-Z stroke, including the thin track of a bold double bond."""
     for other in graph.foreground(edge):
         bond = other.bond
+        if hidden_terminus(other.begin) or hidden_terminus(other.end):
+            continue
         if other.crossed:
             # The endpoints exchange tracks after trimming at labels and
             # joins. Use the actual diagonals already solved for this sheet.
@@ -202,10 +215,20 @@ def _covers(
                             stroke.start.point, stroke.end.point, geometry.pen.width, margin
                         )
             continue
+        # A cross-link or cyclic return may run around an entire peptide.
+        # Clear the actual segments, never an imaginary chord through it.
+        if route := _sequence_route(style, graph, other, Pen.of(bond, style)):
+            for stroke in route.strokes:
+                if isinstance(stroke, Outline):
+                    for path in stroke.paths:
+                        for a, b in pairwise(path.vertices()):
+                            if a != b:
+                                yield Crossing(a, b, stroke.width, margin)
+            continue
         normal = other.vector.unit().right()
         tracks = tuple(
             parallel_tracks(graph, other)
-            if bond.order in (BondOrder.DOUBLE, BondOrder.AROMATIC, BondOrder.TRIPLE)
+            if other.stroke_order in (BondOrder.DOUBLE, BondOrder.AROMATIC, BondOrder.TRIPLE)
             else ((0.0, bond_display(bond)),)
         )
         # A mixed double bond clears the same distance beyond both outer
@@ -218,6 +241,96 @@ def _covers(
         for (distance, _), width in zip(tracks, widths, strict=True):
             shift = normal * distance
             yield Crossing(other.a + shift, other.b + shift, width, margin)
+
+
+def _residue_edge(
+    style: DrawingStyle, graph: Network, node: Node, direction: int, contact: float
+) -> float | None:
+    """Find the outward edge of the expanded residue at one sequence end."""
+    for ref in node.document.references_to(node):
+        group = ref.source
+        if (
+            not isinstance(group, ChemicalProperty)
+            or group.name != "Residue"
+            or not group.chemical_property_is_active
+            or group.chemical_property_display_id is None
+        ):
+            continue
+        extent = direction * contact
+        for member in group.basis_objects:
+            if isinstance(member, Node) and member in graph.points:
+                extent = max(extent, direction * graph.points[member].x)
+            elif isinstance(member, Bond) and member in graph.edges:
+                arm = graph.edges[member]
+                reach = abs(arm.vector.unit().y) * Pen.of(member, style).width / 2
+                extent = max(extent, direction * arm.a.x + reach, direction * arm.b.x + reach)
+        return direction * extent
+    return None
+
+
+def _cyclic(
+    style: DrawingStyle, graph: Network, edge: Edge, pen: Pen, margin: float
+) -> BondGeometry | None:
+    """Close a laid-out sequence below the chain, but keep short ring edges direct."""
+    pitch = style.root.bond_length or 14.4
+    if (
+        edge.bond.order != BondOrder.SINGLE
+        or bond_display(edge.bond) != Display.SOLID
+        or abs(edge.vector.x) <= max(1.5 * pitch, abs(edge.vector.y))
+    ):
+        return None
+    a, b, first, last = edge.a, edge.b, edge.begin, edge.end
+    if a.x > b.x:
+        a, b, first, last = b, a, last, first
+    # The lower rail clears the entire chain. Each turn clears just its
+    # terminal residue, which can include a distant branch in BasisObjects.
+    bottom = bounds((a, b, *graph.closure_points(edge))).bottom
+
+    def terminal(point: Vec, node: Node, direction: int) -> tuple[Vec, float, float]:
+        gap = margin if node.margin_width is None else node.margin_width
+        label = graph.labels.get(node)
+        ink = label.distance(point, Vec(direction, 0), gap, pen.width) if label else gap
+        tip = Vec(point.x + direction * ink, point.y)
+        contact = tip.x - direction * gap
+        outer = _residue_edge(style, graph, node, direction, contact)
+        if outer is None:
+            outer = tip.x if label else point.x
+        return tip, outer + direction * pitch, label.box.bottom + gap if label else point.y
+
+    a, left, first_bottom = terminal(a, first, -1)
+    b, right, last_bottom = terminal(b, last, 1)
+    bottom = max(bottom, first_bottom, last_bottom) + pitch / 4
+    path = Path(a, (Vec(left, a.y), Vec(left, bottom), Vec(right, bottom), Vec(right, b.y), b))
+    route = Outline((path,), pen.width)
+    return BondGeometry(pen, (route,), route.ink, route.ink)
+
+
+def _bridge(
+    style: DrawingStyle, graph: Network, edge: Edge, pen: Pen, margin: float
+) -> BondGeometry | None:
+    """Route a sequence cross-link outside the residue labels."""
+    if edge.bond.order != BondOrder.SINGLE or bond_display(edge.bond) != Display.SOLID:
+        return None
+    start, end = graph.labels.get(edge.begin), graph.labels.get(edge.end)
+    if start is None or end is None:
+        return None
+    a, b = edge.a, edge.b
+    first, last = start.box, end.box
+    if a.y > b.y:
+        a, b, first, last = b, a, last, first
+    if last.top - first.bottom > 2 * margin + pen.width:
+        # Two different rows. Meet in the open strip between their labels.
+        y1, y2 = first.bottom + margin, last.top - margin
+        turn = (y1 + y2) / 2
+    else:
+        # ChemDraw adds the label clearance to the bridge height when
+        # opening a sequence. The saved fragment box excludes that margin.
+        reach = edge.bond.hash_spacing or (style.root.bond_length or 14.4) / 2
+        y1, y2 = first.top - margin, last.top - margin
+        turn = min(a.y - reach - margin, y1 - pen.width, y2 - pen.width)
+    path = Path(Vec(a.x, y1), (Vec(a.x, turn), Vec(b.x, turn), Vec(b.x, y2)))
+    route = Outline((path,), pen.width)
+    return BondGeometry(pen, (route,), route.ink, route.ink)
 
 
 def _staggered(
@@ -258,15 +371,30 @@ def _staggered(
     return BondGeometry(pen, (route,), route.ink, route.ink)
 
 
+def _sequence_route(
+    style: DrawingStyle, graph: Network, edge: Edge, pen: Pen
+) -> BondGeometry | None:
+    bond = edge.bond
+    margin = bond.margin_width if bond.margin_width is not None else style.margin
+    if bond.connectivity == Connectivity.STAGGERED:
+        return _staggered(style, graph, edge, pen, margin)
+    if bond.connectivity == Connectivity.BRIDGED:
+        return _bridge(style, graph, edge, pen, margin)
+    if bond.connectivity == Connectivity.CYCLIC:
+        return _cyclic(style, graph, edge, pen, margin)
+    return None
+
+
 def bond_geometry(
     style: DrawingStyle, graph: Network, edge: Edge, foreground: _Foreground
 ) -> BondGeometry | None:
     bond = edge.bond
+    if hidden_terminus(edge.begin) or hidden_terminus(edge.end):
+        return None
     pen = Pen.of(bond, style)
     margin = bond.margin_width if bond.margin_width is not None else style.margin
-    if bond.connectivity == Connectivity.STAGGERED:
-        if route := _staggered(style, graph, edge, pen, margin):
-            return route
+    if route := _sequence_route(style, graph, edge, pen):
+        return route
     strokes: list[Stroke | Outline] = []
     axis = edge.direction(edge.begin)
     offsets = tuple(_offsets(style, graph, edge))
@@ -321,7 +449,10 @@ def bond_geometry(
         points.extend((a, b))
         if not distance and not crossed and not covers:
             polygon: tuple[Vec, ...] = ()
-            if display == Display.BOLD and bond.order in (BondOrder.SINGLE, BondOrder.DOUBLE):
+            if display == Display.BOLD and edge.stroke_order in (
+                BondOrder.SINGLE,
+                BondOrder.DOUBLE,
+            ):
                 polygon = bold_outline(style, graph, edge, a, b, pen.bold)
             elif display in (Display.WEDGE_BEGIN, Display.WEDGE_END):
                 polygon = wedge_outline(style, graph, edge, a, b, pen.width, pen.bold)
@@ -338,7 +469,7 @@ def bond_geometry(
             end,
             display,
             covers,
-            edge.stroke_order == BondOrder.SINGLE,
+            edge.single_track,
             bond.order == BondOrder.DATIVE,
         )
         strokes.append(stroke)
@@ -362,6 +493,22 @@ def bond_geometry(
             ink = bounds(
                 (points[0] - normal, points[0] + normal, points[1] - normal, points[1] + normal)
             )
-        return BondGeometry(pen, tuple(strokes), expand(box, max(pen.bold, pen.width)), ink)
+        frame = expand(box, max(pen.bold, pen.width))
+        highlight = None
+        if bond.highlight_color is not None:
+            # Follow the same contact planes as the foreground stroke.
+            a = (
+                edge.a + axis * ((points[0] - edge.a).dot(axis))
+                if edge.begin in graph.labels
+                else edge.a
+            )
+            b = (
+                edge.b + axis * ((points[1] - edge.b).dot(axis))
+                if edge.end in graph.labels
+                else edge.b
+            )
+            highlight = Highlight(a, b, Highlight.pen(style, pen.width, pen.bold))
+            frame = union((frame, highlight.frame))
+        return BondGeometry(pen, tuple(strokes), frame, ink, highlight)
     style.issue(bond, "end labels leave no space for the bond")
     return None

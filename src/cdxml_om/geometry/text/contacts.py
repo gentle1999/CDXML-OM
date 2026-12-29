@@ -137,12 +137,13 @@ def contours(
     baseline: float,
     *,
     anchor: Justification,
+    offsets: tuple[float, ...] = (),
     override: ProfileOverride | None = None,
 ) -> tuple[Contour, ...]:
     """Place the contact edges of a row whose text anchor is known."""
     # An isolated boron and a terminal lowered hydrogen count have more
     # precise tangents in LabelInk, including the two different bowls of B.
-    if (len(row) == 1 and row[0].text == "B") or row[-1].face & 32:
+    if not row or (len(row) == 1 and row[0].text == "B") or row[-1].face & 32:
         return ()
     shapes: list[Contour] = []
     x = box.left
@@ -152,15 +153,18 @@ def contours(
         shapes_by_char = _HEAVY if span.face & 1 else _SLANTED if span.face & 2 else _NORMAL
         em = span.em
         y = baseline + (-0.3925 * span.size if span.face & 64 else span.shift)
-        for char in span.text:
+        for index, char in enumerate(span.text):
             if char not in shapes_by_char:
                 return ()
             shapes_for_char = shapes_by_char[char]
             if override:
                 shapes_for_char = override(char, span.face, shapes_for_char)
+            # The saved box still measures the sum of unkerned advances.
+            # Shift the actual ink without changing the width check below.
+            start = x + offsets[index] if offsets else x
             for shape in shapes_for_char:
                 shapes.append(
-                    tuple(Vec(x + dx * em / 1000, y - dy * em / 1000) for dx, dy in shape)
+                    tuple(Vec(start + dx * em / 1000, y - dy * em / 1000) for dx, dy in shape)
                 )
             x += arial_advance(char, em, bold=bool(span.face & 1))
     # Changing a face can leave a stale width. With a start anchor the

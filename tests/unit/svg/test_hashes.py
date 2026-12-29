@@ -91,6 +91,48 @@ def test_hashes_against_the_flat_edge_of_a_raster_label_keep_their_spacing() -> 
 
 
 @pytest.mark.parametrize("display", ["WedgedHashBegin", "WedgedHashEnd"])
+def test_wide_end_clears_the_second_glyph_of_a_slanted_hn_contact(display: str) -> None:
+    begin, end = (1, 2) if display == "WedgedHashBegin" else (2, 1)
+    svg = render(
+        '<fragment><n id="1" p="881.41 516.58"/>'
+        '<n id="2" p="890.68 545.11" Element="7" NumHydrogens="1" NeedsClean="yes">'
+        '<t p="894.28 549.01" BoundingBox="879.84 540.67 894.28 549.01" '
+        'LabelAlignment="Right" Justification="Right" LabelJustification="Right">'
+        '<s font="1" face="96" size="10">NH</s></t></n>'
+        '<n id="4" p="851.41 516.58"/><b B="1" E="4"/>'
+        f'<b id="3" B="{begin}" E="{end}" Display="{display}"/></fragment>',
+        root='LineWidth="1" MarginWidth="2" HashSpacing="2.7" BoldWidth="4"',
+        resources='<fonttable><font id="1" name="Arial"/></fonttable>',
+    )
+    bars = by_id(svg, 3)
+    assert len(bars) == 8
+    # Lower corner of the broad bar in ChemDraw's Cyclic Peptide export.
+    assert max(y for bar in bars for _, y in _corners(bar)) == pytest.approx(539.316, abs=0.15)
+
+
+@pytest.mark.parametrize(
+    "runs",
+    [
+        '<s font="1" size="10" face="96">NH2</s>',
+        '<s font="1" size="10">NH</s><s font="1" size="10" face="32">2</s>',
+    ],
+)
+def test_subscript_to_the_right_does_not_shorten_the_bond_below_n(runs: str) -> None:
+    svg = render(
+        '<fragment><n id="1" p="193.96 31.28" Element="7" NumHydrogens="2">'
+        '<t p="190.36 34.85" BoundingBox="190.36 26.51 208.92 36.95" '
+        f'LabelAlignment="Left">{runs}</t></n><n id="2" p="193.96 61.28"/>'
+        '<n id="3" p="219.94 76.28"/><b B="2" E="3"/>'
+        '<b id="4" B="1" E="2" Display="WedgedHashEnd"/></fragment>',
+        root='LineWidth="1" MarginWidth="2" HashSpacing="2.7" BoldWidth="4"',
+        resources='<fonttable><font id="1" name="Arial"/></fonttable>',
+    )
+    bars = by_id(svg, 4)
+    assert len(bars) == 8
+    assert _corners(bars[0])[0][1] == pytest.approx(36.80, abs=0.02)
+
+
+@pytest.mark.parametrize("display", ["WedgedHashBegin", "WedgedHashEnd"])
 def test_single_bar_starts_at_the_first_end_even_when_the_wedge_is_reversed(display: str) -> None:
     (bar,) = _bond(display, True, True, 7)
     corners = _corners(bar)

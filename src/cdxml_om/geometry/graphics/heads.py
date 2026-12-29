@@ -21,7 +21,7 @@ class Head:
     outline: Path
     points: tuple[Vec, ...]
     kind: ArrowheadType | None
-    curved: bool = False
+    solid: SolidTip | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,9 +55,24 @@ class Arrowhead:
             kind,
         )
 
+    def fitted(self, length: float) -> Arrowhead:
+        """Leave at least a third of a straight shaft clear of its head."""
+        if self.length <= 2 * length / 3:
+            return self
+        scale = 2 * length / (3 * self.length)
+        return Arrowhead(
+            self.length * scale, self.center * scale, self.half_width * scale, self.kind
+        )
+
+    def half(self, end: Vec, along: Vec, out: Vec, width: float, *, bend_offset: float) -> Head:
+        """A half head shares its flat edge with the inside edge of the shaft."""
+        return SolidTip(self, end, along, out, bend_offset).draw(width)
+
     def place(self, tip: Vec, direction: Vec, side: Side | None) -> Head | None:
         if side not in (Side.FULL, Side.HALF_LEFT, Side.HALF_RIGHT) or self.length <= 0:
             return None
+        if self.kind is ArrowheadType.SOLID and side is Side.FULL and self.center < self.length:
+            return SolidTip(self, tip, direction).draw()
         base = tip - direction * self.length
         middle = tip - direction * self.center
         offset = direction.right() * self.half_width
@@ -69,17 +84,49 @@ class Arrowhead:
 
         if self.kind is ArrowheadType.ANGLE:
             return Head(Path(points[0], tuple(points[1:])), tuple(points), self.kind)
-        curved = (
-            self.kind is ArrowheadType.SOLID and side is Side.FULL and self.center < self.length
+        outline = Path(points[0], (*points[1:], middle), closed=True)
+        return Head(outline, (*points, middle), self.kind)
+
+
+@dataclass(frozen=True, slots=True)
+class SolidTip:
+    """Keep the parameters of a curved-back head for the native export grid."""
+
+    size: Arrowhead
+    end: Vec
+    along: Vec
+    out: Vec | None = None
+    bend_offset: float = 0
+
+    def draw(self, width: float = 0, *, overhang: Vec | None = None) -> Head:
+        base = self.end - self.along * self.size.length
+        middle = self.end - self.along * self.size.center
+        ratio = self.size.center / self.size.length / 2
+
+        def wing(direction: Vec) -> Vec:
+            extra = max(0, overhang.dot(direction)) if overhang else 0
+            return direction * (self.size.half_width + extra)
+
+        if self.out is not None:
+            half = self.out * (width / 2)
+            tip, root = self.end - half, middle - half
+            offset = wing(self.out)
+            corner = base + offset
+            control = root + offset * ratio + half * self.bend_offset
+            path = Path(tip, (root, Cubic(control, corner, corner)), closed=True)
+            return Head(path, (tip, root, corner, control), self.size.kind, self)
+
+        right = wing(self.along.right())
+        left = wing(self.along.right() * -1)
+        a, b = base + left, base + right
+        path = Path(
+            a,
+            (
+                self.end,
+                b,
+                Cubic(b, middle + right * ratio, middle),
+                Cubic(middle + left * ratio, a, a),
+            ),
+            closed=True,
         )
-        rear: tuple[Vec | Cubic, ...]
-        if curved:
-            bend = offset * (self.center / self.length / 2)
-            rear = (
-                Cubic(base + offset, middle + bend, middle),
-                Cubic(middle - bend, base - offset, base - offset),
-            )
-        else:
-            rear = (middle,)
-        outline = Path(points[0], (*points[1:], *rear), closed=True)
-        return Head(outline, (*points, middle), self.kind, curved)
+        return Head(path, (a, self.end, b, middle), self.size.kind, self)

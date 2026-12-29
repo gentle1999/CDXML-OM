@@ -99,7 +99,7 @@ class TrackOrigin:
     @staticmethod
     def separation(edge: Edge) -> float:
         """Distance to the outer track with this edge's actual pen and length."""
-        if edge.bond.order in (BondOrder.DOUBLE, BondOrder.AROMATIC, BondOrder.TRIPLE):
+        if edge.stroke_order in (BondOrder.DOUBLE, BondOrder.AROMATIC, BondOrder.TRIPLE):
             return spacing(edge)
         return 0.0
 

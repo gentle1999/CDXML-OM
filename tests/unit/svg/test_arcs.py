@@ -83,6 +83,52 @@ def test_ellipse_fits_each_direction_to_a_chord(geometry: str, target: _Point) -
     assert _join(head) == pytest.approx(target, abs=0.01)
 
 
+@pytest.mark.parametrize(
+    "geometry,expected",
+    [
+        (
+            'Center3D="133.75 111.88 0" MajorAxisEnd3D="393.86 111.88 0" '
+            'MinorAxisEnd3D="133.75 422.18 0" AngularSize="60.3" '
+            'Tail3D="207.68 409.38 0" Head3D="387 182.67 0"',
+            (291.713, 379.664, 360.510, 296.380, 384.188, 195.709),
+        ),
+        (
+            'Center3D="653.16 310.8 0" MajorAxisEnd3D="936.72 310.8 0" '
+            'MinorAxisEnd3D="653.16 502.64 0" AngularSize="-62.6" '
+            'Tail3D="410.58 410.15 0" Head3D="411.16 210.82 0"',
+            (359.994, 353.608, 356.856, 279.404, 402.585, 221),
+        ),
+    ],
+)
+def test_native_partial_ellipses_match_both_handles_and_the_join(geometry, expected):
+    # ChemDraw 26, Alcohol Metabolism. Fitting only the endpoints leaves
+    # several pixels of error in the middle of these long shafts at 300 dpi.
+    svg = render(
+        f'<arrow id="2" {geometry} ArrowheadHead="Full" ArrowheadType="Solid" '
+        'HeadSize="1500" ArrowheadCenterSize="1313" ArrowheadWidth="375"/>',
+        root='LineWidth="1"',
+    )
+    shaft, head = by_id(svg, 2)
+    _, cubic = shaft.attrib["d"].split(" C ")
+    controls = tuple(map(float, cubic.split()))
+    assert controls == pytest.approx(expected, abs=0.015)
+    assert controls[-2:] == pytest.approx(_join(head), abs=1e-5)
+
+
+def test_rotated_half_ellipse_turns_about_its_saved_axes():
+    shaft, head = _arrow(
+        'Center3D="272.22 257.18 0" MajorAxisEnd3D="294.35 259.86 0" '
+        'MinorAxisEnd3D="270.3 273.13 0" AngularSize="180" '
+        'Tail3D="251.34 250.46 0" Head3D="293.1 263.9 0"'
+    )
+    _, first, last = shaft.attrib["d"].split(" C ")
+    # The first full quadrant ends before the partial turn into the head.
+    assert tuple(map(float, first.split())) == pytest.approx(
+        (247.155, 258.581, 253.110, 268.183, 264.634, 271.892), abs=0.015
+    )
+    assert tuple(map(float, last.split()[-2:])) == pytest.approx(_join(head), abs=1e-5)
+
+
 def test_quarter_circle_uses_the_native_cubic_and_nominal_split_angle() -> None:
     axes = (
         'Tail3D="270.61522 330.38478 0" Head3D="307.38478 330.38478 0" '

@@ -92,7 +92,7 @@ def scaled_pens(
             target = PenTarget(item, *BondPen.scaled(root, move.factor, item))
         else:
             pair = False
-            if item.line_type is LineType.BOLD:
+            if item.line_type in (LineType.BOLD, LineType.DASHED_BOLD):
                 shape = selection.page(item).resolve(item)
                 pair = isinstance(shape, Drawing) and shape.equilibrium
             stroke = ShapePen.scaled(root, move.factor, item, equilibrium=pair)

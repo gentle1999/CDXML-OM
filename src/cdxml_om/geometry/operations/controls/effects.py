@@ -55,6 +55,7 @@ STROKES = affects(Effect.DRAWING, Arrow.line_width, Arrow.bold_width, Arrow.hash
 ATOMS = affects(
     Effect.MOLECULE,
     Node.hide_implicit_hydrogens,
+    Node.show_sequence_termini,
     Node.show_terminal_carbon_labels,
     Node.show_non_terminal_carbon_labels,
 )

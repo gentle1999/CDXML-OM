@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from itertools import accumulate
+from math import radians
 
 from cdxml_om._generated.enums import Justification
 from cdxml_om.core.geometry import BoundingBox
@@ -10,6 +12,8 @@ from cdxml_om.geometry.primitives import Vec, clearance, expand
 from cdxml_om.geometry.text.styles import arial_advance
 
 from .contacts import Contour, ProfileOverride, contact_distance, contours
+from .kerning import pair_adjustment
+from .metrics import TextLine
 from .runs import Span
 
 
@@ -20,8 +24,31 @@ class GlyphRun:
     baseline: float
     anchor: Justification
 
+    @property
+    def pair_offsets(self) -> tuple[float, ...]:
+        """Recenter kerned letters inside a saved, unkerned advance."""
+        if self.anchor != Justification.CENTER or len(self.spans) != 1:
+            return ()
+        span = self.spans[0]
+        if span.font != "Arial" or span.face or len(span.text) < 2:
+            return ()
+        pairs = [
+            pair_adjustment(span.text[i : i + 2], span.font, span.face, span.size)
+            for i in range(len(span.text) - 1)
+        ]
+        if not any(pairs):
+            return ()
+        return tuple(accumulate(pairs, initial=-sum(pairs) / 2))
+
     def profiles(self, override: ProfileOverride | None = None) -> tuple[Contour, ...]:
-        return contours(self.spans, self.box, self.baseline, anchor=self.anchor, override=override)
+        return contours(
+            self.spans,
+            self.box,
+            self.baseline,
+            anchor=self.anchor,
+            offsets=self.pair_offsets,
+            override=override,
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,6 +65,7 @@ class LabelInk:
     # For a native isotopic formula the attachment is the element itself.
     # Keep its extent separate from the full saved prefix and suffix.
     attachment: BoundingBox | None = None
+    radial_contact: float | None = None
 
     @classmethod
     def estimate(cls, box: BoundingBox, *, upright_b: bool = False) -> LabelInk:
@@ -48,6 +76,8 @@ class LabelInk:
         return cls(ink, _bowls(width) if upright_b else None)
 
     def distance(self, point: Vec, along: Vec, margin: float, width: float) -> float:
+        if self.radial_contact is not None:
+            return self.radial_contact
         if self.contours and (self.subscript is None or along.y <= 0):
             bounds = expand(self.box, margin)
             if not (
@@ -72,15 +102,35 @@ class LabelInk:
         return clearance(point, along, box, margin, radius=radius)
 
 
+def rotated_ink(line: TextLine, origin: Vec, angle: float, box: BoundingBox) -> LabelInk:
+    """Turn the contact edges with the text, keeping its page-aligned frame."""
+    local = line.ink
+    glyphs = GlyphRun(tuple(line.spans), local, line.origin.y, line.anchor)
+    shapes = glyphs.profiles()
+    if not shapes:
+        b = LabelInk.estimate(local).box
+        shapes = (
+            (
+                Vec(b.left, b.top),
+                Vec(b.right, b.top),
+                Vec(b.right, b.bottom),
+                Vec(b.left, b.bottom),
+            ),
+        )
+    theta = radians(angle)
+    turned = tuple(tuple(origin + (p - origin).rotate(theta) for p in c) for c in shapes)
+    return LabelInk(box, contours=turned)
+
+
 def saved_ink(
     ink: BoundingBox,
-    row: list[Span],
-    baseline: float,
-    anchor: Justification,
+    line: TextLine,
+    center: Vec | None,
     *,
     elemental: bool,
 ) -> LabelInk | None:
     """Contact geometry for a saved, unrotated atom label on a single line."""
+    row, baseline, anchor = line.spans, line.origin.y, line.anchor
     glyphs = GlyphRun(tuple(row), ink, baseline, anchor)
     if shapes := glyphs.profiles():
         return LabelInk(ink, contours=shapes, glyphs=glyphs)
@@ -89,15 +139,44 @@ def saved_ink(
     size = max(span.size for span in row)
     prefix, *rest = row
     if (
+        center is not None
+        and prefix.text == "R"
+        and not prefix.face
+        and rest[0].face == 32
+        and 0.35 * size <= baseline - center.y <= 0.4 * size
+    ):
+        # Some automatic R groups use the full-size numeral for their old
+        # anchor. Clear the actual lowered digit, including the narrow stem of 1.
+        x = line.right_index_x(center)
+        if x != line.origin.x:
+            index = rest[0]
+            bearing = (0.203 if index.text == "1" else 0.044) * index.em
+            left = ink.left + (x - line.origin.x) + 0.08 * size
+            return LabelInk(
+                BoundingBox(left, ink.top, x - bearing, ink.bottom),
+                right_radii=(0.0, 0.0),
+                right_top=baseline - 0.315 * size,
+            )
+    if (
         elemental
         and len(rest) == 1
         and prefix.font == rest[0].font == "Arial"
         and prefix.size == rest[0].size
         and prefix.text in ("CH", "NH")
-        and rest[0].text == "3"
+        and rest[0].text in ("2", "3")
         and not prefix.face
         and rest[0].face == 32
     ):
+        if rest[0].text == "2":
+            # A vertical bond under N stops at the foot of N, not at the
+            # lower 2. Retain the unlowered glyphs for a wide wedge from above.
+            corner = Vec(ink.right - arial_advance("2", rest[0].em), baseline - size * 0.004)
+            upper = BoundingBox(ink.left, ink.top, corner.x, baseline)
+            return replace(
+                LabelInk.estimate(ink),
+                subscript=corner,
+                glyphs=GlyphRun((prefix,), upper, baseline, anchor),
+            )
         return _hydrogen_count_3(ink, baseline, size, carbon=prefix.text == "CH")
     if prefix.shift < 0 and all(s.shift == 0 for s in rest):
         # A leading superscript in a nickname such as tBu leaves space below.

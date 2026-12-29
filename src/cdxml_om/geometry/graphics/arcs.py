@@ -16,6 +16,12 @@ from ..paths import Cubic, Elliptical, Path
 from .heads import Arrowhead
 
 _CIRCULAR_TOLERANCE = 0.02
+QUARTER_REACH = 0.55197
+
+
+def partial_reach(angle: float) -> float:
+    """Tangent multiplier for one partial turn of an arrow or ring band."""
+    return angle * (1 + angle**4 / 600) / 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,7 +39,7 @@ class Arc:
     ry: float
     rotation: float
     sweep: float
-    single_cubic: bool
+    cubic_handles: bool
 
     @classmethod
     def between(
@@ -55,6 +61,24 @@ class Arc:
         rx, ry = x_axis.length, y_axis.length
         if not rx or not ry:
             raise CodecError("degenerate arrow ellipse")
+        handles = major is not None and minor is not None
+        circular = handles and abs(rx - ry) <= _CIRCULAR_TOLERANCE
+        # Around a half or full turn, fitting the center back from rounded
+        # endpoints magnifies small errors. Check both ends in a common
+        # circular frame before accepting the saved center and sweep.
+        if handles and abs(angle) > math.pi / 2:
+
+            def radial(radius: Vec) -> Vec:
+                if circular:
+                    return radius
+                local = radius.rotate(-rotation)
+                return Vec(local.x, local.y * rx / ry)
+
+            a, b = radial(start - center), radial(end - center)
+            if max(abs(a.length - rx), abs(b.length - rx)) <= _CIRCULAR_TOLERANCE and (
+                a.rotate(-angle) - b
+            ).length <= _CIRCULAR_TOLERANCE + rx * math.radians(0.05):
+                return cls(center, rx, ry, rotation, -angle, True)
 
         # Match SVG endpoint parameterization, even after a handle has moved.
         # The half chord in unit-circle coordinates also determines the sweep.
@@ -68,12 +92,17 @@ class Arc:
         sweep = 2 * math.asin(min(1.0, half.length))
         if large:
             sweep = math.tau - sweep
-        # The nominal angle selects the native segment count, even if the
-        # rounded endpoints put a quarter turn just over the boundary.
-        single = bool(
-            major and minor and abs(rx - ry) <= _CIRCULAR_TOLERANCE and abs(angle) <= math.pi / 2
+        # Partial turns use shortened cubic handles. Keep the exact SVG
+        # representation for a full elliptical quadrant or a moved axis.
+        partial = abs(angle) <= math.pi / 2 if circular else abs(angle) < math.pi / 2
+        return cls(
+            center,
+            rx * scale,
+            ry * scale,
+            rotation,
+            math.copysign(sweep, -angle),
+            handles and partial and sweep <= math.pi / 2 + 0.01,
         )
-        return cls(center, rx * scale, ry * scale, rotation, math.copysign(sweep, -angle), single)
 
     @staticmethod
     def directions(axes: Axes | None) -> tuple[Vec, Vec] | None:
@@ -114,6 +143,41 @@ class Arc:
 
     def _point(self, t: float) -> Vec:
         return self.center + Vec(self.rx * math.cos(t), self.ry * math.sin(t)).rotate(self.rotation)
+
+    def _tangent(self, point: Vec) -> Vec:
+        """Derivative with respect to the ellipse parameter, in page coordinates."""
+        radius = point - self.center
+        if abs(self.rx - self.ry) <= _CIRCULAR_TOLERANCE:
+            return radius.right()
+        p = radius.rotate(-self.rotation)
+        return Vec(-p.y * self.rx / self.ry, p.x * self.ry / self.rx).rotate(self.rotation)
+
+    def offset_points(self, back: End, front: End, distance: float) -> tuple[Vec, ...]:
+        """Trace a parallel edge of a hollow shaft between its head planes."""
+        # An offset of an ellipse is not another ellipse. Sample normals in
+        # parameter space, including the actual chord joins at the two ends.
+        p = (back.join - self.center).rotate(-self.rotation)
+        start = math.atan2(p.y / self.ry, p.x / self.rx)
+        span = math.copysign(abs(self.sweep) - back.cut - front.cut, self.sweep)
+        segments = max(1, math.ceil(abs(span) / math.radians(2)))
+        points = [back.join - back.direction.right() * distance]
+        for i in range(1, segments):
+            t = start + span * i / segments
+            tangent = Vec(-self.rx * math.sin(t), self.ry * math.cos(t)).rotate(self.rotation)
+            normal = tangent.unit().right() * (1 if span > 0 else -1)
+            point = self._point(t) + normal * distance
+            # A long arc can legitimately return across a head plane.
+            # Trim only points near the corresponding join.
+            if abs(t - start) < math.pi / 2 and (point - back.join).dot(back.direction) >= 0:
+                continue
+            if (
+                abs(start + span - t) < math.pi / 2
+                and (point - front.join).dot(front.direction) >= 0
+            ):
+                continue
+            points.append(point)
+        points.append(front.join + front.direction.right() * distance)
+        return tuple(points)
 
     def _cut(self, tip: Vec, t: float, sign: int, depth: float) -> float:
         # Each head can occupy at most a third of the arc. Positive AngularSize
@@ -169,14 +233,11 @@ class Arc:
 
     def path(self, back: End, front: End) -> Path:
         span = abs(self.sweep) - back.cut - front.cut
-        if self.single_cubic and 0 < span <= math.pi / 2 + 0.01:
-            # Short circular shafts use a single cubic. This approximation
-            # to the measured handle length is within 0.005 pt for radii
-            # 12, 26 and 34 pt at sweeps from 5 to 90 degrees.
-            reach = math.copysign(span * (1 + span**4 / 600) / 3, self.sweep)
-            first = back.join + (back.join - self.center).right() * reach
-            last = front.join - (front.join - self.center).right() * reach
-            return Path(back.join, (Cubic(first, last, front.join),))
+        quarter = math.pi / 2 + 0.01
+        # A long arrow can leave just a partial turn after its heads
+        # are clipped. Retain its endpoint arc when no full turn remains.
+        if self.cubic_handles and span > 0 and (abs(self.sweep) <= quarter or span > quarter):
+            return self._cubic_path(back.join, front.join, span)
         arc = Elliptical(
             self.rx,
             self.ry,
@@ -187,3 +248,34 @@ class Arc:
             self.bounds(back.join, front.join),
         )
         return Path(back.join, (arc,))
+
+    def _cubic_path(self, start: Vec, end: Vec, span: float) -> Path:
+        """Trace full quarter turns first in ChemDraw's counterclockwise direction.
+
+        A partial turn has shorter handles than a standard Bézier approximation.
+        On an ellipse the handle lengths also depend on the local tangent.
+        """
+        quarter = math.pi / 2
+        turns = 0 if span <= quarter + 0.01 else int(span / quarter)
+        steps = [(quarter, QUARTER_REACH)] * turns
+        rest = span - turns * quarter
+        if rest > 1e-6:
+            steps.append((rest, partial_reach(rest)))
+        if self.sweep > 0:
+            steps.reverse()
+        segments: list[Cubic] = []
+        point = start
+        for i, (angle, reach) in enumerate(steps):
+            tangent = self._tangent(point)
+            target = end
+            if i + 1 < len(steps):
+                # Rotate in the unit circle before scaling back to the page.
+                step = math.copysign(angle, self.sweep)
+                radius = (point - self.center) * math.cos(step) + tangent * math.sin(step)
+                target = self.center + radius
+            reach = math.copysign(reach, self.sweep)
+            first = point + tangent * reach
+            last = target - self._tangent(target) * reach
+            segments.append(Cubic(first, last, target))
+            point = target
+        return Path(start, tuple(segments))

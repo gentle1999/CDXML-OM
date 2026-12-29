@@ -78,8 +78,10 @@ def test_n49_origin_leader_and_band_match_eps_coordinates() -> None:
     assert band.get("transform") == "translate(298.5 198.5)"
     path = band[0].get("d")
     assert band[0].get("stroke-linejoin", "miter") == "miter"
-    assert path.count(" A ") == 2 and path.endswith(" Z")
-    assert "A 97.21626 97.21626 0 0 0" in path and "A 105.01626 105.01626 0 0 1" in path
+    assert path.count(" C ") == 2 and path.endswith(" Z")
+    # Each side has its own radius and angular span where it meets the wing.
+    assert "C 84.45037 55.71426 97.21626 28.01684 97.21626 0" in path
+    assert "L 105.01626 0 C 105.01626 30.3696 91.12619 60.38828 67.97753 80.04667" in path
     # Both the tip and the wing are relative to the ring center.
     tip, wing = path.split(" L ")[:2]
     x, y = map(float, tip.split()[1:])
@@ -88,6 +90,25 @@ def test_n49_origin_leader_and_band_match_eps_coordinates() -> None:
     a, b = map(float, wing.split())
     assert (a + 298.5, b + 198.5) == pytest.approx((359.24, 269.35), abs=0.01)
     assert doc.to_string() == original
+
+
+def test_unheaded_band_uses_the_native_tangents_on_both_edges() -> None:
+    # The four innermost sectors of Codon Triplets almost span a quarter turn.
+    # Exact circular arcs uncover the underlying black border and overshoot
+    # the next coloured band.
+    svg = render(
+        '<plasmidmap NumberBasePairs="64000" RingRadius="3932160" p="100 100" LineWidth="2">'
+        '<plasmidregion id="4" RegionStart="1" RegionEnd="16000" ArrowheadType="Hollow" '
+        'ArrowShaftSpacing="2767"/></plasmidmap>'
+    )
+    path = by_id(svg, 4)[0].get("d")
+    _, inner, outer = path.split(" C ")
+    assert tuple(map(float, inner.split(" L ")[0].split())) == pytest.approx(
+        (32.33, -17.10, 17.1031, -32.3283, 0.0032, -32.33), abs=0.005
+    )
+    assert tuple(map(float, outer.removesuffix(" Z").split())) == pytest.approx(
+        (46.379, -87.6654, 87.67, -46.3704, 87.67, 0), abs=0.005
+    )
 
 
 def test_generated_length_label_remains_centered_without_saved_alignment() -> None:
@@ -169,3 +190,38 @@ def test_minimal_map_can_draw_a_full_interval_and_an_unlabelled_marker() -> None
     assert by_id(svg, 3)[0].get("d").count(" A ") == 2
     assert by_id(svg, 3)[0].get("stroke-dasharray")
     assert by_id(svg, 4)[0].get("d") == "M 0 -50 A 50 50 0 0 1 50 0"
+
+
+def test_straight_marker_curve_meets_the_type_and_follows_ring_edits():
+    doc = CDXMLDocument.from_string(
+        '<CDXML LineWidth="1"><fonttable><font id="4" name="Times New Roman"/></fonttable>'
+        '<page><plasmidmap NumberBasePairs="100" RingRadius="2359296" p="155 112">'
+        '<plasmidmarker id="2" Name="marker" TagType="Long" Value="5" MarkerOffset="3276">'
+        '<t p="163 37" Justification="Center"><s font="4" size="8">Abc(1)</s></t>'
+        '<curve id="3" CurvePoints="166.12 77.76 166.12 77.76 166.12 77.76 163 37 163 37 163 37"/>'
+        "</plasmidmarker></plasmidmap></page></CDXML>"
+    )
+    original = doc.to_string()
+    marker = doc.get(PlasmidMarker, 2)
+    line = by_id(_view(doc), 3)[0]
+    assert line.tag == NS + "line"
+    assert coords(line) == pytest.approx((166.12, 77.76, 163.15, 38.84), abs=0.01)
+    assert doc.to_string() == original
+    marker.value = 25
+    marker.texts[0].position = (204, 37)
+    moved = by_id(_view(doc), 3)[0]
+    x, y, end_x, end_y = coords(moved)
+    assert (x, y, end_y) == pytest.approx((191, 112, 38.836), abs=0.001)
+    assert 202 < end_x < 204
+    assert coords(by_id(_view(CDXMLDocument.from_string(doc.to_string())), 3)[0]) == coords(moved)
+
+
+def test_marker_keeps_an_authored_curved_leader():
+    svg = render(
+        '<plasmidmap NumberBasePairs="100" RingRadius="2359296" p="155 112">'
+        '<plasmidmarker id="2" Name="marker" TagType="Long" Value="5" MarkerOffset="3276">'
+        '<t p="163 37"><s size="8">X</s></t>'
+        '<curve id="3" CurvePoints="166 78 166 78 186 78 183 37 163 37 163 37"/>'
+        "</plasmidmarker></plasmidmap>"
+    )
+    assert by_id(svg, 3)[0].get("d") == "M 166 78 C 186 78 183 37 163 37"

@@ -9,10 +9,147 @@ from lxml import etree
 from tests.paths import FIXTURES
 from tests.unit.svg.support import NS, by_id, coords, render
 
-from cdxml_om import CDXMLDocument
+from cdxml_om import BoundingBox, CDXMLDocument
 from cdxml_om.svg import render_page
 
 CONTROLS = FIXTURES / "chemdraw/experiments/03/controls/saved"
+
+
+def test_native_diagram_pens_snap_across_the_axis_of_straight_rules_and_arcs():
+    doc = CDXMLDocument.from_string("""<CDXML LineWidth="1"><page>
+      <arrow id="1" Tail3D="10 20 0" Head3D="60 20 0"/>
+      <arrow id="2" Tail3D="70 20 0" Head3D="70 60 0"/>
+      <arrow id="3" Tail3D="10 20 0" Head3D="60 60 0"/>
+      <arrow id="4" Tail3D="10 20 0" Head3D="60 60 0" AngularSize="90"
+             ArrowheadHead="Full" HeadSize="800"/>
+    </page></CDXML>""")
+
+    def pens(size):
+        result = render_page(
+            doc.pages[0], frame=BoundingBox(0, 0, 96, 96), padding=0, raster_size=size, strict=True
+        )
+        root = etree.fromstring(result.svg.encode())
+        return [by_id(root, key)[0] for key in range(1, 5)]
+
+    horizontal, vertical, oblique, arc = pens((400, 400))
+    assert all(s.get("stroke-width") == "0.96" for s in (horizontal, vertical, arc))
+    # 1 pt perpendicular to (50, 40) projects to 2.60 and 3.25 pixels.
+    # Three pixels in each direction put opposite edges 0.36 pt from the centre.
+    assert oblique.get("d") == "M 10.36 19.64 L 60.36 59.64 L 59.64 60.36 L 9.64 20.36 Z"
+    assert oblique.get("stroke") == "none" and oblique.get("fill") == "#000000"
+    for size in ((600, 600), None):
+        lines = pens(size)
+        assert all(s.get("stroke-width") == "1" for s in lines)
+        assert coords(lines[2]) == (10, 20, 60, 60)
+
+
+def test_native_oblique_shaft_keeps_dash_phase_and_subpixel_ink():
+    doc = CDXMLDocument.from_string("""<CDXML LineWidth="1" HashSpacing="2.4"><page>
+      <arrow id="1" Tail3D="10 20 0" Head3D="50 50 0" LineType="Dashed"
+             ArrowheadType="Solid" ArrowheadHead="Full"/>
+      <arrow id="2" Tail3D="10 31 0" Head3D="40 71 0" LineWidth="0.1"/>
+      <arrow id="3" Tail3D="40 71 0" Head3D="10 31 0" LineWidth="0.1"/>
+    </page></CDXML>""")
+    root = etree.fromstring(
+        doc.to_svg(
+            frame=BoundingBox(0, 0, 96, 96), padding=0, raster_size=(400, 400), strict=True
+        ).encode()
+    )
+    shaft, head = by_id(root, 1)
+    assert coords(shaft) == (43, 44.75, 10, 20)
+    assert shaft.get("stroke-dasharray") == "2.4 2.4" and "stroke-dasharray" not in head.attrib
+    assert by_id(root, 2)[0].get("d") == "M 10.04 30.97 L 40.04 70.97 L 39.96 71.03 L 9.96 31.03 Z"
+    assert by_id(root, 3)[0].get("d") == "M 39.96 71.03 L 9.96 31.03 L 10.04 30.97 L 40.04 70.97 Z"
+
+
+def test_native_solid_tips_share_the_shaft_edge_without_an_added_outline():
+    doc = CDXMLDocument.from_string("""<CDXML LineWidth="1"><page>
+      <arrow id="1" Tail3D="8 10 0" Head3D="88 10 0"
+        ArrowheadType="Solid" ArrowheadHead="Full" ArrowheadTail="Full"/>
+      <arrow id="2" Tail3D="8 20 0" Head3D="88 20 0"
+        ArrowheadType="Solid" ArrowheadHead="HalfLeft" ArrowheadTail="HalfLeft"
+        ArrowShaftSpacing="300"/>
+      <arrow id="3" Tail3D="8 36 0" Head3D="88 36 0"
+        ArrowheadType="Solid" ArrowheadTail="HalfLeft"/>
+      <arrow id="4" Tail3D="8 50 0" Head3D="88 50 0"
+        ArrowheadType="Hollow" ArrowheadHead="Full"/>
+      <arrow id="5" Tail3D="8 60 0" Head3D="88 64 0"
+        ArrowheadType="Angle" ArrowheadHead="Full"/>
+      <arrow id="6" Tail3D="8 70 0" Head3D="32 88 0"
+        ArrowheadType="Solid" ArrowheadHead="Full"/>
+      <arrow id="7" Tail3D="80 90 0" Head3D="80 70 0"
+        ArrowheadType="Solid" ArrowheadHead="HalfRight"/>
+    </page></CDXML>""")
+
+    def view(pixels: int) -> etree.Element:
+        result = render_page(
+            doc.pages[0],
+            frame=BoundingBox(0, 0, 96, 96),
+            padding=0,
+            raster_size=(pixels, pixels),
+            strict=True,
+        )
+        return etree.fromstring(result.svg.encode())
+
+    legacy = view(800)
+    root = view(400)
+    # At 300 dpi the first wing includes one extra row. The second tip
+    # rotates the same local profile instead of growing on the same side.
+    shaft, front, back = by_id(root, 1)
+    assert coords(shaft) == (16.51, 10, 79.49, 10)
+    assert front.attrib["d"].startswith("M 78 7.26 L 88 10 L 78 12.5 C ")
+    assert back.attrib["d"].startswith("M 18 12.74 L 8 10 L 18 7.5 C ")
+    top, first, bottom, second = by_id(root, 2)
+    assert top.get("stroke-width") == bottom.get("stroke-width") == "0.96"
+    assert first.attrib["d"].startswith("M 89.5 18.98 L 80.75 18.98 C ")
+    assert second.attrib["d"].startswith("M 6.5 21.02 L 15.25 21.02 C ")
+    spin = by_id(root, 3)[1]
+    assert spin.attrib["d"].startswith("M 8 35.52 L 16.75 35.52 C ")
+    assert spin.attrib["d"].endswith("18 38.74 Z")
+    vertical = by_id(root, 7)[1]
+    assert vertical.attrib["d"].startswith("M 79.52 70 L 79.52 78.75 C ")
+    assert vertical.attrib["d"].endswith("82.5 80 Z")
+    oblique, head = by_id(root, 6)
+    assert oblique.attrib["d"].startswith("M 8.36 69.64 L ")
+    assert oblique.get("stroke") == "none" and oblique.get("fill") == "#000000"
+    assert head.get("d") == by_id(legacy, 6)[1].get("d")
+    for tip in (front, back, first, second, spin, vertical, head):
+        assert tip.get("fill") == "#000000"
+        assert tip.get("stroke") == "none" and tip.get("stroke-width") == "0"
+    for key, fill in [(4, "#ffffff"), (5, "none")]:
+        outline = by_id(root, key)[1]
+        assert outline.get("fill") == fill
+        assert outline.get("stroke") == "#000000" and outline.get("stroke-width") == "1"
+    assert by_id(legacy, 1)[1].get("stroke-width") == "0.12"
+    assert by_id(legacy, 2)[1].get("stroke-width") == "0.12"
+    assert etree.tostring(view(800)) == etree.tostring(legacy)
+
+
+def test_native_rounded_frame_starts_dashes_at_tangent_and_uses_plain_width_for_radius():
+    doc = CDXMLDocument.from_string(
+        '<CDXML LineWidth="1.08" BoldWidth="2.16" HashSpacing="2.16"><page>'
+        '<graphic id="1" GraphicType="Rectangle" RectangleType="RoundEdge Dashed Bold" '
+        'CornerRadius="600" BoundingBox="100 45 12 6"/>'
+        "</page></CDXML>"
+    )
+    for size, lead in [(None, False), ((500, 250), False), ((1000, 500), True)]:
+        result = render_page(
+            doc.pages[0], frame=BoundingBox(0, 0, 120, 60), padding=0, raster_size=size
+        )
+        group = by_id(etree.fromstring(result.svg.encode()), 1)
+        if size == (500, 250):
+            path = group[0].get("d")
+            assert group[0].tag == NS + "path"
+            assert path.startswith("M 6.48 0 L 32.52 0 C ")
+            assert "39 6.48 L 39 81.52" in path and path.endswith(" 6.48 0 Z")
+            assert path.count(" C ") == 64
+            assert group[0].get("stroke-dasharray") == "2.16 2.16"
+            assert group[0].get("transform") == "translate(12 45) rotate(-90)"
+        else:
+            assert group[0].get("rx") == "6.48"
+        assert group[0].get("stroke-width") == "2.16"
+        assert ("stroke-dashoffset" in group[0].attrib) == lead
+        assert len(group) == (2 if lead else 1)
 
 
 def edge(style: str, length: float = 30) -> str:
@@ -87,7 +224,7 @@ def test_short_dashed_bonds_keep_their_pattern_after_diagonal_label_trimming() -
 def test_thick_aromatic_tracks_keep_clearance_unless_spacing_is_explicit() -> None:
     for extra, separation in [("", 3.25), ('BondSpacingAbs="2"', 2)]:
         svg = render(
-            edge(f'Order="1.5" Display="Dash" {extra}', 14.4),
+            edge(f'Order="1.5" Display="Dash" Display2="Dash" {extra}', 14.4),
             root='BondSpacing="12" LineWidth="1.3"',
         )
         outer, inner = by_id(svg, 3)
@@ -249,3 +386,21 @@ def test_frame_seam_preserves_orientation_and_fits_small_corners() -> None:
 def test_invalid_viewport_is_rejected(pixels: tuple[int, int]) -> None:
     with pytest.raises(ValueError, match="raster_size"):
         CDXMLDocument.from_string("<CDXML><page/></CDXML>").to_svg(raster_size=pixels)
+
+
+@pytest.mark.parametrize("angle,command", [(-90, "C"), (-130, "A")])
+def test_dashed_arc_starts_at_the_head_without_reversing_its_bend(angle, command):
+    svg = render(
+        '<arrow id="3" Head3D="40 40 0" Tail3D="20 20 0" LineType="Dashed" '
+        f'AngularSize="{angle}" Center3D="20 40 0" MajorAxisEnd3D="40 40 0" '
+        'MinorAxisEnd3D="20 60 0" HashSpacing="2.7"/>'
+    )
+    path = by_id(svg, 3)[0]
+    assert pattern(path) == (2.7, 2.7)
+    parts = path.get("d").split()
+    assert parts[:4] == ["M", "40", "40", command]
+    assert parts[-2:] == ["20", "20"]
+    if command == "A":
+        assert parts[-3] == "0"
+    else:
+        assert parts[4] == "40" and parts[7] == "20"

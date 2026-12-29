@@ -19,7 +19,7 @@ def overlap(style: DrawingStyle, graph: Network, node: Node, edge: Edge, width: 
     first, second = graph.incident[node]
     if any(
         e.bond.display != Display.SOLID
-        or e.bond.order not in (BondOrder.SINGLE, BondOrder.DOUBLE)
+        or e.stroke_order not in (BondOrder.SINGLE, BondOrder.DOUBLE)
         or (e.bond.line_width or style.line_width) != width
         for e in (first, second)
     ):
@@ -38,7 +38,7 @@ def centered_extension(graph: Network, node: Node, axis: Vec, shift: Vec) -> flo
         return 0
     distances: list[float] = []
     for branch in graph.incident[node]:
-        if branch.bond.order != BondOrder.SINGLE or branch.bond.display != Display.SOLID:
+        if branch.stroke_order != BondOrder.SINGLE or branch.bond.display != Display.SOLID:
             continue
         v = branch.direction(node)
         cosine = axis.dot(v)
@@ -61,7 +61,7 @@ def _face(
     for other in graph.incident[node]:
         if other is edge:
             continue
-        if other.bond.order != BondOrder.SINGLE or other.bond.display != Display.SOLID:
+        if other.stroke_order != BondOrder.SINGLE or other.bond.display != Display.SOLID:
             return ()
         v = other.direction(node)
         cross = u.cross(v)
@@ -108,7 +108,7 @@ def wedge_outline(
     for other in graph.incident[node]:
         if (
             other is edge
-            or other.bond.order != BondOrder.SINGLE
+            or other.stroke_order != BondOrder.SINGLE
             or other.bond.display != Display.SOLID
         ):
             continue
@@ -157,7 +157,7 @@ def outer_corner(
         return ()
     first, second = graph.incident[node]
     other = second if first is edge else first
-    if other.bond.display != edge.bond.display or other.bond.order != edge.bond.order:
+    if other.bond.display != edge.bond.display or other.stroke_order != edge.stroke_order:
         return ()
     if (other.bond.line_width or style.line_width) != width:
         return ()
@@ -169,10 +169,10 @@ def outer_corner(
     # The first dash takes the corner. The final dash ends with a flat cap.
     dashed = (
         edge.bond.display == Display.DASH
-        and edge.bond.order == BondOrder.AROMATIC
+        and edge.stroke_order == BondOrder.AROMATIC
         and edge.begin is node
     )
-    solid = edge.bond.display == Display.SOLID and edge.bond.order == BondOrder.SINGLE
+    solid = edge.bond.display == Display.SOLID and edge.stroke_order == BondOrder.SINGLE
     if not (dashed or (solid and cosine > 0)):
         return ()
     reach = width / 2 * (1 + cosine) / abs(cross)

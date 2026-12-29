@@ -10,18 +10,20 @@ from cdxml_om._generated.enums import (
     LabelJustification,
     NodeType,
 )
-from cdxml_om._generated.models import Group, Node, Page, PlasmidMap, PlasmidMarker, Text
+from cdxml_om._generated.models import Group, Node, ObjectTag, Page, PlasmidMap, PlasmidMarker, Text
 from cdxml_om.core.elements import HYDROGEN_ISOTOPES, SYMBOLS, element_symbol
 from cdxml_om.core.geometry import BoundingBox
-from cdxml_om.geometry.primitives import Vec, rotated, union
+from cdxml_om.core.markers import Hint, Role
+from cdxml_om.geometry.primitives import Vec, rotated, shifted, union
 from cdxml_om.geometry.text.styles import arial_advance
 
 from ..coordinates.bindings import LABEL_SIZE
 from ..style import DrawingStyle
-from .ink import LabelInk, capital, saved_ink
-from .metrics import TextLine, anchor_fraction, layout_lines, stack_pitch
-from .runs import Span, charge_text, hydrogen_parts, lines
-from .styles import ElementLabel, first, right_aligned
+from ..visibility import residue_block
+from .ink import LabelInk, capital, rotated_ink, saved_ink
+from .metrics import TextLayout, TextLine, anchor_fraction, layout_lines, stack_pitch
+from .runs import Span, charge_text, hydrogen_parts, lines, right_aligned_group
+from .styles import ElementLabel, first, inherited_face, right_aligned
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +36,7 @@ class Placement:
     saved_width: float | None = None
     calibrate: bool = False
     anchored_to: Node | None = None
+    track_center: Vec | None = None
 
 
 def _right_aligned_formula(atom: list[Span], suffix: list[Span]) -> list[Span]:
@@ -42,6 +45,16 @@ def _right_aligned_formula(atom: list[Span], suffix: list[Span]) -> list[Span]:
     while start and suffix[start - 1].shift < 0:
         start -= 1
     return suffix[start:] + suffix[:start] + atom
+
+
+def _formula_right(node: Node | ElementLabel, default: bool) -> bool:
+    """A node can force a direction even when its saved text has an older alignment."""
+    if isinstance(node, Node) and node.label_display in (
+        LabelJustification.LEFT,
+        LabelJustification.RIGHT,
+    ):
+        return node.label_display == LabelJustification.RIGHT
+    return default
 
 
 def _horizontal_formula(
@@ -263,6 +276,96 @@ def _junction_ion(node: Node | ElementLabel, center: Vec, row: list[Span]) -> Pl
     return Placement((line,), _frame(line.ink, size), _regions(boxes))
 
 
+def _stereo_shift(
+    style: DrawingStyle, tag: ObjectTag, line: TextLine, box: BoundingBox
+) -> Vec | None:
+    """Translate an old automatic R/S anchor from the advance box to the ink box."""
+    if (
+        not isinstance(tag.parent, Node)
+        or not tag.is_explicit(ObjectTag.name)
+        or tag.name != "stereo"
+        or len(line.spans) != 1
+        or line.anchor != Justification.LEFT
+        or style.coords.offset(tag)
+    ):
+        return None
+    span = line.spans[0]
+    if span.text not in ("(R)", "(S)") or (span.font, span.face) != ("Arial", 2):
+        return None
+    point = style.coords.anchor(tag.parent)
+    em = span.em
+    width = box.right - box.left
+    # Older files store the full Arial advance and ascent. Modern files
+    # already give the tighter ink extent, starting inside the left bearing.
+    if (
+        not point
+        or em <= 0
+        or max(
+            abs(box.left - line.origin.x),
+            abs(width - arial_advance(span.text, em)),
+            abs(line.origin.y - box.top - 0.848 * em),
+            abs(box.bottom - line.origin.y - 0.207 * em),
+        )
+        > 0.025
+    ):
+        return None
+    # The original center lies on an ellipse about the atom. Recover its
+    # direction only for points on that ellipse, preserving manual moves.
+    dx = ((box.left + box.right) / 2 - point.x + em / 300) / ((width + em) / 2)
+    dy = (line.origin.y - point.y - 0.355 * em) / (0.993 * em)
+    if abs(Vec(dx, dy).length - 1) > 0.01:
+        return None
+    # Relative change of bearing, baseline and clearance measured along
+    # the two axes for the native italic tag.
+    return Vec(0.18 * dx - 1 / 75, 0.168 * dy - 0.125) * em
+
+
+def _attached_shift(
+    style: DrawingStyle,
+    text: Text,
+    block: TextLayout,
+    box: BoundingBox | None,
+    track_center: Vec | None,
+) -> Vec | None:
+    """Recover automatic anchors without disturbing a manually positioned caption."""
+    if block.angle or len(block.rows) != 1:
+        return None
+    if any(a.keyword == Hint.ROLE and a.content == Role.MANUAL_LABEL for a in text.annotations):
+        return None
+    line = block.rows[0]
+    owner = text.parent
+    if isinstance(owner, Node) and track_center is not None:
+        # The stored baseline may predate the second rail. Only move a
+        # single capital whose frame and baseline still match the atom.
+        point = style.coords.anchor(owner)
+        if (
+            point is not None
+            and box is not None
+            and _single_element(owner, line.spans)
+            and abs((box.left + box.right) / 2 - point.x) < 0.03
+            and abs(line.origin.y - point.y - block.size * 0.39) < 0.03
+            and _matches(box, line.origin, line.anchor, line.ink)
+        ):
+            return track_center - Vec.of(point)
+    elif isinstance(owner, ObjectTag) and (host := residue_block(text)):
+        # The legacy upward offset is three quarters of the 1.25 em gap
+        # used on export. Keep a different offset or a moved label as is.
+        gap = block.size * 1.25
+        offset = style.coords.offset(owner)
+        center = style.coords.anchor(host)
+        if (
+            offset
+            and center
+            and not offset.x
+            and abs(offset.y + gap * 0.75) < 0.01
+            and (line.origin - Vec.of(center) - Vec.of(offset)).length < 0.02
+        ):
+            return Vec(0, -gap - offset.y)
+    elif isinstance(owner, ObjectTag) and box is not None:
+        return _stereo_shift(style, owner, line, box)
+    return None
+
+
 def place_text(
     style: DrawingStyle,
     text: Text,
@@ -270,6 +373,7 @@ def place_text(
     *,
     neighbor: Vec | None = None,
     flanks: tuple[Vec, ...] = (),
+    track_center: Vec | None = None,
 ) -> Placement | None:
     content = lines(style, text, node)
     if not any(content):
@@ -297,11 +401,15 @@ def place_text(
     ):
         center = Vec.of(point)
         if _single_element(node, content[0]):
-            return replace(_element_label(center, content[0][0]), anchored_to=node)
+            return replace(
+                _element_label(track_center or center, content[0][0]),
+                anchored_to=node,
+                track_center=track_center,
+            )
         if parts is not None:
             if neighbor is not None:
                 plan = _horizontal_formula(
-                    center, parts, right=right_aligned(neighbor.x - center.x)
+                    center, parts, right=_formula_right(node, right_aligned(neighbor.x - center.x))
                 )
                 return replace(plan, anchored_to=node)
             if (
@@ -314,9 +422,18 @@ def place_text(
             ion = _ion_label(node, center, neighbor, content[0])
             if ion is not None:
                 return replace(ion, anchored_to=node)
-    if node is not None and len(content) == 1 and text.label_alignment == LabelJustification.RIGHT:
+    # Only horizontal LabelAlignment marks a saved formula as attachment-first.
+    # Older labels with just LabelDisplay store their display order verbatim.
+    if (
+        node is not None
+        and len(content) == 1
+        and text.label_alignment in (LabelJustification.LEFT, LabelJustification.RIGHT)
+        and _formula_right(node, text.label_alignment == LabelJustification.RIGHT)
+    ):
         if parts is not None:
             content[0] = _right_aligned_formula(*parts)
+        elif node.node_type in (NodeType.FRAGMENT, NodeType.FORMULA):
+            content[0] = right_aligned_group(content[0])
         elif ion_parts := _ion_parts(node, content[0]):
             symbol, charge = ion_parts
             content[0] = [*charge, symbol]
@@ -326,6 +443,14 @@ def place_text(
         return None
     origin, anchor, rows = block.origin, block.anchor, block.rows
     size, angle = block.size, block.angle
+    shift = _attached_shift(style, text, block, box, track_center)
+    if shift is not None:
+        origin += shift
+        rows = (replace(rows[0], origin=origin),)
+        if box is not None:
+            box = shifted(box, shift)
+    else:
+        track_center = None
     if (
         node is not None
         and node.charge
@@ -374,8 +499,20 @@ def place_text(
             and isinstance(text.parent, (Page, Group, Node, PlasmidMap, PlasmidMarker))
         ):
             calibrate = True
+        if node and len(rows) == 2 and all(row.stacked for row in rows):
+            # Stacking the H changes the height, not the side bearings.
+            # Keep both contact rectangles as for a newly laid out formula.
+            return Placement(
+                rows,
+                frame,
+                _regions([LabelInk.estimate(line.ink).box for line in rows]),
+                calibrate=calibrate,
+                anchored_to=node if not block.explicit else None,
+            )
         if node and len(content) == len(rows) == 1:
-            contact = saved_ink(ink, content[0], origin.y, anchor, elemental=parts is not None)
+            contact = saved_ink(
+                ink, rows[0], Vec.of(point) if point else None, elemental=parts is not None
+            )
             if contact is not None:
                 return Placement(
                     rows,
@@ -383,6 +520,7 @@ def place_text(
                     replace(contact, attachment=attachment) if attachment else contact,
                     calibrate=calibrate,
                     anchored_to=node if not block.explicit else None,
+                    track_center=track_center,
                 )
     draft = None
     if (
@@ -405,16 +543,22 @@ def place_text(
     return Placement(
         rows,
         frame,
-        LabelInk.estimate(ink, upright_b=upright_b),
+        rotated_ink(rows[0], origin, angle, ink)
+        if node and angle and len(rows) == 1
+        else LabelInk.estimate(ink, upright_b=upright_b),
         draft,
         (origin, angle) if angle else None,
         width,
         calibrate,
         node if not block.explicit else None,
+        track_center,
     )
 
 
-def _name(style: DrawingStyle, node: Node, degree: int, charge: int, doublet: bool) -> str:
+def implicit_name(
+    node: Node, degree: int, charge: int, doublet: bool, *, style: DrawingStyle | None = None
+) -> str:
+    """The symbol that will occupy a vertex, also needed before placing double bonds."""
     if node.generic_nickname:
         return node.generic_nickname
     if node.element_list:
@@ -428,17 +572,28 @@ def _name(style: DrawingStyle, node: Node, degree: int, charge: int, doublet: bo
     ):
         return ""
     if node.element == 6 and not (node.isotope or charge or doublet):
+        root = style.root if style else node.document.root
         if degree == 1:
-            source = node if node.is_explicit(Node.show_terminal_carbon_labels) else style.root
+            source = node if node.is_explicit(Node.show_terminal_carbon_labels) else root
             show = source.show_terminal_carbon_labels
         else:
-            source = node if node.is_explicit(Node.show_non_terminal_carbon_labels) else style.root
+            source = node if node.is_explicit(Node.show_non_terminal_carbon_labels) else root
             show = source.show_non_terminal_carbon_labels
-        if degree and not show:
+        # A saved no-label setting also hides an unqualified, isolated
+        # carbon. Keep a draft C or an explicit NumHydrogens="0" visible.
+        # Its fragment bounds are derived from this label, never an input.
+        if not show and (
+            degree
+            or (
+                node.num_hydrogens is None
+                and source.is_explicit(Node.show_non_terminal_carbon_labels)
+            )
+        ):
             return ""
     if 0 <= node.element < len(SYMBOLS):
         return element_symbol(node.element, node.isotope)
-    style.issue(node, "unknown atomic number")
+    if style:
+        style.issue(node, "unknown atomic number")
     return "?"
 
 
@@ -549,12 +704,12 @@ def atom_label(
     acceptor: bool = False,
 ) -> Placement | None:
     """Use explicit atomic data when no pre-positioned label was saved."""
-    symbol = _name(style, node, degree, charge, doublet)
+    symbol = implicit_name(node, degree, charge, doublet, style=style)
     if not symbol:
         return None
     root = style.root
     size = style.coords.get(node, LABEL_SIZE) or style.coords.get(root, LABEL_SIZE) or 10.0
-    face = (first(node.label_face, root.label_face) or 0) & ~96
+    face = (inherited_face(node.label_face, root.label_face) or 0) & ~96
     color = style.color(node, first(node.color, root.label_color))
     font = style.font(node, first(node.label_font, root.label_font))
     hydrogen_style = node if node.is_explicit(Node.hide_implicit_hydrogens) else root
@@ -625,7 +780,7 @@ def formula_label(
     if parts := hydrogen_parts(node, spans):
         if neighbor is not None:
             return _horizontal_formula(
-                position, parts, right=right_aligned(neighbor.x - position.x)
+                position, parts, right=_formula_right(node, right_aligned(neighbor.x - position.x))
             )
         if flanks:
             return _junction_label(position, parts, flanks)

@@ -234,6 +234,24 @@ def test_direct_corners_preserve_an_odd_hundredth_across_a_rounded_center() -> N
     assert rect.get("x") == "84" and rect.get("width") == "36.01"
 
 
+def test_raster_rectangle_projects_the_face_and_shadow_from_the_same_handles() -> None:
+    style = (
+        'Center3D="102 54.01 0" MajorAxisEnd3D="120.01 54.01 0" MinorAxisEnd3D="102 72.01 0" '
+        'RectangleType="RoundEdge Shadow" ShadowSize="400"'
+    )
+    box = "120.01 72.01 84 36.01"
+    shadow, front = _rectangle((750, 600), box, style)
+    assert [front.get(attr) for attr in ("x", "y", "width", "height")] == [
+        "83.99",
+        "36.01",
+        "36.02",
+        "36",
+    ]
+    assert shadow.get("x") == "89.19" and shadow.get("width") == front.get("width")
+    assert _rectangle(None, box, style)[-1].get("x") == "84"
+    assert _rectangle((751, 600), box, style)[-1].get("x") == "84"
+
+
 @pytest.mark.parametrize(
     ("saved", "extra", "size"),
     [

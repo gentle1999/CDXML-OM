@@ -11,9 +11,9 @@ from cdxml_om.core.errors import CodecError
 from cdxml_om.geometry.graphics.heads import Arrowhead
 from cdxml_om.geometry.primitives import Vec, bounds, expand
 
-from ..graphics.arcs import Arc
+from ..graphics.arcs import Arc, partial_reach
 from ..graphics.strokes import Drawing, Stroke
-from ..paths import Elliptical, Path
+from ..paths import Cubic, Elliptical, Path
 from ..style import DrawingStyle
 
 
@@ -72,17 +72,28 @@ def _arc(start: Vec, end: Vec, radius: float, sweep: bool, large: bool) -> Ellip
     return Elliptical(radius, radius, 0, large, sweep, end, arc.bounds(start, end))
 
 
+def _band_edge(start: Vec, end: Vec, radius: float, sweep: bool, large: bool) -> Cubic | Elliptical:
+    # The two radii can meet the base of a head at different angles.
+    # ChemDraw draws short band edges with the same tangent handles as
+    # curved arrows. At a quarter turn a circular arc leaves a visible gap.
+    angle = math.atan2(start.cross(end), start.dot(end))
+    if not large and abs(angle) <= math.pi / 2 + 1e-10 and (angle > 0) == sweep:
+        reach = partial_reach(angle)
+        return Cubic(start + start.right() * reach, end - end.right() * reach, end)
+    return _arc(start, end, radius, sweep, large)
+
+
 def _band(start: _End, end: _End, radius: float, half: float, large: bool) -> Path:
     inner, outer = radius - half, radius + half
-    parts: list[Vec | Elliptical] = []
+    parts: list[Vec | Cubic | Elliptical] = []
     if end.wing:
         parts.append(end.rim(-1))
     a, b = end.intersect(inner), start.intersect(inner)
-    parts.extend((a, _arc(a, b, inner, False, large)))
+    parts.extend((a, _band_edge(a, b, inner, False, large)))
     if start.wing:
         parts.extend((start.rim(-1), start.tip, start.rim(1)))
     a, b = start.intersect(outer), end.intersect(outer)
-    parts.extend((a, _arc(a, b, outer, True, large)))
+    parts.extend((a, _band_edge(a, b, outer, True, large)))
     if end.wing:
         parts.append(end.rim(1))
     return Path(end.tip, tuple(parts), closed=True)
@@ -105,7 +116,7 @@ def region_geometry(region: PlasmidRegion, ring: Ring, style: DrawingStyle) -> D
         raise CodecError("invalid plasmid region radius or shaft spacing")
     if region.line_type == LineType.WAVY:
         style.issue(region, "wavy plasmid regions are unsupported")
-    pen = style.bold_width if region.line_type == LineType.BOLD else width
+    pen = style.bold_width if region.line_type in (LineType.BOLD, LineType.DASHED_BOLD) else width
     length = (region.head_size if region.head_size is not None else 1000) * width / 100
     center_size = region.arrowhead_center_size
     wing = length if center_size is None else center_size * width / 100
@@ -145,7 +156,7 @@ def region_geometry(region: PlasmidRegion, ring: Ring, style: DrawingStyle) -> D
                 head.place(q, radial(last).right(), region.arrowhead_tail),
             )
             tracks.append(Stroke(Path(p, (arc,)), tuple(h for h in heads if h)))
-    dash = style.spacing if region.line_type == LineType.DASHED else None
+    dash = style.spacing if region.line_type in (LineType.DASHED, LineType.DASHED_BOLD) else None
     angles = [first, last] + [
         i * math.pi / 2 for i in range(-1, 8) if first < i * math.pi / 2 < last
     ]

@@ -63,4 +63,6 @@ def paint_bond(canvas: Canvas, bond: Bond, drawing: BondGeometry) -> None:
                 path(item, d, color, part.width)
             else:
                 path(item, d, "none", 0, fill=color)
-    canvas.paint(item, drawing.frame, bond.z, alpha=bond.alpha, draft_ink=drawing.draft_ink)
+    canvas.paint(
+        item, drawing.frame, bond.z, alpha=bond.alpha, draft_ink=drawing.draft_ink, perspective=bond
+    )

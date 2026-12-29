@@ -39,6 +39,19 @@ class Cubic:
     second: Vec
     end: Vec
 
+    def subdivide(self, start: Vec, depth: int) -> Iterator[Cubic]:
+        """Bisect with de Casteljau's algorithm without changing the outline."""
+        if depth <= 0:
+            yield self
+            return
+        a = (start + self.first) * 0.5
+        b = (self.first + self.second) * 0.5
+        c = (self.second + self.end) * 0.5
+        left, right = (a + b) * 0.5, (b + c) * 0.5
+        mid = (left + right) * 0.5
+        yield from Cubic(a, left, mid).subdivide(start, depth - 1)
+        yield from Cubic(right, c, self.end).subdivide(mid, depth - 1)
+
     def extrema(self, start: Vec) -> Iterator[Vec]:
         """Points reached on this segment other than the starting point."""
         a, b, c, d = start, self.first, self.second, self.end

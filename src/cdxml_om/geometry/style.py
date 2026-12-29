@@ -76,9 +76,9 @@ class ShapePen(NamedTuple):
     def scaled(
         cls, root: CDXMLRoot, factor: float, native: Graphic | Arrow, *, equilibrium: bool = False
     ) -> ShapePen:
-        bold = native.line_type is LineType.BOLD
-        # On a bold equilibrium pair the ordinary width still determines the
-        # separation and head dimensions. Other bold strokes only use BoldWidth.
+        bold = native.line_type in (LineType.BOLD, LineType.DASHED_BOLD)
+        # The ordinary width can still be needed for head dimensions and
+        # equilibrium separation when the shaft is drawn with BoldWidth.
         line = None
         if not bold or equilibrium:
             line = scaled_length(native.line_width or root.line_width or DEFAULT_LINE_WIDTH, factor)
@@ -111,6 +111,20 @@ class GeometryIssue:
     message: str
 
 
+class _Paint(NamedTuple):
+    """Two byte encodings of the same CDXML channels, shared by all page views."""
+
+    rounded: str
+    truncated: str
+
+    def rgb(self, truncate: bool) -> str:
+        return self.truncated if truncate else self.rounded
+
+
+_BLACK = _Paint("#000000", "#000000")
+_WHITE = _Paint("#ffffff", "#ffffff")
+
+
 class DrawingStyle:
     """Read effective pens, fonts and colors from the OM. Never retain a global cache."""
 
@@ -118,8 +132,9 @@ class DrawingStyle:
         self.issues: list[GeometryIssue] = []
         self.root = root
         self.coords = coords
-        self.foreground = "#000000"
-        self._colors = {0: "#000000", 1: "#ffffff"}
+        self.truncate_rgb = False
+        self._foreground = _BLACK
+        self._colors = {0: _BLACK, 1: _WHITE}
         self._fonts: dict[int, str] = {}
         self._resources()
         self.line_width = self.root.line_width or DEFAULT_LINE_WIDTH
@@ -132,12 +147,16 @@ class DrawingStyle:
     def draft(self) -> bool:
         return not self.coords.present(self.root, BOX)
 
+    @property
+    def foreground(self) -> str:
+        return self._foreground.rgb(self.truncate_rgb)
+
     def candidate(self, coords: Coordinates) -> DrawingStyle:
         """Share append-only resource lookups across local measurements."""
         local = copy(self)
         local.coords = coords
         local.issues = []
-        local.foreground = self._colors[0]
+        local._foreground = self._colors[0]
         return local
 
     def preserve_resources(self, undo: ExitStack) -> None:
@@ -154,7 +173,7 @@ class DrawingStyle:
         local = copy(self)
         with self.reading(page):
             color = foreground_index(self.root, page)
-            local.foreground = self.color(page, color)
+            local._foreground = self._paint(page, color)
         return local
 
     def issue(self, source: CDXMLElement, message: str) -> None:
@@ -170,9 +189,10 @@ class DrawingStyle:
 
     def _color(self, index: int, row: Color) -> None:
         with self.reading(row):
-            channels = (row.r, row.g, row.b)
-            self._colors[index] = "#" + "".join(
-                f"{round(255 * max(0, min(v, 1))):02x}" for v in channels
+            channels = [255 * max(0, min(v, 1)) for v in (row.r, row.g, row.b)]
+            self._colors[index] = _Paint(
+                "#" + "".join(f"{round(v):02x}" for v in channels),
+                "#" + "".join(f"{int(v):02x}" for v in channels),
             )
 
     def _resources(self) -> None:
@@ -185,8 +205,11 @@ class DrawingStyle:
                     self.font(font, font.id)
 
     def color(self, source: CDXMLElement, index: int | None) -> str:
+        return self._paint(source, index).rgb(self.truncate_rgb)
+
+    def _paint(self, source: CDXMLElement, index: int | None) -> _Paint:
         if index is None:
-            return self.foreground
+            return self._foreground
         # An appended row cannot change any previously bound resource.
         # Resolve it on first use, even in a page measured before insertion.
         if index not in self._colors:
@@ -195,14 +218,14 @@ class DrawingStyle:
             except ResourceResolutionError as error:
                 if error.reason != "missing":
                     self.issue(source, str(error))
-                    return "#000000"
+                    return _BLACK
             else:
                 if isinstance(row, BuiltinColor):
                     return self._colors[row.index]
                 self._color(index, row)
         if index not in self._colors:
             self.issue(source, f"missing color {index}, using black")
-        return self._colors.get(index, "#000000")
+        return self._colors.get(index, _BLACK)
 
     def font(self, source: CDXMLElement, index: int | None) -> str:
         if index is None:
