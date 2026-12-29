@@ -49,7 +49,8 @@
 
 - [开发指南](developer-guide.md)按改动类型列出实现位置和测试命令。[架构](architecture.md)解释四层职责、增量求解与事务提交。[性能基准](performance.md)测量索引操作。
 - [Schema 与编译器](schema.md)、[维护流程](schema-maintenance.md)、[离线导入](ingestion.md)和[规范证据基线](specification-baseline.md)记录模型和字段的来源。
-- [路线图](roadmap.md)、[发布流程](releasing.md)、[发行包审计](release-audit.md)和[更新记录](../../CHANGELOG.md)记录发布条件和不兼容变更。
+- [开发里程碑](roadmap.md)列出逻辑编辑、组件组合、自动排版和数据绘图的验收条件。
+- [发布流程](releasing.md)、[发行包审计](release-audit.md)和[更新记录](../../CHANGELOG.md)记录发布条件和不兼容变更。
 
 ## 实机实验记录
 

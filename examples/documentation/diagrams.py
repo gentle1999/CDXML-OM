@@ -156,10 +156,10 @@ def id_scopes(zh: bool) -> str:
 
 WORKFLOWS = {
     "milestones": [
-        ("M1 · Baseline|M1 · 工程基线", "Merged|已合并", MINT),
-        ("M2 · ChemDraw", "6/6 initial checks|首批 6 项均通过", MINT),
-        ("M3 · Corpus|M3 · 语料", "57 exports|57 份导出文件", MINT),
-        ("M4 · Prerelease|M4 · 预发布", "DTD review pending|待审查 DTD 来源", WARM),
+        ("M2 · Editing|M2 · 逻辑编辑", "Select and modify|选择、修改与回滚", MINT),
+        ("M3 · Components|M3 · 组件组合", "Nest and reuse|嵌套、复用与定制"),
+        ("M4 · Layout|M4 · 自动排版", "Objects to pages|从局部到整页"),
+        ("M5 · Plotting|M5 · 数据绘图", "Data to editable plots|从数据到可编辑图"),
     ],
     "metadata": [
         ("Bond|键对象", "objects/bond.py"),

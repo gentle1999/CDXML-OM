@@ -54,8 +54,10 @@ a molecule and reaction gallery, and three executable notebooks.
 - [Schema compiler](schema.md), [maintenance](schema-maintenance.md),
   [offline ingestion](ingestion.md) and the [specification baseline](specification-baseline.md)
   cover generated models and their sources.
-- [Roadmap](roadmap.md), [release process](releasing.md), [artifact audit](release-audit.md)
-  and [changelog](../CHANGELOG.md) track readiness and breaking changes.
+- [Development milestones](roadmap.md) define acceptance tests for editing, composition,
+  automatic layout and plotting from data.
+- The [release process](releasing.md), [artifact audit](release-audit.md)
+  and [changelog](../CHANGELOG.md) track release readiness and breaking changes.
 
 ## Architecture decisions
 
