@@ -8,9 +8,9 @@ wheel metadata. The sdist contains that runtime source plus `README.md`,
 `LICENSE`, `pyproject.toml`, generated `PKG-INFO`, and Hatchling's small
 `.gitignore` marker. Neither archive may contain tests, fixtures, notebooks,
 developer tools, canonical schema inputs, or specification source bytes.
-`tools/check_package.py` enforces these allowlists and installs the exact wheel
-and sdist in separate isolated environments before running the runtime smoke
-test.
+`tools/check_package.py` enforces these allowlists. At release time it installs
+the same wheel and sdist in separate isolated environments on every supported
+Python version and runs the runtime smoke test in each environment.
 
 ![Version tag, build and verification, PyPI publication, then a GitHub release from the same artifacts.](assets/guide/en/release.svg)
 
@@ -69,8 +69,9 @@ full checkout. The package runtime never downloads or opens it.
 
 No GitHub repository settings were changed during this audit. Configure
 protection for the default branch to require pull requests and successful CI
-checks on Python 3.12, and to prevent force pushes and branch deletion.
-Run the [full version matrix](developer-guide.md#choose-a-test-run) before tagging. Keep release tags under a separate `v*` tag ruleset limited to
+checks on all supported Python versions, and to prevent force pushes and branch deletion.
+Run the [full suite across the matrix](developer-guide.md#choose-a-test-run) before tagging.
+Keep release tags under a separate `v*` tag ruleset limited to
 release maintainers, as described in the
 [release workflow guide](releasing.md). Apply settings in GitHub after review;
 the checked-in workflow cannot enable repository protection by itself.

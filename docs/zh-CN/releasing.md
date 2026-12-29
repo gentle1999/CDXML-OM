@@ -31,9 +31,9 @@ sdist 不包含 DTD。GitHub 源码归档仍需外部确认其再分发权利。
 可信审核者批准。添加适用于 `v*` 的标签规则集，限制发布维护者以外的人员创建、更新或删除标签。
 工作流还会检查标签指向的提交已经包含在默认分支历史中。
 
-建议维护者在 GitHub 为默认分支启用保护，要求通过 pull request 合并并通过自动运行的 `checks (3.12)`，
-禁止强制推送和删除分支。打标签前，在候选提交上手动运行
-[Python 3.11 至 3.14 的版本矩阵](developer-guide.md#选择测试范围)。
+建议维护者在 GitHub 为默认分支启用保护，要求通过 pull request 合并，并通过 Python 3.11、3.12、3.13
+和 3.14 的全部 `checks` 任务。禁止强制推送和删除分支。打标签前，在候选提交上手动运行
+[四个版本的完整测试组](developer-guide.md#选择测试范围)。
 
 ## 工作流步骤
 
@@ -42,8 +42,8 @@ sdist 不包含 DTD。GitHub 源码归档仍需外部确认其再分发权利。
 1. 无发布权限的构建 job 安装锁定的开发环境，运行 Ruff、Pyright、mypy、pytest、教程 notebook 执行、
    corpus manifest/evidence 验证、schema 检查与重建，以及包验证。
 2. 它运行固定来源特性用例，生成与当前 JUnit 结果绑定的证据，并将报告作为单独的质量产物上传。
-3. 构建唯一一对 wheel 和 source distribution，分别在独立隔离运行时环境中安装这两个确切文件，
-   校验标签和元数据版本，并在 `packages/` 目录之外生成 `SHA256SUMS`。
+3. 只构建一份 wheel 和一份源码包。每个支持的 Python 版本都在两个独立环境里分别安装并测试这两个文件。
+   工作流校验标签和元数据版本，并在 `packages/` 目录之外生成 `SHA256SUMS`。
 4. 唯一的 `release-dist` 产物包含这些相同的包文件字节和校验清单。PyPI job 下载并校验该产物，
    通过 OIDC Trusted Publishing 仅发布 `packages/` 中的文件。它只有 `id-token: write` 权限，不会
    checkout 或执行项目代码。
@@ -85,7 +85,7 @@ release_dir="$(mktemp -d "${TMPDIR:-/tmp}/cdxml-om-release.XXXXXX")"
 mkdir -p "$release_dir/release-bundle/packages"
 uv build --no-create-gitignore --out-dir "$release_dir/release-bundle/packages"
 uv run --no-sync python tools/check_package.py \
-  --dist-dir "$release_dir/release-bundle/packages"
+  --dist-dir "$release_dir/release-bundle/packages" --all-python-versions
 release_tag="v1.2.3"  # 替换为源码中的精确版本。
 uv run --no-sync python -m tools.release \
   --tag "$release_tag" \

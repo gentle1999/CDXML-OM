@@ -27,17 +27,19 @@ For RDKit inputs, structure cleanup and all drawing guides, use
 | `pytest tests` | All suites with representative object edits, movement distances and SVG views |
 | `pytest tests --exhaustive` | All suites with every recorded edit and rendering combination |
 
-The [CI workflow](../.github/workflows/ci.yml) runs once on Python 3.12 with RDKit
-for pull requests and pushes to `main`. Documentation-only changes run Ruff and
-the bilingual guide, badge and drawing checks. For code changes the
-[selector](../tests/ci.py) adds relevant suites and changed unit tests to the
-core run. CI also checks types, notebooks, ChemDraw and SVG evidence, generated
-files and built packages. A mixed change includes the documentation tests.
+Every [CI run](../.github/workflows/ci.yml) tests Python 3.11, 3.12, 3.13 and 3.14
+in parallel. Keep the matrix in sync with the Python classifiers in
+[`pyproject.toml`](../pyproject.toml). On pull requests and pushes to `main`, the
+[selector](../tests/ci.py) chooses tests by changed file. Documentation changes
+run guide and badge tests on each version, with drawing examples on 3.12 using
+RDKit. Code changes run core checks, relevant suites, changed unit tests and
+package verification on each version. Mixed changes also run documentation tests.
 
-Run `gh workflow run ci.yml --ref main` for the Python 3.11–3.14 matrix.
-Only 3.12 installs RDKit. The [release workflow](../.github/workflows/release.yml)
-explicitly requests exhaustive tests. The 36 installed ChemDraw samples still
-require the [local sample directory](chemdraw-corpus.md).
+Python 3.12 handles Ruff and, for code changes, type checks, notebooks, ChemDraw
+and SVG evidence, and generated files. Run `gh workflow run ci.yml --ref main`
+to run `pytest tests` on all four versions. The [release workflow](../.github/workflows/release.yml)
+runs exhaustive tests on 3.11 and verifies both distributions on every supported version.
+The 36 installed ChemDraw samples require the [local sample directory](chemdraw-corpus.md).
 
 ## Find the code and its tests
 

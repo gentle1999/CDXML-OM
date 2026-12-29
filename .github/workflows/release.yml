@@ -104,8 +104,10 @@ jobs:
           mkdir -p dist/release-bundle/packages
           uv build --no-create-gitignore --out-dir dist/release-bundle/packages
 
-      - name: Smoke-test those exact built files
-        run: uv run --no-sync python tools/check_package.py --dist-dir dist/release-bundle/packages
+      - name: Smoke-test those exact built files on every supported Python
+        run: >-
+          uv run --no-sync python tools/check_package.py
+          --dist-dir dist/release-bundle/packages --all-python-versions
 
       - name: Validate tag and distributions, then write checksums
         id: release

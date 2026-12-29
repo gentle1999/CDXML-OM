@@ -5,7 +5,7 @@
 发布构建会从同一工作区构建运行时 wheel 和源码分发包。wheel 包含 `cdxml_om` 运行时包和常规 wheel 元数据。
 sdist 包含运行时源码，以及 `README.md`、`LICENSE`、`pyproject.toml`、构建生成的 `PKG-INFO` 和 Hatchling 的小型
 `.gitignore` 标记。两个归档均不得包含测试、样例、notebook、开发工具、规范 schema 输入或规范来源字节。
-`tools/check_package.py` 会强制执行这些白名单，并在两个隔离环境中安装精确 wheel 和 sdist，再运行运行时冒烟测试。
+`tools/check_package.py` 会强制执行这些白名单。发布时，每个支持的 Python 版本都在两个隔离环境中分别安装并测试同一份 wheel 和 sdist。
 
 ![从版本标签开始，校验并构建，向 PyPI 发布，再用相同文件生成 GitHub Release。](../assets/guide/zh/release.svg)
 
@@ -45,6 +45,7 @@ Wheel 和 sdist 白名单现已排除 DTD 字节。Git 仓库仍保留该快照�
 
 ## 仓库保护
 
-本次审计没有更改 GitHub 仓库设置。默认分支应要求通过 pull request 合并，并通过 Python 3.12 的自动检查，
-同时禁止强制推送和删除分支。打标签前手动运行[完整版本矩阵](developer-guide.md#选择测试范围)。发布 tag 应单独配置 `v*` 规则，只允许发布维护者创建或修改，详见[发布流程](releasing.md)。
+本次审计没有更改 GitHub 仓库设置。默认分支应要求通过 pull request 合并，并通过所有支持的 Python 版本的自动检查，
+同时禁止强制推送和删除分支。打标签前手动运行[所有版本的完整测试组](developer-guide.md#选择测试范围)。
+发布 tag 应单独配置 `v*` 规则，只允许发布维护者创建或修改，详见[发布流程](releasing.md)。
 审阅后请在 GitHub 中应用这些设置；检入的工作流本身无法启用仓库保护。

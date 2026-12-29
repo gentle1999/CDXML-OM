@@ -25,14 +25,16 @@ uv run --no-sync pytest -q
 | `pytest tests` | 运行所有测试组，对逐对象编辑、移动距离和 SVG 画幅组合选取代表用例 |
 | `pytest tests --exhaustive` | 运行所有测试组，并重放所有登记的编辑和渲染组合 |
 
-[CI 工作流](../../.github/workflows/ci.yml)在 pull request 和推送到 `main` 时用 Python 3.12 和 RDKit 跑一次。
-只改文档时运行 Ruff 和双语指南、徽章、绘图示例检查。涉及代码时，[选测脚本](../../tests/ci.py)在核心用例上
-补充相关模块和已改的单元测试，同时检查类型、Notebook、ChemDraw 与 SVG 证据、生成文件和安装包。
+[CI 工作流](../../.github/workflows/ci.yml)每次都并行测试 Python 3.11、3.12、3.13 和 3.14。
+版本矩阵应与 [`pyproject.toml`](../../pyproject.toml) 中的 Python 版本声明一致。提交 pull request
+或推送到 `main` 时，[选测脚本](../../tests/ci.py)按改动文件决定范围。改文档时，四个版本都检查双语指南和徽章，
+3.12 还会用 RDKit 验证绘图示例。改代码时，四个版本都运行核心用例、相关模块、改过的单元测试及安装包检查。
 混合提交也会检查文档。
 
-用 `gh workflow run ci.yml --ref main` 手动运行 Python 3.11 至 3.14 的版本矩阵，只有 3.12 安装 RDKit。
-[发布流程](../../.github/workflows/release.yml)会显式开启穷举测试。36 份 ChemDraw 安装样例仍需
-[本地样例目录](chemdraw-corpus.md)。
+Ruff 统一在 3.12 上运行，涉及代码时还会在该版本检查类型、Notebook、ChemDraw 与 SVG 证据和生成文件。
+用 `gh workflow run ci.yml --ref main` 可在四个版本上手动运行 `pytest tests`。
+[发布流程](../../.github/workflows/release.yml)在 3.11 上运行穷举测试，并在所有支持版本上验证两种发行包。
+36 份 ChemDraw 安装样例仍需[本地样例目录](chemdraw-corpus.md)。
 
 ## 定位代码与测试
 

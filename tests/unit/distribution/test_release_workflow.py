@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import cast
@@ -8,6 +7,7 @@ from typing import cast
 import yaml
 from tests.ci import DOC_TESTS, FOCUS, select
 from tests.paths import ROOT
+from tools.check_package import supported_python_versions
 
 WORKFLOW_PATH = ROOT / ".github" / "workflows" / "release.yml"
 PINNED_ACTION = re.compile(r"[^@\s]+@[0-9a-f]{40}\Z")
@@ -121,6 +121,7 @@ def test_build_job_runs_all_quality_and_package_gates_against_its_built_artifact
 
     package_check = next(line for line in command_text.splitlines() if "check_package.py" in line)
     assert "--dist-dir" in package_check
+    assert "--all-python-versions" in package_check
     assert "packages" in package_check
     assert "uv build" in command_text
     assert "--no-create-gitignore" in command_text
@@ -138,7 +139,7 @@ def test_build_job_runs_all_quality_and_package_gates_against_its_built_artifact
     assert _mapping(release_step["env"]).get("RELEASE_TAG") == "${{ github.ref_name }}"
 
 
-def test_ci_runs_one_python_by_default_and_the_full_matrix_on_request() -> None:
+def test_ci_runs_each_supported_python_on_every_event() -> None:
     ci = _workflow(WORKFLOW_PATH.with_name("ci.yml"))
     triggers = _mapping(ci["on"])
     assert set(triggers) == {"push", "pull_request", "workflow_dispatch"}
@@ -147,12 +148,14 @@ def test_ci_runs_one_python_by_default_and_the_full_matrix_on_request() -> None:
     checks = _job(ci, "checks")
     assert all(PINNED_ACTION.fullmatch(str(s["uses"])) for s in _steps(checks) if "uses" in s)
     strategy = _mapping(checks["strategy"])
-    matrix = _mapping(strategy["matrix"])
-    versions = str(matrix["python-version"])
-    assert "github.event_name == 'workflow_dispatch'" in versions
-    full, quick = re.findall(r"'(\[.*?\])'", versions)
-    assert json.loads(full) == ["3.11", "3.12", "3.13", "3.14"]
-    assert json.loads(quick) == ["3.12"]
+    assert strategy["matrix"] == {"python-version": supported_python_versions()}
+    assert strategy["fail-fast"] == "false"
+    (setup,) = _action_steps(checks, "actions/setup-python@")
+    assert _mapping(setup["with"])["python-version"] == "${{ matrix.python-version }}"
+    (selected,) = (step for step in _steps(checks) if step.get("id") == "scope")
+    assert selected["if"] == "github.event_name != 'workflow_dispatch'"
+    (full,) = (step for step in _steps(checks) if "pytest tests" in str(step.get("run")))
+    assert full["if"] == "github.event_name == 'workflow_dispatch'"
 
     command_text = "\n".join(_run_scripts(checks)).lower()
     for required in (
@@ -160,7 +163,6 @@ def test_ci_runs_one_python_by_default_and_the_full_matrix_on_request() -> None:
         "ruff format --check",
         "pyright",
         "mypy",
-        "pytest tests",
         'python -m tests.ci "$base_sha"',
         "--extra rdkit",
         "tools.run_notebooks --check",

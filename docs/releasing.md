@@ -37,10 +37,10 @@ Add a tag ruleset for `v*` that limits tag creation, updates, and deletion to
 release maintainers. The workflow independently checks that the tagged commit
 is already reachable from the default branch.
 
-Protect the default branch with required pull requests and the automatic
-`checks (3.12)` job. Prevent force pushes and branch deletion. Maintainers
-configure these settings in GitHub. Before tagging, run the
-[Python 3.11–3.14 matrix](developer-guide.md#choose-a-test-run) on the release candidate.
+Protect the default branch with required pull requests and passing `checks` jobs
+for Python 3.11, 3.12, 3.13 and 3.14. Prevent force pushes and branch deletion.
+Maintainers configure these settings in GitHub. Before tagging, run the
+[full suite on all four versions](developer-guide.md#choose-a-test-run) on the release candidate.
 
 ## What the workflow does
 
@@ -51,9 +51,10 @@ configure these settings in GitHub. Before tagging, run the
    manifest/evidence validation, schema check/build, and package checks.
 2. It runs the pinned-source feature cases with current JUnit-bound evidence and
    uploads that report as a separate quality artifact.
-3. It builds one wheel and one source distribution, installs each exact file in
-   a separate isolated runtime environment, checks the tag and metadata
-   versions, and writes `SHA256SUMS` outside the package directory.
+3. It builds one wheel and one source distribution. On each supported Python
+   version it installs those same files in separate isolated environments and tests
+   them. It checks the tag and metadata versions and writes `SHA256SUMS` outside
+   the package directory.
 4. The single `release-dist` artifact carries those same package bytes and the
    checksum manifest. The PyPI job downloads and verifies the artifact, then
    publishes only the contents of `packages/` using OIDC Trusted Publishing.
@@ -103,7 +104,7 @@ release_dir="$(mktemp -d "${TMPDIR:-/tmp}/cdxml-om-release.XXXXXX")"
 mkdir -p "$release_dir/release-bundle/packages"
 uv build --no-create-gitignore --out-dir "$release_dir/release-bundle/packages"
 uv run --no-sync python tools/check_package.py \
-  --dist-dir "$release_dir/release-bundle/packages"
+  --dist-dir "$release_dir/release-bundle/packages" --all-python-versions
 release_tag="v1.2.3"  # Replace with the exact source version.
 uv run --no-sync python -m tools.release \
   --tag "$release_tag" \

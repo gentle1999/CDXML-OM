@@ -44,9 +44,15 @@ FOCUS = {
         "tests/roundtrip/test_chemdraw_corpus.py",
         "tests/roundtrip/test_layout_edits.py",
     ),
-    (".github/workflows/", "tests/ci.py", "tests/conftest.py", "pyproject.toml", "uv.lock"): (
-        "tests/unit/distribution",
-    ),
+    (
+        ".github/workflows/",
+        "tools/check_package.py",
+        "tools/release.py",
+        "tests/ci.py",
+        "tests/conftest.py",
+        "pyproject.toml",
+        "uv.lock",
+    ): ("tests/unit/distribution",),
 }
 
 

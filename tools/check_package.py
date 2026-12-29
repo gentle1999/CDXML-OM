@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 from email.parser import Parser
 from pathlib import Path, PurePosixPath
 from zipfile import BadZipFile, ZipFile
@@ -270,7 +271,19 @@ def _venv_python(venv_path: Path) -> Path:
     return venv_path / "bin" / "python"
 
 
-def verify_package(dist_dir: Path | None = None) -> None:
+def supported_python_versions() -> list[str]:
+    metadata = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    versions = [
+        match[1]
+        for classifier in metadata["project"]["classifiers"]
+        if (match := re.fullmatch(r"Programming Language :: Python :: (\d+\.\d+)", classifier))
+    ]
+    if not versions:
+        raise PackageCheckError("no Python minor versions declared in project classifiers")
+    return versions
+
+
+def verify_package(dist_dir: Path | None = None, *, all_python_versions: bool = False) -> None:
     uv = shutil.which("uv")
     if uv is None:
         raise PackageCheckError("uv must be installed and available on PATH")
@@ -304,18 +317,17 @@ def verify_package(dist_dir: Path | None = None) -> None:
                 f"wheel version {wheel_version!r} does not match sdist version {sdist_version!r}"
             )
 
-        for label, package_path in (("wheel", wheel_path), ("sdist", sdists[0])):
-            venv_path = temporary_path / f"{label}-runtime-venv"
-            _run(
-                [uv, "venv", "--python", sys.executable, str(venv_path)],
-                cwd=temporary_path,
-            )
-            python = _venv_python(venv_path)
-            _run(
-                [uv, "pip", "install", "--python", str(python), str(package_path)],
-                cwd=temporary_path,
-            )
-            _run([str(python), "-I", str(INSTALLED_CHECK)], cwd=temporary_path)
+        interpreters = supported_python_versions() if all_python_versions else [sys.executable]
+        for index, interpreter in enumerate(interpreters):
+            for label, package_path in (("wheel", wheel_path), ("sdist", sdists[0])):
+                venv_path = temporary_path / f"{index}-{label}-runtime-venv"
+                _run([uv, "venv", "--python", interpreter, str(venv_path)], cwd=temporary_path)
+                python = _venv_python(venv_path)
+                _run(
+                    [uv, "pip", "install", "--python", str(python), str(package_path)],
+                    cwd=temporary_path,
+                )
+                _run([str(python), "-I", str(INSTALLED_CHECK)], cwd=temporary_path)
 
         print(
             f"Verified version {source_version} in wheel and sdist: "
@@ -356,9 +368,14 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="verify and smoke-test existing distributions without rebuilding",
     )
+    parser.add_argument(
+        "--all-python-versions",
+        action="store_true",
+        help="install both packages on every Python minor version declared in pyproject.toml",
+    )
     args = parser.parse_args(argv)
     try:
-        verify_package(args.dist_dir)
+        verify_package(args.dist_dir, all_python_versions=args.all_python_versions)
     except PackageCheckError as exc:
         print(f"Package verification failed: {exc}", file=sys.stderr)
         return 1
