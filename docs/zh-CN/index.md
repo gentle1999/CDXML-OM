@@ -42,6 +42,7 @@
 | 哪些字段可以直接编辑 | [类型化模型清单](feature-support.md)、[Python 命名规则](api-naming.md) |
 | 渲染效果与原图相差多少 | [SVG 特性矩阵](svg-coverage.md)列出 85 项特性和 107 份原生参考图 |
 | ChemDraw 能否重新打开 | [59 份文件的另存验证](chemdraw-corpus.md)、[36 份整理对照](cleanup.md#chemdraw-原生整理对照) |
+| 比较 Canvas 创建的文件与原件 | [36 份自带样例的 ChemDraw 原生图与 SVG 滑动对照](chemdraw-corpus.md#本机-chemdraw-26-自带样例) |
 | 如何找到对应测试 | [覆盖率计量方法](coverage.md)、[字段测试索引](feature-tests.md)、[RDKit 差异检查](rdkit-differential.md) |
 
 ## 开发与发布

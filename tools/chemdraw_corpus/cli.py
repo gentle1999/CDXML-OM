@@ -49,12 +49,53 @@ def _parser() -> argparse.ArgumentParser:
     prepare_parser.add_argument(
         "--force", action="store_true", help="replace candidate files with matching names"
     )
+    samples = subparsers.add_parser(
+        "samples", help="rebuild all bundled ChemDraw 26 examples from logical Canvas components"
+    )
+    samples.add_argument(
+        "--samples-dir",
+        type=Path,
+        help="defaults to CHEMDRAW_SAMPLES or the macOS application bundle",
+    )
+    samples.add_argument("--output-dir", type=Path, default=Path("build/chemdraw-samples"))
+    mode = samples.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--export-native",
+        action="store_true",
+        help="open temporary copies of all originals and both sets of generated files in "
+        "ChemDraw on macOS, export PNGs, then compare (default: verify existing exports)",
+    )
+    mode.add_argument(
+        "--structure-only",
+        action="store_true",
+        help="only check Canvas construction and internal SVG consistency, no native comparison",
+    )
+    samples.add_argument(
+        "--native-dir", type=Path, help="ChemDraw export directory (default: OUTPUT/native)"
+    )
+    samples.add_argument(
+        "--raster-width",
+        type=int,
+        metavar="PIXELS",
+        help="rasterize the source and both Canvas SVGs with resvg-py and compare the PNGs",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "samples":
+            from .samples import installed, run
+
+            return run(
+                args.samples_dir or installed(),
+                args.output_dir,
+                raster_width=args.raster_width,
+                native_dir=args.native_dir,
+                export_native=args.export_native,
+                structure_only=args.structure_only,
+            )
         if args.command in {"validate", "validate-evidence"}:
             corpus = load_corpus(args.manifest, validate_application_evidence=False)
             evidence_path = args.evidence if args.command == "validate" else args.file

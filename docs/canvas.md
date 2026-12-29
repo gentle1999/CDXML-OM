@@ -103,6 +103,44 @@ the fonts and styles around it. Clearing a run with extension attributes
 leaves the empty run in place. Layout rejects edits that would overwrite
 unknown nested content. Restore that run or edit other spans and try again.
 
+## Create a drawing from reusable parts
+
+`Canvas.part` builds an immutable component with a model kind, children and
+Python field names. Pass a font family, a named color or a hex color for a
+resource. Point, box and path tuples use the current Canvas unit. Scalar
+settings keep their model units, e.g. points for line widths. A `PartKey`
+lets one part refer to another anywhere on the same page, even before the
+target is created.
+
+```python
+from cdxml_om.canvas import Canvas, PartKey
+
+board = Canvas(unit="pt")
+a, b = PartKey(), PartKey()
+chain = board.part(
+    "fragment",
+    board.part("bond", begin=a, end=b, color="#155860"),
+    board.part("node", key=a, position=(12, 30)),
+    board.part("node", key=b, position=(48, 12)),
+)
+sheet = board.add_page(width=64, height=42, parts=[chain], settings={"header": "A"})
+assert sheet.parts == (chain,)
+assert board.rebuild().to_svg(strict=True)
+```
+
+The same recipe works on a second page with fresh IDs. You can add editable
+handles alongside `sheet.parts`. To edit a part with the usual Canvas tools,
+reopen the result with `Canvas.from_string(board.to_cdxml())`. See the
+[example](../examples/chemdraw_samples/draw.py) for all 30 component kinds
+in the [installed samples](chemdraw-corpus.md).
+
+To start an empty drawing with the source paper, print margins, drawing defaults
+and precise palette values, call `Canvas.from_template(document, unit="pt")`.
+The new board has no pages, handles or source IDs. Use `Canvas.from_stylesheet`
+for drawing styles independent of printer settings. The
+[installed sample regression](chemdraw-corpus.md) exercises both fresh creation
+and reconstruction from imported handles.
+
 ## Logical coordinates and lengths
 
 Each page starts at `(0, 0)` in its upper left corner. X increases to the right and

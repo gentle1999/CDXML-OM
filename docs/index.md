@@ -43,6 +43,7 @@ a molecule and reaction gallery, and three executable notebooks.
 | Which CDXML fields can I edit? | [Typed model inventory](feature-support.md), [Python naming conventions](api-naming.md) |
 | How close is the rendering? | [SVG feature matrix](svg-coverage.md) with 85 features and 107 native references |
 | What did ChemDraw reopen? | [59 file-level comparisons](chemdraw-corpus.md) and [36 cleanup cases](cleanup.md#comparison-with-native-chemdraw-cleanup) |
+| How do Canvas drawings compare with the originals? | [Native exports and SVG comparisons for 36 bundled samples](chemdraw-corpus.md#installed-chemdraw-26-samples) |
 | Which tests support these claims? | [Coverage methodology](coverage.md), [field-to-test index](feature-tests.md), [RDKit differential checks](rdkit-differential.md) |
 
 ## Developer guides

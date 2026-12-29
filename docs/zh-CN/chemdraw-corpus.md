@@ -29,6 +29,95 @@ uv run --no-sync python -m tools.chemdraw_corpus validate
 登记的应用证据。特性标签只说明 XML 文件实际包含的结构，不表示 CDXML-OM 已为其提供类型或化学解释。验证器会检查少量内置
 结构探针的标签；新标签可通过 `feature_evidence` 记录匹配的 XML 标签或属性及来源观察，不受当前探针列表限制。
 
+## 本机 ChemDraw 26 自带样例
+
+macOS 版 26.1.0.6801 的样例目录是
+`/Applications/ChemDraw.app/Contents/Resources/SpecialPurpose/Samples`。
+其中 **36 份 CDXML** 共含 37,240 个页面元素，涉及 30 类 XML 标签，含 36 张图纸和 51 个表格单元页。
+单份文件最多覆盖 15 类。如果只想看齐 30 类，可选下面这组最少的 7 份文件。
+
+| 文件 | 可查看的内容 |
+| --- | --- |
+| `Constitutional Isomerism.cdxml` | 反应步骤、化学属性与对象关联 |
+| `Human Insulin.cdxml` | 凝胶电泳板、泳道、条带和标记 |
+| `JAK STAT Pathway.cdxml` | 生物图形与曲线 |
+| `Shortcuts Cheat Sheet.cdxml` | 分子着色区域 |
+| `Vasopressin Peptides.cdxml` | 表格、单元页与边框 |
+| `b-Cypermethrin (stereochemistry).cdxml` | 括号组和附着关系 |
+| `pBI Plasmid.cdxml` | 质粒图、区段与标记 |
+
+**唯一的视觉参照是 ChemDraw 打开样例原件后直接导出的 PNG**。在 Mac 上装好开发依赖后，
+从仓库根目录运行第一条命令。已有全套导出图时，第二条命令校验缓存并重跑对照。
+
+```bash
+uv run --no-sync --with resvg-py==0.6.0 --with pillow python -m tools.chemdraw_corpus samples --export-native --raster-width 1600
+uv run --no-sync --with resvg-py==0.6.0 --with pillow python -m tools.chemdraw_corpus samples --raster-width 1600
+```
+
+仓库保存[输入清单](../../tests/roundtrip/chemdraw_samples.json)和
+[原生参照数据](../../tests/roundtrip/chemdraw_samples_native.json)，固定原件及原生 PNG
+的 SHA-256、应用版本、尺寸、裁切原点和每张图的差异上限。绘图和图像保留在本机。
+`CHEMDRAW_SAMPLES` 或 `--samples-dir` 可指定样例位置，`--output-dir` 改变输出目录，
+`--native-dir` 指定原生导出目录。CDXML 字节改变后需要重新导出。缺图、版本或哈希不符时
+默认报错。显式指定 `--structure-only` 才会跳过原生对照，此模式下原生结果为空。
+
+1. 用类型化参数在 `Canvas.from_template` 创建的空白画布上逐个添加
+   [Canvas 组件](canvas.md)，另外用 `Canvas.from_string(...).rebuild()` 从可编辑句柄重建。
+   两条路径都重新分配编号，检查层级、绘制顺序、文字、样式、坐标和 25,892 个引用位置的目标。
+   有 8 份原件复用了编号，所有新文件均须在重开后通过校验。
+2. 加上 `--export-native` 后，[AppleScript](../../tools/chemdraw_corpus/export.applescript)
+   逐一用 `/Applications/ChemDraw.app` 打开 108 份临时副本，保存 PNG，仅关闭已核实的副本。
+   `native/` 存放原件导出图，`native/created/` 和 `native/rebuilt/` 分别存放项目从空白创建、
+   从逻辑重建的 CDXML 经 ChemDraw 独立打开后的导出图。每个目录的清单记录输入和输出哈希。
+   每份项目文件的原生 PNG 都要与对应原件的原生 PNG 逐字节相同。
+3. 两份新文件的 [SVG](svg.md) 采用原生导出的固定画幅和 300 dpi 尺寸。将 SVG 与原件原生图
+   分别铺在白底上，统计任一 RGB 通道差值大于 32 的像素，并计算通道平均绝对误差。
+   全图或 8 × 8 分区内的差异超限，命令都会失败。初次标定时在已知差异上增加了少量余量，
+   全图为像素总数的 0.01%，每个分区为平均分区面积的 0.2%，通道平均绝对误差为 0.015。
+   画幅原点和各项上限保存在原生参照数据中，重跑时保持固定。`report.json` 的
+   `native` 逐份列出实测值和上限。通过回归仍可能看见字体、渐变和生物图形轮廓的差异。
+4. 另行检查项目内部 SVG 一致性，覆盖保存前、重开后、页面和完整内容两种画幅。
+   `--raster-width` 额外用 resvg 和本机字体检查固定宽度的页面图。28 份可严格渲染，
+   其余 8 份原件中有 18 条曲线的控制点不足、3 条键的投影端点重合。
+
+样例的页面、完整内容和原生画幅 SVG 统一使用 Mac Generic RGB，切换画幅时线条和填充用色保持一致。
+直接打开 `build/chemdraw-samples/index.html` 即可离线对照。滑动分界线时左侧固定为原件的
+ChemDraw 导出图。右侧可选空白创建或逻辑重建，再选择项目 SVG 或 ChemDraw 复开图，
+双击要检查的边缘或点“1:1 像素”按原生尺寸查看。在同一样例的对齐视图间切换时会保留查看位置。
+“实时差异”使用浏览器当前的渲染，黑色表示相同。“回归标记”将报告中计入差异的像素标红，
+以原件的灰度图作底图。点“定位差异”可放大到 8 × 8 分区里差异像素最多的一格。
+透明标记层保存在 `differences/`，使用与统计相同的 300 dpi 像素网格和阈值。
+`compare.html` 打开时两侧都显示原生图，点“原生导出记录”查看三组哈希。
+`single/` 提供内嵌两份新 CDXML 的独立单页，`all-files.html` 还内嵌所有样例生成的 CDXML
+和可选的页面 PNG。顶层有 `report.json` 和逻辑重建的 CDXML、SVG，`created/` 存放空白创建的文件，
+`content/` 存放完整内容 SVG，`aligned/` 和 `created/aligned/` 存放对齐原生画幅的 SVG。
+
+可选的离线浏览器测试会把单页 HTML 单独复制到其他目录，断网检查图片解码、滑块、
+生成方式切换和回归标记。它使用微型测试数据检查界面，不参与原生图的差异计算。
+
+```bash
+uv run --no-sync --with playwright==1.61.0 python -m playwright install --only-shell chromium
+uv run --no-sync --with playwright==1.61.0 python -m pytest -q tests/roundtrip/test_sample_native.py -k standalone_viewer_offline
+```
+
+[独立示例](../../examples/chemdraw_samples/draw.py)可在没有 ChemDraw 的机器上从零创建包含全部
+30 类标签的 `components.cdxml` 和 `components.svg`。只有默认目录不存在且未设置环境变量时，
+pytest 才会跳过本机样例测试。命令行工具始终要求完整且匹配的 36 份文件。
+
+```bash
+uv run --no-sync python -m examples.chemdraw_samples.draw
+uv run --no-sync pytest -q tests/roundtrip/test_chemdraw_samples.py tests/unit/svg/test_sample_components.py
+```
+
+运行下条命令还可单独对照这张覆盖 30 类标签的绘图。首次生成的文件与它的两份重建件分别交给
+ChemDraw 导出，使用单独的[原生参照数据](../../tests/roundtrip/chemdraw_components_native.json)。
+对照页位于 `build/chemdraw-samples/example/compare.html`，原生图在 `native/example/`，
+和 36 份安装包样例分开统计。离线复查时将 `--export-native` 改为 `--compare-native`。
+
+```bash
+uv run --no-sync --with resvg-py==0.6.0 --with pillow python -m examples.chemdraw_samples.draw --export-native
+```
+
 ## 大型反应能量图
 
 | S27 · ChemDraw | S31 · ChemDraw |

@@ -113,6 +113,10 @@ reaction members on the page.
 
 ## Compatibility and development
 
+- [ChemDraw 26 sample regression](docs/chemdraw-corpus.md#installed-chemdraw-26-samples)
+  builds 36 drawings covering 30 component kinds through two Canvas workflows.
+  An offline slider compares ChemDraw's original export with each reopened
+  drawing or the project's SVG.
 - [ChemDraw round trips](docs/chemdraw-corpus.md) cover 59 files. 58 passed both
   save paths. The remaining file, `mol1`, has crowded labels.
 - The [SVG matrix](docs/svg-coverage.md) tracks 85 features against 107 reference

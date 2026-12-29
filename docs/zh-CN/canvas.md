@@ -87,6 +87,38 @@ edited.save("edited.svg")
 可以只改数值，让两侧文字继续使用原字体和样式。清空带扩展属性的分段时，原分段会留在文档中。
 若编辑需要删除无法识别的嵌套内容，求解会失败。恢复原样或只修改其他分段后即可重试。
 
+## 用可复用组件创建绘图
+
+`Canvas.part` 通过模型种类、子组件和 Python 字段名创建不可变组件。字体传入字体族名，
+颜色传入名称或十六进制色值。点、边框和路径元组使用当前画布单位，标量设置保留模型单位，
+例如线宽使用磅。用 `PartKey` 关联同页的目标，允许先建键、后建原子。
+
+```python
+from cdxml_om.canvas import Canvas, PartKey
+
+board = Canvas(unit="pt")
+a, b = PartKey(), PartKey()
+chain = board.part(
+    "fragment",
+    board.part("bond", begin=a, end=b, color="#155860"),
+    board.part("node", key=a, position=(12, 30)),
+    board.part("node", key=b, position=(48, 12)),
+)
+sheet = board.add_page(width=64, height=42, parts=[chain], settings={"header": "A"})
+assert sheet.parts == (chain,)
+assert board.rebuild().to_svg(strict=True)
+```
+
+同一组组件可复用于另一页，编号会重新分配。可在同一页上继续添加可编辑句柄。
+如果需要用常规 Canvas 工具编辑 `sheet.parts` 中的内容，可以用
+`Canvas.from_string(board.to_cdxml())` 重开结果。
+[独立示例](../../examples/chemdraw_samples/draw.py)演示了[本机样例](chemdraw-corpus.md)中的全部 30 类组件。
+
+如需沿用原件的纸张、打印边距、绘图默认值和调色板精度，可调用
+`Canvas.from_template(document, unit="pt")`。新画布没有页面、句柄或原件的对象编号。
+只需与打印设置无关的绘图样式时可用 `Canvas.from_stylesheet`。
+[本机样例回归](chemdraw-corpus.md)同时覆盖从零创建和导入句柄后重建。
+
 ## 逻辑坐标和长度
 
 每一页都有自己的原点。左上角是 `(0, 0)`，向右为正 X，向下为正 Y。

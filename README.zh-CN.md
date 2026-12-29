@@ -104,6 +104,9 @@ board.save("exchange.cdxml", flatten_reactions=True)
 
 ## 兼容性与开发
 
+- [ChemDraw 26 自带样例回归](docs/zh-CN/chemdraw-corpus.md#本机-chemdraw-26-自带样例)
+  用两种 Canvas 创建方式重建 36 份样例，覆盖 30 类组件。滑动对照页可比较原件的
+  ChemDraw 渲染、重建文件的 ChemDraw 复开图和项目 SVG。
 - [ChemDraw 另存对照](docs/zh-CN/chemdraw-corpus.md)覆盖 59 份文件。58 份通过了两条保存路径，
   余下的 `mol1` 存在标签拥挤问题。
 - [SVG 矩阵](docs/zh-CN/svg-coverage.md)记录了 85 项特性与 107 份参考图的对照。字体差异可能影响文字位置。

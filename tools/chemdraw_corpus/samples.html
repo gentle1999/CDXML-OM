@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN" data-engine="svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemDraw 样例 · Canvas 与 SVG 回归</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#empty{padding:16px 24px;color:var(--soft)}
+:root{--ink:#142e32;--soft:#536971;--border:#d1dedd;--accent:#076b62;--pale:#e0f3ed}
+body{display:flex;flex-direction:column;min-height:100dvh;margin:0;font:14px/1.55 system-ui,sans-serif;color:var(--ink);background:#f5f8f7}
+header,nav,footer,.line,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{padding:13px 22px;border-bottom:1px solid var(--border);background:white}
+header strong{font-size:17px;margin-right:12px}
+a{color:var(--accent);text-underline-offset:3px}
+header button{margin-left:auto}
+main{flex:1;display:grid;grid-template-columns:minmax(220px,24vw) minmax(0,1fr);height:calc(100dvh - 68px);min-height:0}
+aside{display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--border);min-height:0}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--border);border-radius:6px;padding:6px 10px;background:white}
+button,select{cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+input,select{min-width:0;width:100%;margin:4px 0}
+.filters{padding:12px 14px;border-bottom:1px solid var(--border)}
+#files{overflow:auto;padding:6px}
+#files button{display:flex;text-align:left;align-items:baseline;border:none;gap:8px;width:100%;padding:9px 8px}
+#files button::before{content:attr(data-num);color:var(--soft);font:12px monospace}
+#files button.warn::after{content:'•';margin-left:auto;color:#b86517}
+#files button[aria-current=true]{background:var(--pale);color:#005e54;font-weight:600}
+article{min-width:0;min-height:0;display:flex;flex-direction:column;padding:18px 24px;gap:12px}
+h1{font-size:clamp(18px,2vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 auto 0 0}
+#stats,small,footer{color:var(--soft);font-size:13px}
+.tabs{gap:5px}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+#open{margin-left:auto}
+#pixels[aria-pressed=true]{background:var(--accent);color:white}
+#notes{padding:7px 11px;background:#fff1d4;color:#744212;border-radius:6px}
+figure{flex:1;min-height:200px;margin:0;overflow:auto;background:white;border:1px solid var(--border);border-radius:8px}
+#compareTools{gap:8px}
+#engine{gap:0}
+#engine button:first-child{border-radius:6px 0 0 6px}
+#engine button:last-child{border-radius:0 6px 6px 0}
+#engine button[aria-pressed=true]{border-color:var(--accent)}
+#compareTools select{width:auto;margin:0}
+#compareTools strong{color:var(--accent)}
+#reset{font-variant-numeric:tabular-nums;min-width:86px}
+#guide{margin:auto;color:var(--soft);font-size:13px}
+#stage{--cut:50%;position:relative;width:100%;height:100%;isolation:isolate;overflow:clip}
+#preview{position:absolute;inset:10px;display:grid;place-items:center;cursor:zoom-in}
+#preview>svg,#preview>img,.pane>svg,.pane>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#stage.compare #preview{inset:0;cursor:ew-resize}
+#stage.diff #preview,#stage.marked #preview{inset:0;isolation:isolate}
+#stage.diff .pane,#stage.marked .pane{clip-path:none}
+#stage.diff .right{mix-blend-mode:difference}
+#stage.marked .left img{filter:grayscale(1);opacity:.46}
+#stage.marked .right{background:transparent}
+figure.pixels #stage.marked .right img{image-rendering:pixelated}
+#nativeStatus{color:var(--accent)}
+#nativeStatus.failed{color:#a64013}
+#files button.failed::after{content:'!';font-weight:700;color:#a64013;margin-left:auto}
+#compareTools{padding:8px 10px;border:1px solid var(--border);background:white;border-radius:8px}
+#compareTools label{display:flex;align-items:center;gap:6px}
+#savePng{margin-left:auto}
+body.solo main{grid-template-columns:1fr}
+body.solo aside,body.solo #prev,body.solo #next{display:none}
+@media(min-width:801px){body{height:100dvh}main{overflow:hidden}article{overflow:auto}figure{flex:1 0 245px}}
+.pane{position:absolute;inset:0;background:white}
+.pane>svg,.pane>img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+.pane.left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.pane.right{clip-path:inset(0 0 0 var(--cut))}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-50%);background:var(--accent);box-shadow:0 0 0 1px #ffffffb8;pointer-events:none}
+#divider span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 6px;display:grid;place-items:center;background:var(--accent);border:2px solid white;border-radius:22px;box-shadow:0 1px 7px #061b233d;color:white;font:bold 21px/34px system-ui;white-space:nowrap;user-select:none}
+#split{appearance:none;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;padding:0;border:0;width:100%;height:100%;touch-action:pan-y}
+#split::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#split::-moz-range-thumb{width:1px;height:100%;border:none}
+#split:focus-visible+#divider span{outline:3px solid #59b0ff}
+figure.zoom #stage{width:max(170%,1200px);height:auto;aspect-ratio:var(--ratio,1)}
+figure.pixels #stage{width:var(--pixel-width);height:var(--pixel-height);margin:auto}
+figure.zoom #preview{cursor:zoom-out}
+@media(pointer:coarse){
+figure.zoom #split{clip-path:inset(0 calc(100% - var(--thumb) - 24px) 0 calc(var(--thumb) - 24px))}
+}
+dialog{border:1px solid var(--border);border-radius:10px;width:min(90vw,960px);padding:16px;color:var(--ink)}
+dialog::backdrop{background:#152a3280}
+dialog strong{margin-right:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:65vh;overflow:auto;background:#f5f8f7;padding:14px}
+footer{justify-content:space-between;gap:4px 14px}
+details{max-height:140px;overflow:auto}
+summary{cursor:pointer;color:var(--accent)}
+#tags{line-height:2;font:13px/2 monospace;word-spacing:.4em}
+@media(max-width:800px){
+main{display:block;height:auto}header,article{padding:14px}#files{max-height:148px}
+.filters{display:flex;gap:4px}.tabs{font-size:12px}figure{height:65vh;flex:none}
+}
+</style>
+<header><strong>ChemDraw 26 样例回归</strong><span id="totals"></span><button id="reportBtn">查看报告</button></header>
+<main>
+<aside>
+<div class="filters"><input type="search" id="search" aria-label="搜索文件" placeholder="搜索文件名"><select id="filter" aria-label="筛选组件"><option value="">全部组件</option><option value="issues">有源图形诊断</option><option value="regressions">超出回归限值</option></select></div>
+<div id="files" aria-label="样例列表"></div>
+</aside>
+<p id="empty" role="status" hidden>没有符合条件的样例。请更换关键词或组件类型。</p>
+<article>
+<div class="line"><h1 id="title"></h1><button id="prev" aria-label="上一份">←</button><button id="next" aria-label="下一份">→</button></div>
+<div class="line"><span id="nativeStatus"></span><span id="stats"></span><button id="proof" hidden>原生导出记录</button><button id="created" hidden>空白创建 CDXML</button><button id="rebuilt" hidden>逻辑重建 CDXML</button></div>
+<nav><div class="tabs" id="tabs"></div><button id="open">放大查看</button>
+<button id="pixels" hidden aria-pressed="false" title="按 ChemDraw 原件的像素尺寸查看">1:1 像素</button>
+<button id="source">查看 SVG</button><a id="savePng" download hidden>保存 PNG</a></nav>
+<div class="line" id="compareTools">
+  <strong id="leftLabel">左 · 原件 · ChemDraw</strong>
+  <span id="guide">左右拖动分隔线查看差异</span>
+  <button id="worst" hidden title="按原生尺寸查看差异像素最多的分区">定位差异</button>
+  <button id="reset" title="将分隔线重置到中间">50% · 重置</button>
+  <label><span id="rightLabel">右</span><select id="target" aria-label="生成方式"><option value="rebuilt">逻辑重建</option><option value="created">空白创建</option></select></label>
+  <div class="tabs" id="engine" role="group" aria-label="右图渲染方式">
+    <button data-engine="svg">项目 SVG</button><button data-engine="native">ChemDraw 复开</button>
+  </div>
+</div>
+<div id="notes" hidden></div>
+<figure id="viewport" aria-label="对照图">
+ <div id="stage">
+  <div id="preview" role="img"></div>
+  <input type="range" id="split" aria-label="左侧 ChemDraw 原生图所占比例" aria-describedby="guide" min="0" max="100" value="50">
+  <div id="divider" aria-hidden="true"><span>‹ ›</span></div>
+ </div>
+</figure>
+<details><summary>查看组件和绘制分组</summary><div id="tags"></div></details>
+<footer><span id="caption"></span><small>方向键移动分隔线或切换文件</small></footer>
+</article>
+</main>
+<dialog id="viewer"><div class="line"><strong id="file"></strong><a id="save" download>另存文件</a><button id="close">关闭</button></div><pre id="code"></pre></dialog>
+<script type="application/json" id="report">__REPORT__</script>
+<script type="application/json" id="assets">__ASSETS__</script>
+<script>
+const $ = id => document.getElementById(id)
+const data=JSON.parse($('report').textContent), assets=JSON.parse($('assets').textContent)
+const files=Object.entries(data.samples)
+const native=Object.keys(data.native).length===files.length
+const first=Object.values(assets)[0]
+const modes=[]
+if(native){
+  modes.push(['swipe','滑动对比'],['diff','实时差异'])
+  if(first.mask)modes.push(['marked','回归标记'])
+  modes.push(['original','原件 · ChemDraw'],['result','生成件'])
+}
+modes.push(['content','内容画幅'],['page','页面画幅'])
+const sum=counts=>Object.values(counts).reduce((n,count)=>n+count,0)
+const describe=counts=>Object.entries(counts).map(([tag,n])=>tag+' × '+n).join('　')
+if(first?.png) modes.push(['png','项目 PNG'])
+const matches=c=>['created','rebuilt'].filter(key=>c.original.sha256===c[key].sha256).length
+const equal=Object.values(data.native).reduce((n,c)=>n+matches(c),0)
+document.body.classList.toggle('solo',files.length===1)
+$('totals').textContent=files.length+' 份样例 · '+Object.keys(data.elements).length+' 类 · '+sum(data.elements).toLocaleString()+' 个元素 · '+(native?'原生复开一致 '+equal+'/'+files.length*2:'未运行原生对照')
+let engine=document.documentElement.dataset.engine, index=0, mode=modes[0][0], visible=[], revision=0, cachedName='', cachedViews, currentSVG=''
+for(const [type,n] of Object.entries(data.elements)) $('filter').add(new Option(type+' × '+n,type))
+async function unpack(encoded){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).text()
+}
+async function vector(name,key,view){
+  if(cachedName!==name+key){
+    const next=JSON.parse(await unpack(assets[name][key]))
+    cachedName=name+key
+    cachedViews=next
+  }
+  const [body,frames]=cachedViews, [prefix,ids]=frames[view]
+  let n=0
+  const svg=prefix+body.replace(/<g data-cdxml-tag="[^"]+"/g,tag=>tag+ids[n++])
+  if(n!==ids.length) throw Error('SVG 分组不完整')
+  return svg
+}
+function parseSVG(source){
+  const root=new DOMParser().parseFromString(source,'image/svg+xml').documentElement
+  if(root.localName!=='svg'||!root.querySelector('g')) throw Error('SVG 数据不完整')
+  return document.importNode(root,true)
+}
+async function bitmap(name,variant){
+  const image=new Image()
+  const record=variant==='png'?null:data.native[name][variant==='mask'?'original':variant]
+  const bytes=assets[name][variant==='mask'?'mask':record?.sha256||'png']
+  if(!bytes)throw Error('缺少已验证的 PNG')
+  image.alt=name.slice(0,-6)+' · '+({original:'ChemDraw 原件',rebuilt:'ChemDraw 逻辑重建',created:'ChemDraw 空白创建',png:'项目 PNG',mask:'SVG 回归差异标记'})[variant]
+  image.src='data:image/png;base64,'+bytes
+  await image.decode()
+  if(record&&(image.naturalWidth!==record.width||image.naturalHeight!==record.height))throw Error('图像与原生尺寸不符')
+  return image
+}
+function pane(element,side){
+  const layer=document.createElement('div')
+  layer.className='pane '+side
+  layer.append(element)
+  return layer
+}
+const viewport=$('viewport'), stage=$('stage'), split=$('split')
+let registered=''
+function positionDivider(){
+  const large=viewport.classList.contains('zoom')
+  const width=Math.min(viewport.clientWidth,stage.clientWidth)
+  const height=Math.min(viewport.clientHeight,stage.clientHeight)
+  // The range covers the visible portion of the drawing, including after a pan.
+  split.style.width=large?width+'px':''
+  split.style.left=large?viewport.scrollLeft+'px':''
+  split.style.height=large?height+'px':''
+  split.style.top=large?viewport.scrollTop+'px':''
+  split.style.setProperty('--thumb',split.value+'%')
+  const x=viewport.scrollLeft+width*split.valueAsNumber/100
+  stage.style.setProperty('--cut',large?x+'px':split.value+'%')
+  $('divider').firstElementChild.style.top=large?(viewport.scrollTop+height/2)+'px':''
+}
+viewport.addEventListener('scroll',positionDivider,{passive:true})
+if('ResizeObserver' in window)new ResizeObserver(positionDivider).observe(viewport)
+else window.addEventListener('resize',positionDivider)
+function slide(){
+  const percent=split.value
+  positionDivider()
+  $('reset').textContent=percent+'% · 重置'
+  $('split').setAttribute('aria-valuetext','左侧原件 '+percent+'%，右侧新图 '+(100-percent)+'%')
+}
+$('split').oninput=slide
+$('reset').onclick=()=>{$('split').value='50';slide()}
+$('target').onchange=picture
+for(const button of $('engine').children) button.onclick=()=>{
+  engine=button.dataset.engine
+  picture()
+}
+$('proof').hidden=!native
+function worstTile(difference){
+  const tiles=difference.tile_changes
+  return tiles.indexOf(Math.max(...tiles))
+}
+$('worst').onclick=()=>{
+  const check=data.native[registered], grid=data.comparison.grid
+  const tile=worstTile(check.difference)
+  split.value='50'
+  zoom(true,true,[(tile%grid+0.5)/grid,(Math.floor(tile/grid)+0.5)/grid])
+  slide()
+  viewport.scrollIntoView({block:'nearest'})
+}
+$('proof').onclick=()=>{
+  const file=files[index][0], check=data.native[file]
+  const items=['original','created','rebuilt'].map((key,i)=>{
+    const row=check[key]
+    const match=row.sha256===check.original.sha256
+    const title=['ChemDraw 打开原件','ChemDraw 复开空白创建文件','ChemDraw 复开逻辑重建文件'][i]
+    return [title+'　'+(i===0?'参照图':match?'与原件逐字节一致':'与原件有差异'),
+      'ChemDraw '+row.version+'　'+row.width+' × '+row.height+' px',
+      'CDXML SHA-256　'+row.source_sha256,'PNG SHA-256　　 '+row.sha256].join('\n')
+  })
+  const {difference:d,limits:l}=check, {threshold,grid,dpi}=data.comparison
+  const worst=worstTile(d)
+  const errors=check.regressions.filter(key=>!key.endsWith('_png'))
+  items.push([
+    '项目 SVG 对比 ChemDraw 原件　'+(errors.length?'超出限值 '+errors.join(', '):'在回归限值内'),
+    '固定画幅 '+dpi+' dpi，白底，任一 RGB 通道相差超过 '+threshold+' 计为差异像素。',
+    '差异像素 '+d.changed_pixels+' / '+d.total_pixels+'　上限 '+l.changed_pixels,
+    '平均绝对误差 '+d.mean_absolute_error+'　上限 '+l.mean_absolute_error,
+    grid+' × '+grid+' 分区中差异像素最多的是第 '+(Math.floor(worst/grid)+1)+' 行第 '+(worst%grid+1)+' 列，'+
+      d.tile_changes[worst]+' 像素　上限 '+l.tile_changes[worst]
+  ].join('\n'))
+  inspect(file.slice(0,-6)+'-ChemDraw.txt',file+'\n\n'+items.join('\n\n'),'text/plain')
+}
+slide()
+function inspect(filename,text,mime){
+  $('file').textContent=filename
+  $('code').textContent=text
+  const link=$('save')
+  link.download=filename
+  link.href=URL.createObjectURL(new Blob([text],{type:mime}))
+  $('viewer').showModal()
+}
+$('close').onclick=()=>$('viewer').close()
+$('viewer').onclose=()=>{
+  URL.revokeObjectURL($('save').href)
+  $('save').removeAttribute('href')
+  $('code').textContent=''
+}
+$('reportBtn').onclick=()=>inspect('report.json',$('report').textContent,'application/json')
+for(const type of ['created','rebuilt']){
+  $(type).hidden=!first?.[type]
+  $(type).onclick=async()=>{
+    const name=files[index][0]
+    inspect(type+'-'+name,await unpack(assets[name][type]),'application/xml')
+  }
+}
+$('source').onclick=()=>inspect((mode==='content'?'rebuilt':$('target').value)+'-'+files[index][0].slice(0,-6)+'.svg',currentSVG,'image/svg+xml')
+// The native PNG and SVG share a centred, aspect-preserving image rectangle.
+function imageSize(){
+  const image=data.native[registered].original
+  const scale=Math.min((stage.clientWidth-20)/image.width,(stage.clientHeight-20)/image.height)
+  return [image.width*scale,image.height*scale]
+}
+function focusPoint(event){
+  const [w,h]=imageSize(), box=stage.getBoundingClientRect()
+  function axis(click,offset,length,visible,drawn){
+    // Keep the outer edge pinned if switching tools changes the visible size.
+    if(click===undefined){
+      if(length<=visible)return 0.5
+      if(offset<=0)return 0
+      if(offset+visible>=length)return 1
+    }
+    const center=click??(offset+visible/2)
+    return 0.5+(center-length/2)/drawn
+  }
+  return [axis(event&&event.clientX-box.left,viewport.scrollLeft,stage.clientWidth,viewport.clientWidth,w),
+          axis(event&&event.clientY-box.top,viewport.scrollTop,stage.clientHeight,viewport.clientHeight,h)]
+}
+function zoom(large,pixels=false,[x,y]=[0.5,0.5]){
+  viewport.classList.toggle('zoom',large)
+  viewport.classList.toggle('pixels',pixels)
+  $('pixels').setAttribute('aria-pressed',String(pixels))
+  $('open').textContent=large?'适应窗口':'放大查看'
+  const [w,h]=large&&registered?imageSize():[0,0]
+  viewport.scrollLeft=large?(stage.clientWidth-viewport.clientWidth)/2+(x-0.5)*w:0
+  viewport.scrollTop=large?(stage.clientHeight-viewport.clientHeight)/2+(y-0.5)*h:0
+  positionDivider()
+}
+$('open').onclick=()=>zoom(!viewport.classList.contains('zoom'))
+$('preview').onclick=()=>{if(split.hidden)$('open').click()}
+$('pixels').onclick=()=>{
+  const on=!viewport.classList.contains('pixels')
+  zoom(on,on,focusPoint())
+}
+stage.ondblclick=e=>{
+  if(!registered||split.hidden)return
+  if(viewport.classList.contains('pixels'))return zoom(false)
+  split.value='50'
+  zoom(true,true,focusPoint(e))
+  slide()
+}
+const buttons=files.map(([name,r],i)=>{
+  const button=document.createElement('button')
+  button.dataset.num=String(i+1).padStart(2,'0')
+  button.textContent=name.slice(0,-6)
+  if(sum(r.artwork.diagnostics)) button.className='warn'
+  if(data.native[name]?.regressions.length) button.className='failed'
+  button.onclick=()=>show(i)
+  $('files').append(button)
+  return button
+})
+function describeView(check,view,target,aligned,project){
+  const status=$('nativeStatus'), caption=$('caption')
+  status.classList.remove('failed')
+  if(!check){
+    status.textContent='仅检查结构与 SVG 内部一致性'
+    caption.textContent='未加载 ChemDraw 原生导出图。'
+    return
+  }
+  const info='原件 '+check.original.width+' × '+check.original.height+' px'
+  const short=target==='created'?'空白创建':'逻辑重建'
+  if(project){
+    const d=check.difference
+    const score=(100*d.changed_pixels/d.total_pixels).toFixed(2)+'%'
+    const changed=check.regressions.some(k=>!k.endsWith('_png'))
+    status.classList.toggle('failed',changed)
+    status.textContent='SVG 差异像素 '+score+(changed?' · 超出限值':'')
+    caption.textContent=info+' · '+d.changed_pixels.toLocaleString()+' 个差异像素 · 平均绝对误差 '+
+      d.mean_absolute_error.toFixed(2)+' · 白底 resvg 比较，任一 RGB 通道相差超过 '+
+      data.comparison.threshold+' 计入差异。'+(view==='diff'?'实时差异使用浏览器绘制的 SVG。':'')
+  }else if(aligned){
+    const match=check.original.sha256===check[target].sha256
+    status.classList.toggle('failed',!match)
+    status.textContent=short+'复开 · '+(match?'PNG 逐字节一致':'PNG 有差异')
+    caption.textContent=info+' · 比较两次独立导出的 PNG 文件'
+  }else if(view==='original'){
+    status.textContent='ChemDraw '+check.original.version
+    caption.textContent=info+' · ChemDraw 直接导出'
+  }else if(view==='png'){
+    status.textContent='项目 PNG · 两种创建方式一致'
+    caption.textContent='项目 SVG 按指定画幅展示。'
+  }else{
+    status.textContent='项目渲染 · '+(view==='content'?'逻辑重建':short)
+    caption.textContent='项目 SVG 按指定画幅展示。'
+  }
+}
+const guides={
+  marked:'灰色底图为 ChemDraw 原件，红色标出计入报告的差异像素',
+  swipe:'拖动对比 · 双击查看原图尺寸',
+  diff:'黑色表示两图相同，亮色表示差异',
+  result:'按原生图画幅显示',
+  page:'按文档页面显示'
+}
+async function picture(){
+  const id=++revision, file=files[index][0], view=mode, target=$('target').value
+  const box=$('preview'), check=data.native[file]
+  const swipe=view==='swipe', diff=view==='diff', marked=view==='marked', pair=swipe||diff
+  const aligned=pair||view==='result'
+  const png=marked||view==='png'||view==='original'||(aligned&&engine==='native')
+  const frameName=check&&(aligned||marked||view==='original')?file:''
+  const keep=frameName&&frameName===registered&&viewport.classList.contains('zoom')
+  const focus=keep?focusPoint():null
+  $('stage').classList.toggle('compare',swipe)
+  $('stage').classList.toggle('diff',diff)
+  $('stage').classList.toggle('marked',marked)
+  $('split').hidden=$('divider').hidden=$('reset').hidden=!swipe
+  $('compareTools').hidden=view==='original'||view==='png'||view==='content'
+  $('engine').hidden=!aligned
+  $('target').parentElement.hidden=marked
+  $('worst').hidden=!(marked&&check.difference.changed_pixels)
+  for(const button of $('engine').children) button.setAttribute('aria-pressed',button.dataset.engine===engine)
+  $('leftLabel').hidden=!pair
+  $('rightLabel').textContent=pair?'右':'生成方式'
+  $('guide').textContent=guides[view]||''
+  if(!frameName||frameName!==registered)zoom(false)
+  registered=frameName
+  $('pixels').hidden=!registered
+  if(registered){
+    // Each pane has a ten-pixel inset on all sides.
+    stage.style.setProperty('--pixel-width',(check.original.width+20)+'px')
+    stage.style.setProperty('--pixel-height',(check.original.height+20)+'px')
+  }
+  $('source').hidden=png
+  $('source').textContent=pair?'查看右图 SVG':'查看 SVG'
+  $('source').disabled=true
+  $('savePng').hidden=true
+  $('savePng').removeAttribute('href')
+  box.setAttribute('aria-label',file.slice(0,-6))
+  box.setAttribute('aria-busy','true')
+  box.textContent='正在绘制…'
+  for(const b of $('tabs').children) b.setAttribute('aria-pressed',b.dataset.mode===mode)
+  describeView(check,view,target,aligned,marked||(aligned&&!png))
+  if(focus)zoom(true,viewport.classList.contains('pixels'),focus)
+  try {
+    const variant=marked?'mask':view==='original'?'original':view==='png'?'png':target
+    const folder=target==='created'?'created':''
+    const frame=aligned?(folder?folder+'/aligned':'aligned'):view==='content'?'content':folder
+    const [left,source]=await Promise.all([
+      pair||marked?bitmap(file,'original'):null,
+      png?bitmap(file,variant):vector(file,aligned?'aligned':'svg',frame)
+    ])
+    if(id!==revision)return
+    let right
+    if(png){
+      right=source
+      $('savePng').textContent=marked?'保存标记层':pair?'保存右图':'保存 PNG'
+      $('savePng').href=right.src
+      $('savePng').download=(marked?'difference':variant==='png'?'project':'ChemDraw-'+variant)+'-'+file.slice(0,-6)+'.png'
+      $('savePng').hidden=false
+    }else{
+      right=parseSVG(source)
+      currentSVG=source
+      $('source').disabled=false
+    }
+    if(pair||marked)box.replaceChildren(pane(left,'left'),pane(right,'right'))
+    else box.replaceChildren(right)
+    const size=left||right
+    const ratio=size.localName==='svg'?size.getAttribute('viewBox').split(' ').slice(2):[size.naturalWidth,size.naturalHeight]
+    $('stage').style.setProperty('--ratio',ratio.join(' / '))
+    positionDivider()
+  }catch(error){
+    if(id===revision)box.textContent='无法显示图像。'+error.message
+  }finally{
+    if(id===revision)box.setAttribute('aria-busy','false')
+  }
+}
+for(const [key,label] of modes){
+  const button=document.createElement('button')
+  button.textContent=label
+  button.dataset.mode=key
+  button.onclick=()=>{mode=key;picture()}
+  $('tabs').append(button)
+}
+function show(i){
+  index=i
+  const [file,r]=files[index]
+  const name=file.slice(0,-6)
+  document.querySelector('article').hidden=false
+  $('title').textContent=name
+  $('stats').textContent=sum(r.elements).toLocaleString()+' 个元素 · '+r.references.toLocaleString()+' 个引用位置'+(native?' · 原生复开一致 '+matches(data.native[file])+'/2':'')
+  $('tags').textContent='CDXML　'+describe(r.elements)+'　｜　SVG　'+describe(r.artwork.groups)
+  const notes=[]
+  for(const [msg,n] of Object.entries(r.artwork.diagnostics)){
+    if(msg==='b: coincident endpoints')notes.push('原件中 '+n+' 条键端点重合，投影长度为零')
+    else if(msg==='curve: expected at least two handle-anchor-handle triples')notes.push('原件中 '+n+' 条曲线控制点不足。每条至少需要两组「控制柄、锚点、控制柄」。CDXML 已保留，SVG 跳过这些曲线')
+    else notes.push(msg+' × '+n)
+  }
+  if(sum(r.original_errors)) notes.push('源文件存在重复编号，重建件已通过校验')
+  $('notes').hidden=!notes.length
+  $('notes').textContent=notes.join(' · ')
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j))
+  buttons[i].scrollIntoView?.({block:'nearest'})
+  picture()
+}
+function filter(){
+  const kind=$('filter').value
+  const text=$('search').value.toLowerCase().trim()
+  visible=files.flatMap(([file,r],i)=>{
+    const found=file.toLowerCase().includes(text) && (!kind || (kind==='issues'?sum(r.artwork.diagnostics):kind==='regressions'?data.native[file]?.regressions.length:r.elements[kind]))
+    buttons[i].style.display=found?'flex':'none'
+    return found?[i]:[]
+  })
+  $('empty').hidden=!!visible.length
+  if(visible.length) show(visible.includes(index)?index:visible[0])
+  else document.querySelector('article').hidden=true
+}
+function move(step){if(visible.length)show(visible[(visible.indexOf(index)+step+visible.length)%visible.length])}
+$('search').oninput=filter
+$('filter').onchange=filter
+$('prev').onclick=()=>move(-1)
+$('next').onclick=()=>move(1)
+document.onkeydown=e=>{
+  if($('viewer').open || ['INPUT','SELECT'].includes(e.target.tagName)) return
+  if(e.key==='ArrowRight')move(1)
+  if(e.key==='ArrowLeft')move(-1)
+}
+filter()
+</script>
+</html>
